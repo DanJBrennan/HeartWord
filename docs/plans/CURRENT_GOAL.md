@@ -1,3 +1,22 @@
+# Current goal: calibration code verified; independent activity review pending
+
+November 15: Dan authorized the bounded calibration step in a separate worktree
+from4413f2b. Native frame/sample timing, observation-only input and calibration
+comparison are implemented. All1472tests/153files and typechecks pass; both saved
+retained Mark6:50 responses remain held after the explicit timestamp correction.
+
+Dan offered to review the independent activity packet. The exact retained clip,
+94 native frames, fixed mouth crops, measured levels and initially unverified
+reference form are ready. No completed reference has been received; no fresh
+model request has been made. Perceptual reliability, words/phonemes, source
+ownership and the3uncertain Hatam seams remain unverified. Stop before footage.
+
+See [the calibration record](mark6-speech-calibration-20261115.md). Both forensic
+checkpoints, production evidence, prior canaries and approved Mark5 are preserved.
+This is an isolated calibration experiment, not a new routine producer signoff.
+
+---
+
 # Current goal: stopped after evidence-contract fix and retained repeat
 
 The bounded fix is implemented and1455tests/152files plus typechecks pass. One

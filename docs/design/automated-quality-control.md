@@ -560,3 +560,34 @@ without silently rescaling them.
   what counts as a new "criterion," how conflicting human decisions are
   reconciled, and how a producer can inspect or override what the system has
   learned to check for.
+## Native speech observation calibration (bounded Mark6 experiment, November15)
+
+The existing acceptance-evidence contract also accepts explicitly named native
+frame/sample coordinates. The measured frame-rate numerator/denominator, frame
+count, native audio sample rate and sample endpoint own the clock; `audio_end`
+and `video_end` are distinct file endpoints, never linguistic judgments.
+Unsupported or nonzero-origin clocks cannot enter this calibration contract.
+
+Millisecond display values and original numeric claims are retained, with an
+explicit conversion basis and declared decimal precision. They may represent a
+named native edge by decimal rounding; closeness alone never supplies an edge.
+Exact rational coverage still holds missing frames and single-sample gaps. Legacy
+millisecond-only reviews retain their existing strict validation. No global
+tolerance is widened, missing observation inferred, or raw response rewritten.
+
+For the bounded observation-only canary, code supplies uniform native-coordinate
+window IDs and immutable signal facts. The model supplies only visible mouth/jaw
+activity, closure, visibility, observed detail and uncertainty for those IDs.
+Audio classifications, overall clears and source-authority fields are rejected.
+An adapter assigns signal states from the independently decoded PCM and preserves
+uncertainty as unverified. Neither the adapter nor this canary grants semantic
+acceptance or records a production approval. A brief closure or an intentional
+listener is not itself a failure; an unobservable mouth cannot prove sync.
+
+The experiment compares observations to a separately watched-and-listened,
+media/plan-bound gross-activity reference. Its speaking and pause positive controls
+and gross mismatch negative control are experiment eligibility/evaluation checks,
+not additional chapter requirements. Unknowns and missing controls prevent a
+reliability claim. This limited non-Hatam review cannot clear words, phonemes or
+source ownership. A match on one retained clip does not calibrate a whole chapter.
+There is no new pipeline stage, provider, DB table or routine producer signoff.

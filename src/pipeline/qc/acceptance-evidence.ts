@@ -6,6 +6,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { productionAssetPath } from "../creative-direction/crew-context.js";
 import type { CrewBrief, PicturePlacement } from "../creative-direction/crew-types.js";
 import { sourceTurnBoundaries } from "../assembly/continuous-audio.js";
+import { pointMs,resolveSpeechSpan,nativeSpansCover,type SpeechClock,type SpeechSpan } from "./speech-clock.js";
 
 /** Evidence on existing review_notes, not a parallel approval database. */
 export interface AcceptanceTarget {
@@ -23,7 +24,9 @@ export interface AcceptanceReview {
     measurementHash: string;
     reviewedFrames: Array<{startFrame:number;endFrameExclusive:number}>;
     observations: Array<{startMs:number;endMs:number;audio:"quiet"|"signal_present"|"ended"|"unverified";
-      mouth:"articulating"|"closed"|"not_visible"|"unverified";evidence:string}>;
+      mouth:"articulating"|"closed"|"not_visible"|"unverified";evidence:string;
+      coordinates?:SpeechSpan;
+      timingProvenance?:{kind:"native_coordinates_v1";rawStartMs:number;rawEndMs:number;displayDecimalPlaces:number;basis:string}}>;
   };
   checks: Array<{ id: string; requirementHash: string; status: "clear" | "hold" | "unverified";
     evidence: string; ranges: Array<{ startMs: number; endMs: number }> }>;
@@ -36,6 +39,7 @@ export const mediaHash = (path: string): string => createHash("sha256").update(r
 export interface SpeechMeasurements {
   mediaSha256:string;pcmSha256:string;sampleRate:number;fps:number;frames:number;
   durationMs:number;audioEndMs:number;quietReferenceDb:number;
+  nativeClock?:SpeechClock;
   windows:Array<{startMs:number;endMs:number;rmsDbFS:number}>;
 }
 const measuredPcm=new WeakMap<SpeechMeasurements,Buffer>();
@@ -46,15 +50,29 @@ function pcmLevel(pcm:Buffer,startMs:number,endMs:number):number|undefined {
   let sum=0;for(let i=first;i<last;i++){const v=pcm.readFloatLE(i*4);sum+=v*v;}
   return 20*Math.log10(Math.max(1e-12,Math.sqrt(sum/(last-first))));
 }
+export function measuredSignalState(m:SpeechMeasurements,startMs:number,endMs:number):"quiet"|"signal_present"|"ended"|"unverified" {
+  if(startMs>=m.audioEndMs&&endMs<=m.durationMs)return 'ended';
+  const pcm=measuredPcm.get(m),db=pcm&&pcmLevel(pcm,startMs,endMs);
+  if(db===undefined||endMs>m.audioEndMs)return 'unverified';
+  return db>=m.quietReferenceDb||m.windows.some(w=>w.startMs>=startMs&&w.endMs<=endMs&&w.rmsDbFS>=m.quietReferenceDb)?'signal_present':'quiet';
+}
 export function measureSpeechEvidence(path:string,fps:number,frames:number):SpeechMeasurements {
   if(!Number.isFinite(fps)||fps<=0||!Number.isSafeInteger(frames)||frames<1)throw Error("QC hold: invalid measured frame clock.");
   const sha256=mediaHash(path),key=`${sha256}:${fps}:${frames}`,cached=measurementCache.get(key);if(cached)return cached;
   const pcm=execFileSync("ffmpeg",["-v","error","-i",path,"-map","0:a:0","-f","f32le","-ac","1","-ar","8000","pipe:1"],{windowsHide:true,maxBuffer:128*1024*1024});
-  const audioDuration=Number(execFileSync("ffprobe",["-v","error","-select_streams","a:0","-show_entries","stream=duration","-of","csv=p=0",path],{encoding:"utf8",windowsHide:true}).trim())*1000;
-  const audioEndMs=Math.min(pcm.length/32,Number.isFinite(audioDuration)&&audioDuration>0?audioDuration:pcm.length/32);
-  const durationMs=frames*1000/fps,windows:SpeechMeasurements["windows"]=[];
+  const streams=JSON.parse(execFileSync("ffprobe",["-v","error","-show_entries","stream=codec_type,duration,duration_ts,time_base,sample_rate,r_frame_rate,start_pts","-of","json",path],{encoding:"utf8",windowsHide:true})).streams;
+  const audio=streams.find((s:any)=>s.codec_type==='audio'),video=streams.find((s:any)=>s.codec_type==='video');
+  const audioDuration=Number(audio?.duration)*1000;
+  const [fn=NaN,fd=NaN]=String(video?.r_frame_rate).split('/').map(Number),[tn=NaN,td=NaN]=String(audio?.time_base).split('/').map(Number),sr=Number(audio?.sample_rate);
+  const samples=Number(audio?.duration_ts)*tn*sr/td;
+  // Unsupported/non-zero-origin clocks retain the legacy measured contract but
+  // cannot enter native-coordinate calibration. No guessed rounded endpoints.
+  const nativeClock:SpeechClock|undefined=fn/fd===fps&&[fn,fd,sr].every(n=>Number.isSafeInteger(n)&&n>0)&&Number(audio?.start_pts)===0&&Number(video?.start_pts)===0&&Number.isSafeInteger(samples)&&samples>0
+    ?{fpsNumerator:fn,fpsDenominator:fd,frames,audioSampleRate:sr,audioEndSample:Math.min(samples,Math.floor(pcm.length/4*sr/8000))}:undefined;
+  const audioEndMs=nativeClock?pointMs(nativeClock,'audio_end'):Math.min(pcm.length/32,Number.isFinite(audioDuration)&&audioDuration>0?audioDuration:pcm.length/32);
+  const durationMs=nativeClock?pointMs(nativeClock,'video_end'):frames*1000/fps,windows:SpeechMeasurements["windows"]=[];
   for(let startMs=0;startMs<Math.min(durationMs,audioEndMs);startMs+=100){const endMs=Math.min(durationMs,audioEndMs,startMs+100),db=pcmLevel(pcm,startMs,endMs);if(db!==undefined)windows.push({startMs,endMs,rmsDbFS:db});}
-  const result:SpeechMeasurements={mediaSha256:sha256,pcmSha256:createHash("sha256").update(pcm).digest("hex"),sampleRate:8000,fps,frames,durationMs,audioEndMs,quietReferenceDb:-30,windows};
+  const result:SpeechMeasurements={mediaSha256:sha256,pcmSha256:createHash("sha256").update(pcm).digest("hex"),sampleRate:8000,fps,frames,durationMs,audioEndMs,quietReferenceDb:-30,windows,...(nativeClock?{nativeClock:Object.freeze(nativeClock)}:{})};
   for(const window of result.windows)Object.freeze(window);Object.freeze(result.windows);Object.freeze(result);
   measuredPcm.set(result,pcm);measurementCache.set(key,result);if(measurementCache.size>4)measurementCache.delete(measurementCache.keys().next().value!);
   return result;
@@ -70,7 +88,19 @@ function speechFindings(review:AcceptanceReview,measurements:SpeechMeasurements|
   const frames=supplied.reviewedFrames;
   if(!Array.isArray(frames)||!frames.length||frames.some(r=>!r||!Number.isSafeInteger(r.startFrame)||!Number.isSafeInteger(r.endFrameExclusive)||r.startFrame<0||r.endFrameExclusive<=r.startFrame||r.endFrameExclusive>measurements.frames)||
     !covers(frames.map(r=>({start:r.startFrame,end:r.endFrameExclusive})),measurements.frames))holds.push("speech: incomplete end-exclusive whole-performance frame review.");
-  const observations=supplied.observations;
+  const rawObservations=supplied.observations;
+  if(!Array.isArray(rawObservations)||!rawObservations.length)return [...holds,"speech: missing time-indexed audio and visible-mouth observations."];
+  const observations=rawObservations.map(o=>{
+    if(!o?.coordinates)return o;
+    try{
+      if(!measurements.nativeClock||o.timingProvenance?.kind!=="native_coordinates_v1"||!o.timingProvenance.basis?.trim()||o.timingProvenance.rawStartMs!==o.startMs||o.timingProvenance.rawEndMs!==o.endMs)throw Error('Missing explicit native conversion provenance.');
+      const exact=resolveSpeechSpan(measurements.nativeClock,o.coordinates),digits=o.timingProvenance.displayDecimalPlaces;
+      if(!Number.isSafeInteger(digits)||digits<0||digits>6||
+        (o.startMs!==exact.startMs&&o.startMs!==Number(exact.startMs.toFixed(digits)))||
+        (o.endMs!==exact.endMs&&o.endMs!==Number(exact.endMs.toFixed(digits))))throw Error('Raw times do not represent these native coordinates.');
+      return {...o,...exact};
+    }catch{holds.push('speech: invalid native coordinates or conversion provenance.');return {...o,startMs:NaN,endMs:NaN};}
+  });
   if(!Array.isArray(observations)||!observations.length)return [...holds,"speech: missing time-indexed audio and visible-mouth observations."];
   const pcm=measuredPcm.get(measurements);
   if(!pcm)return [...holds,"speech: signal facts were not independently decoded."];
@@ -94,6 +124,10 @@ function speechFindings(review:AcceptanceReview,measurements:SpeechMeasurements|
   }
   const valid=observations.filter(o=>o&&Number.isFinite(o.startMs)&&Number.isFinite(o.endMs)&&o.startMs>=0&&o.endMs>o.startMs&&o.endMs<=measurements.durationMs+TIME_EPSILON_MS);
   if(!covers(valid.map(o=>({start:o.startMs,end:o.endMs})),measurements.durationMs,TIME_EPSILON_MS))holds.push("speech: observations do not cover the complete performance.");
+  if(rawObservations.some(o=>o?.coordinates)){
+    try{if(!measurements.nativeClock||rawObservations.some(o=>!o.coordinates)||!nativeSpansCover(measurements.nativeClock,rawObservations.map(o=>o.coordinates!)))holds.push('speech: incomplete exact native-coordinate coverage.');}
+    catch{holds.push('speech: invalid exact native-coordinate coverage.');}
+  }
   return holds;
 }
 function sourceAspect(id:string):"linguistic_ownership"|"speaker_attribution"|"sample_transport"|undefined {

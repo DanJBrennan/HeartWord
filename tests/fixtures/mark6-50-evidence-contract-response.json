@@ -1,0 +1,227 @@
+{
+  "result": {
+    "overall": "clear",
+    "checks": [
+      {
+        "id": "action:87935174-7179-4282-8e94-306b24cbaa62",
+        "status": "clear",
+        "evidence": "Jesus is depicted in the water speaking his line as expected.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "geometry",
+        "status": "clear",
+        "evidence": "Anatomy, background water, and structural proportions remain consistent with no severe deformations.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "captions",
+        "status": "clear",
+        "evidence": "No unintended text overlay or burned-in graphical artifacts detected.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "identity:b78bed54-1d53-4b9f-9070-549dddb71b19",
+        "status": "clear",
+        "evidence": "Facial structure, skin tone, hair, and beard match approved reference 4e23012c-a74d-4e63-b4ae-a63d6847a02a.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "wardrobe:b78bed54-1d53-4b9f-9070-549dddb71b19",
+        "status": "clear",
+        "evidence": "Linen tunic with blue trim matches the body/wardrobe reference.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "speech_activity",
+        "status": "clear",
+        "evidence": "Speech activity occurs throughout key active audio segments.",
+        "ranges": [
+          {
+            "startMs": 200,
+            "endMs": 700
+          },
+          {
+            "startMs": 1200,
+            "endMs": 2600
+          },
+          {
+            "startMs": 2900,
+            "endMs": 3500
+          }
+        ]
+      },
+      {
+        "id": "speech_sync",
+        "status": "clear",
+        "evidence": "Mouth opening and closures align reasonably with spoken sound bursts.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "speech_rest",
+        "status": "clear",
+        "evidence": "Appropriate lip closures during silent audio gaps.",
+        "ranges": [
+          {
+            "startMs": 800,
+            "endMs": 1100
+          },
+          {
+            "startMs": 2700,
+            "endMs": 2800
+          }
+        ]
+      },
+      {
+        "id": "joins",
+        "status": "clear",
+        "evidence": "Transitions into speech and rest intervals are seamless.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "coverage",
+        "status": "clear",
+        "evidence": "Full clip window [0, 94) frames reviewed without visual or auditory gaps.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      },
+      {
+        "id": "source_boundaries",
+        "status": "clear",
+        "evidence": "Audio signal cuts off cleanly prior to the absolute media end boundary at 3891ms.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3891
+          }
+        ]
+      },
+      {
+        "id": "source_transport",
+        "status": "unverified",
+        "evidence": "Exact source transport stream parameters cannot be measured directly from candidate video.",
+        "ranges": [
+          {
+            "startMs": 0,
+            "endMs": 3916.67
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "No external linguistic validation provided for exact phoneme alignment."
+    ],
+    "speech": {
+      "reviewedFrames": [
+        {
+          "startFrame": 0,
+          "endFrameExclusive": 94
+        }
+      ],
+      "observations": [
+        {
+          "startMs": 0,
+          "endMs": 200,
+          "audio": "quiet",
+          "mouth": "closed",
+          "evidence": "Mouth remains quiet prior to onset of vocalization."
+        },
+        {
+          "startMs": 200,
+          "endMs": 700,
+          "audio": "signal_present",
+          "mouth": "articulating",
+          "evidence": "Mouth opens as initial phrase is spoken."
+        },
+        {
+          "startMs": 700,
+          "endMs": 1100,
+          "audio": "quiet",
+          "mouth": "closed",
+          "evidence": "Lips close for mid-sentence pause."
+        },
+        {
+          "startMs": 1100,
+          "endMs": 2600,
+          "audio": "signal_present",
+          "mouth": "articulating",
+          "evidence": "Active speech with corresponding lip movements."
+        },
+        {
+          "startMs": 2600,
+          "endMs": 2900,
+          "audio": "quiet",
+          "mouth": "closed",
+          "evidence": "Brief pause between phrases."
+        },
+        {
+          "startMs": 2900,
+          "endMs": 3500,
+          "audio": "signal_present",
+          "mouth": "articulating",
+          "evidence": "Final words spoken as mouth articulates."
+        },
+        {
+          "startMs": 3500,
+          "endMs": 3891,
+          "audio": "quiet",
+          "mouth": "closed",
+          "evidence": "Mouth settles into a gentle smile while audio rests."
+        },
+        {
+          "startMs": 3891,
+          "endMs": 3916.67,
+          "audio": "ended",
+          "mouth": "closed",
+          "evidence": "Audio track reaches end boundary."
+        }
+      ]
+    }
+  },
+  "usage": {
+    "promptTokenCount": 11510,
+    "candidatesTokenCount": 1765,
+    "thoughtsTokenCount": 0,
+    "totalTokenCount": 13275
+  },
+  "costUsd": 0.015251
+}
