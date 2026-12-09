@@ -63,3 +63,16 @@ Replay inputs, provider receipts, the cut assembly script, the review MP4, the
 PCM master, and the frame/asset manifest are under
 `C:/Users/danbr/HeartWordData/prototypes/mark6-recovery-pilot-20261203`.
 
+## Distribution approval
+
+Dan approved the 720p Mark 6 Hatam v5e chapter cut for distribution on
+December 7, 2026. Use this version as the source for distribution copies.
+
+The approved export, PCM master, and release manifest are in
+`C:/Users/danbr/HeartWordData/prototypes/mark6-chapter-recovery-20261204`.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `Mark 6 Hatam - chapter recovery review v5e.mp4` | `f7a1f76486a673b420e8902720b90f0d42cd042766d14e5e3ef2655af045249f` |
+| `Mark 6 Hatam - chapter recovery v5e PCM master.mov` | `505e8d870b61be664aa9e816b3de82cad9fe367ffd4852652db0f2edaa5515fd` |
+| `chapter-recovery-review-v5e.json` | `bc5261cffb5ecd8af1633dec93a3c9212862d68aa2fa06ebe63e634319c06f9d` |
