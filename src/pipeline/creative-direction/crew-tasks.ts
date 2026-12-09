@@ -13,7 +13,7 @@ const verseNumbers=(ref:string|null|undefined):number[]=>{const m=ref?.match(/(?
 /** Keep accepted semantic differences explicitly; unchanged baseline facts are
  * already represented by the brief. Exact before-facts are retrieved, never
  * reconstructed for a mutation. Prior media reviews are indexed, not approvals. */
-export function chapterCrewPacket(brief:CrewBrief,contributions:CrewResult["contributions"],record:ProductionRecord|undefined,role?:CrewRole){
+export function chapterCrewPacket(brief:CrewBrief,contributions:CrewResult["contributions"],record:ProductionRecord|undefined,role?:CrewRole,{audiovisual=false}:{audiovisual?:boolean}={}){
  const packet=crewPacket(brief,contributions,record);
  const baseline=record?projectFilm(brief,record.revision,record.briefHash,record.inputRevision,record.parentRevision):[];
  const differences:any[]=[];
@@ -28,10 +28,11 @@ export function chapterCrewPacket(brief:CrewBrief,contributions:CrewResult["cont
  const knownOwners=new Set<string>([...PLANNING_ROLES,...FINISHING_ROLES]);
  const indexedIssues=role?(packet.productionRecord?.objections??[]).filter(o=>knownOwners.has(o.owner)&&o.owner!==role&&!currentIds.has(o.id)&&!pendingLinks.has(o.id)&&['advisory','blocking'].includes(o.severity)&&(o.status==='resolved'||o.status==='open'&&o.severity==='advisory')):[];
  const indexedIds=new Set(indexedIssues.map(o=>o.id));
- return{...packet,brief:{...brief,audioAssets:role==="composer"||role==="sound_designer"?brief.audioAssets:brief.audioAssets.map(a=>({id:a.id,kind:a.kind,sha256:a.sha256,durationMs:a.durationMs})),mediaReviewEvidence:brief.mediaReviewEvidence?.map(e=>({id:e.id,shotId:e.shotId,createdAt:e.createdAt})),
+ const mediaReviewEvidence=audiovisual?brief.mediaReviewEvidence:brief.mediaReviewEvidence?.map(e=>({id:e.id,shotId:e.shotId,createdAt:e.createdAt}));
+ return{...packet,brief:{...brief,audioAssets:role==="composer"||role==="sound_designer"?brief.audioAssets:brief.audioAssets.map(a=>({id:a.id,kind:a.kind,sha256:a.sha256,durationMs:a.durationMs})),mediaReviewEvidence,
   render:brief.render?{...brief.render,finishing:brief.render.finishing?{...brief.render.finishing,previousDecisions:role&&brief.render.finishing.previousDecisions[role]?{[role]:brief.render.finishing.previousDecisions[role]}:{}}:undefined}:null},
   productionRecord:packet.productionRecord?{...packet.productionRecord,snapshots:[],history:packet.productionRecord.history.filter(h=>h.proposedChanges.length),objections:packet.productionRecord.objections.filter(o=>!indexedIds.has(o.id))}:undefined,
-  ...(role?{chapterIssueIndex:indexedIssues.map(o=>({id:o.id,owner:o.owner,shotId:o.shotId,severity:o.severity,status:o.status,...(o.status==='open'&&o.severity==='advisory'&&o.shotId===null?{globalAdvisoryRequest:o.requestedChange}:{})})),
+  ...(role?{chapterIssueIndex:indexedIssues.map(o=>({id:o.id,owner:o.owner,shotId:o.shotId,severity:o.severity,status:o.status,...(o.status==='open'&&audiovisual?{requestedChange:o.requestedChange}:o.status==='open'&&o.severity==='advisory'&&o.shotId===null?{globalAdvisoryRequest:o.requestedChange}:{})})),
    chapterIssueArchive:{count:indexedIssues.length,sha256:recordHash(indexedIssues),access:'Derive contribution:<id> from each issue index row. Retrieve the exact issue before relying on its evidence; its resolutionId identifies resolution evidence. The fullRecordSha256 pins the complete source record.'},
    chapterIssueIndexPolicy:'Owned findings, all open blockers, current exchange findings, unknown records and substantive pending-proposal links retain full bodies. Historical foreign advisories and resolved findings are indexed; complete open global advisory actions remain supplied. Indexing never clears an issue, approves a change or means omitted evidence was read. Retrieve contribution:<id> before discussing indexed substantive evidence or relying on it. The complete durable record still controls acceptance; approved constraints remain in the brief and accepted fact differences.',
    audit:{...packet.audit,retainedContributionIds:undefined,retainedContributionIndex:{count:packet.audit?.retainedContributionIds?.length??0,sha256:recordHash(packet.audit?.retainedContributionIds??[]),access:'Selected archive IDs are not another copy of supplied history. Current and latest role IDs remain in historyIndex; exact history is retrievable with history_page:<offset> or contribution:<id>.'}}}:{}),
@@ -145,6 +146,12 @@ export function retrieveCrewEvidence(brief:CrewBrief,record:ProductionRecord|und
    return[ref,{sha256:recordHash(value),value,selection:{sourceRef:base,sourceSha256:original.sha256,pointer,partial:true,present,notAnApproval:true}}];
   }
   let value:unknown;
+  if(ref.startsWith('shot_issues:')){
+   const shotId=ref.slice('shot_issues:'.length);
+   if(!brief.shots.some(s=>s.id===shotId))throw Error('Unknown shot for saved issues');
+   const value=(record?.objections??[]).filter(o=>o.shotId===shotId);
+   return[ref,{sha256:recordHash(value),value,notAnApproval:true}];
+  }
   if(ref.startsWith('current_direction:')){
    const shotId=ref.slice('current_direction:'.length),directions=currentProposal?.proposal.directions.filter(d=>d.shotId===shotId);
    if(!brief.shots.some(s=>s.id===shotId)||directions?.length!==1)throw Error('Unknown current proposal direction');
@@ -494,6 +501,26 @@ export function literalFactLookupBlock(evidence:Record<string,unknown>){
  return groups.size?'\nLITERAL BEFORE-FACT RECORDS (unencoded JSON; identical records grouped by hash):\n'+JSON.stringify([...groups.values()])+"\nFor filmChanges.before copy the entire supplied fact, including owner/status/evidence, not its inner value or the lookup wrapper. A proposed baseline fact is the recorded before-state for proposing a correction; it is not approval of generated media. Invalid/absent lookups are excluded. Normal ownership, exact-target and Director acceptance checks still apply.\n":'';
 }
 
+function compactOffTaskIssues(packet:ReturnType<typeof scopedCrewPacket>) {
+ const activeIds=new Set([
+  ...(packet.productionRecord?.objections??[]).map(o=>o.id),
+  ...packet.offTaskIssueIndex.filter(o=>o.shotId===null||o.status==='open'&&o.severity==='blocking').map(o=>o.id),
+ ]);
+ const omitted=packet.offTaskIssueIndex.filter(o=>!activeIds.has(o.id));
+ const omittedIds=new Set(omitted.map(o=>o.id));
+ const affectedShots=[...new Set(omitted.map(o=>o.shotId!))];
+ return {...packet,
+  offTaskIssueIndex:packet.offTaskIssueIndex.filter(o=>activeIds.has(o.id)),
+  exchangeIndex:packet.exchangeIndex.filter(h=>!omittedIds.has(h.id)),
+  offTaskIssueArchive:{count:omitted.length,sha256:recordHash(omitted),affectedShots,
+   access:'For an off-task shot use shot_issues:<shotId> to retrieve its exact saved issues. Task/continuity issues, owned issues, global actions and off-task open blockers retain their existing projection. Archive entries were not reviewed or resolved.'},
+  roleProseIndex:packet.roleProseIndex.map(role=>({...role,
+   objectionResponses:role.objectionResponses.filter(r=>activeIds.has(r.objectionId)),
+   archivedResponseCount:role.objectionResponses.filter(r=>!activeIds.has(r.objectionId)).length,
+   responseAccess:role.ref+'#/roleOutput/objectionResponses'})),
+ };
+}
+
 export async function dispatchCrewTask(input:CrewTaskInput):Promise<CrewContribution>{
  const maxEvidenceRounds=input.maxEvidenceRounds??2;if(![2,3].includes(maxEvidenceRounds))throw Error('Evidence round ceiling must be finite2 or explicitly extended3');
  const taskSize=input.maxShotTaskSize??32;
@@ -537,8 +564,8 @@ export async function dispatchCrewTask(input:CrewTaskInput):Promise<CrewContribu
  const prefix=input.prompt.slice(0,begin),suffix=end<0?"":input.prompt.slice(end);
  for(let i=0;i<tasks.length;i++){
   const task=tasks[i]!;
-  let indexedOwnDirections=false,indexedForeignIssues=false,indexedForeignReviewProse=false,indexedResolvedIssues=false,indexedDirectorProse=false;
-  let packet:any=input.rollup?chapterRollupPacket(input):scoped?scopedCrewPacket(input.brief,taskContributions,input.record,task,input.role):chapterCrewPacket(input.brief,input.contributions,input.record,input.role);
+  let compactedOffTaskIssues=false,indexedOwnDirections=false,indexedForeignIssues=false,indexedForeignReviewProse=false,indexedResolvedIssues=false,indexedDirectorProse=false;
+  let packet:any=input.rollup?chapterRollupPacket(input):scoped?scopedCrewPacket(input.brief,taskContributions,input.record,task,input.role):chapterCrewPacket(input.brief,input.contributions,input.record,input.role,{audiovisual});
   if(retained.length)packet.retainedTaskProgress={shotIds:[...covered],limitation:'Verified completed initial camera tasks. Relevant own neighboring directions and findings are supplied; other retained directions are unchanged and will be merged after the remaining tasks. Not a chapter approval.'};
   if(detail)packet={...packet,brief:{...packet.brief,source:input.brief.source,shots:input.brief.shots,audio:input.brief.audio},chapterDetailPolicy:'Inspect TASK technical details against the full chapter source and baseline sequence supplied here. Neighbor directions provide boundary continuity. No scoped reply approves the chapter; an explicit whole-chapter consolidation follows all complete parts.'};
   const schema=taskSchema(template,input.brief.shots.map(s=>s.id),scoped?task:input.brief.shots.map(s=>s.id),scoped);
@@ -570,7 +597,8 @@ export async function dispatchCrewTask(input:CrewTaskInput):Promise<CrewContribu
     else if(!packet.contributions[input.role].directionIndex){packet.contributions[input.role].directions=[];packet.contributions[input.role].directionIndex=input.rollup.proposal.directions.map(d=>({shotId:d.shotId,sha256:recordHash(d),access:`current_direction:${d.shotId}`}));packet.currentDirectionReadPolicy='Current-role instruction bodies are indexed, not read in this request. Retrieve exact instructions before relying on an omitted body. No prior clearance inherited.';packet.directionReadPolicy=packet.currentDirectionReadPolicy;}
    }
    const prompt=policy+`TASK CONTEXT: ${input.taskMode??(scoped?"specialist":"chapter")}; batch ${i+1}/${tasks.length}; evidence ${round}/${maxEvidenceRounds}.\n`+
-    `If exact earlier evidence is required, return contextRequests with saved refs and provisional empty directions/findings; this is not a contribution. For a retained treatment/review request only its field (for example contribution:<id>#/roleOutput/emotionalTreatment or previous_role:<role>#/roleOutput/treatmentReview), not every role's full shot directions. Use direction_shot:<contribution-id>:<shot-id> for individual instructions. At most ${maxEvidenceRounds} evidence rounds. Field selections do not count as reading the complete contribution; never claim omitted records were reviewed.\n`+
+    (audiovisual?'This audiovisual review has one request. Saved media-review notes and open advisory actions are supplied as historical evidence. Check the actual attached cut, and hold any required observation that remains unverified.\n':
+    `If exact earlier evidence is required, return contextRequests with saved refs and provisional empty directions/findings; this is not a contribution. For a retained treatment/review request only its field (for example contribution:<id>#/roleOutput/emotionalTreatment or previous_role:<role>#/roleOutput/treatmentReview), not every role's full shot directions. Use direction_shot:<contribution-id>:<shot-id> for individual instructions. At most ${maxEvidenceRounds} evidence rounds. Field selections do not count as reading the complete contribution; never claim omitted records were reviewed.\n`)+
     (round===maxEvidenceRounds?"FINAL EVIDENCE ROUND: return a valid owner review now. Carry unresolved holds with concrete limitations; do not request further context. No automatic retention, closure or approval is granted.\n":"")+
     `BOUNDED CONTEXT:\n${encodeCrewPacket({...packet,retrievedEvidence:evidence})}\n`+suffix+(input.rollup?.recordedProposalSource?`\nDIRECTION UPDATE BASE (literal): ${JSON.stringify({sourceContributionId:input.rollup.recordedProposalSource,directionsAccess:`contribution:${input.rollup.recordedProposalSource}#/roleOutput/directions`,baseDirectionsSha256:recordHash(input.rollup.proposal.directions),shotCount:input.rollup.proposal.directions.length})}\nIf your instruction bodies are indexed, request the directionsAccess leaf above to inspect the COMPLETE saved array; do not request the entire archived contribution merely to inspect instructions. To change selected instructions, return directions=[] and directionUpdates={baseDirectionsSha256,updates:[complete changed direction entries]}. Every unlisted entry stays exact. Full replacement directions remain allowed; never combine them with directionUpdates. This changes no finding, verdict or approval by itself.\n`:'')+(audiovisual?'':literalFactLookupBlock(evidence));
    try{
@@ -601,6 +629,9 @@ export async function dispatchCrewTask(input:CrewTaskInput):Promise<CrewContribu
      if(candidate){evidence[candidate[0]]=oversizedContributionIndex(candidate[0],candidate[1]);round--;continue;}
      if(input.role==='production_director'&&!indexedResolvedIssues){packet=indexResolvedChapterIssues(packet);indexedResolvedIssues=true;round--;continue;}
      if(input.role==='production_director'&&!indexedDirectorProse){packet=indexDirectorNonblockingProse(packet,input);indexedDirectorProse=true;round--;continue;}
+    }
+    if(scoped&&!detail&&!compactedOffTaskIssues&&['Crew input held before submission:','Codex transport character limit exceeded before submission'].some(prefix=>String((error as Error).message).startsWith(prefix))){
+     packet=compactOffTaskIssues(packet);compactedOffTaskIssues=true;round--;continue;
     }
     if(scoped&&round===0&&task.length>1){const middle=Math.ceil(task.length/2);tasks.splice(i,1,task.slice(0,middle),task.slice(middle));i--;break;}
     if(!scoped&&!input.taskMode&&!audiovisual&&input.phase==='planning'&&CHAPTER_TASK_ROLES.includes(input.role)&&['Crew input held before submission:','Codex transport character limit exceeded before submission'].some(prefix=>String((error as Error).message).startsWith(prefix)))return dispatchChapterReview(input);

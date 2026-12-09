@@ -127,6 +127,15 @@ it("renders opening, intact source and care pause, then closing credits; restore
     target.prepare("INSERT INTO production_runs(id,project_id,phase,brief_hash,brief_json,status,result_json,created_at)VALUES(?,'p','editing',?,?,'approved',?,?)").run(id,crewBriefHash(current,"editing"),JSON.stringify(current),JSON.stringify(result),at);
   };
   saveRun(db,root,"opening-edit",1); const cut = renderEditorialCut(db,root,"p","opening-edit");
+  db.prepare("INSERT INTO chapter_intro_plans VALUES (?, ?, 'proposed', 1, 1)").run("p", JSON.stringify({purpose:"Wordless approach to the story space"}));
+  db.prepare("INSERT INTO chapter_ending_plans VALUES (?, ?, 'proposed', 1, 1)").run("p", JSON.stringify({purpose:"Let the response settle before credits"}));
+  for (const phase of ["editing", "finishing"] as const) {
+    const notes = loadCrewBrief(db,root,"p",phase).producerNotes;
+    expect(notes.find(note=>note.id==="chapter-intro-plan")?.note).toContain("Wordless approach to the story space");
+    expect(notes.find(note=>note.id==="chapter-ending-plan")?.note).toContain("Let the response settle before credits");
+  }
+  db.prepare("DELETE FROM chapter_intro_plans WHERE project_id=?").run("p");
+  db.prepare("DELETE FROM chapter_ending_plans WHERE project_id=?").run("p");
   const finished = loadCrewBrief(db,root,"p","finishing"); expect(structuralCutFindings(finished)).toEqual([]);
   const missing = structuredClone(finished); missing.render!.timeline.pop();
   expect(structuralCutFindings(missing).join(" ")).toContain("closing credits are missing");
@@ -218,4 +227,15 @@ it("keeps narrative handoffs separate and refuses to use credits as source cover
   db.prepare("UPDATE chapter_render_manifests SET source_audio_json=? WHERE render_id='closing-map'").run(JSON.stringify(map));
   db.prepare("UPDATE chapter_render_manifests SET timeline_json=? WHERE render_id='closing-map'").run(JSON.stringify(cut.timeline.slice(0,-1)));
   expect(preview().issues.join(" ")).toContain("closing credits are missing");
+});
+
+
+it("flags a sustained speaking view even when the editor receives it as one assembled placement",()=>{
+ const brief={
+  shots:[{id:"commissioning",needsLipSync:true,framing:"close_up"}],
+  render:{timeline:[{shotId:"commissioning",startMs:137272.333,endMs:155064}]},
+ } as Parameters<typeof editorialReviewTargets>[0];
+ expect(editorialReviewTargets(brief)).toEqual([
+  expect.stringContaining("Sustained shot commissioning"),
+ ]);
 });

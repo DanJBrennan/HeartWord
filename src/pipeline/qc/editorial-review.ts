@@ -26,7 +26,10 @@ export function editorialReviewTargets(brief: CrewBrief): string[] {
     let j = i + 1;
     while (j < timeline.length && timeline[j]!.shotId === timeline[i]!.shotId) j++;
     const duration = timeline[j - 1]!.endMs - timeline[i]!.startMs;
-    if (j - i >= 2 && duration >= 12000) targets.push(`Repeated shot ${timeline[i]!.shotId}: ${timeline[i]!.startMs}-${timeline[j - 1]!.endMs} ms (${j - i} consecutive placements); inspect actual angles and purpose.`);
+    const shot = brief.shots.find(s => s.id === timeline[i]!.shotId);
+    if (duration >= 12000 && (j - i >= 2 || shot?.needsLipSync)) {
+      targets.push(`Sustained shot ${timeline[i]!.shotId}: ${timeline[i]!.startMs}-${timeline[j - 1]!.endMs} ms (${j - i} consecutive placements); inspect the actual angles and purpose, including internally assembled pieces.`);
+    }
     i = j;
   }
   const counts = new Map<string, number>();

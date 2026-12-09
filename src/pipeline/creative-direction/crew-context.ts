@@ -205,14 +205,14 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     AND NOT (r.subject_type='character_version' AND r.note LIKE 'HeartWord wardrobe refinement v1%')
     AND NOT EXISTS (SELECT 1 FROM edit_commands e WHERE e.project_id=r.project_id AND e.command_type='accept_media_candidate' AND json_extract(e.payload,'$.reviewNoteId')=r.id)
     ORDER BY r.created_at, r.id`).all(projectId) as CrewBrief["producerNotes"];
-    if (phase === "planning") {
-      const opening = db.prepare("SELECT plan_json FROM chapter_intro_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
-      if (opening) producerNotes.push({ id: "chapter-intro-plan", subjectId: projectId,
-        note: `Separate pre-source-clock chapter opening plan (do not turn into verse-timed shots or accept media without target review): ${opening.plan_json}` });
-      const ending = db.prepare("SELECT plan_json FROM chapter_ending_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
-      if (ending) producerNotes.push({ id: "chapter-ending-plan", subjectId: projectId,
-        note: `Separate post-source chapter handoff toward the next verified first verse (an inferred visual bridge, not verse-timed Scripture; do not accept media without target review): ${ending.plan_json}` });
-    }
+  // The plans describe intent. Keep it visible to editing and finishing so
+  // they can compare it with accepted beats and the actual picture/audio clock.
+  const opening = db.prepare("SELECT plan_json FROM chapter_intro_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
+  if (opening) producerNotes.push({ id: "chapter-intro-plan", subjectId: projectId,
+    note: `Separate pre-source-clock chapter opening plan (do not turn into verse-timed shots or accept media without target review): ${opening.plan_json}` });
+  const ending = db.prepare("SELECT plan_json FROM chapter_ending_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
+  if (ending) producerNotes.push({ id: "chapter-ending-plan", subjectId: projectId,
+    note: `Separate post-source chapter handoff toward the next verified first verse (an inferred visual bridge, not verse-timed Scripture; do not accept media without target review): ${ending.plan_json}` });
   // A correction is local by default. Broader reuse requires an explicit scope
   // and matching value; never let a language/region label leak across contexts.
   const appliedLessons: NonNullable<CrewBrief["appliedLessons"]> = db.prepare(`SELECT id, subject_id AS subjectId, scope_kind AS scopeKind, requested_change AS requestedChange, rationale

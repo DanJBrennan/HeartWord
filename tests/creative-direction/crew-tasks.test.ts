@@ -704,6 +704,39 @@ it('uses one bounded audiovisual request and never starts paid evidence iteratio
  const x=setup('lighting_designer');const call=vi.fn(async()=>({contextRequests:['producer_note:global']}));
  await expect(dispatchCrewTask({...x.input,media:[{mimeType:'video/mp4',data:'AA=='}],call})).rejects.toThrow('cannot dispatch extra paid');expect(call).toHaveBeenCalledTimes(1);expect(x.requests[0]).toContain('TASK CONTEXT: chapter');
 });
+it('supplies saved review notes and open actions on the one-turn audiovisual path',async()=>{
+ const x=setup('picture_editor');
+ const finding={shotId:'s0',severity:'advisory' as const,evidence:'The passage calls for the transfer; the earlier selection omitted it.',requestedChange:'Locate the completed transfer in the cut.',confidence:90,limitations:'Only the earlier selection was inspected.'};
+ const foreign=saveContribution(x.record,x.brief,'script_supervisor',1,{summary:'Earlier review',directions:[],findings:[finding]},'planning');
+ x.brief.mediaReviewEvidence=[{id:'earlier-cut',shotId:'s0',createdAt:1,note:finding.evidence}];
+ await dispatchCrewTask({...x.input,phase:'finishing',media:[{mimeType:'video/mp4',data:'AA=='}],call:async(prompt,schema)=>{
+  const packet=decodePrompt(prompt);
+  expect(schema.properties.contextRequests.maxItems).toBe(0);
+  expect(packet.brief.mediaReviewEvidence).toEqual(x.brief.mediaReviewEvidence);
+  expect(packet.chapterIssueIndex).toContainEqual(expect.objectContaining({id:foreign[1]!.id,status:'open',requestedChange:finding.requestedChange}));
+  return {summary:'Still requires an actual observation',directions:[],findings:[],edits:[],pauses:[],coverageRequests:[]};
+ }});
+ expect(x.requests).toHaveLength(1);
+});
+
+it('compacts an oversized scoped issue index while preserving local issues and off-task blockers',async()=>{
+ const x=setup('cinematographer');
+ const findings=Array.from({length:160},(_,i)=>({shotId:'s30',severity:'advisory' as const,evidence:'Separate advisory '+i,requestedChange:'Consider '+i,confidence:90,limitations:'Fixture'}));
+ const other=saveContribution(x.record,x.brief,'script_supervisor',1,{summary:'Outside the task',directions:[],findings:[...findings,{...findings[0]!,severity:'blocking'}]},'planning');
+ const local=saveContribution(x.record,x.brief,'picture_editor',1,{summary:'Applies here',directions:[],findings:[{...findings[0]!,shotId:'s0',severity:'blocking'}]},'planning');
+ await dispatchCrewTask({...x.input,maxShotTaskSize:1,specialistBytes:26000,call:async prompt=>{
+  const packet=decodePrompt(prompt);
+  if(packet.task.shotIds[0]==='s0'){
+   expect(packet.offTaskIssueArchive.count).toBe(160);
+   expect(packet.offTaskIssueIndex).toContainEqual(expect.objectContaining({id:other.at(-1)!.id,status:'open',severity:'blocking'}));
+   expect(packet.productionRecord.objections).toContainEqual(expect.objectContaining({id:local[1]!.id,status:'open'}));
+   const [saved]=Object.values(retrieveCrewEvidence(x.brief,x.record,['shot_issues:s30'])) as Array<{value:unknown[]}>;
+   expect(saved!.value).toHaveLength(161);
+  }
+  return {summary:'Checked scoped evidence',directions:packet.task.shotIds.map((shotId:string)=>({shotId,instruction:'Review',scriptureBasis:'Saved source'})),findings:[]};
+ },retainedShotTasks:[{summary:'Retained unaffected tasks',directions:x.brief.shots.slice(1).map(s=>({shotId:s.id,instruction:'Reviewed',scriptureBasis:'Saved source'})),findings:[]}]});
+});
+
 it('does not allow scoped continuation to reset the physical call counter',async()=>{
  const x=setup(),call=vi.fn();await expect(runCrew({phase:'planning',brief:x.brief,boundedContext:true,scopedContext:true,call,log:()=>{},resumeFirstPass:{contributions:{},completedRoles:[],calls:1,failedRole:'creative_director',previousError:'fixture'}})).rejects.toThrow('retained physical inference count');expect(call).not.toHaveBeenCalled();
 });
