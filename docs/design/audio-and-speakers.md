@@ -232,6 +232,34 @@ treatment or appropriate override. Requested/compiled selection evidence is
 retained; approved takes, exact source speech, model/mode and review/cost gates
 remain unchanged. No automatic regeneration follows the preference.
 
+### Modal LongCat option
+
+Chapter preparation can explicitly run LongCat Video Avatar 1.5 on one Modal
+GPU for new single-speaker candidates. H100 is the Modal default.
+Choose A100 80 GB in the same control when needed. The server can also set
+`HEARTWORD_LIPSYNC_PROVIDER=modal` and optionally `HEARTWORD_MODAL_GPU=A100-80GB`.
+The existing baseline and accepted candidates are independent of this run option.
+
+The worker uses the authenticated Modal Python profile and the
+`heartword-longcat-avatar15-weights` Volume. Check both with
+`python scripts/modal_longcat.py --check`. In a fresh workspace,
+`python scripts/modal_longcat.py --prepare-cache` prepares the pinned model
+weights on CPU. Use `HEARTWORD_MODAL_PYTHON` if the authenticated interpreter
+uses a different executable.
+
+The adapter sends the accepted picture, the exact approved cast-audio window,
+and existing speaking direction. The pilot settings carry over: 480p, 25 fps,
+93 frames per segment, eight distilled INT8 steps and seed 42. Longer lines
+use LongCat's automatic continuation. The adapter checks that the returned
+audio spans the entire submitted line. Producer review still covers visible
+articulation, canon, continuity and word-level sync.
+
+Each submission has one ephemeral Modal app and keeps its app ID, call ID, GPU
+and resource-metering receipt beside the candidate. The stage reserves film
+budget before submission and records Modal's metered usage before workspace
+credits when it receives a complete receipt. An interrupted or unmetered
+request retains its evidence and spending reservation for reconciliation.
+
 ## Ambience and scene-video audio
 
 Advance treatment now records planned ambience/music purposes, timing basis,

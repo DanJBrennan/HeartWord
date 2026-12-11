@@ -12,6 +12,16 @@ let dataDir = "";
 vi.mock("../../src/db/client.js", () => ({ getDb: () => db, getDataDir: () => dataDir }));
 const sync = vi.fn();
 const ltxOptions = vi.fn();
+const modalOptions = vi.fn();
+const modalCheck = vi.fn();
+vi.mock("../../src/providers/modal/index.js", async importOriginal => ({
+  ...await importOriginal<typeof import("../../src/providers/modal/index.js")>(),
+  checkModalLongCat: modalCheck,
+  ModalLongCatLipSyncProvider: class {
+    constructor(...options: unknown[]) { modalOptions(...options); }
+    sync = sync;
+  },
+}));
 vi.mock("../../src/pipeline/voice-lipsync/ltx-speaking.js", () => ({ LtxChainedSpeaking: class {
   constructor(options: unknown) { ltxOptions(options); }
   sync = sync;
@@ -99,14 +109,14 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     await expect(runPipeline("p").then(result => result.results.at(-1))).resolves.toMatchObject({stage:"qc",ok:true});
   }, 30000);
 
-  it.each(["kling", "ltx"] as const)("builds real cast-master intervals with %s, never syncs narration, and resumes accepted exact utterances", async (provider) => {
+  it.each(["kling", "ltx", "modal"] as const)("builds real cast-master intervals with %s, never syncs narration, and resumes accepted exact utterances", async (provider) => {
     dataDir = mkdtempSync(join(tmpdir(), "heartword-speaking-")); cleanup.push(dataDir); mkdirSync(join(dataDir, "assets"));
     db = new DatabaseSync(":memory:"); db.exec(readFileSync("src/db/schema.sql", "utf8"));
     const assets = join(dataDir, "assets"); mkdirSync(join(assets, "source", "synthetic", "mark-1"), { recursive: true });
     execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-c:a", "libmp3lame", join(assets, "source", "synthetic", "mark-1", "mark-1-fcbh-audio.mp3")]);
     for (const [path, content] of [["source/hatam/mark-1/mark-1-text.docx", docx("1Original words.")], ["reference/english/mark-1/mark-1-text.docx", docx("1Reference words.")], ["ref.png", Buffer.from("approved reference")]] as const) { const absolute=join(assets,path); mkdirSync(dirname(absolute),{recursive:true}); writeFileSync(absolute,content); }
     writeFileSync(join(assets, "key.png"), "synthetic keyframe"); video(join(assets, "returned.mp4"), "green");
-    sync.mockClear(); ltxOptions.mockClear(); sync.mockResolvedValue({ media: { path: "returned.mp4" }, cost: { usd: 0 }, provenance: { provider: `mock-${provider}`, model: "mock", prompt: "synthetic" } });
+    sync.mockClear(); ltxOptions.mockClear(); modalOptions.mockClear(); modalCheck.mockClear(); modalCheck.mockResolvedValue(1.02); sync.mockResolvedValue({ media: { path: "returned.mp4" }, cost: { usd: provider === "modal" ? 0.23 : 0 }, provenance: { provider: `mock-${provider}`, model: "mock", prompt: "synthetic" } });
     db.exec(`INSERT INTO projects (id,language,book,chapter,created_at,updated_at) VALUES ('p','hatam','mark',1,1,1);
       INSERT INTO scenes (id,project_id,sequence,verse_start,verse_end,created_at) VALUES ('s','p',1,'Mark 1:1','Mark 1:1',1);
       INSERT INTO characters (id,name,scope_kind,canon_status,region,created_at,updated_at) VALUES ('speaker','Speaker','global','approved','Papuan',1,1);
@@ -130,12 +140,22 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     reconcileAvatarBudget(db,{projectId:"p",actor:"Synthetic test",evidence:"All provider calls are mocked in this fixture; no external charges or outstanding work.",unreportedUpperBoundUsd:0,outstandingUpperBoundUsd:0,idempotencyKey:"fixture-avatar-budget"});
     vi.stubEnv("HEARTWORD_CREW_CALL_UPPER_BOUND_USD","1");
     vi.stubEnv("HEARTWORD_LIPSYNC_PROVIDER",provider);
+    vi.stubEnv("HEARTWORD_MODAL_GPU", undefined);
     vi.stubEnv("LTX_TOKEN","synthetic-test-session");
     const options = { performancePrompts: { a: "First exact scene performance.", b: "Second exact scene performance." } };
     expect((await runVoiceLipSync("p",undefined,options)).ok).toBe(false); expect(sync).toHaveBeenCalledTimes(2);
     if (provider === "ltx") {
       expect(ltxOptions.mock.calls.map(([options]) => options.performancePrompt)).toEqual([options.performancePrompts.a, options.performancePrompts.b]);
     } else expect(ltxOptions).not.toHaveBeenCalled();
+    if (provider === "modal") {
+      expect(modalCheck.mock.calls).toEqual([["H100"]]);
+      expect(modalOptions.mock.calls).toEqual([
+        [dataDir, "H100", options.performancePrompts.a],
+        [dataDir, "H100", options.performancePrompts.b],
+      ]);
+      expect(db.prepare("SELECT SUM(c.amount_usd) total FROM cost_ledger_entries c JOIN generation_attempts g ON g.id=c.generation_attempt_id WHERE g.operation='lip_sync'").get()).toMatchObject({ total: 0.46 });
+      expect(db.prepare("SELECT COUNT(*) n FROM clips").get()).toMatchObject({ n: 0 });
+    } else expect(modalCheck).not.toHaveBeenCalled();
     expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts WHERE operation='lip_sync'").get()).toMatchObject({ n: 2 });
     const { acceptLipSyncCandidate } = await import("../../src/pipeline/voice-lipsync/candidate-selection.js");
     for (const row of db.prepare("SELECT id FROM generation_attempts WHERE operation='lip_sync'").all() as Array<{id:string}>) acceptLipSyncCandidate(db, "p", row.id);

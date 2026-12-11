@@ -6,6 +6,7 @@ import { getDb, getDataDir } from "../../db/client.js";
 import { productionAuthorization, bindAttemptRevision } from "../creative-direction/crew-store.js";
 import { LtxChainedSpeaking, type SpeakingPictureCrop } from "./ltx-speaking.js";
 import { KlingLipSyncProvider } from "../../providers/kling/index.js";
+import { checkModalLongCat, defaultModalLongCatGpu, isModalLongCatGpu, ModalLongCatLipSyncProvider, modalLongCatPrompt, type ModalLongCatGpu } from "../../providers/modal/index.js";
 import { runVoicing } from "../voicing/index.js";
 import type { StageResult } from "../types.js";
 import { resolveSpeechRunCastAudio } from "./speech-run-audio.js";
@@ -14,7 +15,12 @@ import { AVATAR_RESERVATION_RATE_USD } from "../../providers/kling/avatar-direct
 import type { generateA2vSection } from "../../providers/ltx/a2v.js";
 
 type ReadyShot = { id: string; verse_ref: string | null; dialogue_character_id: string; keyframe: string | null; voice_id: string | null; version_id: string | null; locked_visual_facts:string|null; binding_id:string|null; source_segment_id:string|null; start_ms:number|null; end_ms:number|null; source_hash:string|null };
-export interface VoiceLipSyncOptions { provider?: "ltx" | "kling"; pictureCrops?: Record<string, SpeakingPictureCrop>;
+function lipSyncCharacter(shot: ReadyShot) {
+  return { characterId: shot.dialogue_character_id, characterVersionId: shot.version_id!,
+    lockedVisualFacts: shot.locked_visual_facts ? JSON.parse(shot.locked_visual_facts) : undefined };
+}
+
+export interface VoiceLipSyncOptions { provider?: "ltx" | "kling" | "modal"; modalGpu?: ModalLongCatGpu; pictureCrops?: Record<string, SpeakingPictureCrop>;
   /** Scene-specific native speaking direction, keyed by the exact speaking shot.
    * The local provider still validates locked canon and records the final prompt. */
   performancePrompts?: Record<string, string>;
@@ -49,7 +55,26 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
   }
   if(pendingShots.length)try { productionAuthorization(db,getDataDir(),projectId); checkAvatarSpend(db,projectId,0); }catch(error){return {ok:false,reasoning:(error as Error).message};}
   const provider = options.provider ?? process.env.HEARTWORD_LIPSYNC_PROVIDER ?? "ltx";
-  if (provider !== "ltx" && provider !== "kling") return {ok:false,reasoning:"Choose ltx or kling explicitly; no provider fallback was attempted."};
+  if (provider !== "ltx" && provider !== "kling" && provider !== "modal") return {ok:false,reasoning:"Choose ltx, kling or modal explicitly; no provider fallback was attempted."};
+  // An explicit run choice takes precedence over the server's default GPU.
+  let modalGpu: ModalLongCatGpu = defaultModalLongCatGpu;
+  let modalReservationUsd = 0;
+  if (provider === "modal" && pendingShots.length) {
+    const requestedGpu = options.modalGpu ?? process.env.HEARTWORD_MODAL_GPU ?? defaultModalLongCatGpu;
+    if (!isModalLongCatGpu(requestedGpu)) return {ok:false,reasoning:"Choose A100-80GB or H100 for Modal LongCat."};
+    modalGpu = requestedGpu;
+    try {
+      for (const shot of pendingShots) {
+        const visible = db.prepare("SELECT COUNT(*) count FROM shot_characters WHERE shot_id=?").get(shot.id) as { count: number };
+        if (visible.count !== 1) throw new Error(`Modal LongCat needs a single visible speaker in shot ${shot.id}.`);
+        modalLongCatPrompt(lipSyncCharacter(shot), directions.get(shot.id), options.performancePrompts?.[shot.id]);
+      }
+      modalReservationUsd = await checkModalLongCat(modalGpu);
+      checkAvatarSpend(db, projectId, modalReservationUsd);
+    } catch (error) {
+      return {ok:false,reasoning:(error as Error).message};
+    }
+  }
   if (provider === "ltx" && pendingShots.length) {
     if (!process.env.LTX_TOKEN?.trim()) return {ok:false,reasoning:"Local LTX session credential is unavailable; no paid voicing or cloud fallback was started."};
     if (pendingShots.some(s=>s.end_ms!-s.start_ms!>4000 && !options.pictureCrops?.[s.id])) return {ok:false,reasoning:"Local LTX chaining needs a scene-safe caption crop/cleanup recipe, selected against this scope's accepted framing, before voicing/generation. The old portrait crop is not universal."};
@@ -84,7 +109,8 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     if (selected) continue;
     const prior = db.prepare(`SELECT id,status FROM generation_attempts WHERE shot_id=? AND operation='lip_sync' ORDER BY created_at DESC LIMIT 1`).get(shot.id) as { id:string; status:string } | undefined;
     if (prior) return { ok: false, reasoning: `${master.reasoning} Voice/lip-sync is held: shot ${shot.id} already has retained lip-sync candidate ${prior.id} (${prior.status}); review or explicitly supersede it before another paid request.` };
-    const upperBoundUsd=provider === "ltx" ? 0 : Math.ceil(Math.max(2000,audio.endMs-audio.startMs)/1000)*AVATAR_RESERVATION_RATE_USD;
+    const upperBoundUsd = provider === "modal" ? modalReservationUsd
+      : provider === "ltx" ? 0 : Math.ceil(Math.max(2000, audio.endMs - audio.startMs) / 1000) * AVATAR_RESERVATION_RATE_USD;
     let reservationId:string;
     let authorization:ReturnType<typeof productionAuthorization>;
     try { authorization=productionAuthorization(db,getDataDir(),projectId); }
@@ -93,9 +119,13 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     catch(error){return {ok:false,reasoning:(error as Error).message};}
     // Lost/rejected responses leave their reservation outstanding. No implicit
     // retry or debit-to-zero; the next run holds for reconciliation.
-    const sync = provider === "ltx" ? new LtxChainedSpeaking({dataDir:getDataDir(),crop:options.pictureCrops?.[shot.id],performancePrompt:options.performancePrompts?.[shot.id],generateSection:options.generateLtxSection}) : new KlingLipSyncProvider();
+    const sync = provider === "modal"
+      ? new ModalLongCatLipSyncProvider(getDataDir(), modalGpu, options.performancePrompts?.[shot.id])
+      : provider === "ltx"
+        ? new LtxChainedSpeaking({dataDir:getDataDir(),crop:options.pictureCrops?.[shot.id],performancePrompt:options.performancePrompts?.[shot.id],generateSection:options.generateLtxSection})
+        : new KlingLipSyncProvider();
     let result;
-    try { authorization.assertCurrent(); result = await sync.sync({ characterId: shot.dialogue_character_id, characterVersionId: shot.version_id!,lockedVisualFacts:shot.locked_visual_facts ? JSON.parse(shot.locked_visual_facts) : undefined }, audio, { path: shot.keyframe! }, {avatarDirection:directions.get(shot.id),requestId:reservationId,authorizeSubmission:authorization.assertCurrent,productionRevision:{runId:authorization.runId,briefHash:authorization.briefHash}}); }
+    try { authorization.assertCurrent(); result = await sync.sync(lipSyncCharacter(shot), audio, { path: shot.keyframe! }, {avatarDirection:directions.get(shot.id),requestId:reservationId,authorizeSubmission:authorization.assertCurrent,productionRevision:{runId:authorization.runId,briefHash:authorization.briefHash}}); }
     catch(error){return {ok:false,reasoning:`Speaking request remains outstanding (${reservationId}): ${(error as Error).message}`};}
     if (!result.media) return { ok: false, reasoning: `Lip-sync provider returned no media for ${shot.id}; no clip was selected.` };
     const now = Date.now(), attempt = randomUUID();

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { Router } from "express";
 import { getDataDir, getDb } from "../../db/client.js";
 import { adoptRecoveredPipeline, runPipeline } from "../../pipeline/orchestrator.js";
+import { defaultModalLongCatGpu, isModalLongCatGpu } from "../../providers/modal/index.js";
 import { runVoicing } from "../../pipeline/voicing/index.js";
 import { runCasting } from "../../pipeline/casting/index.js";
 import { runMediaGeneration } from "../../pipeline/media-generation/index.js";
@@ -134,7 +135,16 @@ projectsRouter.post("/:id/run", async (req, res) => {
     return;
   }
 
-  const result = await runPipeline(req.params.id);
+  const provider = req.body?.lipSyncProvider;
+  const gpu = req.body?.modalGpu;
+  if ((provider !== undefined && provider !== "modal") ||
+      (gpu !== undefined && (provider !== "modal" || !isModalLongCatGpu(gpu)))) {
+    res.status(400).json({ error: "Select Modal LongCat with A100-80GB or H100, or use the configured lip-sync provider." });
+    return;
+  }
+  const result = provider === "modal"
+    ? await runPipeline(req.params.id, { provider, modalGpu: gpu ?? defaultModalLongCatGpu })
+    : await runPipeline(req.params.id);
   res.json(result);
 });
 

@@ -13,7 +13,7 @@ import { runMediaGeneration } from "./media-generation/index.js";
 import { runQualityControl } from "./qc/index.js";
 import { runSceneBreakdown } from "./scene-breakdown/index.js";
 import type { Stage, StageResult } from "./types.js";
-import { runVoiceLipSync } from "./voice-lipsync/index.js";
+import { runVoiceLipSync, type VoiceLipSyncOptions } from "./voice-lipsync/index.js";
 import { hasCurrentSourceReview } from "./ingestion/source-review.js";
 import { resolveAndBindSourcePaths } from "./ingestion/source-catalog.js";
 import { readConfirmedSpeechRuns } from "./ingestion/continuous-speech.js";
@@ -166,7 +166,7 @@ function validCompletion(projectId: string, stage: string, input: string, depend
   return row && outputIsStillUsable(projectId, stage) ? row : undefined;
 }
 
-export async function runPipeline(projectId: string): Promise<OrchestratorRunResult> {
+export async function runPipeline(projectId: string, lipSync?: Pick<VoiceLipSyncOptions, "provider" | "modalGpu">): Promise<OrchestratorRunResult> {
   const db = getDb(); const results: OrchestratorRunResult["results"] = []; let dependency = hash("root");
   try { readConfirmedSpeechRuns(db, projectId); }
   catch (error) { return { projectId, results: [{ stage: "scene_breakdown", ok: false, reasoning: (error as Error).message }], stoppedAt: "scene_breakdown" }; }
@@ -202,7 +202,11 @@ export async function runPipeline(projectId: string): Promise<OrchestratorRunRes
     } catch (error) { try { db.exec("ROLLBACK"); } catch { /* no transaction to roll back */ } throw error; }
     if (active) { const reasoning = `Recovery hold: ${stage.name} execution ${active.id} is ${active.status}; reconcile its provider/result evidence before retrying, so no duplicate request is sent.`; results.push({ stage: stage.name, ok: false, reasoning }); return { projectId, results, stoppedAt: stage.name }; }
     let result: StageResult; let uncertain = false;
-    try { result = await stage.run(projectId); } catch (error) {
+    try {
+      result = lipSync && stage.name === "voice_lipsync"
+        ? await runVoiceLipSync(projectId, undefined, lipSync)
+        : await stage.run(projectId);
+    } catch (error) {
       // A thrown stage can have crossed a provider boundary.  It is not a
       // normal safe hold: retain it as uncertain until a producer reconciles
       // the evidence, preventing a blind paid retry.
