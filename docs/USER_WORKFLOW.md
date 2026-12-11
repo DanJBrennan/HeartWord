@@ -75,9 +75,12 @@ authority. Missing timing/footage and stale connections remain explicit.
    section's last retained frame into the next starting image. Preserve the
    continuous original audio timing, remove generated text and review each
    assembled line for sync and visible joins. See the
-   [procedure and current automation gap](production/LTX_LIPSYNC_EXPERIMENT.md):
-   the verified standalone workflow supports this; the normal automatic stage
-   still uses Kling until this technique is integrated.
+   [procedure](production/LTX_LIPSYNC_EXPERIMENT.md). To use Modal instead,
+   choose **Modal LongCat · H100 (default)** or **Modal LongCat · A100 80 GB**
+   under **Lip-sync provider** in Chapter preparation, then start the run.
+   The choice applies to new speaking candidates in that run. Review each
+   candidate before selecting it for the timeline. See the
+   [Modal setup and usage evidence](design/audio-and-speakers.md#modal-longcat-option).
 6. Assemble scenes into a single chapter video with continuous audio.
 
 ## Review and edit

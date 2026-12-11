@@ -203,6 +203,7 @@ export default function App() {
   const [reviewError, setReviewError] = useState<string | null>(null);
   const [zoomedKeyframe, setZoomedKeyframe] = useState<{ path: string; label: string } | null>(null);
   const [pipelineBusy, setPipelineBusy] = useState(false);
+  const [modalGpu, setModalGpu] = useState<"" | "A100-80GB" | "H100">("");
   const [pipelineResult, setPipelineResult] = useState<PipelineRunResult | null>(null);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [canonReadiness, setCanonReadiness] = useState<CanonReadiness | null>(null);
@@ -276,6 +277,7 @@ export default function App() {
     // Invalidating its epoch here would strand the existing polling effect
     // (which is keyed by chapter ID) and clear the producer's loaded controls.
     if(selectedProjectRef.current===id)return;
+    setModalGpu("");
     selectionEpochRef.current++; selectedProjectRef.current = id; setSelectedProjectId(id); setScenesWithShots([]); setIntroPlan(null); setEndingPlan(null); setCastMasterSegments([]); setReviewDrafts({}); setReviewError(null); setCastingResult(null); setCastingError(null); setMediaGenResult(null); setMediaGenError(null); setImageGenerationCosts(null); setVideoGenerationCosts(null); setCastMasterResult(null); setCastMasterError(null); setCastingBusy(false); setMediaGenBusy(false); setCastMasterBusy(false); setReviewBusyShotId(null); setZoomedKeyframe(null); setPipelineBusy(false); setPipelineResult(null); setPipelineError(null); setCanonReadiness(null);
   }
 
@@ -284,7 +286,10 @@ export default function App() {
     const projectId = activeProject.id, epoch = selectionEpochRef.current;
     setPipelineBusy(true); setPipelineResult(null); setPipelineError(null);
     try {
-      const result = await api<PipelineRunResult>(`/projects/${projectId}/run`, { method: "POST" });
+      const result = await api<PipelineRunResult>(`/projects/${projectId}/run`, {
+        method: "POST",
+        ...(modalGpu ? { body: JSON.stringify({ lipSyncProvider: "modal", modalGpu }) } : {}),
+      });
       if (selectedProjectRef.current !== projectId || selectionEpochRef.current !== epoch) return;
       setPipelineResult(result);
       await refresh();
@@ -511,6 +516,14 @@ export default function App() {
         {!activeProject && <p className="empty">Open a chapter workspace first.</p>}
         {activeProject && <>
           <p className="hint">Start with the verified chapter inputs. HeartWord will stop here when source alignment or another required producer review is needed; it does not skip those safeguards.</p>
+          <label>
+            Lip-sync provider{" "}
+            <select value={modalGpu} onChange={(event) => setModalGpu(event.target.value as typeof modalGpu)} disabled={pipelineBusy}>
+              <option value="">Configured provider</option>
+              <option value="H100">Modal LongCat · H100 (default)</option>
+              <option value="A100-80GB">Modal LongCat · A100 80 GB</option>
+            </select>
+          </label>{" "}
           <button type="button" onClick={() => void startChapterPreparation()} disabled={pipelineBusy}>
             {pipelineBusy ? "Preparing chapter…" : "Start ingestion and chapter preparation"}
           </button>

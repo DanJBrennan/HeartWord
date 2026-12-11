@@ -98,3 +98,47 @@ flags. Further changes should follow Dan's review of this completed cut.
 ## Fresh review before producer comments — November12
 
 Fresh timestamped findings saved separately at C:/Users/danbr/HeartWordExports/mark6-review-20261112/fresh-review-before-producer-comments/FINDINGS.txt and findings.json. Seven discussion items; baseline film checksum verified unchanged, portable baseline package untouched, no revision or original project DB writes. Whole-film4fps AV179 cost$0.182040, known review$3.361593 +authorized159reserve$.82 =budgeted$4.181593/$8,pending0. Retained raw reviewer timestamp errors and unconfirmed claims; final list distinguishes observations from artistic judgments. Await Dan comments one at a time. Any revisions must use a separate version and preserve baseline. No publishing.
+
+## Completed: Modal render recovery and charge reconciliation (2026-12-10)
+
+A retained Modal clip can return to producer review from its original
+reservation and request. The H100 Mark 5:36 clip was replayed from an isolated
+copy with identical MP4 bytes and the saved prompt. The reservation covers the
+charge until itemized Modal usage is verified, then the ledger records the
+charge and releases the reservation in one transaction.
+
+## Completed: H100 default for Modal LongCat (2026-12-10)
+
+Modal LongCat uses H100 when a run omits its GPU. Chapter preparation also
+offers A100 80 GB as an explicit selection. The Mark 5:36 comparison below
+measured 46.16 seconds of Modal function time per finished second on H100
+and 70.37 on A100, with about $0.22 metered for each run.
+
+## Completed: Optional Modal LongCat lip-sync provider (2026-12-10)
+
+Chapter preparation accepts an explicit Modal LongCat selection for the
+existing Voice / sync stage. The initial Modal default was A100 80 GB, with
+H100 available. The adapter sends the approved frame and audio window with the existing
+direction, retains the app and metered-cost receipt, and leaves each new
+candidate in producer review. Isolated tests exercised both GPU selections.
+A live A100 smoke run with a public image and synthetic audio returned the
+complete audio window and a $0.2537 metered receipt. The approved Mark 6 film,
+production records and prompts were left untouched.
+
+An isolated Mark 5:36 run through HeartWord's Modal provider on A100
+returned the full 3.250794-second speaking clip. Its input WAV was byte-for-byte
+identical to the prepared recording, the saved prompt matched, and the decoded
+audio matched the earlier A100 trial. The Modal function took 228.758 seconds
+(70.37 seconds per finished video second). The adapter took 281.861 seconds
+from preflight through output validation and metering (86.71 seconds per
+finished video second). The clip and benchmark are in
+`C:/Users/danbr/HeartWordData/prototypes/heartword-modal-mark5-36-a100-20261210/`.
+
+The matching isolated HeartWord H100 run returned the same 3.250794-second
+line. The H100 function took 150.056 seconds (46.16 per finished video second).
+Time from preflight to a saved MP4 was 167.569 seconds on H100 and 250.070 on
+A100 (51.55 and 76.93 per finished video second). Modal's itemized report
+showed $0.2176 for H100 and $0.2217 for A100, with $0.00 billed to the
+workspace. The H100 job's receipt was recovered after metering lagged. Both
+clips decoded to identical full-line audio. The side-by-side clip and timing
+record are in the `heartword-modal-mark5-36-h100-20261210` prototype folder.
