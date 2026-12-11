@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 from decimal import Decimal, ROUND_CEILING
 import json
 from pathlib import Path
@@ -134,39 +135,6 @@ def write_receipt(directory, receipt):
     temp.replace(directory / "modal.json")
 
 
-def app_usage(billing, app_id, start, gpu, seconds, gpu_hourly):
-    start = start.replace(minute=0, second=0, microsecond=0)
-    end = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
-    earliest_gpu_cost = Decimal(str(max(0, seconds - 1))) * gpu_hourly / 3600
-    previous = None
-    for _ in range(8):
-        time.sleep(10)
-        rows = billing.report(start=start, end=end, resolution="h")
-        totals = {}
-        for row in rows:
-            if row.object_id == app_id:
-                for resource, cost in row.cost_by_resource.items():
-                    totals[resource] = totals.get(resource, Decimal(0)) + Decimal(cost)
-        if (
-            totals.get(gpu, Decimal(0)) >= earliest_gpu_cost
-            and {"CPU", "Memory"}.issubset(totals)
-            and totals == previous
-        ):
-            return totals
-        previous = totals
-    raise RuntimeError("Modal has not finalized compute metering for this app; reconcile the retained render and app receipt.")
-
-
-def finish_receipt(directory, receipt, billing, started, gpu_hourly):
-    usage = app_usage(billing, receipt["appId"], started, receipt["gpu"], receipt["runtimeSeconds"], gpu_hourly)
-    receipt.update(
-        status="completed",
-        meteredUsd=float(sum(usage.values())),
-        resourcesUsd={resource: str(cost) for resource, cost in usage.items()},
-    )
-    write_receipt(directory, receipt)
-
-
 def check_access(gpu):
     if not list(weights.read_file("ready.json")):
         raise RuntimeError("The workspace's LongCat model cache is missing or incomplete.")
@@ -212,10 +180,10 @@ def main():
     request = json.loads((directory / "request.json").read_text(encoding="utf-8"))
     reference = (directory / "reference.png").read_bytes()
     speech = (directory / "speech.wav").read_bytes()
-    billing = modal.Workspace.from_context().billing
-    gpu_hourly = billing.rates()[GPU_RATES[args.gpu]]
-    started = datetime.now(timezone.utc)
-    receipt = {"gpu": args.gpu, "status": "opening_app"}
+    receipt = {
+        "gpu": args.gpu, "status": "opening_app",
+        "startedAt": datetime.now(timezone.utc).isoformat(),
+    }
     write_receipt(directory, receipt)
     try:
         with app.run():
@@ -225,11 +193,19 @@ def main():
             receipt.update(callId=call.object_id, status="submitted")
             write_receipt(directory, receipt)
             result = call.get(timeout=TIMEOUT + STARTUP_TIMEOUT + 60)
-            with (directory / "candidate.mp4").open("xb") as video:
-                video.write(result.pop("video"))
-            receipt.update(result, status="awaiting_metering")
+            data = result.pop("video")
+            output = directory / "candidate.mp4"
+            temporary = directory / "candidate.tmp.mp4"
+            if output.exists():
+                raise FileExistsError(output)
+            with temporary.open("xb") as video:
+                video.write(data)
+            temporary.rename(output)
+            receipt.update(
+                result, status="awaiting_metering", outputSha256=sha256(data).hexdigest(),
+                renderedAt=datetime.now(timezone.utc).isoformat(),
+            )
             write_receipt(directory, receipt)
-        finish_receipt(directory, receipt, billing, started, gpu_hourly)
     except Exception as error:
         receipt.update(status="reconcile", errorType=type(error).__name__)
         write_receipt(directory, receipt)

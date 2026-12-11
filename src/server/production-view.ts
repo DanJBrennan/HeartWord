@@ -4,7 +4,7 @@ import { isAbsolute, relative, resolve, sep } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { observedWork } from "../pipeline/observed-work.js";
 import { latestCrewRun, productionRecordForRun } from "../pipeline/creative-direction/crew-store.js";
-import { checkFilmSpend } from "../pipeline/voice-lipsync/performance-direction.js";
+import { checkFilmSpend, pendingModalLipSyncMetering } from "../pipeline/voice-lipsync/performance-direction.js";
 import type { CrewResult } from "../pipeline/creative-direction/crew-types.js";
 import type { CrewBrief } from "../pipeline/creative-direction/crew-types.js";
 import { parseVerseRange } from "../pipeline/scene-breakdown/build-scenes.js";
@@ -99,9 +99,10 @@ export function readProductionView(db: DatabaseSync, dataDir: string, projectId:
 
   const clips = db.prepare("SELECT c.* FROM clips c JOIN shots sh ON sh.id=c.shot_id JOIN scenes sc ON sc.id=sh.scene_id WHERE sc.project_id=? ORDER BY sc.sequence,sh.sequence,c.timeline_start_ms,c.rowid").all(projectId) as unknown as Clip[];
   const attempts = db.prepare("SELECT ga.* FROM generation_attempts ga JOIN shots sh ON sh.id=ga.shot_id JOIN scenes sc ON sc.id=sh.scene_id WHERE sc.project_id=? ORDER BY ga.created_at DESC,ga.rowid DESC").all(projectId) as unknown as Attempt[];
+  const provisionalModalCosts = new Set(pendingModalLipSyncMetering(db, projectId).map(row => row.attemptId));
   const media = (attempt: Attempt): ViewMedia => ({ id: attempt.id, path: attempt.result_asset_path, available: available(attempt.result_asset_path), status: attempt.status,
     kind: /\.(png|jpe?g|webp)$/i.test(attempt.result_asset_path ?? "") ? "image" : /\.(mp4|mov|webm|mkv)$/i.test(attempt.result_asset_path ?? "") ? "video" : "other",
-    operation: attempt.operation, provider: attempt.provider, model: attempt.model, costUsd: attempt.cost_usd, selected: clips.some(clip => clip.generation_attempt_id === attempt.id), historical: !!cutover && attempt.created_at < cutover.started_at, includedUsage: /codex|built.?in|assistant/i.test(attempt.provider) });
+    operation: attempt.operation, provider: attempt.provider, model: attempt.model, costUsd: provisionalModalCosts.has(attempt.id) ? null : attempt.cost_usd, selected: clips.some(clip => clip.generation_attempt_id === attempt.id), historical: !!cutover && attempt.created_at < cutover.started_at, includedUsage: /codex|built.?in|assistant/i.test(attempt.provider) });
   const scenes = db.prepare("SELECT id,sequence,verse_start,verse_end,summary,reasoning FROM scenes WHERE project_id=? ORDER BY sequence").all(projectId) as unknown as Array<{ id: string; sequence: number; verse_start: string; verse_end: string; summary: string | null; reasoning: string | null }>;
   const shotRows = db.prepare("SELECT sh.*,sc.sequence AS scene_sequence FROM shots sh JOIN scenes sc ON sc.id=sh.scene_id WHERE sc.project_id=? ORDER BY sc.sequence,sh.sequence").all(projectId) as unknown as Array<{ id: string; scene_id: string; scene_sequence: number; sequence: number; action: string; verse_ref: string | null; framing: string | null; camera_movement: string | null; status: string }>;
   const beats = db.prepare("SELECT b.* FROM coverage_beats b JOIN shots sh ON sh.id=b.shot_id JOIN scenes sc ON sc.id=sh.scene_id WHERE sc.project_id=? ORDER BY b.sequence").all(projectId) as unknown as Array<{ id: string; shot_id: string; sequence: number; beat_type: string; audio_start_ms: number; audio_end_ms: number; keyframe_asset_path: string | null; status: string; notes: string | null }>;

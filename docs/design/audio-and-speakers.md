@@ -254,11 +254,20 @@ use LongCat's automatic continuation. The adapter checks that the returned
 audio spans the entire submitted line. Producer review still covers visible
 articulation, canon, continuity and word-level sync.
 
-Each submission has one ephemeral Modal app and keeps its app ID, call ID, GPU
-and resource-metering receipt beside the candidate. The stage reserves film
-budget before submission and records Modal's metered usage before workspace
-credits when it receives a complete receipt. An interrupted or unmetered
-request retains its evidence and spending reservation for reconciliation.
+Each submission has one ephemeral Modal app and keeps its app ID, call ID,
+GPU and retained render evidence beside the candidate. Continuing chapter
+preparation with a saved, unregistered Modal clip validates the original
+request, production revision, and complete audio window before restoring that
+clip to producer review. Recovery uses the original reservation and saved MP4.
+
+Modal charges remain provisional, with the full reservation counted against
+the film budget until reconciliation. Read the pending app and call IDs at
+`GET /api/projects/{projectId}/modal-metering`. After verifying the itemized
+Modal charge for the app before credits, post `appId`, `callId`, `meteredUsd`,
+`actor`, and `evidence` to
+`POST /api/projects/{projectId}/lip-sync-candidates/{attemptId}/modal-metering`.
+The request records the verified charge and releases the reservation together.
+Repeating the same reconciliation returns the saved result.
 
 ## Ambience and scene-video audio
 

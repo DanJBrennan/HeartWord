@@ -42,13 +42,13 @@ afterEach(() => {
   rmSync(directory, { recursive: true, force: true });
 });
 
-function completedRemote(args: string[]) {
+function completedRemote(args: string[], status = "awaiting_metering") {
   const root = args[args.indexOf("--directory") + 1]!;
   const speech = join(root, "speech.wav");
   ffmpeg(["-f", "lavfi", "-i", "color=green:s=64x64:r=25", "-i", speech,
     "-map", "0:v:0", "-map", "1:a:0", "-shortest", "-c:v", "libx264", "-c:a", "aac", join(root, "candidate.mp4")]);
   writeFileSync(join(root, "modal.json"), JSON.stringify({
-    appId: "ap-fixture", callId: "fc-fixture", status: "completed", meteredUsd: 0.2313,
+    appId: "ap-fixture", callId: "fc-fixture", status, runtimeSeconds: 1, gpu: args[args.indexOf("--gpu") + 1],
   }));
   return { stdout: "", stderr: "" };
 }
@@ -71,7 +71,8 @@ describe("Modal LongCat lip-sync provider", () => {
     expect(result).toMatchObject({
       status: "hold_for_review", media: { path: "generated/lip-sync/modal-request-a/candidate.mp4" },
       provenance: { provider: "modal", model: "LongCat-Video-Avatar-1.5", prompt },
-      cost: { usd: 0.2313 }, metadata: { gpu: "H100", appId: "ap-fixture", callId: "fc-fixture" },
+      cost: null, metering: { appId: "ap-fixture", callId: "fc-fixture" },
+      metadata: { gpu: "H100", meteringStatus: "provisional" },
     });
     const request = JSON.parse(readFileSync(join(assets, "generated/lip-sync/modal-request-a/request.json"), "utf8"));
     expect(request).toMatchObject({ prompt, segments: "1", source: { start: 4000, end: 20000, sampleRate: 16000 } });
@@ -103,7 +104,41 @@ describe("Modal LongCat lip-sync provider", () => {
     expect(remote).not.toHaveBeenCalled();
   });
 
-  it("requires a confirmed metering receipt before returning a candidate", async () => {
+  it("returns the saved render when the worker exits after a legacy billing timeout", async () => {
+    remote.mockImplementationOnce(args => {
+      completedRemote(args, "reconcile");
+      throw new Error("legacy metering timed out after saving the video");
+    });
+    await expect(new ModalLongCatLipSyncProvider(directory).sync(character, source, reference,
+      { requestId: "request-d", authorizeSubmission: vi.fn() })).resolves.toMatchObject({
+      status: "hold_for_review", cost: null, metering: { appId: "ap-fixture", callId: "fc-fixture" },
+    });
+    expect(remote).toHaveBeenCalledTimes(1);
+  });
+
+  it("recovers a retained legacy render and rejects changed inputs without a Modal call", async () => {
+    const provider = new ModalLongCatLipSyncProvider(directory, "A100-80GB");
+    const options = { requestId: "request-e", authorizeSubmission: vi.fn(), productionRevision: { runId: "run", briefHash: "brief" } };
+    remote.mockImplementationOnce(args => completedRemote(args));
+    const initial = await provider.sync(character, source, reference, options);
+    const job = join(assets, "generated/lip-sync/modal-request-e");
+    const manifestPath = join(job, "request.json");
+    const prepared = JSON.parse(readFileSync(manifestPath, "utf8"));
+    delete prepared.source.inputSha256;
+    delete prepared.reference.inputSha256;
+    writeFileSync(manifestPath, JSON.stringify(prepared));
+    remote.mockClear();
+    await expect(new ModalLongCatLipSyncProvider(directory).recover(character, source, reference, options, "A100-80GB"))
+      .resolves.toMatchObject({ media: initial.media, cost: null, metering: initial.metering });
+    await expect(provider.recover(character, { ...source, endMs: source.endMs - 20 }, reference, options))
+      .rejects.toThrow("differs from the current approved speaking inputs or revision");
+    await expect(provider.recover(character, source, reference,
+      { ...options, productionRevision: { runId: "revised-run", briefHash: "other" } }))
+      .rejects.toThrow("differs from the current approved speaking inputs or revision");
+    expect(remote).not.toHaveBeenCalled();
+  });
+
+  it("holds a rendered file without a matching app and call receipt", async () => {
     remote.mockImplementationOnce(args => {
       const response = completedRemote(args);
       const root = args[args.indexOf("--directory") + 1]!;
@@ -111,6 +146,6 @@ describe("Modal LongCat lip-sync provider", () => {
       return response;
     });
     await expect(new ModalLongCatLipSyncProvider(directory).sync(character, source, reference,
-      { requestId: "request-d", authorizeSubmission: vi.fn() })).rejects.toThrow("metering receipt");
+      { requestId: "request-f", authorizeSubmission: vi.fn() })).rejects.toThrow("matching app and call evidence");
   });
 });

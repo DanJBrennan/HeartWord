@@ -26,5 +26,28 @@ it("forwards an explicit Modal GPU or defaults to H100, and rejects invalid sett
   expect((await request("/m2/run", { modalGpu: "H100" })).status).toBe(400);
   expect(state.runPipeline).toHaveBeenCalledTimes(2);
 });
+it("lists provisional Modal metering, shows it separately in review, and reconciles an itemized charge once", async () => {
+  const { reconcileAvatarBudget, reserveAvatarSpend, retainModalLipSyncRender } = await import("../../pipeline/voice-lipsync/performance-direction.js");
+  reconcileAvatarBudget(db, { projectId: "m2", actor: "Producer", evidence: "Fixture budget", unreportedUpperBoundUsd: 0, outstandingUpperBoundUsd: 0, idempotencyKey: "initial-budget" });
+  const reservationId = reserveAvatarSpend(db, "m2", "shot2", 1.5, "H100");
+  db.exec("INSERT INTO generation_attempts (id,shot_id,provider,model,operation,status,result_asset_path,cost_usd,created_at) VALUES ('modal-take','shot2','modal','longcat','lip_sync','hold_for_review','generated/modal.mp4',0,2)");
+  const identity = { appId: "ap-offline", callId: "fc-offline" };
+  retainModalLipSyncRender(db, "m2", "shot2", reservationId, "modal-take", { ...identity, outputSha256: "a".repeat(64) });
+  expect(await request("/m2/modal-metering")).toMatchObject({
+    status: 200, body: { pending: [{ attemptId: "modal-take", ...identity, reservedUsd: 1.5 }] },
+  });
+  expect(await request("/m2/dailies")).toMatchObject({ status: 200, body: { attempts: [{ attempt_id: "modal-take", cost_usd: null }] } });
+  const charge = { ...identity, meteredUsd: 0.21756811, actor: "Producer", evidence: "Itemized Modal statement for ap-offline" };
+  const route = "/m2/lip-sync-candidates/modal-take/modal-metering";
+  expect((await request(route, { ...charge, appId: "ap-other" })).status).toBe(400);
+  expect(await request(route, charge)).toMatchObject({ status: 200, body: { meteredUsd: charge.meteredUsd, reused: false } });
+  expect(await request(route, charge)).toMatchObject({ status: 200, body: { reused: true } });
+  expect(await request("/m2/modal-metering")).toMatchObject({ status: 200, body: { pending: [] } });
+  expect(await request("/m2/dailies")).toMatchObject({
+    status: 200, body: { attempts: [{ attempt_id: "modal-take", cost_usd: charge.meteredUsd }] },
+  });
+  expect(db.prepare("SELECT COUNT(*) n FROM cost_ledger_entries WHERE generation_attempt_id='modal-take'").get()).toMatchObject({ n: 1 });
+});
+
 it("reports neutral, gap, and all-approved canon readiness from this chapter's planned cast",async()=>{expect(await request("/m2/canon-readiness")).toMatchObject({status:200,body:{planned:false,allApproved:false}});db.exec("INSERT INTO characters (id,name,scope_kind,canon_status,region,created_at,updated_at) VALUES ('c','Needed person','chapter','candidate','Papuan',1,1); INSERT INTO character_versions (id,character_id,version_label,status,created_at) VALUES ('v','c','v1','candidate',1); INSERT INTO shot_characters (shot_id,character_id) VALUES ('shot2','c');");expect(await request("/m2/canon-readiness")).toMatchObject({body:{planned:true,allApproved:false,gaps:[{name:'Needed person'}]}});db.exec("UPDATE characters SET canon_status='approved' WHERE id='c'; UPDATE character_versions SET status='approved' WHERE id='v';");expect(await request("/m2/canon-readiness")).toMatchObject({body:{planned:true,allApproved:true,gaps:[]}});});
 it("reports every retained image-generation attempt and its honest chapter total",async()=>{db.exec("INSERT INTO generation_attempts (id,shot_id,provider,model,operation,status,result_asset_path,cost_usd,created_at) VALUES ('retry','shot2','gemini','Nano Banana Pro','generate','retry_modified','retry.png',0.14,2),('video','shot2','veo','Veo','generate_final_video','accepted','video.mp4',1.00,3);");const result=await request("/m2/image-generation-costs");expect(result).toMatchObject({status:200,body:{totalUsd:0.14,attempts:[{scene_sequence:1,shot_sequence:1,model:'test',cost_usd:0},{scene_sequence:1,shot_sequence:1,model:'Nano Banana Pro',cost_usd:0.14}]}});});

@@ -17,7 +17,7 @@ import { buildProductionCrewView, type NegotiationLogEntry } from "../production
 import { createReuseCandidate, extractLibraryFrame, registerGeneratedMediaLibraryItems, registerStandaloneLibraryAsset, reviewSetReference } from "../../pipeline/media-generation/media-library.js";
 import { bindShotUtterance } from "../../pipeline/voice-lipsync/utterance-binding.js";
 import { acceptLipSyncCandidate } from "../../pipeline/voice-lipsync/candidate-selection.js";
-import { readPerformanceDirection,savePerformanceDirection,reconcileAvatarBudget } from "../../pipeline/voice-lipsync/performance-direction.js";
+import { readPerformanceDirection,savePerformanceDirection,reconcileAvatarBudget,pendingModalLipSyncMetering,reconcileModalLipSyncCharge } from "../../pipeline/voice-lipsync/performance-direction.js";
 import { acceptFinalVideoCandidate, generateNonSpeakingVideoCandidate } from "../../pipeline/media-generation/final-video.js";
 import { createVideoProviders, videoBackend } from "../../providers/video-selection.js";
 import { attestSourceAlignment } from "../../pipeline/ingestion/source-review.js";
@@ -409,7 +409,9 @@ projectsRouter.get("/:id/dailies", (req,res) => {
     WHERE sc.project_id=? AND ga.operation IN ('generate_draft','generate_final_video','generate_guided','lip_sync') AND ga.result_asset_path IS NOT NULL
       AND (cutover.started_at IS NULL OR ga.created_at >= cutover.started_at)
     ORDER BY sc.sequence,sh.sequence,ga.created_at,ga.id`).all(req.params.id) as Array<Record<string,unknown>>;
-  res.json({attempts,frameSamples:["start","quarter","middle","three-quarter","end"],reel:{status:"awaiting_new_accepted_pilot_clips",path:null,note:"The rolling reel will be rendered only from accepted restart-pilot clips; earlier Mark 4 footage remains retained evidence, not reel material."}});
+  const provisional = new Set(pendingModalLipSyncMetering(db, req.params.id).map(row => row.attemptId));
+  const reviewAttempts = attempts.map(attempt => provisional.has(String(attempt.attempt_id)) ? { ...attempt, cost_usd: null } : attempt);
+  res.json({attempts:reviewAttempts,frameSamples:["start","quarter","middle","three-quarter","end"],reel:{status:"awaiting_new_accepted_pilot_clips",path:null,note:"The rolling reel will be rendered only from accepted restart-pilot clips; earlier Mark 4 footage remains retained evidence, not reel material."}});
 });
 
 // Runs the composite-cast-master generation (the audio half of stage 5 --
@@ -452,6 +454,19 @@ projectsRouter.post("/:id/avatar-direction", (req,res) => {
 projectsRouter.post("/:id/avatar-budget", (req,res) => {
   try { reconcileAvatarBudget(getDb(),{...req.body,projectId:req.params.id});res.status(201).json({saved:true}); }
   catch(error){res.status(400).json({error:(error as Error).message});}
+});
+projectsRouter.get("/:id/modal-metering", (req, res) => {
+  const db = getDb();
+  if (!db.prepare("SELECT id FROM projects WHERE id=?").get(req.params.id)) {
+    res.status(404).json({ error: "Project not found." });
+    return;
+  }
+  res.set("Cache-Control", "no-store").json({ pending: pendingModalLipSyncMetering(db, req.params.id) });
+});
+projectsRouter.post("/:id/lip-sync-candidates/:attemptId/modal-metering", (req, res) => {
+  try {
+    res.json(reconcileModalLipSyncCharge(getDb(), req.params.id, req.params.attemptId, req.body ?? {}));
+  } catch (error) { res.status(400).json({ error: (error as Error).message }); }
 });
 projectsRouter.post("/:id/lip-sync-candidates/:attemptId/accept", (req,res) => {
   try { res.status(201).json(acceptLipSyncCandidate(getDb(),req.params.id,req.params.attemptId)); }

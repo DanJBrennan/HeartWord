@@ -99,6 +99,14 @@ flags. Further changes should follow Dan's review of this completed cut.
 
 Fresh timestamped findings saved separately at C:/Users/danbr/HeartWordExports/mark6-review-20261112/fresh-review-before-producer-comments/FINDINGS.txt and findings.json. Seven discussion items; baseline film checksum verified unchanged, portable baseline package untouched, no revision or original project DB writes. Whole-film4fps AV179 cost$0.182040, known review$3.361593 +authorized159reserve$.82 =budgeted$4.181593/$8,pending0. Retained raw reviewer timestamp errors and unconfirmed claims; final list distinguishes observations from artistic judgments. Await Dan comments one at a time. Any revisions must use a separate version and preserve baseline. No publishing.
 
+## Completed: Modal render recovery and charge reconciliation (2026-12-10)
+
+A retained Modal clip can return to producer review from its original
+reservation and request. The H100 Mark 5:36 clip was replayed from an isolated
+copy with identical MP4 bytes and the saved prompt. The reservation covers the
+charge until itemized Modal usage is verified, then the ledger records the
+charge and releases the reservation in one transaction.
+
 ## Completed: H100 default for Modal LongCat (2026-12-10)
 
 Modal LongCat uses H100 when a run omits its GPU. Chapter preparation also

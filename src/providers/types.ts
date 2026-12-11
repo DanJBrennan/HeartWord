@@ -137,6 +137,11 @@ export interface DraftVideoProvider {
   generateGuided(startFrame: AssetRef, endFrame: AssetRef, request: ShotRequest): Promise<GenerationResult>;
 }
 
+export interface ProvisionalLipSyncResult extends Omit<GenerationResult, "cost"> {
+  cost: null;
+  metering: { appId: string; callId: string; outputSha256: string };
+}
+
 export interface LipSyncProvider {
-  sync(character: CharacterRef, audio: AudioSegmentRef, referenceFrame: AssetRef, opts?: { avatarDirection?: import("./kling/avatar-direction.js").AvatarDirection; requestId?:string; authorizeSubmission?:()=>void; productionRevision?:{runId:string;briefHash:string} }): Promise<GenerationResult>;
+  sync(character: CharacterRef, audio: AudioSegmentRef, referenceFrame: AssetRef, opts?: { avatarDirection?: import("./kling/avatar-direction.js").AvatarDirection; requestId?:string; authorizeSubmission?:()=>void; productionRevision?:{runId:string;briefHash:string} }): Promise<GenerationResult | ProvisionalLipSyncResult>;
 }
