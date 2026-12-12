@@ -1,5 +1,691 @@
 # Current Goal
 
+## Hatam Mark 7: Draft D selected and confirmed alignment selections applied (2026-12-11)
+
+Dan selected Draft D for Mark 7 and authorized audio alignment. The Hatam
+Mark 7 project records the exact selected export as production guidance.
+Carry the witnesses' shared astonishment into the closing for eight seconds
+at intended production pace, then finish with sixteen seconds on the healed
+man. The original Hatam performance governs the source clock.
+
+The first audio alignment pass retained 59 intervals and matched 98.1% of
+the supplied Hatam text. Ingestion is held for named source review. The
+opening phrase is unresolved, the span around the heading and verse 14
+has low confidence, and verses 5, 6, 9, 10, 13, 26 and 32 have partially
+unmatched wording. The two spans tentatively labeled non-Scripture near
+verses 26 and 32 remain in the source. Seven contextual listening excerpts
+are in `C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/alignment-review/index.html`.
+Scene planning has not started.
+
+The follow-up checked all seven excerpts against the Hatam text and checked
+the disputed words again without supplying that text. The provisional
+reconciliation identifies the opening as the chapter announcement, the
+suspected heading span as the end of verse 13 and verse 14, and the two
+short spans as Scripture from verses 26 and 32. The production project has
+an open QC note pointing to the revised listening guide and proposed
+labels under `alignment-review/`. The source, original timing, and named
+review hold remain. Confirm the exact wording at the 5–6 and 9–10 seams,
+the 13–15 handoffs, and the clipped edges in verses 26 and 32 with a Hatam
+speaker before scene planning.
+
+The shareable `alignment-review/Hatam-Mark-7-Listening-Packet.zip` contains
+seven focused WAV clips, exact printed Hatam excerpts, review questions, and
+stereo waveforms with the current boundaries on the original recording clock.
+Open `alignment-review/Hatam-Mark-7-Waveform-Editor.html` to select and
+audition start and end times in 10 ms steps for those seven excerpts. The
+offline editor shows a moving playhead on the chapter clock and exports
+proposed times and reviewer notes as CSV.
+
+Dan confirmed all seven listening selections and authorized their
+application. All seven are verified in Mark 7's source listening review.
+The four word-level selections for verses 5, 6, 9 and 10 are retained as
+timing landmarks. Verses 14 and 15 now start at 2:54.10 and 3:03.66. The
+confirmed verse 26 fragment spans 5:27.72–5:29.77. The verse 32 fragment
+now carries its Scripture label with its existing bounds. Every source
+interval remains covered and the recording bytes match the original.
+The CSV and application receipt are in `alignment-review/reconciliation/`.
+
+Scene planning remains held pending named whole-chapter source attestation
+and reviewed speaker or narrator coverage for the quoted speech. Dan's
+confirmation applies to the seven selections. Draft D remains the selected
+story and closing treatment for planning after those checks are cleared.
+
+The listening guide at `alignment-review/Hatam-Mark-7-Speaker-Review/index.html`
+provides the original chapter and written Hatam text, plus 13 source clips
+for direct-speech review. Each clip lists a proposed speaker and has a
+waveform, centisecond controls, and separate speaker and boundary decisions.
+The review exports a CSV for reconciliation. It records no source approval
+or speaker assignment in the chapter until the confirmed decisions are applied.
+The guide preselects proposed quotation ranges where the evidence supports
+them. For verse 5, 1:10.97–1:21.60 isolates the representative's question
+from the narrator's setup and the narrator's introduction to verse 6.
+The proposed ranges remain reviewable in the guide.
+
+All 13 quotation clips now have proposed ranges. Dan's confirmation for
+clip 1 and speaker confirmation for clip 2 are reflected in the guide.
+His original clip 2 export is retained. A revised end at 1:59.49 is
+proposed for clip 2 because its saved range includes the next narrator
+lead-in. The guide adds before/after playback at each selected edge and
+shows measured pitch differences at the early handoffs. Automated audio
+comparison did not establish reader identity. Speaker assignments and
+chapter approval still require confirmed source review.
+
+Dan confirmed all 13 final quotation ranges and proposed story roles in
+the December 12 export. The ranges are applied and 12 are bound to approved
+Papuan speakers. The mother’s verse 28 timing is in place at 5:54.09–6:01.79,
+pending an approved canon identity. The existing Jesus, principal scribe,
+and Mark Crowd Witnesses spokesperson cover the other quoted roles. The
+original recording and its covered intervals are preserved. The first seven
+verified selections remain readable after reconciliation. The retained CSV,
+timecoded reference set and quotation application receipt are in
+`alignment-review/reconciliation/`. The method for pre-filling future
+chapters and evaluating automation is in the
+[audio design](../design/audio-and-speakers.md#prefill-quotation-ranges-for-listening-review-mark-7-december-12).
+
+On December 12, Dan gave named producer approval to proceed with the current
+Hatam text, recording, and alignment. The attestation is bound to the
+current revision (`6cb818e5-55b0-4883-bc08-f5982988f7f1`). Independent
+whole-chapter Hatam-speaker validation was unavailable. The seven listening
+selections and thirteen quotation ranges are applied. The source gate cleared
+and scene breakdown saved the four sections, Mark 7:1–13, 14–23, 24–30, and
+31–37. The Draft D planning brief carries eleven humanizing beats, including
+eight seconds for the witnesses and sixteen seconds on the healed man.
+`Markus-7-Draft-D-scene-planning.md` is in the Mark 7 review folder and
+linked in the project's producer notes. Detailed shot coverage is pending.
+Dan confirmed that the closing credits must display
+`heartlanguagemedia.com`. The Mark 7 credit card follows the full Draft D
+story ending, including the closing hold on the healed man.
+Mark 7's chapter-specific visual canon is approved. Dan selected the
+original Hatam performance for the mother's Mark 7:28 reply. The cast
+master retains that complete original quote as her speaking audio.
+The daughter and healed man have no quoted lines.
+
+The shareable whole-chapter source review packet is
+`alignment-review/Hatam-Mark-7-Whole-Chapter-Review.zip` in the Mark 7
+review folder. It contains the bound Hatam recording and text, the
+current alignment, and an offline form that exports a named approval
+or timecoded corrections bound to that source and alignment revision.
+When an approval is returned, verify the revision before recording the
+attestation in HeartWord. The review form does not itself change the project.
+
+Dan directed generated music in every chapter to draw on the intended
+language community's documented instruments. Hatam Mark 7 and future
+Hatam, Meyah, and Sougb scores share the Arfak keucoawa, funa, and pikon
+palette. The Composer and music provider both receive it. Other regions
+require language-community instrument research before their palettes are
+registered. Mark 7 will use the guidance during Draft D finishing after
+source review, scene planning, and the timed cut.
+
+Dan clarified that a traditional instrument can introduce a theme and
+remain part of a larger Lyria-generated orchestral arrangement. Shape the
+orchestration around the passage's emotions. The standalone Hatam Mark 7
+study **A Sound He Can Hear** uses the Lyria take with an exposed bamboo-like
+flute melody and bowed and plucked string development. The review mix adds
+synthesized pikon-like pulses and funa-like low tones where the generator
+did not clearly supply them. The alternate generations, listening notes,
+and exact mix provenance are in `lyria-score-study/` in the Mark 7 review
+folder. This cue study is for listening review before score placement.
+The 30-second WAV review edit fades the cue from 27.5 to 29.9 seconds
+and leaves a tenth of a second of silence before the clip ends.
+Dan approved the edit for the public
+[How we make films page](https://heartlanguagemedia.com/how-we-make-films#a-sound-he-can-hear).
+The website lists the Lyria flute and string arrangement and the synthesized
+pikon-like and funa-like layers. Live playback was verified at 30 seconds.
+
+### Nepali Mark 7 scoring note (2026-12-12)
+
+Dan asked to carry the Nepal instrument research into the upcoming Mark 7
+edition. Establish the intended language and audience community before
+choosing a palette. For a general Nepali-language audience, the
+[Gandharba sarangi](https://collection.powerhouse.com.au/object/426882)
+is a candidate for an original instrumental score. For a specific community,
+start from the local tradition, such as
+[Tamang damphu and tungna](https://risingnepaldaily.com/news/63940),
+[Limbu ke or chyabrung](https://ninglekhu.com/en/culture/music-and-dance),
+[Dumi Rai dhol and chyamta](https://hav.univie.ac.at/collections/ritual-space-mimesis/media/10473/),
+[Gurung madal](https://omeka-s.grinnell.edu/s/MusicalInstruments/item/2952),
+[Dangaura Tharu mandra](https://elibrary.tucl.edu.np/JQ99OgQIizUxyjI9nB0on9OyLkqsGIf4/api/core/bitstreams/35df7c1a-945d-4d62-81b2-004397f8e443/content#page=12),
+or [Newar dhimay and bhusyah](https://www.o-em.org/index.php/fieldwork/20-dhimay-the-most-popular-ethnic-drum-).
+Check local musicians' guidance on ceremony-specific sounds, especially the
+sacred [Chepang dhyangro](https://wmic.net/nepal-dhyangro-chepang/).
+
+The HLM site now has a standalone Nepal score study,
+[A Mother’s Relief](https://heartlanguagemedia.com/how-we-make-films#a-mothers-relief).
+The 30-second edit combines Lyria's tungna-inspired plucked lute and
+bowed strings with a synthesized damphu-like pulse. The cue demonstrates
+the Tamang-inspired approach for a possible future chapter.
+
+The Syrophoenician mother has a visual close-up candidate for Mark 7:28 at
+`C:/Users/danbr/HeartWordData/assets/characters/mark7-candidates/syrophoenician-mother/closeup-candidate-v1.png`.
+Built-in ImageGen reused Draft D's casting reference and rust wardrobe.
+The saved framing leaves the whole headwrap, both eyes, and the resting
+mouth visible. The adjoining JSON records the prompts and provenance.
+The candidate awaits canon review.
+
+Dan chose the mother's waiting close-up at 2:59 in C and D as the preferred
+identity reference (`evidence/stills/draft-a-1.6.png`). The other draft
+stills vary in likeness. `closeup-candidate-v2.png` in the same candidate
+folder is the higher-detail version made exclusively from that reference.
+The original still remains the identity anchor. Canon approval is pending.
+
+The mother's candidate pose set is scoped to Mark 7. Four references cover
+her arrival, kneeling appeal, reply to Jesus, and relief at the doorway.
+The same candidate folder contains `pose-review.html` and the exact
+ImageGen prompts and reference hashes in `pose-candidates-v1.json`.
+
+Dan approved the visual set. It is registered as **Syrophoenician mother
+(Mark 7)**, Papuan canon v1, scoped to this chapter, with the preferred
+2:59 identity still, the revised headshot, and four pose references.
+Her reply is bound to the confirmed 5:54.09–6:01.79 source interval, which
+clears the quoted-speaker check. The approval receipt is in the candidate
+folder. The `voice-audition-mother/` folder preserves the original
+7.700-second clip, the Indah comparison, and the 128-credit request
+receipt. Dan preferred the original. The cast master maps all three
+source intervals to one continuous local extract at 5:54.09–6:01.79,
+with the mother's attribution and original timings preserved. Use the
+original performance for lip-sync. Matthew
+15:21–28 also records the encounter and calls her a Canaanite woman.
+
+Dan liked the Syrophoenician daughter’s close-up and requested the remaining
+canon references. Her Mark 7:30 set includes that close-up, the original
+Draft D reveal, and a matching medium-wide bedside view. Her mother’s relief
+precedes the reveal, and the daughter has no spoken line. The reference set
+and ImageGen provenance are in
+`C:/Users/danbr/HeartWordData/assets/characters/mark7-candidates/syrophoenician-daughter/reference-set-v1.json`.
+Dan approved the set. It is registered as **Syrophoenician daughter
+(Mark 7)**, Papuan canon v1, scoped to Mark 7. The reference manifest links
+to the approval receipt.
+
+The man Jesus heals has a close-up candidate based on Draft D’s final
+image (4:22–4:30 on the draft clock). It preserves the draft likeness
+and his quiet expression after he begins to hear. The image and
+ImageGen provenance are in
+`C:/Users/danbr/HeartWordData/assets/characters/mark7-candidates/healed-man/`.
+Dan liked the close-up and requested the remaining positions. Three
+matching references cover his arrival with companions, standing apart
+before the healing, and his first moment of hearing. The close-up anchors
+the final reaction after the witnesses. After Dan flagged Jesus's likeness
+and clothing in the arrival shot, the revised candidate used the approved
+Papuan Jesus v5 headshot and standing costume. The revised set and exact
+prompts are in `pose-set-v2.json` in that folder. Dan approved the revised
+arrival and the other poses. **Man Jesus heals (Mark 7)** is registered
+as Papuan canon v1, scoped to Mark 7. The arrival reference applies at
+verse 32, the standing reference at verses 33–34, and the first-hearing
+reference at verse 35. The pose manifest links to the approval receipt.
+
+Draft D (`Markus-7-Draft-D.mp4`) keeps C through 4:18 and extends the
+witnesses' shared astonishment into the closing. At intended production
+pace the 24-second closing spends eight seconds with the witnesses and
+sixteen with the healed man. The silent draft runs 4:30. On the draft clock
+the witnesses carry through 4:22 and the man closes the film at 4:30.
+`evidence/verification-D.json` records the cut and its checks.
+
+Draft C is ready in `Markus-7-Draft-C.mp4`. It uses A as its base and brings
+in B's shared frame and closer view of the mother's reply at 3:11–3:20
+on the draft clock. The mother's relief at 3:25, the man's first moment of
+hearing at 3:55, and his closing reaction at 4:18 follow A. The original
+still holds, silence and 4:28 runtime carry through. `evidence/verification-C.json`
+records the cut and its checks.
+
+The original standalone story drafts are in
+`C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/`.
+`Markus-7-Draft-A.mp4` follows individual reactions. `Markus-7-Draft-B.mp4`
+follows how people notice, help and respond to one another. Each is a silent
+4:28 MP4 with 40 still placements in 640 × 360 and 11 humanizing moments.
+Still holds use half the estimated production duration. The opening represents
+24 seconds and the ending 20 seconds at intended production pace. Built-in
+ImageGen used the approved Papuan Jesus reference and generated stand-ins
+for this story review where approved visual identities were unavailable.
+
+`Compare-A-and-B.md` explains each treatment and the differences at matching
+playback times. `evidence/` retains the two cut timelines, moment list, prompt
+set, picture sources, and verification. Both files decoded completely. Each
+placement was checked against its assigned still. The timing estimates use
+the Hatam text and total recording length. No timing was aligned to speech.
+
+The selection carries into alignment and timed production planning. The
+[shot-planning design](../design/shot-planning.md#pre-alignment-draft-films-for-producer-review)
+and [producer workflow](../USER_WORKFLOW.md#planned-draft-review-for-hatam-mark-7)
+describe the proposed app experience. The delivered review is standalone.
+
+## Live: Heart Language Media public website (2026-12-11)
+
+Dan confirmed the ministry brand, launch slate, both Nepali voice tests and
+public download permission for the selected film and audio editions. The
+public site includes the approved Hatam photos, Ryan's profile for his review,
+and the first download catalog. The BVET Mark 2:1–12 pilot was recovered from the artifact store, and Dan
+supplied its published YouTube link. The latest full-length Mark 6 cut is
+v5e from December 6. The [launch plan](heart-language-media-site.md) records
+the source checks, costs, Outlook sending and automatic publishing.
+The live site includes six Hatam testimonials from Dan’s deck and the November 24
+Meyah field testimonial and photos. [Heart Language Media](https://heartlanguagemedia.com/)
+runs on Cloudflare Workers Static Assets. All 19 launch files on R2 passed
+public download checks. The Hatam Mark 3 and 4 archive cuts still need
+release selection. Mailbox activation and publishing automation are pending.
+
+Dan selected the conversation mark and “Scripture in the language of home.”
+The public site uses the new mark and favicon. The
+[brand kit](../assets/branding/heart-language-media/guide.html) records the
+public identity and future film credits with heartlanguagemedia.com and
+HeartWord Studio.
+
+The [How we make films website update](https://heartlanguagemedia.com/how-we-make-films)
+is live. It explains localized
+instrument-inspired scoring, community voice selection, the original
+narrator and Scripture recording, and regional faces with first-century
+clothing. Fourteen instrument entries include sourced images or labeled
+illustrations and listening players. The [website plan](heart-language-media-site.md#how-we-make-films-and-instrument-studies-2026-12-12)
+records the verified package and deployment.
+Both 30-second studies are also featured directly below the introduction on
+the [HLM homepage](https://heartlanguagemedia.com/#score-studies), with
+players and links to their instrument credits.
+The homepage also features an illustrated
+[Where we fit](https://heartlanguagemedia.com/#where-we-fit) section showing
+how Scripture moves from translation to audio, video, engagement teams,
+and native speakers. It highlights Heart Language Media's video production
+role and how native speakers contribute throughout.
+The homepage also explains how HLM is self-funded, its current production
+pace, and how rented GPU time could increase capacity.
+[How we are funded](https://heartlanguagemedia.com/#how-we-are-funded)
+uses Modal's H100 rate of $4.29 per GPU-hour to estimate $171.60 in GPU
+rental to generate 10 minutes of footage.
+The homepage also introduces Dan Brennan and his prayer team in
+[Who Are We?](https://heartlanguagemedia.com/#who-are-we), with details
+from Dan's LinkedIn profile on his security and applied AI experience.
+The site now includes [Work with us](https://heartlanguagemedia.com/#contact),
+a playable [Hatam case study](https://heartlanguagemedia.com/#hatam-case-study),
+a [screening guide](https://heartlanguagemedia.com/#screening-guide), and
+[Pray with us](https://heartlanguagemedia.com/#pray-with-us). Partnership
+inquiries and prayer-letter requests use `info@heartlanguagemedia.com`
+after Dan confirmed test delivery to his Verizon inbox. A reply from
+that forwarded copy in classic Outlook reached the original Gmail sender
+from the ministry address.
+The ministry inbox is pinned in Outlook Favorites. A reply from that
+inbox automatically used the ministry address, verified in Gmail.
+
+## Ready for review: Mark 5:36 LongCat sample on Modal (2026-12-10)
+
+The standalone LongCat Avatar 1.5 run used the prepared Mark 5:36 portrait,
+Hatam cast audio, and saved prompt with the public pilot's H100 settings.
+The returned MP4 is 3.25 seconds long with 81 frames at 25 fps (640 × 608).
+Decoded audio matches the complete prepared line, including the opening and
+ending, with zero measured sample offset. Sampled frames show articulation.
+Producer playback is pending for word-level lip-sync and performance review.
+
+Review file: `C:/Users/danbr/HeartWordData/prototypes/modal-longcat-mark5-20261210/mark5-36-longcat-h100.mp4`.
+The Modal job stopped after returning the clip. The chapter film, production
+records, and saved prompts were left untouched.
+
+The A100 80 GB comparison used the same inputs and settings. Function runtime
+was 235.6 seconds on the A100 and 183.9 seconds on the H100. Modal metered
+$0.2313 and $0.2722 respectively, with $0.00 billed to the workspace. Both
+clips have identical decoded audio and 81 frames on the same timeline.
+`mark5-36-longcat-gpu-comparison.mp4` in the prototype folder shows the H100
+on the left and A100 on the right with one shared Hatam audio track.
+
+## Completed: Public LongCat pilot on Modal (2026-12-10)
+
+LongCat Video Avatar 1.5 turned the upstream public image and audio into a
+3.72-second MP4 on one Modal H100 80 GB. The standalone image-to-video run
+used the 480p preset, INT8 weights, eight distilled steps, and seed 42. The
+function returned in 157 seconds. Local decoding verified 93 frames at
+25 fps, 768 × 512 picture, and a stereo audio stream. Sampled frames show
+mouth and head motion. Source-language synchronization still needs review
+with a HeartWord test line.
+
+The clip, runner, and logs are under
+`C:/Users/danbr/HeartWordData/prototypes/modal-longcat-public-20261210/`.
+The reusable model cache is in Modal Volume `heartword-longcat-avatar15-weights`.
+All pilot apps stopped after completion. Only the upstream sample assets were
+used. No production provider, film, production record, or prompt changed.
+
+## Completed: Exact-render QC recovery (2026-12-10)
+
+The shared pipeline now requires a finishing approval tied to the current
+render ID and media SHA-256 when adopting, reconciling, or reusing QC. A revised
+cut stays pending review in the producer console. The unchanged approved cut
+can resume from saved evidence without repeating review. Applying a finishing
+recipe creates a render that must receive its own review of the applied mix.
+Verification used isolated chapter fixtures. Mark 6 media and production
+records were left untouched.
+
+## Completed: Nepali Jesus casting study (2026-12-09)
+
+Three fictional 1920 × 1080 candidates and an A–B–C comparison strip are
+under `C:/Users/danbr/HeartWordData/prototypes/nepali-mark5-lipsync/Jesus-casting/`.
+The references form a small editorial sample with three geographic ties.
+The ages below refer to the person at the indicated date or milestone.
+The reference photos do not all have documented capture dates.
+
+| Candidate | Public portrait research | Adaptation |
+| --- | --- | --- |
+| A | Sompal Kami, born in Gulmi, age 30 in December 2026. [Biography](https://www.cricket.com.au/players/CA:488/sompal-kami) · [Portrait](https://www.cricnepal.com/player/sompal-kami-1030) | Lean face, loose waves and light cheek beard. |
+| B | Aarif Sheikh, born in Birgunj, age 28 in February 2026. [Biography](https://crex.com/player/aarif-sheikh-10Y/info) · [Portrait](https://www.ipl.com/cricket/series/aarif-sheikh/) | Longer face, swept-back hair and fuller beard. |
+| C | Mingma David Sherpa, raised in Phaktanglung, Taplejung, age 32 in the 2021 profile and 30 at his 2019 climbing milestone. [Portrait and profile](https://kathmandupost.com/art-culture/2021/12/25/made-for-the-mountains) · [Milestone age](https://apnews.com/article/e9ae86de3bfb1018bfaab3f9c9202819) | Broader face, straighter hair and light jaw stubble. |
+
+The built-in ImageGen prompts used the Papuan Jesus v5 standing asset for
+the cream tunic and cream mantle with indigo bands. They used the earlier
+pilot's near-frontal composition, with A and B framed slightly tighter
+than C. The reference locations describe the subjects' documented ties.
+The resulting portraits are invented casting options for producer and
+Nepali audience review.
+
+<details>
+<summary>Image generation prompts</summary>
+
+**A**
+
+> Make a fresh photoreal 16:9 single-subject film still of a fictional Nepali Jesus approximately 30 years old reassuring the woman in Mark 5:34. This will be a first frame for avatar lip-sync. Image 1 is a garment sample only: use this period cream woven tunic and predominantly cream mantle with two narrow vertical indigo trim bands, one along each opening edge. Image 2 is an editorial reference for natural age and broad grooming inspiration only; invent a significantly distinct adult, omit all modern objects, clothing, accessories and the real person's identifying details. Compose the same head-and-shoulders framing as a cinematic 85 mm portrait, eye-level with camera, nearly straight on, crown at about 3 percent down the frame, eyes at 33 percent, relaxed closed mouth at 51 percent, collar opening at 80 percent, shoulders extending close to both lower sides. Neutral soft focused warm limestone backdrop, very diffuse even warm daylight, restrained color, skin has natural texture. Both eyes and mouth in crisp focus. One single person, no decoration on the artwork, no text, no halo, no photo borders. An alert, lean oval face with a long gently tapered chin, straight brows and an understated half-smile. Fine, sparse beard growth on the cheeks, more defined short chin beard, fine mustache with clear lips. Soft, irregular waves in naturally black shoulder-length hair. Use a fictional face structured differently from the real sports portrait.
+
+**B**
+
+> Make a fresh photoreal 16:9 single-subject film still of a fictional Nepali Jesus approximately 30 years old reassuring the woman in Mark 5:34. This will be a first frame for avatar lip-sync. Image 1 is a garment sample only: use this period cream woven tunic and predominantly cream mantle with two narrow vertical indigo trim bands, one along each opening edge. Image 2 is an editorial reference for natural age and broad grooming inspiration only; invent a significantly distinct adult, omit all modern objects, clothing, accessories and the real person's identifying details. Compose the same head-and-shoulders framing as a cinematic 85 mm portrait, eye-level with camera, nearly straight on, crown at about 3 percent down the frame, eyes at 33 percent, relaxed closed mouth at 51 percent, collar opening at 80 percent, shoulders extending close to both lower sides. Neutral soft focused warm limestone backdrop, very diffuse even warm daylight, restrained color, skin has natural texture. Both eyes and mouth in crisp focus. One single person, no decoration on the artwork, no text, no halo, no photo borders. A strong angular oblong face with a square jaw and distinctly fuller, dense but short black beard, clean well-defined lip line. Thick naturally black hair, slightly wavy and brushed back from a subtle off-center part, remaining shoulder-length. Direct, gently attentive gaze and relaxed mouth. Use a fictional face structured differently from the real sports portrait.
+
+**C**
+
+> Create one photorealistic 16:9 landscape film still as an alternate fictional Jesus casting candidate for the Nepali dub of Mark 5:34, man approximately 30 years old. Image 1 establishes framing, expression, diffuse daylight, and the soft stone background only: match its centered almost frontal head-and-shoulders close-up with both eyes and the mouth clearly visible and about 4 percent headroom above the full crown. Image 2 is the approved Jesus wardrobe and silhouette guide only: a simple cream woven first-century tunic and a predominantly cream outer mantle with two narrow vertical indigo bands along the edges where visible, modest period construction, natural shoulder-length dark hair and facial hair. Do not use either earlier Jesus face. Image 3 is a public editorial casting research reference, informing broad natural styling and plausibility only; create a fictional individual with a distinct identity, no exact likeness, and omit the reference photo's modern wardrobe, accessories and pose. Maintain matched eye-level framing, warm diffuse light, horizontal centered position, and near-frontal gaze toward the listener. Make the lip contour clear with lips gently closed, gentle reassuring expression, sharp eye and mouth detail. No visible text, borders, captions or watermarks. Give this fictional man a somewhat broader, softer face, a restrained mustache with light jaw stubble, straighter shoulder-length hair, and a fleeting warmth at the corners of his closed lips. Keep his face unweathered enough for age 30 and the eyes clearly visible.
+
+</details>
+
+## Completed: Nepali pilot portrait comparison (2026-12-09)
+
+The alternate ImageGen portrait is
+`C:/Users/danbr/HeartWordData/prototypes/nepali-mark5-lipsync/Nepali-Jesus-Kling-1080p-v2.png`.
+It uses the first portrait's framing, period tunic and mantle, and
+stone backdrop with alternate casting. Both candidates are 1920 × 1080.
+Nepali audience feedback is pending.
+
+<details>
+<summary>Image generation prompt</summary>
+
+> Edit the supplied fictional Jesus film still to create an alternate casting take for Nepali-speaking viewers of Mark 5:34. Preserve the original 16:9 eye-level head-and-shoulders framing, scale and position of the head, facial angle and near-camera gaze, quiet reassuring expression, warm diffuse lighting, soft stone backdrop, exact cream woven period tunic and muted terracotta mantle, and realistic film photography. Change the face to a clearly distinct fictional Nepali actor in his early thirties, cast with visual inspiration from contemporary Kathmandu Valley portrait photography, with an individual, understated appearance and natural skin texture. Give this version straighter shoulder-length black hair with a slight natural wave, a softer oval face, and a shorter, carefully shaped beard and mustache that leave both corners of the mouth clear. Retain both eyes in sharp focus and naturally closed, relaxed lips that can animate cleanly. Maintain the same historical wardrobe and setting. Single subject, no text, no added props or accessories.
+
+</details>
+
+## Completed: Nepali Mark 5:34 Brian audition (2026-12-09)
+
+The audition WAV is
+`C:/Users/danbr/HeartWordData/prototypes/nepali-mark5-lipsync/Nepali-Mark-5-34-Brian.wav`.
+One ElevenLabs multilingual speech-to-speech conversion used the exact
+Davar excerpt and Brian voice ID `nPczCjzI2devNBz1zQrb` at speed 1.
+ElevenLabs reported 98 credits for request `Zf6rPcaAjYrdLLI2YZTP`.
+The provider MP3 sits beside the WAV. The export removed 858 near-silent
+tail samples at 48 kHz, yielding the same 5.880 seconds as the Davar clip
+without stretching the speech. Compared with the source, the measured
+edges of the four main pauses differ by at most 38 ms. Automated Nepali
+transcription recovered the same broad phrases but does not verify each
+word or pronunciation. Native-speaker comparison is pending.
+
+## Completed: Nepali Mark 5:34 pilot portrait (2026-12-09)
+
+The Kling starting image is
+`C:/Users/danbr/HeartWordData/prototypes/nepali-mark5-lipsync/Nepali-Jesus-Kling-1080p.png`.
+The built-in ImageGen tool used the Hatam Avatar test's source portrait
+as a framing reference. The output is a verified 1920 × 1080 PNG saved
+beside the 5.880-second pilot WAV. This is a candidate for the pilot.
+
+<details>
+<summary>Image generation prompt</summary>
+
+> Create a new photorealistic live-action film still, a landscape 16:9 head-and-shoulders close-up of Jesus for a Nepali-localized telling of Mark 5:34, intended as a Kling lip-sync starting frame. The attached Hatam test portrait is a framing reference only: echo its eye-level near-frontal camera, centered large face, complete crown with a small amount of headroom, and visible shoulders and upper chest. Compose for 16:9 with extra room on both sides. Cast a distinct Nepali man in his early thirties, with natural individual features, dark wavy shoulder-length hair, and a short-to-medium neatly shaped beard and mustache that leave the lips clearly visible. His expression is quietly reassuring as he looks just beside the lens toward the woman he is speaking to, with relaxed, gently closed lips. Keep his head virtually frontal so both eyes and both corners of the mouth are clear. Plain handwoven first-century undyed tunic and muted earth-toned mantle. Soft even daylight across the entire face, with both eyes and mouth sharply focused, natural skin and cloth texture, and a softly blurred warm stone backdrop. Single subject, with no text, halo, border, or watermark.
+
+</details>
+
+## Completed: Nepali Mark 5:34 lip-sync audio (2026-12-09)
+
+The standalone pilot WAV is
+`C:/Users/danbr/HeartWordData/prototypes/nepali-mark5-lipsync/Nepali-Mark-5-34-Jesus.wav`.
+The chapter cut runs from 4:00.620 to 4:06.500, with 5.880 seconds of
+original 48 kHz mono audio. Local Nepali transcription identified the
+transition from narration to Jesus' direct speech and back. Waveform
+inspection placed both cut points in the adjoining pauses. Readback
+matched all 282,240 decoded source samples. Native-speaker review is
+pending.
+
+## Completed: Nepali Mark 5 pilot source setup (2026-12-09)
+
+Saved Door43's Nepali ULB Mark 5 text with all 43 verses under
+`C:/Users/danbr/HeartWordData/assets/source/nepali/text/Mark/`.
+Saved the original Davar chapter MP3 and matching Open.Bible timing file
+under `audio/ULB/Mark/` in the same source root. The MP3 decoded in full
+and all 43 verse starts are ordered and fall within its duration.
+`SOURCE-MARK-5.md` records release provenance and credits. The timing file
+marks verse starts. See the entry above for the separate Mark 5:34 audio.
+
+## Mark 6 handoff replay baseline (2026-12-03)
+
+Prepared a read-only baseline from the retained Mark 6 audit for
+commissioning coverage and canon, banquet and aftermath actions,
+and the opening and ending. It records 469 historical prompt
+records and 66 planning runs, the largest saved inputs by role,
+and the expected evidence for the replay. The 16,166,002-character
+maximum describes a saved record. The baseline pins the Mark 5
+delivery checkpoint, actual Mark 6 production checkpoint and
+subsequent QC evidence revision. Next, replay the existing bounded
+crew packet builder against these cases and measure what reaches
+each role before selecting any implementation changes. No provider
+calls or production changes were made during baseline preparation.
+See `C:/Users/danbr/HeartWordData/prototypes/mark6-handoff-replay-20261203/historical-baseline.json`.
+
+The December 10 offline replay decoded 24 saved planning requests and
+captured 285 local deliveries across 33 role and phase combinations using
+the bounded builder from the Mark 6 recovery worktree. At the prior pilot
+limits, Staging and Costume each received 57 of 114 assigned shots before
+preflight held the next request. The other phase-entry probes delivered their
+packets. Text chapter packets indexed audit notes for retrieval, and
+finishing packets carried all nine replay note bodies. The commissioning
+identity finding survived a new take on the same shot and retained its old
+binding when assigned a new unlinked shot ID. The findings concern the frozen
+November audit. The snapshot SHA-256 matched before and after replay. The
+film, live production records and prompt files were untouched, and there
+were no provider calls. Role receipts are in `crew-role-replay-verified-20261210.json`
+beside the baseline.
+
+## Hatam Mark 5:19 review excerpt (2026-12-02)
+
+Created an eight-second review cut using five seconds of retained boat
+over-the-shoulder footage and the approved three-second Jesus lip-sync
+close-up. The cut falls inside a source pause. The complete Hatam cast
+performance remains continuous and the PCM master matched the retained
+source samples exactly. The MP4 decoded successfully. The close-up retains
+its studio backdrop, so the change in setting is visible at the cut.
+The review cut, PCM master and input hashes are in
+`C:/Users/danbr/HeartWordData/prototypes/mark5-19-listener-cut-20261202/`.
+Producer review is pending.
+
+LTX Desktop 1.3.3 failed the separate three-second Mark 5:19 lip-sync
+replay. Both automatic prompt enhancement settings were verified off
+before submission. Dan reported that only about the first quarter-second
+matched the Hatam speech. The review audio decoded identically to the
+approved 1.2.7 take. Use the retained approved 1.2.7 take for this excerpt.
+The failed replay and its setting readback are retained in
+`C:/Users/danbr/HeartWordData/prototypes/ltx-133-no-enhance-mark5-19-20261202-215422/`.
+
+The lakeshore review revision uses a defocused crop of the retained boat
+footage behind the three-second close-up. The face and mouth were retained
+through compositing. All 192 picture timestamps and the complete encoded
+Hatam audio packets and timestamps match the previous review cut. Full
+decode passed. Dan said this review revision looked good. Playback file is
+`Mark 5-19 - Hatam - lakeshore review.mp4` in the same folder.
+
+The LTX Desktop 1.3.3 picture diagnostic compared an opening-frame-only
+render with a timed-anchor render at 0, 2, and 4 seconds. Both local 540p
+takes used the same opening image, prompt, seed, and disabled prompt
+enhancement. Timed guidance kept the listener's shoulder placement and
+the seated figure's head position closer to the reference framing. Dan
+identified an identity swap in the timed take: the seated figure looks
+like another copy of the restored man. The timed take therefore fails
+canon review for this shot. Inputs and the silent comparison are in
+`C:/Users/danbr/HeartWordData/prototypes/mark5-19-ltx133-timed-keyframes-20261202-221326/`.
+
+The LTX 2.5 Ingredients adapter downloaded after Hugging Face access
+was granted. Its local 1.3.3 test used the approved Jesus portrait,
+approved restored-state Gerasene reference, and a crop of the same
+lakeshore. The five-second result held its own layout across sampled
+frames, but darkened the scene and changed the wardrobe, shoreline
+detail, and placement. Dan rejected the take after playback because
+Ingredients replaced Jesus with a duplicate of the restored man.
+Dan identified the same failure on the timed Keyframes side of the
+comparison. Both takes are rejected for this shot. The silent
+side-by-side compares the first four seconds. Inputs and both review
+files are retained in
+`C:/Users/danbr/HeartWordData/prototypes/mark5-19-ltx133-ingredients-20261203-005647/`.
+
+The follow-up compared the exact timed inputs against the approved
+character references and the matching frames at 0, 2, and 4 seconds.
+The Mac input PNG hashes match the pinned PC copies. The disputed
+seated likeness is already present in the retained boat shot used
+as input, and timed generation closely follows it at the anchors
+and in sampled intermediate frames. This supports inherited likeness
+drift. The foreground angle hides most of the restored man's face,
+so a literal duplicate of the same face could not be verified.
+See `canon-identity-comparison.jpg` in the timed test folder.
+
+The corrected-anchor replay used the approved Jesus portrait to edit
+all three boat anchors. The 1.3.3 local timed render retained the
+prior prompt, seed, 540p settings, and anchor times. The corrected
+seated likeness carried through sampled frames, with some differences
+in head motion and shoreline detail. Most of the restored man's face
+is still hidden by the over-the-shoulder composition. The side-by-side
+decoded successfully and is pending producer playback review. The
+edit prompts, inputs and comparison are in
+`C:/Users/danbr/HeartWordData/prototypes/mark5-19-ltx133-corrected-keyframes-20261203/`.
+
+Dan approved the corrected boat appearance for the excerpt. The
+eight-second review uses that boat take at about 81% picture speed
+to reach the existing cut at five seconds. The approved three-second
+lakeshore close-up matches the previous cut frame-for-frame after
+decoding. All picture timestamps and encoded Hatam audio packets
+match and the file fully decoded. The corrected cut and assembly
+recipe are in the Mark 5:19 listener-cut folder above.
+
+The full-chapter context review uses the approved R9 720p delivery and
+replaces picture frames 5963–6154 only. The other 13,545 decoded frames,
+all picture timestamps, and all 26,832 audio packets match the approved
+delivery. The full review copy and a 22-second context excerpt are in
+the listener-cut folder. Dan noted that the first angle has audible
+Jesus dialogue without matching mouth movement and liked the lip-synced
+closing close-up. This remains a review copy.
+
+The reverse-angle review covers the first five seconds of the same
+line with the restored man listening. ImageGen used the approved
+restored-man reference and adjacent boat views, then LTX 1.3.3
+animated the new anchor locally. The listener's mouth stayed at
+rest in sampled frames. Only chapter picture frames 5963–6082
+changed. The lip-synced close-up and all other decoded picture
+frames and 26,832 soundtrack packets match the previous review
+copy. The full film and 22-second preview are in the
+`reverse-listener/` subfolder of the review cut.
+
+A labeled 22-second side-by-side plays the approved R9 film on the
+left and the reverse-angle review on the right, with one continuous
+Hatam soundtrack from R9. Both picture tracks use the same chapter
+interval and include the neighboring shots. The comparison MP4
+decoded successfully.
+
+After watching the comparison, Dan preferred the approved original
+because he likes seeing Jesus speak through the line. He found the
+reverse-angle version's cut from the listener over-the-shoulder shot
+to the tight Jesus close-up too abrupt. Keep the approved R9 edit
+for Mark 5:19 and retain the alternatives as review evidence.
+
+## Hatam Mark 5:39 Jesus frame-carry test (2026-12-03)
+
+Verified LTX Desktop 1.2.7 with automatic image prompt enhancement
+off before each local render. Two sub-four-second speech windows
+meet at frame 94 within the measured mid-line pause. The second
+render used the last retained first-section frame, with the
+caption band removed. Both submitted audio sections matched their
+source samples. The joined PCM master preserves all 346,112 samples
+of the continuous Hatam line. The first section showed articulation
+in sampled speech frames. In the continuation, speech resumed
+about 0.23 seconds in while the mouth still held the outgoing pose,
+then several samples showed nearly the same open mouth across
+speech and a pause. The join is structurally verified and the
+continuation is held for lip-sync review. Mark 6 production stays
+outside this diagnostic. Full and individual review clips are in
+`C:/Users/danbr/HeartWordData/prototypes/ltx-127-mark5-39-jesus-frame-chain-20261203/`.
+
+The second-segment portrait control used the approved Jesus portrait
+with the same submitted WAV, prompt, seed, and local 1.2.7 request
+settings. Auto-enhance was verified off. The portrait take began
+articulating closer to the speech onset and showed more varied mouth
+shapes than the carried-frame take. In both, sampled mouth movement
+failed to cover the whole segment convincingly. The portrait take
+settled while speech still had measurable energy in the final
+second. The initial image affected performance, but substituting
+the portrait did not resolve full-segment sync. The labeled comparison
+MP4 retains one verified matching Hatam audio track.
+Dan rejected both takes after playback. The carried-frame take never
+appeared to speak, and the portrait take's mouth motion did not
+synchronize with the Hatam words. Neither take is approved, and this
+test does not establish a reliable Jesus continuation workflow.
+
+Two shorter controls subdivided the rejected second window at the
+original source pause at 6.416667 seconds. The 2.500-second and
+1.431678-second excerpts were both run on 1.2.7 with automatic
+prompt enhancement verified off, the approved Jesus portrait,
+and the same prompt and seed as the portrait control. The original
+samples in each submission were verified. Padding filled the
+local five-second generation minimum. The separate review clips
+use the original unpadded excerpts and a consistent caption crop.
+Sampled frames show changing mouths through each excerpt, with
+mouth movement slightly ahead of the measured first speech
+activity and exaggerated expression in the shorter take.
+Dan confirmed on playback that both takes match the Hatam words
+exactly. He accepted the emphatic lip movement because it makes
+the speech easier to follow. This approval covers the two individual
+portrait-start clips. Both clips are in `short-segment-controls/`
+under the Mark 5:39 test.
+
+## Hatam Mark 6:10 coverage review (2026-12-03)
+
+An isolated review cut replaces two portions of the 427-frame
+commissioning close-up with retained footage from the same scene.
+Jesus remains visible in three short passages of 56, 66, and 77
+frames. A gathering wide and a Peter-and-Andrew listener angle
+cover the intervening speech. Only the two picture intervals
+changed, verified against the decoded original context. The PCM
+master preserves the existing chapter mix sample-for-sample
+across the 757-frame context. The review and labeled comparison
+decoded successfully. Retained speaking performance and the edit
+remain pending producer playback review. Files and provenance are in
+`C:/Users/danbr/HeartWordData/prototypes/mark6-10-coverage-review-20261203/`.
+
+The follow-up regenerated all three Jesus views independently from
+the approved portrait on local LTX Desktop 1.2.7 with auto-enhance
+verified off. Clean Hatam conditioning windows were aligned against
+the existing chapter mix. A background plate based on the same
+commissioning facade was composited behind the generated portraits.
+An initial last-shot render mouthed during the opening pause. The
+review uses a second render with a 14-frame resting picture lead
+and a correspondingly shorter inference excerpt. The audio was
+never shifted. Verification confirms only the 199 selected speaking
+frames changed and all 1,514,000 stereo PCM sample frames match the
+prior review. The new cut and comparison are in
+`regenerated-speaking/` under the Mark 6:10 review. Hatam
+lip-sync acceptance remains pending playback.
+
+Dan's playback found the replacements sharper, but the cut at
+9.08 seconds jumps from the softer retained Mark 6:9 likeness
+to an older-looking, sharper Jesus. Dan also reported blur and
+sync drift in the last two seconds. The last regenerated view
+ends at 26.88 seconds in the preview, then the retained Mark 6:11
+footage resumes. The final two seconds of the preview are part
+of that retained footage. The boundary comparison is saved as
+`continuity-and-tail-check.jpg`.
+
+Dan clarified that the blurry retained likeness returns at about
+27 seconds and that sync fails from 29 seconds to the end of the
+preview. The tail revision replaces the first 61 frames of that
+Mark 6:11 interval with a same-scene listener angle and the last
+51 frames with a local 1.2.7 portrait-start render. Auto-enhance
+was verified off. Picture switches back to Jesus at 29.42 seconds
+in a measured pause. Verification confirms that the first 645
+picture frames and all PCM samples match the previous review.
+The corrected ending is in `mark6-11-tail-repair/` under
+`regenerated-speaking/`. Lip-sync acceptance awaits playback.
+
 ## OneDrive upload check (2026-11-13, cloud restore still pending)
 
 Dan requested checking upload completion and restoration from cloud. At

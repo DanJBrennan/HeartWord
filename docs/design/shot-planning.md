@@ -169,6 +169,68 @@ action's result is the same chapter-level storyboard described above,
 whether it was triggered automatically or manually — manual operation is a
 different trigger, not a different output.
 
+## Pre-alignment draft films for producer review
+
+Proposed for Hatam Mark 7. The producer can watch two complete chapter
+treatments and direct the crew before alignment and production. This extends
+chapter storyboarding and still-image review in the existing chapter workspace.
+
+1. The crew reads the verified Hatam chapter text, its English reference and
+   the approved regional canon. It plans **Draft A** and **Draft B** across
+   the full chapter in Scripture order. Each has its own saved crew responses
+   and at least ten humanizing moments, including an opening of about 24
+   seconds and an ending of about 16–24 seconds at intended production pace.
+   Each moment records its verse or chapter boundary, the human response,
+   intended staging and framing, and why it belongs there. Draw on ordinary
+   behavior and restrained reactions, such as the child's brief chicken chase
+   and the healed man's amazed tears in Mark 2. Mark inferred performance
+   details as staging. Preserve all source events and dialogue.
+2. Play each treatment as a sequence of low-resolution 16:9 still keyframes.
+   Use estimated production shot durations and play them at half duration.
+   An eight-second shot gets a four-second hold in the draft. The opening
+   takes about 12 seconds to review and the ending about 8–12 seconds. Reuse
+   identical frames across the alternatives when their staging and framing
+   match. For this story review, use a generated stand-in when a role lacks
+   an approved Papuan reference. The producer reviews the role's action and
+   framing here. Production casting follows the normal canon review. The
+   draft clock represents editorial estimates. Motion generation, source
+   alignment, cast voicing and lip-sync belong to production after selection.
+3. Provide a short crew explanation for each cut and a comparison of the
+   differences, with verse references and playback times for the changed
+   moments. Explain what the viewer sees, whose response carries the scene,
+   and what the staging or cut emphasizes. For the first review, keep the
+   playbacks silent and make the explanation available alongside them and
+   through the assistant on request. This keeps the stills quick to watch and
+   lets the producer ask for detail at a particular moment.
+4. Let the producer select A or B, or request a third treatment with notes
+   informed by both. The selected revision, its crew rationale and its
+   verse-linked staging become input to the existing pipeline. Reconcile all
+   estimates against the complete Hatam performance during alignment and
+   timed planning. Retain the unselected alternatives and their rationale for
+   later review. In production, use 1080p for selected shots where visible
+   expression or gesture needs the extra detail. Use 720p for standard shots.
+
+### Illustrative Mark 7 comparison
+
+Draft A follows individual vulnerability and relief. Draft B follows how
+people notice, listen and respond to one another. Both show the complete
+chapter, including the teaching in 7:6–13 and 7:14–23. These are sample
+directions to demonstrate the review, ahead of the crew's planning runs.
+
+| Story point | Draft A | Draft B |
+| --- | --- | --- |
+| Opening, about 24 seconds | Establish the gathering place and move in to the disciples at rest. | Establish the gathering place through shared meal details and end with people in the same space. |
+| 7:1–5 | Stay with a disciple as a simple act of eating draws scrutiny. | Hold on the moment a visitor notices the hands and the attention shifts to Jesus. |
+| 7:14–23 | Inside, hold on a disciple's earnest question as the public exchange gives way to private teaching. | Outside, watch people turn and make space when Jesus calls them to hear. |
+| 7:24 | Hold on Jesus in the quiet of the house before the mother arrives. | Establish the house as a place of privacy and end with a clear view of its entrance. |
+| 7:25–29 | Stay near the mother as she falls at Jesus' feet and gathers herself to speak. | Give her reply room to land, with a shared frame so the viewer can read the exchange between her and Jesus. |
+| 7:30 | Follow the mother's gaze to her daughter lying on the bed and hold on her relief. | Let the child at rest carry the reveal, then bring the mother into the frame at the bedside. |
+| 7:31 | Let a close view of the travelers' pace and tired posture give the journey time to register. | Give the route transition a wide view and keep the group together in the landscape. |
+| 7:32–33 | Follow the man's perspective as Jesus takes him aside and gives him his full attention. | Stay on the people who bring the man long enough to show their concern as they ask Jesus to help. |
+| 7:34–35 | Hold on the first instant the man's expression changes as he hears, then show him speak plainly. | Let Jesus' sigh set the pace, then hold a two-shot through the man's first clear speech. |
+| 7:36–37 | Give one witness time to take in the change before the group reacts. | Show astonishment spreading across several faces as the witnesses proclaim what happened. |
+| Ending, about 16–24 seconds | Return to the healed man's face and let the moment settle. | Let the witnesses' final expressions settle in a wide view of the same setting. |
+
 ## Implied Emotion within the existing shot plan
 
 Continuous-speech update (2026-10-14): a confirmed run supplies the speaker,

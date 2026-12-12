@@ -64,6 +64,18 @@ authority. Missing timing/footage and stale connections remain explicit.
 
 ## Pipeline run (autonomous)
 
+### Planned draft review for Hatam Mark 7
+
+Open Hatam → Mark → 7 and watch two full-chapter still-keyframe drafts before
+audio alignment. Each presents the crew's treatment at roughly twice the
+intended pace, including at least ten moments that help viewers relate to the
+people in the story. Read or ask the assistant for each cut's story and for a
+verse- and playback-time comparison. Select A or B for production, or request
+a third draft with guidance. The selected treatment feeds the normal pipeline
+below. See the [draft film design and examples](design/shot-planning.md#pre-alignment-draft-films-for-producer-review).
+
+### Production stages
+
 1. Ingest audio + text, align them.
 2. Break the chapter into scenes and lines.
 3. For each scene: decide which canon characters appear, what the action/

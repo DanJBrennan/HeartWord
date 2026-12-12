@@ -253,6 +253,55 @@ unknown submissions are never automatically repeated. Auditions do not enter the
 accepted cast master, change a voice selection, approve a performance or release
 the film hold. Preserve both before/restored Gerasene samples for producer review.
 
+## Prefill quotation ranges for listening review (Mark 7, December 12)
+
+The review goal is to have the listener confirm an audible proposal or
+correct a specific edge. Use this sequence for later chapters.
+
+1. Pin the exact recording edition, Hatam text, and alignment revision.
+   Use the Hatam and reference text to list the outer quotation runs and
+   propose story roles. Include differences in how the two texts mark
+   speech. Keep narrator introductions, explanations, reported speech and
+   nested quotations in their evidenced roles. The written verse start
+   can precede a quotation by several seconds.
+2. Use the initial alignment to find each handoff. Check the actual words
+   on both sides with short source excerpts. First listen against the
+   supplied Hatam text. For an uncertain word or edge, also check an
+   isolated clip without the expected text. Use local waveform activity
+   and pauses to refine a boundary supported by what is heard. Audition
+   the resulting selection to catch a clipped syllable or narrator words
+   left inside. Mark internal word landmarks without splitting continuous
+   speech solely to represent a verse or word boundary.
+3. Compare the audio before and after a handoff. Local pitch measurements
+   can corroborate a voice contrast. Compare against stretches of the same
+   narration so a change in cadence or emphasis does not count as another
+   reader. Mark 7 had a measured pitch drop at the first two quoted entries.
+   Automated tone comparison did not corroborate a change of person. Track
+   the audible voice, the story role, and the source-clock bounds separately.
+4. Prefill the proposed Start and End on the chapter clock. Show the exact
+   written text, a waveform, a moving playhead, context playback, before/after
+   playback, and 10 ms adjustment. If a range cannot be located, leave that
+   edge open and explain what is ambiguous. Record reviewer decisions for
+   speaker and bounds separately, keep the raw export, and apply approved
+   intervals through the existing source-reconciliation path. Confirm the
+   complete reading independently of the individual quotation ranges.
+
+Use confirmed timing exports as regression examples for future automation.
+Before relying on unattended speaker or boundary decisions, evaluate a
+speaker-change detector on held-out recordings from the same edition, with
+reviewer-labeled handoffs, continuous same-speaker stretches, and short
+lines. Measure missed and false handoffs, clipped words and boundary error,
+and how many clips still need manual adjustment. Treat unreviewed speaker
+clusters as anonymous. Review uncertain transitions using their text and
+audio, and apply the normal source and speaker approval checks.
+
+In Mark 7, Dan's final export confirmed all 13 proposed ranges after the
+guided checks and revisions. Keep this as a human-confirmed example of the
+prefill method. It does not measure first-pass accuracy or independent
+speaker identification. The exact export and reference ranges, tied to the
+source and alignment hashes, are retained in
+`HeartWordData/reviews/hatam-mark7-story-drafts-20261211/alignment-review/reconciliation/`.
+
 ## Speaker-attribution gate
 
 Immediately after source alignment, before scene breakdown or storyboard casting,

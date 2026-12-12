@@ -29,6 +29,28 @@ for the full pitch and `docs/ARCHITECTURE.md` for how the pipeline is structured
 - Any stage that makes a judgment call about content (scene action, character
   casting, framing) should log its reasoning so a human can review and correct it
   from the assembled output, not just the final video.
+- Before handing Dan a chapter cut, review the exported film continuously at
+  normal speed with its intended audio, at the master resolution (720p for
+  Mark 6). During that pass, check face sharpness in motion, pose and object
+  continuity, visible mouth movement against the speech, whether shot changes
+  give the speaker and listeners enough coverage, and whether dialogue sounds
+  complete across each cut. Mark each speaker change on the chapter clock and
+  check the first phrase against the actual picture. Show the new speaker's
+  face and synchronized articulation at the start when the scene calls for
+  an on-camera reply. Record intentional offscreen entrances in the review.
+  Check that important actions, such as the dance, get enough time in motion
+  before the edit moves on. Review each shot at the master resolution,
+  including foreground and midground people in wide shots. Check approved
+  faces, Papuan crowd casting in the Hatam films, period clothing, and
+  generated accessories such as eyewear. Compare the generated shot with
+  its approved reference if people, clothing, or props change during motion.
+  Check the physical cause of visible actions, such as what propels a boat
+  with a wake. At cast-to-reader joins, compare the mix with the aligned
+  original recording and check for a burst or a partial word after the
+  cast line reaches its pause. Recheck flagged moments at the original frame
+  rate or frame by frame and record findings with chapter timestamps. A
+  successful decode, waveform check, or contact sheet is supporting evidence.
+  If continuous playback could not be assessed, state that in the handoff.
 - Do not invent theological or narrative content beyond what the source
   translation and narration say — see `docs/NON_GOALS.md`.
 - When you finish a unit of work, update `docs/plans/CURRENT_GOAL.md` and, if a

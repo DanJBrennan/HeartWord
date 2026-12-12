@@ -35,10 +35,12 @@ warning sign, not progress. See `AGENTS.md` and `docs/NON_GOALS.md`.
 
 ## Naming and Branding
 
-- **HeartWord AI** is the organization/company. Its domain is `heartword.ai`.
-  Tagline: "Scripture media for every heart language." (Earlier drafts
-  included the word "Faithful"; dropped as implied rather than stated.)
-- The HeartWord AI logo is at `docs/assets/branding/heartword-ai-logo.png`.
+- **Heart Language Media** is the public ministry and distribution brand.
+  Its website is `heartlanguagemedia.com`. Its subline is
+  "Scripture in the language of home." See the
+  [brand kit](assets/branding/heart-language-media/guide.html).
+- The earlier HeartWord AI identity is archived at
+  `docs/assets/branding/heartword-ai-logo.png`.
 - **HeartWord Studio** is the software described by this vision document — the
   AI production studio itself. Tagline: "An AI production studio for
   Scripture in every heart language." ("HeartWord" is used as a shorthand for
@@ -47,16 +49,15 @@ warning sign, not progress. See `AGENTS.md` and `docs/NON_GOALS.md`.
   Studio.
 - **HeartWord Illustrated** is the comic/illustrated Scripture output
   produced alongside (or from) the same production.
-- Each Mark video's closing scroll should credit the tool and the
-  organization, e.g. "This Gospel of Mark film was produced in HeartWord
-  Studio," along with the `heartword.ai` domain. See "Post Production and
-  Distribution" below.
+- Each film's closing credits identify Heart Language Media,
+  display `heartlanguagemedia.com`, and credit production in HeartWord Studio.
+  See "Post Production and Distribution" below.
 - HeartWord Illustrated is part of HeartWord's architecture, but is explicitly lower priority than HeartWord Films while the video lane is under active development. Its strategy (recovered from a prior attempt's Mark/Acts illustrated work) is recorded in `docs/design/illustrated-scripture.md`.
 
 Naming research (2026-10-07): the [branding decision memo](design/branding-review-2026-10-07.md)
 compares HeartWord with a shortlist checked for standard-registration .com
-and .org domains. It is a recommendation for Dan, not an adopted rebrand;
-the established names and existing film branding above remain authoritative.
+and .org domains. The public brand above reflects Dan's December 11, 2026
+decision.
 
 ## Why HeartWord Exists
 
@@ -605,9 +606,9 @@ actually reaches its audience:
   actually reaches most viewers, and WhatsApp's own video re-compression on
   send is a real factor to account for (e.g. deciding whether to send as a
   video message versus a file/document to control what quality survives). A
-  third channel, the `heartword.ai` website itself, is planned but does not
-  exist yet; once built it would likely host the YouTube-quality master
-  copy for browser/laptop viewing rather than needing its own tier. Public
+  third channel is the planned Heart Language Media website at
+  `heartlanguagemedia.com`. Each chapter listing should offer its released
+  video sizes and audio-only edition for offline use. Public
   YouTube publication additionally requires securing rights clearance from
   FCBH (the source-audio rights holder) first; HeartWord should still
   design and produce the YouTube-quality master, but no chapter is actually
@@ -639,11 +640,13 @@ Pro, Filmora) remain integration/export targets to evaluate rather than
 hidden runtime dependencies; HeartWord retains the project timeline and
 provenance as its own source of truth.
 
-The ending scroll for each Mark video should include a brief credit naming
-HeartWord Studio as the production tool and the `heartword.ai` domain (e.g.
-"This Gospel of Mark film was produced in HeartWord Studio"), alongside any
-Scripture-source and translation-team acknowledgments. It should stay
-understated relative to the Scripture content itself.
+As films are newly released or re-exported for distribution, include
+Heart Language Media, the exact address `heartlanguagemedia.com`, and the
+HeartWord Studio production credit in the ending credits. Use the film
+language for accompanying credit wording where available and retain the
+Scripture-source and translation-team acknowledgments. Keep the address
+easy to read in the smallest release resolution. Roll this change into
+planned film releases and revisions.
 
 ### Field Review Before Distribution
 
@@ -674,11 +677,13 @@ title treatment, closing, credits, website text, or shared musical motif.
 Music is a deliberate part of illustrated-Scripture storytelling, not
 decoration: it should be selected or created per scene and placed
 strategically to enhance mood, support transitions, and give moments of
-reflection room to register. Indigenous instruments, rhythms, or textures
-(traditional instruments, foot stomping, unison singing) may inspire the
-score where they suit the scene and respectfully connect with the audience —
-used with restraint and scene appropriateness, not as a constant effect or
-cultural decoration, and preserving the established historical setting.
+reflection room to register. For every chapter, use the intended
+language community's traditional instruments as inspiration for generated
+music. Hatam, Meyah, and Sougb share the Arfak palette. For other regions,
+identify the relevant language community's instruments and record the
+sources before scoring its chapters. Compose original instrumental cues
+with the textures that serve each scene, with room for speech and silence.
+The score leaves the established historical setting intact.
 
 Narration and character speech always take priority. Music must remain clear
 of the spoken words in both volume and arrangement, with controlled fades and
