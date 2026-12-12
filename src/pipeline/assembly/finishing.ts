@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, relative } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
+import { isDeepStrictEqual } from "node:util";
 import { getDataDir, getDb } from "../../db/client.js";
 import { crewBriefHash, digest, loadCrewBrief, productionAssetPath } from "../creative-direction/crew-context.js";
 import { latestCrewRun, runProductionCrew } from "../creative-direction/crew-store.js";
@@ -86,6 +87,39 @@ export function finishingRecipe(brief: CrewBrief, result: CrewResult): { inputs:
     filters.push("[speech][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.98:level=false:latency=true[sound]");
   } else filters.push("[0:a]anull[sound]");
   return { inputs, filter: filters.join(";"), videoLabel: "[picture]", audioLabel: "[sound]" };
+}
+
+/** A saved finishing verdict belongs to its reviewed render, including the media bytes. */
+export function hasRetainedFinishingApproval(
+  db: DatabaseSync, projectId: string,
+  render: { id: string; result_asset_path: string; total_duration_ms: number },
+  verifyMedia: (path: string, sha256: string) => boolean,
+): boolean {
+  const review = db.prepare(`SELECT status, brief_json, result_json FROM production_runs
+    WHERE project_id=? AND phase='finishing'
+      AND CASE WHEN json_valid(brief_json) THEN json_extract(brief_json,'$.render.id') END=?
+    ORDER BY created_at DESC, rowid DESC LIMIT 1`).get(projectId, render.id) as
+    { status: string; brief_json: string; result_json: string | null } | undefined;
+  if (review?.status !== "approved" || !review.result_json) return false;
+  try {
+    const brief = JSON.parse(review.brief_json) as CrewBrief;
+    const reviewedRender = brief.render;
+    if (!reviewedRender || reviewedRender.durationMs !== render.total_duration_ms ||
+        !/^[a-f0-9]{64}$/.test(reviewedRender.sha256)) return false;
+    const recipe = finishingRecipe(brief, JSON.parse(review.result_json) as CrewResult);
+    // Approval to apply a recipe is not approval of the resulting cut. The
+    // re-review of a finished cut must agree with the recipe already applied.
+    if (reviewedRender.finishing) {
+      const applied = db.prepare(`SELECT payload FROM edit_commands WHERE project_id=? AND command_type='apply_finishing'
+        AND undone=0 AND json_extract(payload,'$.renderId')=? ORDER BY sequence DESC LIMIT 1`).get(projectId, render.id);
+      if (!applied || !isDeepStrictEqual(JSON.parse(String(applied.payload)).recipe, recipe)) return false;
+    } else if (recipe.inputs.length || recipe.filter !== "[0:v]null[picture];[0:a]anull[sound]") {
+      return false;
+    }
+    return verifyMedia(render.result_asset_path, reviewedRender.sha256);
+  } catch {
+    return false;
+  }
 }
 
 /** A concatenated picture can change its decoded color metadata between shots.

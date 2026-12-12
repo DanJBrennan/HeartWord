@@ -2,6 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
+import { hasRetainedFinishingApproval } from "../pipeline/assembly/finishing.js";
 import { observedWork } from "../pipeline/observed-work.js";
 import { latestCrewRun, productionRecordForRun } from "../pipeline/creative-direction/crew-store.js";
 import { checkFilmSpend } from "../pipeline/voice-lipsync/performance-direction.js";
@@ -25,6 +26,22 @@ function scopedVerses(verseRef: string | null, verses: Array<{ verse: number; te
   if (!verseRef) return [];
   try { const range = parseVerseRange(verseRef); return verses.filter(verse => verse.verse >= range.start && verse.verse <= range.end); }
   catch { return []; } // Editorial/unresolved labels supply no invented Scripture interval.
+}
+
+// The inventory polls several chapters at once. Cache recent digests for the
+// read projection; execution and recovery always hash the actual bytes again.
+const checkedRenders = new Map<string, { stamp: string; sha256: string }>();
+function verifyDisplayedRender(path: string, expected: string): boolean {
+  const stat = statSync(path, { bigint: true });
+  const stamp = [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].join(":");
+  const checked = checkedRenders.get(path);
+  if (checked?.stamp === stamp) return checked.sha256 === expected;
+  const sha256 = createHash("sha256").update(readFileSync(path)).digest("hex");
+  if (!checked && checkedRenders.size >= 128) {
+    checkedRenders.delete(checkedRenders.keys().next().value!);
+  }
+  checkedRenders.set(path, { stamp, sha256 });
+  return sha256 === expected;
 }
 
 /** Stateless read projection. No stage start, recovery, acceptance, cost
@@ -155,9 +172,16 @@ export function readProductionView(db: DatabaseSync, dataDir: string, projectId:
     return selected.filter(clip => clip.media!.available).map(clip => ({ id: clip.id, shotId: shot.id, sceneId: shot.scene_id, label: `Scene ${shot.scene_sequence} · Shot ${shot.sequence} · ${shot.verse_ref ?? "Editorial"}`, path: clip.media!.path!, durationMs: clip.timeline_end_ms - clip.timeline_start_ms }));
   });
   for (const shot of shots) for (const clip of shot.selected) if (!clip.media?.available || clip.media.status !== "accepted" || clip.media.kind !== "video") holds.push({ id: clip.id, stage: "assembly", subjectId: shot.id, state: "uncertain", summary: "Selected clip is missing or lacks accepted video evidence. Excluded from the developing reel; original selection retained.", at: project.updated_at });
-  const renderRow = db.prepare("SELECT id,result_asset_path,total_duration_ms,created_at FROM chapter_renders WHERE project_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1").get(projectId) as { id: string; result_asset_path: string; total_duration_ms: number; created_at: number } | undefined;
+  const renderRow = db.prepare("SELECT id,result_asset_path,total_duration_ms,created_at FROM chapter_renders WHERE project_id=? ORDER BY created_at DESC,id DESC LIMIT 1").get(projectId) as { id: string; result_asset_path: string; total_duration_ms: number; created_at: number } | undefined;
   const render = renderRow ? { ...renderRow, available: available(renderRow.result_asset_path), historical: !!cutover && renderRow.created_at < cutover.started_at } : null;
   if (render && !render.available) holds.push({ id: render.id, stage: "assembly", subjectId: render.id, state: "uncertain", summary: "Latest recorded chapter render is missing. A render record alone is not completed footage.", at: render.created_at });
+  const completedQc = executions.find(item => item.stage === "qc")?.status === "completed";
+  if (completedQc && !live.some(item => item.stage === "qc") && !render?.historical &&
+      (!render?.available || !hasRetainedFinishingApproval(db, projectId, render,
+        (path, sha256) => verifyDisplayedRender(resolve(assetsRoot, path), sha256)))) {
+    holds.push({ id: "current-render-qc", stage: "qc", subjectId: render?.id ?? null, state: "held",
+      summary: "The current chapter render requires its own approved finishing review.", at: render?.created_at ?? project.updated_at });
+  }
   for (const item of audio.filter(item => !available(item.source_path))) holds.push({ id: `audio:${item.id}`, stage: item.layer === "original_reading" ? "ingestion" : "voice_lipsync", subjectId: item.id, state: "uncertain", summary: "Recorded source/cast audio file is missing. Its interval and history are retained; no replacement is inferred.", at: project.updated_at });
   for (const item of attempts.filter(item => item.status === "accepted" && !available(item.result_asset_path) && (!cutover || item.created_at >= cutover.started_at))) holds.push({ id: `media:${item.id}`, stage: item.operation === "lip_sync" ? "voice_lipsync" : "media_generation", subjectId: item.shot_id, state: "uncertain", summary: "Accepted media file is absent. The recorded approval does not establish available footage.", at: item.created_at });
   if (!executions.length && shotRows.length && !live.length) holds.push({ id: "legacy-stage-history", stage: project.stage, subjectId: projectId, state: "uncertain", summary: "This saved chapter has no durable stage execution history. Inspect retained assets and the existing recovery controls; no stage completion is inferred from a legacy status.", at: project.updated_at });

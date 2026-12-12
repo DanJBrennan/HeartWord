@@ -6,7 +6,7 @@ import { dirname, join, relative } from "node:path";
 import { expect, it } from "vitest";
 import { crewBriefHash, digest, loadCrewBrief } from "../../src/pipeline/creative-direction/crew-context.js";
 import { renderEditorialCut } from "../../src/pipeline/assembly/render-editorial-cut.js";
-import { applyFinishing, mediaDurationMs } from "../../src/pipeline/assembly/finishing.js";
+import { applyFinishing, hasRetainedFinishingApproval, mediaDurationMs } from "../../src/pipeline/assembly/finishing.js";
 import type { CrewResult } from "../../src/pipeline/creative-direction/crew-types.js";
 import { exportChapterPackage, restoreChapterPackage, verifyChapterPackage } from "../../src/pipeline/assembly/chapter-package.js";
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
@@ -70,6 +70,10 @@ it.skipIf(!ffmpegAvailable)("renders real pauses and cast speech, then applies a
       sound_designer: { summary: "No effects needed", directions: [], findings: [], generationRequests: [], audioCues: [] }
     } };
     db.prepare("INSERT INTO production_runs (id,project_id,phase,brief_hash,brief_json,status,result_json,created_at) VALUES ('finish','p','finishing',?,?,'approved',?,2)").run(crewBriefHash(brief, "finishing"), JSON.stringify(brief), JSON.stringify(finish));
+    const approvedForQc = (render: NonNullable<typeof brief.render>) => hasRetainedFinishingApproval(db, "p",
+      { id: render.id, result_asset_path: render.path, total_duration_ms: render.durationMs },
+      (path, expected) => digest(readFileSync(join(assets, path))) === expected);
+    expect(approvedForQc(brief.render!)).toBe(false); // An approved mix recipe is still pending.
     const finished = applyFinishing(db, directory, "p", "finish"); expect(applyFinishing(db, directory, "p", "finish")).toEqual(finished);
     expect(finished.path).not.toBe(cut.path); expect(Math.abs(mediaDurationMs(join(assets, finished.path)) - 3000)).toBeLessThan(100);
     expect(audioSampleRate(join(assets, finished.path))).toBe(48000);
@@ -102,7 +106,9 @@ it.skipIf(!ffmpegAvailable)("renders real pauses and cast speech, then applies a
     expect(loadCrewBrief(db, directory, "p", "finishing").render!.audioMap).toEqual(brief.render!.audioMap);
     const revisedBrief = loadCrewBrief(db, directory, "p", "finishing");
     expect(revisedBrief.render!.finishing!.baseRenderId).toBe(cut.renderId);
+    expect(approvedForQc(revisedBrief.render!)).toBe(false);
     db.prepare("INSERT INTO production_runs (id,project_id,phase,brief_hash,brief_json,status,result_json,created_at) VALUES ('finish2','p','finishing',?,?,'approved',?,3)").run(crewBriefHash(revisedBrief, "finishing"), JSON.stringify(revisedBrief), JSON.stringify(finish));
+    expect(approvedForQc(revisedBrief.render!)).toBe(true);
     const revised = applyFinishing(db, directory, "p", "finish2");
     expect(audioSampleRate(join(assets, revised.path))).toBe(48000);
     const pcm = (path: string) => execFileSync("ffmpeg", ["-v", "error", "-i", join(assets, path), "-f", "s16le", "-ac", "1", "-ar", "8000", "pipe:1"]);

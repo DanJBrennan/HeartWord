@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { getDb } from "../db/client.js";
 import { getDataDir } from "../db/client.js";
 import { runAssembly } from "./assembly/index.js";
+import { hasRetainedFinishingApproval } from "./assembly/finishing.js";
+import { digest, productionAssetPath } from "./creative-direction/crew-context.js";
 import { runCasting } from "./casting/index.js";
 import { runIngestion } from "./ingestion/index.js";
 import { runMediaGeneration } from "./media-generation/index.js";
@@ -23,7 +25,9 @@ const STAGES: Array<{ name: string; run: Stage }> = [
 ];
 export interface OrchestratorRunResult { projectId: string; results: Array<{ stage: string } & StageResult>; stoppedAt?: string; }
 type Execution = { id: string; input_hash: string; dependency_hash: string; attempt: number };
+type ChapterRender = { id: string; result_asset_path: string; total_duration_ms: number };
 const hash = (v: unknown) => createHash("sha256").update(JSON.stringify(v)).digest("hex");
+const latestRenderSql = "SELECT id,result_asset_path,total_duration_ms FROM chapter_renders WHERE project_id=? ORDER BY created_at DESC,id DESC LIMIT 1";
 
 /** Sign persisted inputs rather than timestamps, so status updates cannot rerun paid work. */
 function inputSignature(projectId: string, stage: string): string {
@@ -46,7 +50,7 @@ function inputSignature(projectId: string, stage: string): string {
     media_generation: `SELECT sh.id,sh.action,sh.framing,sh.camera_movement,sh.needs_lip_sync,sh.continuity_notes,sc.character_id,cv.id version_id,cv.status,ca.path,ca.content_hash FROM shots sh JOIN scenes s ON s.id=sh.scene_id LEFT JOIN shot_characters sc ON sc.shot_id=sh.id LEFT JOIN character_versions cv ON cv.character_id=sc.character_id AND cv.status='approved' LEFT JOIN character_assets ca ON ca.character_version_id=cv.id WHERE s.project_id=? ORDER BY s.sequence,sh.sequence,sc.character_id,ca.id`,
     voice_lipsync: `SELECT a.id,a.source_path,a.start_ms,a.end_ms,a.speaker_character_id,a.verse_ref,ub.source_audio_segment_id,ub.source_start_ms,ub.source_end_ms,ub.source_hash,ub.character_version_id,cv.status,cv.voice_id FROM audio_segments a LEFT JOIN shot_utterance_bindings ub ON ub.source_audio_segment_id=a.id LEFT JOIN character_versions cv ON cv.id=ub.character_version_id WHERE a.project_id=? AND a.layer='original_reading' ORDER BY a.start_ms,ub.id`,
     assembly: `SELECT c.id,c.shot_id,c.generation_attempt_id,c.timeline_start_ms,c.timeline_end_ms FROM clips c JOIN shots sh ON sh.id=c.shot_id JOIN scenes s ON s.id=sh.scene_id WHERE s.project_id=? ORDER BY s.sequence,sh.sequence,c.timeline_start_ms`,
-    qc: `SELECT id,result_asset_path,total_duration_ms FROM chapter_renders WHERE project_id=? ORDER BY created_at DESC LIMIT 1`
+    qc: latestRenderSql
   };
   // Do not turn a failed signature query into a stable cache key: that would
   // make an unavailable dependency look safely reusable. Surface the error
@@ -89,15 +93,15 @@ function outputIsStillUsable(projectId: string, stage: string): boolean {
       const master = db.prepare("SELECT source_path FROM audio_segments WHERE project_id=? AND layer='composite_cast_master'").all(projectId) as Array<{source_path:string}>;
       return media.every(row => file(row.result_asset_path)) && master.length > 0 && master.every(row => file(row.source_path));
     }
-    case "assembly": return (db.prepare("SELECT result_asset_path FROM chapter_renders WHERE project_id=? ORDER BY created_at DESC LIMIT 1").all(projectId) as Array<{ result_asset_path: string }>).some(row => file(row.result_asset_path));
-    // This predicate is also evaluated while the current QC lease is still
-    // `running`, immediately after runQualityControl returns. Requiring this
-    // very ledger row to be `completed` made a successful review impossible
-    // to commit: the orchestrator would turn it back into a hold before it
-    // could write completion. The retained approved finishing review is the
-    // actual QC output; the ledger records that validated result afterwards.
-    case "qc": return outputIsStillUsable(projectId, "assembly") && !!db.prepare(`SELECT id FROM production_runs WHERE project_id=? AND phase='finishing' AND status='approved' ORDER BY completed_at DESC LIMIT 1`).get(projectId)
-      || outputIsStillUsable(projectId, "assembly") && !!db.prepare(`SELECT id FROM stage_executions WHERE project_id=? AND stage='qc' AND status='completed' LIMIT 1`).get(projectId);
+    case "assembly": {
+      const render = db.prepare(latestRenderSql).get(projectId) as ChapterRender | undefined;
+      return !!render && file(render.result_asset_path);
+    }
+    case "qc": {
+      const render = db.prepare(latestRenderSql).get(projectId) as ChapterRender | undefined;
+      return !!render && hasRetainedFinishingApproval(db, projectId, render,
+        (path, sha256) => digest(readFileSync(productionAssetPath(getDataDir(), path))) === sha256);
+    }
     default: return false;
   }
 }
@@ -123,7 +127,9 @@ export function adoptRecoveredPipeline(projectId: string, adoptedBy: string): Or
     const current = validCompletion(projectId, stage.name, input, dependency);
     if (current) { results.push({ stage: stage.name, ok: true, reasoning: `Existing execution ${current.id} is still valid.` }); dependency = hash([dependency, current.id, input]); continue; }
     if (!outputIsStillUsable(projectId, stage.name)) {
-      const reasoning = `Recovery hold: ${stage.name} has no complete current output (or still has unresolved source/QC evidence). It was not adopted and no work was changed.`;
+      const reasoning = stage.name === "qc"
+        ? "Recovery hold: the current chapter render requires its own approved finishing review. Earlier reviews are retained."
+        : `Recovery hold: ${stage.name} has no complete current output (or still has unresolved source/QC evidence). It was not adopted and no work was changed.`;
       results.push({ stage: stage.name, ok: false, reasoning }); return { projectId, results, stoppedAt: stage.name };
     }
     const id = randomUUID();
@@ -202,7 +208,11 @@ export async function runPipeline(projectId: string): Promise<OrchestratorRunRes
     } catch (error) { try { db.exec("ROLLBACK"); } catch { /* no transaction to roll back */ } throw error; }
     if (active) { const reasoning = `Recovery hold: ${stage.name} execution ${active.id} is ${active.status}; reconcile its provider/result evidence before retrying, so no duplicate request is sent.`; results.push({ stage: stage.name, ok: false, reasoning }); return { projectId, results, stoppedAt: stage.name }; }
     let result: StageResult; let uncertain = false;
-    try { result = await stage.run(projectId); } catch (error) {
+    try {
+      result = stage.name === "qc" && outputIsStillUsable(projectId, "qc")
+        ? { ok: true, reasoning: "Reused the retained finishing approval of the current render; no review call was made." }
+        : await stage.run(projectId);
+    } catch (error) {
       // A thrown stage can have crossed a provider boundary.  It is not a
       // normal safe hold: retain it as uncertain until a producer reconciles
       // the evidence, preventing a blind paid retry.

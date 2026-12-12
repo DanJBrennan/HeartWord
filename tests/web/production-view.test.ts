@@ -7,6 +7,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { readProductionView } from "../../src/server/production-view.js";
 import { beginObservedWork, observedWork, observeWork } from "../../src/pipeline/observed-work.js";
 import { reconcileAvatarBudget, reserveAvatarSpend } from "../../src/pipeline/voice-lipsync/performance-direction.js";
+import { saveFixtureFinishingApproval } from "../helpers/finishing-review.js";
 
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
 let db: import("node:sqlite").DatabaseSync, root: string, server: ReturnType<express.Express["listen"]> | undefined;
@@ -85,6 +86,20 @@ it("cannot present pre-restart stage completions or an old render as a finished 
   expect(view().state).not.toBe("finished"); expect(view().render?.historical).toBe(true);
   expect(view().stages.find(item => item.stage === "ingestion")?.state).toBe("finished");
   expect(view().stages.find(item => item.stage === "media_generation")?.state).toBe("queued");
+});
+it("only shows QC complete for the current reviewed render", () => {
+  execution("qc", "completed");
+  put("approved.mp4"); put("recut.mp4");
+  db.exec("INSERT INTO chapter_renders VALUES ('approved','p','approved.mp4',2000,1,3000)");
+  saveFixtureFinishingApproval(db, root, "approved", "shot");
+  const qc = () => view().stages.find(item => item.stage === "qc");
+  expect(qc()?.state).toBe("finished");
+  db.exec("INSERT INTO chapter_renders VALUES ('recut','p','recut.mp4',2000,1,4000)");
+  expect(qc()).toMatchObject({ state: "held", summary: expect.stringContaining("its own approved finishing review") });
+  saveFixtureFinishingApproval(db, root, "recut", "shot");
+  expect(qc()?.state).toBe("finished");
+  writeFileSync(join(root, "assets", "recut.mp4"), "replacement bytes");
+  expect(qc()?.state).toBe("held");
 });
 it("holds ambiguous overlapping selections instead of guessing which take is the current edit", () => {
   attempt("first", "shot", "accepted"); select("first"); attempt("second", "shot", "accepted"); select("second");

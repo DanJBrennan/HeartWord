@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { withFixtureTreatment } from "../helpers/crew-treatment.js";
+import { saveFixtureFinishingApproval } from "../helpers/finishing-review.js";
 
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
 let db: import("node:sqlite").DatabaseSync;
@@ -75,6 +76,9 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
       INSERT INTO chapter_renders VALUES ('r','p','chapter.mp4',1000,2,1);
       INSERT INTO stage_executions (id,project_id,stage,input_hash,dependency_hash,status,attempt,reason,started_at,completed_at,worker_token) VALUES ('old-qc','p','qc','old','old','completed',1,'synthetic independently reviewed QC',1,1,'old');`);
     const { adoptRecoveredPipeline, reconcileUncertainExecution, runPipeline } = await import("../../src/pipeline/orchestrator.js");
+    expect(adoptRecoveredPipeline("p", "Synthetic producer")).toMatchObject({ stoppedAt: "qc" });
+    // A historical stage completion cannot adopt a cut on its own.
+    saveFixtureFinishingApproval(db, dataDir, "r", "n");
     const adopted = adoptRecoveredPipeline("p", "Synthetic producer");
     expect(adopted.stoppedAt).toBeUndefined(); expect(adopted.results).toHaveLength(7);
     expect(db.prepare("SELECT COUNT(*) n FROM stage_executions WHERE project_id='p' AND reason LIKE 'Producer Synthetic producer%'").get()).toMatchObject({ n: 7 });
@@ -92,6 +96,28 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     reconcileUncertainExecution("p", "live", "Synthetic producer");
     expect(db.prepare("SELECT status,reason FROM stage_executions WHERE id='live'").get()).toMatchObject({status:"completed",reason:expect.stringContaining("no provider retry")});
     await expect(runPipeline("p").then(result => result.results.at(-1))).resolves.toMatchObject({stage:"qc",ok:true});
+
+    const originalBytes = readFileSync(join(dataDir, "assets", "chapter.mp4"));
+    writeFileSync(join(dataDir, "assets", "chapter.mp4"), Buffer.alloc(originalBytes.length));
+    expect(adoptRecoveredPipeline("p", "Synthetic producer")).toMatchObject({ stoppedAt: "qc" });
+    writeFileSync(join(dataDir, "assets", "chapter.mp4"), originalBytes);
+    expect((await runPipeline("p")).results.at(-1)?.reasoning).toContain("Reused valid qc");
+
+    // Even byte-for-byte identical media registered as a new cut needs its
+    // own review. No old completion or uncertain lease can attest this ID.
+    writeFileSync(join(dataDir, "assets", "revised.mp4"), originalBytes);
+    db.exec("INSERT INTO chapter_renders VALUES ('revised','p','revised.mp4',1000,2,2)");
+    expect(adoptRecoveredPipeline("p", "Synthetic producer")).toMatchObject({ stoppedAt: "qc" });
+    await expect(runPipeline("p")).resolves.toMatchObject({ stoppedAt: "qc" });
+    expect(db.prepare("SELECT COUNT(*) AS n FROM production_runs WHERE phase='finishing'").get()).toMatchObject({ n: 1 });
+    db.exec("UPDATE stage_executions SET status='uncertain' WHERE id='live'");
+    expect(() => reconcileUncertainExecution("p", "live", "Synthetic producer")).toThrow(/missing or stale/);
+    db.exec("UPDATE stage_executions SET status='completed' WHERE id='live'");
+
+    saveFixtureFinishingApproval(db, dataDir, "revised", "n");
+    expect((await runPipeline("p")).stoppedAt).toBeUndefined();
+    expect((await runPipeline("p")).results.at(-1)?.reasoning).toContain("Reused valid qc");
+    expect(db.prepare("SELECT status FROM production_runs WHERE id='review:r'").get()).toMatchObject({ status: "approved" });
   }, 30000);
 
   it("builds real cast-master intervals, never syncs narration, and resumes accepted exact utterances", async () => {

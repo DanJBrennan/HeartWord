@@ -195,6 +195,14 @@ Each verdict is `clear`, `concern`, `unverified`, or
 `not_applicable`, with evidence and a requested change. Concern or uncertainty
 holds automatic approval; an absent checklist is an incomplete review.
 
+QC recovery checks the latest saved finishing verdict for the current render
+against that render's ID, duration, and media SHA-256. A prior stage completion
+or approval for a different cut remains in history. A finishing recipe that
+requires changes holds QC until the resulting render has its own approved
+review confirming the applied recipe. The same reviewed file can resume from
+its retained evidence without repeating review. The producer console uses the
+same approval check before reporting QC complete.
+
 Targeted video evidence can request a static sampling rate through the existing
 Gemini review adapter's optional `videoMetadata.fps` (otherwise the API defaults
 to 1 FPS). Captions retain native geometry, sampling, actual film/reel mapping
