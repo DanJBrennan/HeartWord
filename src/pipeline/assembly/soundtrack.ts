@@ -8,6 +8,7 @@ import { GeminiMusicProvider, ElevenLabsEffectsProvider, type SoundtrackProvider
 import { generateJsonWithImagesMetered, GEMINI_TEXT_MODEL } from "../../providers/gemini-text.js";
 import type { GenerationResult } from "../../providers/types.js";
 import { crewBriefHash, digest, loadCrewBrief, productionAssetPath } from "../creative-direction/crew-context.js";
+import { regionalScore, regionalScoreDirection } from "../creative-direction/regional-score.js";
 import { latestCrewRun } from "../creative-direction/crew-store.js";
 import type { CrewBrief, CrewResult } from "../creative-direction/crew-types.js";
 import { mediaDurationMs } from "./finishing.js";
@@ -112,8 +113,10 @@ async function generateRequestedSoundtrackImpl(projectId: string, runId: string,
     const produced = new Set((db.prepare("SELECT id FROM soundtrack_attempts WHERE run_id=? AND status='accepted'").all(runId) as Array<{ id: string }>).map(a => a.id));
     const comparable = { ...brief, audioAssets: brief.audioAssets.filter(a => !produced.has(a.id)) };
     if (latestCrewRun(db, projectId, "finishing")?.id !== runId || crewBriefHash(comparable, "finishing") !== run.brief_hash) throw new Error("Soundtrack request is stale; review the current cut first.");
+    return brief;
   };
-  assertCurrent();
+  const { project } = assertCurrent();
+  const score = regionalScore(project.language);
   const result = JSON.parse(run.result_json!) as CrewResult;
   const requests = (["composer", "sound_designer"] as const).flatMap(role =>
     (result.contributions[role]?.generationRequests ?? []).map((request, index) => ({ role, request, key: `${runId}:${role}:${index}` })));
@@ -139,10 +142,18 @@ async function generateRequestedSoundtrackImpl(projectId: string, runId: string,
       else failures.push(`${item.role}: previous attempt is ${previous.status}; revise the request before another paid attempt.`);
       continue;
     }
+    const kind = item.role === "composer" ? "music" : "sfx";
+    if (kind === "music" && !score) {
+      failures.push(`Music generation needs documented traditional instruments for the ${project.language} language community.`);
+      continue;
+    }
+    const request = kind === "music" && score
+      ? { ...item.request, prompt: `${regionalScoreDirection(score)} Cue direction: ${item.request.prompt}` }
+      : item.request;
     const upperBoundUsd = Number(options.upperBoundUsd ?? process.env.HEARTWORD_SOUNDTRACK_CALL_UPPER_BOUND_USD);
     if (!Number.isFinite(upperBoundUsd) || upperBoundUsd <= 0) throw new Error("Soundtrack spending held: configure an evidenced HEARTWORD_SOUNDTRACK_CALL_UPPER_BOUND_USD covering generation and listening before a new request.");
-    const id = randomUUID(), kind = item.role === "composer" ? "music" : "sfx", eventId = `soundtrack:${item.key}`, reservationId = randomUUID();
-    const dispatch = { at: Date.now(), eventId, reservationId, upperBoundUsd, requestKey: item.key, request: item.request };
+    const id = randomUUID(), eventId = `soundtrack:${item.key}`, reservationId = randomUUID();
+    const dispatch = { at: Date.now(), eventId, reservationId, upperBoundUsd, requestKey: item.key, request };
     const evidence: { dispatch: typeof dispatch; generation?: { provider: string; model: string; usage: unknown; requestId: string | null; sha256: string; costUsd: number | null }; review?: { verdict: SoundtrackReview; costUsd: number | null; usage?: unknown } } = { dispatch };
     // Claim and reserve atomically, using the existing film budget commands.
     // A failed/unknown submission can never become an automatic fresh call.
@@ -151,9 +162,9 @@ async function generateRequestedSoundtrackImpl(projectId: string, runId: string,
       checkFilmSpend(db, projectId, upperBoundUsd);
       const prior = budgetInput();
       db.prepare("INSERT INTO soundtrack_attempts (id,project_id,run_id,request_key,kind,request_json,status,usage_json,created_at) VALUES (?,?,?,?,?,?,'generating',?,?)")
-        .run(id, projectId, runId, item.key, kind, JSON.stringify(item.request), JSON.stringify(evidence), dispatch.at);
+        .run(id, projectId, runId, item.key, kind, JSON.stringify(request), JSON.stringify(evidence), dispatch.at);
       db.prepare("INSERT INTO production_events (id,run_id,sequence,role,round,prompt,output_json,model,cost_usd,created_at) SELECT ?,?,COALESCE(MAX(sequence),0)+1,'soundtrack_generation_and_review',1,?,?,'pending_soundtrack',NULL,? FROM production_events WHERE run_id=?")
-        .run(eventId, runId, item.request.prompt, JSON.stringify({ attemptId: id, ...evidence, phase: "submitting_generation" }), dispatch.at, runId);
+        .run(eventId, runId, request.prompt, JSON.stringify({ attemptId: id, ...evidence, phase: "submitting_generation" }), dispatch.at, runId);
       db.prepare("INSERT INTO edit_commands (id,project_id,sequence,command_type,payload,idempotency_key,applied_at) SELECT ?,?,COALESCE(MAX(sequence),0)+1,'reserve_crew_spend',?,?,? FROM edit_commands WHERE project_id=?")
         .run(randomUUID(), projectId, JSON.stringify({ reservationId, eventId, upperBoundUsd }), `crew-reservation:${eventId}`, dispatch.at, projectId);
       reconcileRequestCosts(id, "claimed", prior);
@@ -168,7 +179,7 @@ async function generateRequestedSoundtrackImpl(projectId: string, runId: string,
     };
     try {
       const provider = kind === "music" ? options.music ?? new GeminiMusicProvider() : options.effects ?? new ElevenLabsEffectsProvider();
-      const generated = await provider.generate({ kind, prompt: item.request.prompt, durationMs: item.request.durationMs, loop: item.request.loop });
+      const generated = await provider.generate({ kind, prompt: request.prompt, durationMs: request.durationMs, loop: request.loop });
       const path = `generated/soundtrack/${projectId}/${id}.${generated.mimeType.includes("wav") ? "wav" : "mp3"}`;
       const absolute = productionAssetPath(dataDir, path); mkdirSync(dirname(absolute), { recursive: true });
       writeFileSync(absolute, generated.bytes, { flag: "wx" });
@@ -187,7 +198,7 @@ async function generateRequestedSoundtrackImpl(projectId: string, runId: string,
       assertCurrent();
       reviewStarted = true;
       db.prepare("UPDATE production_events SET output_json=? WHERE id=?").run(JSON.stringify({ attemptId: id, ...evidence, phase: "submitting_listening" }), eventId);
-      const reviewed = await review(`Independently review this generated ${kind} by listening to it. Brief: ${JSON.stringify(item.request)}. ` +
+      const reviewed = await review(`Independently review this generated ${kind} by listening to it. Brief: ${JSON.stringify(request)}. ` +
         "Check audible artifacts, fit to requested mood, development/crescendo, instruments or concrete effect. Detect ANY speech, including unintelligible dialogue, gibberish voices, narration, lyrics or singing: speechDetected=true even when no words are understood. " +
         "Do not assert native-cultural authenticity you cannot verify. Return false or low confidence when uncertain; this recording must not replace Scripture.", generated.mimeType, generated.bytes);
       const verdict = "verdict" in reviewed ? reviewed.verdict : reviewed;
@@ -206,7 +217,7 @@ async function generateRequestedSoundtrackImpl(projectId: string, runId: string,
         db.exec("BEGIN IMMEDIATE");
         try {
           db.prepare("INSERT INTO production_audio_assets (id,project_id,kind,description,path,sha256,duration_ms,created_at) VALUES (?,?,?,?,?,?,?,?)")
-            .run(id, projectId, kind, `Requested at ${item.request.startMs}ms for ${item.request.durationMs}ms, ${item.request.gainDb}dB. ${item.request.reason} — ${item.request.prompt}`, path, digest(readFileSync(absolute)), durationMs, Date.now());
+            .run(id, projectId, kind, `Requested at ${request.startMs}ms for ${request.durationMs}ms, ${request.gainDb}dB. ${request.reason} — ${request.prompt}`, path, digest(readFileSync(absolute)), durationMs, Date.now());
           db.prepare("UPDATE soundtrack_attempts SET status='accepted' WHERE id=?").run(id);
           db.exec("COMMIT");
         } catch (error) { db.exec("ROLLBACK"); throw error; }

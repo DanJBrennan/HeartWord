@@ -70,7 +70,12 @@ describe("coordinated filmmaking", () => {
     const result=await runCrew({phase:"finishing",brief:b,media:[{mimeType:"video/mp4",data:"fixture"}],log:()=>{},call:async(prompt,schema)=>{
       const role=roleFromPrompt(prompt),out=response(role);
       if(role==="sound_designer"||role==="composer")expect((schema.properties as any).audioCues.maxItems).toBe(0);
-      if(role==="composer")out.generationRequests=[{prompt:"Quiet instrumental strings without speech or singing",durationMs:4000,loop:false,startMs:0,gainDb:-24,reason:"Support the source encounter"}];
+      if(role==="composer"){
+        expect(prompt).toContain("keucoawa");
+        expect(prompt).toContain("funa");
+        expect(prompt).toContain("pikon");
+        out.generationRequests=[{prompt:"Quiet instrumental bamboo resonance without speech or singing",durationMs:4000,loop:false,startMs:0,gainDb:-24,reason:"Support the source encounter"}];
+      }
       return out;
     }});
     expect(result.status,result.summary).toBe("awaiting_assets");

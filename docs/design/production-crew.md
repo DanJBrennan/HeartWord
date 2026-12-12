@@ -99,8 +99,28 @@ space for establishing views, reactions and emotional development.
 The Composer requests instrumental cues through Google's Gemini Interactions
 API, using `GEMINI_MUSIC_MODEL` (default `lyria-3.5`). Its request includes
 instrumentation, mood, tempo/texture, development, timed crescendos, release
-and intended placement. Native instruments may inspire the non-diegetic
-score; that does not establish historical or cultural authenticity.
+and intended placement. Every chapter uses a documented instrument palette
+for its intended language community. Hatam, Meyah, and Sougb use the same
+Arfak palette. The keucoawa contributes breathy bamboo wind textures,
+the funa contributes rounded shell tones, and the pikon contributes light
+mouth-instrument overtones. This is a shared production palette. Instrument
+names and playing traditions can vary within the region.
+
+The Composer can let a local instrument introduce a theme that a larger
+ensemble or orchestra develops, with the local sound still part of the
+arrangement. Let the emotion of the passage guide where the ensemble grows,
+falls away, or gives way to silence. The soundtrack stage forwards the
+palette to the music provider and retains the actual prompt for listening
+review. For a language
+outside the mapped group, research the target community when preparing its
+production canon. Document instruments, their sounds and any relevant use
+restrictions with community or credible ethnographic sources, then register
+the palette in `regional-score.ts`. A chapter without a documented palette
+can still prepare effects and ambience. New generated music awaits the
+language research.
+
+[Arfak instruments and Tumbu Tanah](https://p2k.stekom.ac.id/ensiklopedia/Tari_Tumbu_Tanah#Alat_musik) ·
+[Ethnochoreography study of Tumbu Tanah](https://garuda.kemdiktisaintek.go.id/documents/detail/6932750)
 
 The Sound Designer uses ElevenLabs' `eleven_text_to_sound_v2` adapter for
 specific effects and ambience. Describe the audible event, material,

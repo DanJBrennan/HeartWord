@@ -31,6 +31,29 @@ afterEach(() => { db.close(); vi.unstubAllEnvs(); if (relative(tmpdir(), directo
 const provider = () => ({ generate: vi.fn(async () => ({ bytes: Buffer.from("audio fixture"), mimeType: "audio/mpeg", provider: "test", model: "test", usage: { samples: 1 }, requestId: "request" })) });
 const pass = async () => ({ matchesBrief: true, speechDetected: false, intelligibleSpeech: false, technicalPass: true, confidence: 90, reason: "Instrumental and fits the requested development." });
 describe("directed soundtrack generation", () => {
+  it.each(["hatam", "Meyah", "sougb"])("keeps the Arfak palette in the %s cue sent to generation and listening", async language => {
+    brief.project.language = language;
+    db.prepare("UPDATE projects SET language=? WHERE id='p'").run(language);
+    db.prepare("UPDATE production_runs SET brief_hash=?,brief_json=? WHERE id='run'").run(crewBriefHash(brief, "finishing"), JSON.stringify(brief));
+    const music = provider(), review = vi.fn(async (_prompt: string) => pass());
+    const result = await generateRequestedSoundtrack("p", "run", { db, dataDir: directory, brief, music, review, duration: () => 4000 });
+    expect(result.accepted).toBe(1);
+    const request = JSON.parse(String(db.prepare("SELECT request_json FROM soundtrack_attempts").get()!.request_json));
+    expect(request.prompt).toMatch(/keucoawa.*funa.*pikon.*Quiet instrumental flute/);
+    expect(request.prompt).toContain("orchestra or larger ensemble develop it");
+    expect(music.generate).toHaveBeenCalledWith(expect.objectContaining({ prompt: request.prompt }));
+    expect(review.mock.calls[0]![0]).toContain(request.prompt);
+  });
+  it("keeps an undocumented language's music request out of provider spend", async () => {
+    brief.project.language = "unmapped";
+    db.prepare("UPDATE projects SET language='unmapped' WHERE id='p'").run();
+    db.prepare("UPDATE production_runs SET brief_hash=?,brief_json=? WHERE id='run'").run(crewBriefHash(brief, "finishing"), JSON.stringify(brief));
+    const music = provider();
+    const result = await generateRequestedSoundtrack("p", "run", { db, dataDir: directory, brief, music, review: pass, duration: () => 4000 });
+    expect(result).toEqual({ accepted: 0, failures: [expect.stringContaining("traditional instruments")] });
+    expect(music.generate).not.toHaveBeenCalled();
+    expect(db.prepare("SELECT COUNT(*) AS n FROM soundtrack_attempts").get()!.n).toBe(0);
+  });
   it("holds unintelligible ambience voices even when no dialogue words are understood", async () => {
     const music=provider();
     const options={db,dataDir:directory,brief,music,review:async()=>({...await pass(),speechDetected:true,reason:"Unintelligible background voices"}),duration:()=>4000};
