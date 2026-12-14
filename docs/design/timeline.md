@@ -36,6 +36,11 @@ from the source narration.
   rebuilds use those same explicit placements. Missing, held or changed opening
   media holds a new assembly; it never becomes a substitute still or an omitted
   section. Planning authority and reviewed source attribution remain unchanged.
+- Approved final reactions can use separate `post_source` beats of type
+  `bridge` leading into the credits. Each has its own reviewed file and
+  duration. For Hatam Mark 7, follow the entire recording with one 8 s
+  view of the witnesses and one uninterrupted 16 s view of the healed man.
+  These do not extend any source interval or create another Scripture shot.
 - Nonnarrative closing titles/scroll credits use existing `post_source` beats
   with `beat_type: title_card` and the same retained media-selection commands.
   Their stored order and durations are verified, then rebased after the actual

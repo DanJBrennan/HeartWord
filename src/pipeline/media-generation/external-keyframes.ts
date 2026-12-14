@@ -207,8 +207,8 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
     JOIN scenes sc ON sc.project_id = p.id WHERE sc.id = ?`).get(scene.id) as KeyframeContext["project"];
   // This bridge is deliberately scoped to the active production, not an implicit
   // approval of other books, languages or regional canons.
-  if (project.language.toLowerCase() !== "hatam" || project.book.toLowerCase() !== "mark" || ![2, 4, 5].includes(project.chapter)) {
-    throw new Error("The external keyframe handoff currently supports Hatam Mark 2 and the producer-approved Mark 4 and 5 plans only.");
+  if (project.language.toLowerCase() !== "hatam" || project.book.toLowerCase() !== "mark" || ![2, 4, 5, 7].includes(project.chapter)) {
+    throw new Error("The external keyframe handoff currently supports Hatam Mark 2 and the producer-approved Mark 4, 5 and 7 plans only.");
   }
   const cast = db.prepare(`SELECT c.id, c.name, c.region, c.canon_status FROM shot_characters sh
     JOIN characters c ON c.id = sh.character_id WHERE sh.shot_id = ? ORDER BY c.id`).all(shotId) as
@@ -286,8 +286,9 @@ export function readLandscapePng(bytes: Buffer): { width: number; height: number
       bytes.toString("ascii", 12, 16) !== "IHDR") throw new Error("Expected a PNG image.");
   const width = bytes.readUInt32BE(16), height = bytes.readUInt32BE(20);
   // Some tool outputs round an otherwise 16:9 frame to a whole pixel (e.g.
-  // 1672x941). Preserve that original; exact delivery sizing belongs to export.
-  if (width < 1024 || height < 576 || Math.abs(height - width * 9 / 16) > 1) {
+  // 1671x941 is one row above the nearest 16:9 raster, 1671x940).
+  // Preserve that original. Exact delivery sizing belongs to export.
+  if (width < 1024 || height < 576 || Math.abs(height - Math.round(width * 9 / 16)) > 1) {
     throw new Error(`Expected 16:9 within one pixel, at least 1024x576; got ${width}x${height}.`);
   }
   return { width, height };

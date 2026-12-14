@@ -9,10 +9,13 @@ export function fixtureCraftAssessment(score = 3): CraftAssessment {
 export const fixtureTreatmentReview = (): TreatmentReview => ({ status: "clear", evidence: "Synthetic treatment checked against the supplied fixture; not a real film review.", requestedChange: "None for this fixture.", confidence: 88, limitations: "Scripted fixture only; no Hatam or mobile listening approval." });
 export function fixtureTreatment(brief: CrewBrief): EmotionalTreatment {
   return { version: 1, progression: "Synthetic chapter: orient to the stated event, observe the response, allow reflection. Real progression requires source review.",
-    beats: brief.source.reference.map(v => ({id:`beat-${v.verse}`,shotIds:brief.shots.filter(s => {
+    beats: brief.source.text.map(v => {
+      const reference = brief.source.reference.find(r => r.verse === v.verse);
+      return {id:`beat-${v.verse}`,shotIds:brief.shots.filter(s => {
       const m=s.verseRef.match(/:(\d+)(?:[-–](\d+))?/);return m && Number(m[1])<=v.verse && Number(m[2]??m[1])>=v.verse;
-    }).map(s=>s.id),sourceTrigger:{verseRef:`${brief.project.book} ${brief.project.chapter}:${v.verse}`,textKind:"reference",quote:v.text},
-      audienceExperience:"Follow the stated event clearly",characterResponse:"Restrained listening to the supplied event",intensity:"Restrained",filmableMeans:"Use the planned angle; do not add an event",progression:"Retain source order and the next turn",limitations:"Synthetic fixture, not linguistic or dramatic proof"})),
+    }).map(s=>s.id),sourceTrigger:{verseRef:`${brief.project.book} ${brief.project.chapter}:${v.verse}`,textKind:reference ? "reference" : "source",quote:reference?.text ?? v.text},
+      audienceExperience:"Follow the stated event clearly",characterResponse:"Restrained listening to the supplied event",intensity:"Restrained",filmableMeans:"Use the planned angle; do not add an event",progression:"Retain source order and the next turn",limitations:"Synthetic fixture, not linguistic or dramatic proof"};
+    }),
     pauses:[], cues:[] };
 }
 export function withFixtureTreatment(prompt: string, output: CrewContribution): CrewContribution {

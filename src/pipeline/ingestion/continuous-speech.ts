@@ -6,7 +6,7 @@ import { getDataDir } from "../../db/client.js";
 import { recordSourceAlignmentSpeakerAttribution } from "./source-alignment-speaker-attributions.js";
 import { sourceReviewHashes } from "./source-review.js";
 import { resolveAndBindSourcePaths } from "./source-catalog.js";
-import { parseSourceTextByVerse } from "./parse-source-text.js";
+import { parseSourceTextByVerse, sourceOnlyVerse } from "./parse-source-text.js";
 
 export interface SpeechRunMember {
   id: string; source_path: string; start_ms: number; end_ms: number;
@@ -52,10 +52,10 @@ export function confirmContinuousSpeech(db: DatabaseSync, input: {
   if (!project || !ref || ref[1]!.toLowerCase() !== project.book.toLowerCase() || Number(ref[2]) !== project.chapter || !verseNumbers(input.verseRef).length) throw new Error("Speech verse range must belong to this chapter.");
   const paths = resolveAndBindSourcePaths(db, { id: input.projectId, ...project });
   const coveredVerses = verseNumbers(input.verseRef);
-  for (const path of [paths.docxPath, paths.referencePath]) {
-    const supplied = new Set(parseSourceTextByVerse(path).map(v => v.verse));
-    if (coveredVerses.some(verse => !supplied.has(verse))) throw new Error("Speech range must be present in the verified source and reference Scripture.");
-  }
+  const source = new Set(parseSourceTextByVerse(paths.docxPath).map(v => v.verse));
+  const reference = new Set(parseSourceTextByVerse(paths.referencePath).map(v => v.verse));
+  if (coveredVerses.some(v => !source.has(v) || (!reference.has(v) && !sourceOnlyVerse(project, v))))
+    throw new Error("Speech range must be present in the verified source and reference Scripture.");
   if (input.characterId !== null) {
     const character = db.prepare("SELECT id FROM characters WHERE id=? AND canon_status='approved' AND region='Papuan' AND (scope_kind='global' OR (lower(scope_book)=lower(?) AND (scope_kind='book' OR scope_chapter=?)))").get(input.characterId, project.book, project.chapter);
     if (project.language.toLowerCase() !== "hatam" || !character) throw new Error("Speaker needs an approved project-appropriate regional canon.");

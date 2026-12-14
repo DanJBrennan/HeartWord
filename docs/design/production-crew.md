@@ -236,6 +236,12 @@ canon identities and 27 protected source intervals (24 aligned segments plus
 three unassigned intervals). It also exposed and fixed the existing source
 parser's omission of the lowercase opening of English verse 26.
 
+For Hatam Mark 7, Dan confirmed on December 12 that the Hatam text and
+recording govern verse 16. Require verses 1–37 in order in Hatam. The
+English reference may omit only verse 16. Keep the gap visible in the
+reference and cite the source text for any range that includes 16.
+Shot ranges are checked against the source after the coverage check.
+
 This is role integration, not a replacement NLE or a rewrite of every legacy
 production script. The generic voice/lip-sync stage entry point still has its
 pre-existing implementation gap; existing dedicated generation/assembly

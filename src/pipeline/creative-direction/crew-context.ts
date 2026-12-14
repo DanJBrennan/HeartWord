@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { isAbsolute, relative, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { parseNarratedParagraphTitles, parseSourceTextByVerse } from "../ingestion/parse-source-text.js";
+import { parseNarratedParagraphTitles, parseSourceTextByVerse, sourceOnlyVerse } from "../ingestion/parse-source-text.js";
 import { discoverSourcePaths } from "../ingestion/source-catalog.js";
 import { parseVerseRange } from "../scene-breakdown/build-scenes.js";
 import type { CrewBrief, CrewPhase, CrewShot, CrewResult } from "./crew-types.js";
@@ -44,8 +44,16 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     const match = value?.match(/^(.+?)\s+(\d+):\d+/);
     if (!match || normalizeBook(match[1]!) !== normalizeBook(project.book) || Number(match[2]) !== project.chapter) throw new Error("A verse reference belongs to another book or chapter.");
   };
-  const sourceVerses = source.text.map(v => v.verse).join(",");
-  if (sourceVerses !== source.reference.map(v => v.verse).join(",")) throw new Error("Source and reference verse coverage differ; review source material first.");
+  const sourceVerses = source.text.map(v => v.verse);
+  const referenceVerses = source.reference.map(v => v.verse);
+  // Dan confirmed Hatam Mark 7:16 as authoritative despite the ESV gap.
+  // Keep the two texts distinct so a reference quote cannot cite verse 16.
+  const hatamMark7 = project.book.toLowerCase() === "mark" && project.chapter === 7;
+  const sourceOnly16 = sourceOnlyVerse(project, 16) && !referenceVerses.includes(16);
+  if ((hatamMark7 && (sourceVerses.length !== 37 || sourceVerses.some((v, i) => v !== i + 1))) ||
+      sourceVerses.filter(v => !sourceOnly16 || v !== 16).join(",") !== referenceVerses.join(",")) {
+    throw new Error("Source and reference verse coverage differ; review source material first.");
+  }
   const alignedAudio = db.prepare(`SELECT id, start_ms AS startMs, end_ms AS endMs, verse_ref AS verseRef,
     speaker_character_id AS speakerId, source_path AS path, confidence FROM audio_segments
     WHERE project_id = ? AND layer = 'original_reading' ORDER BY start_ms, id`).all(projectId) as unknown as CrewBrief["audio"];
@@ -123,7 +131,7 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     if (binding) shot.utterance = { ...binding, speechRunId: speechRunBinding(db, shot.id)?.speechRunId };
     checkRef(shot.verseRef);
     const ref = parseVerseRange(shot.verseRef);
-    if (!source.reference.some(v => v.verse === ref.start) || !source.reference.some(v => v.verse === ref.end)) throw new Error(`Shot ${shot.id} has no matching Scripture range.`);
+    if (!sourceVerses.includes(ref.start) || !sourceVerses.includes(ref.end)) throw new Error(`Shot ${shot.id} has no matching Scripture range.`);
     shot.needsLipSync = Boolean(shot.needsLipSync);
     shot.characterIds = (db.prepare("SELECT character_id AS id FROM shot_characters WHERE shot_id = ? ORDER BY character_id").all(shot.id) as Array<{ id: string }>).map(c => c.id);
     if (shot.needsLipSync && (!shot.dialogueCharacterId || !shot.characterIds.includes(shot.dialogueCharacterId))) throw new Error(`Shot ${shot.id} has no approved visible dialogue character.`);
@@ -164,6 +172,8 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     AND NOT (r.subject_type='character_version' AND r.note LIKE 'HeartWord wardrobe refinement v1%')
     AND NOT EXISTS (SELECT 1 FROM edit_commands e WHERE e.project_id=r.project_id AND e.command_type='accept_media_candidate' AND json_extract(e.payload,'$.reviewNoteId')=r.id)
     ORDER BY r.created_at, r.id`).all(projectId) as CrewBrief["producerNotes"];
+    if (sourceOnly16) producerNotes.push({ id: "hatam-mark-7-16", subjectId: projectId,
+      note: "Use the approved Hatam text and recording for Mark 7:16. The English reference skips it. Cite source text for verse 16 and any range containing it. Preserve the full performance." });
     if (phase === "planning") {
       const opening = db.prepare("SELECT plan_json FROM chapter_intro_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
       if (opening) producerNotes.push({ id: "chapter-intro-plan", subjectId: projectId,

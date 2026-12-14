@@ -25,6 +25,22 @@ import { planEditorialCut } from "../../src/pipeline/assembly/editorial-plan.js"
 import type { CrewBrief } from "../../src/pipeline/creative-direction/crew-types.js";
 import { buildScenesFromHeadings } from "../../src/pipeline/scene-breakdown/build-scenes.js";
 const reference = [{ verse: 3, text: "He said, “First." }, { verse: 4, text: "Second." }, { verse: 5, text: "Third.”" }, { verse: 6, text: "They said, “Question”; he said, “Answer.”" }];
+it("voices the approved Hatam Mark 7:16 intervals together despite the ESV omission", async () => {
+  db.exec("UPDATE projects SET chapter=7; UPDATE audio_segments SET verse_ref='Mark 7:16' WHERE id IN ('a','b','c')");
+  const source = join(root,"assets/source/hatam/mark-7");
+  const english = join(root,"assets/reference/english/mark-7");
+  for (const folder of [source, english]) mkdirSync(folder,{recursive:true});
+  writeFileSync(join(source,"mark-7-fcbh-audio.mp3"),"synthetic-source-performance");
+  writeFileSync(join(source,"mark-7-text.docx"),docx("15Before. 16Appeal. 17After. 18Next."));
+  writeFileSync(join(english,"mark-7-text.docx"),docx("15Before. 17After."));
+  const input = {projectId:"p",audioSegmentIds:["a","b","c"],characterId:"jesus",verseRef:"Mark 7:16",
+    internalVerseTiming:"unresolved" as const,reviewerName:"Reviewer",evidence:"Confirmed outer bounds.",idempotencyKey:"v16"};
+  expect(()=>confirmContinuousSpeech(db,{...input,verseRef:"Mark 7:18"})).toThrow("verified source");
+  confirmContinuousSpeech(db,input);
+  const result = await runVoicing("p",{sourceSegmentIds:input.audioSegmentIds});
+  expect(result).toMatchObject({ok:true,generated:1});
+  expect(db.prepare("SELECT COUNT(*) n,COUNT(DISTINCT source_path) files FROM audio_segments WHERE layer='composite_cast_master'").get()).toMatchObject({n:3,files:1});
+});
 function docx(text: string) {
   const name = Buffer.from("word/document.xml"), bytes = Buffer.from(`<w:document><w:p><w:r><w:t>${text}</w:t></w:r></w:p></w:document>`);
   const local = Buffer.alloc(30), central = Buffer.alloc(46), end = Buffer.alloc(22);

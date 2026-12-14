@@ -15,7 +15,8 @@ export function readAcceptedEditorialOpening(db: DatabaseSync, dataDir: string, 
   return readAcceptedEditorialMedia(db, dataDir, projectId, "opening");
 }
 
-/** Post-source title material is credits, never a narrative chapter handoff.
+/** A bridge after the recording holds the final scene before the title cards.
+ * Exclude departure and journey proposals for the next chapter.
  * Return relative timing: the actual cut (including source pauses) determines
  * where these beats begin, rather than a provisional database source end. */
 export function readAcceptedEditorialClosing(db: DatabaseSync, dataDir: string, projectId: string): EditorialOpeningBeat[] {
@@ -24,7 +25,7 @@ export function readAcceptedEditorialClosing(db: DatabaseSync, dataDir: string, 
 
 function readAcceptedEditorialMedia(db: DatabaseSync, dataDir: string, projectId: string, kind: "opening" | "closing"): EditorialOpeningBeat[] {
   const beats = db.prepare(`SELECT id,description,duration_ms,timeline_start_ms,timeline_end_ms,status,approved_by
-    FROM editorial_beats WHERE project_id=? AND ${kind === "opening" ? "placement='pre_source'" : "placement='post_source' AND beat_type='title_card'"} ORDER BY timeline_start_ms,sequence`).all(projectId);
+    FROM editorial_beats WHERE project_id=? AND ${kind === "opening" ? "placement='pre_source'" : "placement='post_source' AND beat_type IN ('bridge','title_card')"} ORDER BY timeline_start_ms,sequence`).all(projectId);
   const base = kind === "closing" && beats.length ? Number(beats[0]!.timeline_start_ms) : 0;
   let cursor = 0;
   return beats.map(beat => {

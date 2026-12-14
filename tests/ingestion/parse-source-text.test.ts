@@ -8,6 +8,15 @@ function source(paragraphs:string[]){
 }
 beforeEach(()=>vi.clearAllMocks());
 describe("source verse continuations",()=>{
+  it("keeps parenthetical verse openings and numbered poetry across paragraphs",()=>{
+    source(["Mark 7","2They saw. 3(For the people) 6He said, “As written,","“‘First line,","second line;","7 in the next line,","last line.’","8 Continue.”","Another heading","9Next verse."]);
+    const verses=parseSourceTextByVerse("fixture.docx");
+    expect(verses.map(v=>v.verse)).toEqual([2,3,6,7,8,9]);
+    expect(verses[1]?.text).toBe("(For the people)");
+    expect(verses[2]).toMatchObject({text:"He said, “As written, “‘First line, second line;",continuationParagraphIndices:[2,3]});
+    expect(verses[3]).toMatchObject({text:"in the next line, last line.’",continuationParagraphIndices:[5]});
+    expect(verses[4]?.text).toBe("Continue.”");
+  });
   it("retains a reply before the next verse marker in the next paragraph",()=>{
     source(["MARKUS 5","A supplied heading","(Mat. 8:28-34)","9Lene Yesus hig ser noni “Anyeng tou i?”","No dima buhup “Dinyeng Nimpung Gom lewo nimang bibor!” 10Noni hara ser Yesus ninno."]);
     expect(parseSourceTextByVerse("fixture.docx")).toEqual([

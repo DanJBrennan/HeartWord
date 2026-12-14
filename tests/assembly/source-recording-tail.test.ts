@@ -168,6 +168,36 @@ it("renders opening, intact source and care pause, then closing credits; restore
   } finally { reopened.close(); }
 },30000);
 
+it("preserves the last source sample, then eight seconds together and sixteen on one face before credits in both edit and preview", () => {
+  let cursor = 0;
+  const closing = [["witnesses",8000,"bridge"],["healed",16000,"bridge"],["credits",14000,"title_card"]] as const;
+  for (const [index,[id,duration,type]] of closing.entries()) {
+    const path = `${id}.mp4`;
+    ffmpeg(["-f","lavfi","-i",`color=yellow:s=160x90:r=24:d=${duration/1000}`,"-c:v","libx264","-threads","1",join(root,"assets",path)]);
+    db.prepare(`INSERT INTO editorial_beats(id,project_id,sequence,placement,beat_type,description,rationale,duration_ms,timeline_start_ms,timeline_end_ms,source_label,status,approved_by,created_at)
+      VALUES(?,'p',?,'post_source',?,?,'Synthetic final scene',?,?,?,'Closing','accepted','Fixture',1)`).run(id,index+1,type,id,duration,cursor,cursor+duration);
+    const proof = {projectId:"p",editorialBeatId:id,path,sha256:createHash("sha256").update(readFileSync(join(root,"assets",path))).digest("hex"),durationMs:duration};
+    db.prepare("INSERT INTO edit_commands(id,project_id,sequence,command_type,payload,idempotency_key,applied_at) VALUES(?,'p',?,'select_editorial_media',?,?,1)").run(id,10+index,JSON.stringify(proof),id);
+    cursor += duration;
+  }
+  const brief = loadCrewBrief(db,root,"p","editing");
+  const edit = {summary:"Complete recording",findings:[],directions:[],edits:[{shotId:"shot",sourceStartMs:0,durationMs:1500}],pauses:[]};
+  const plan = planEditorialCut(brief,edit);
+  expect(plan.audioMap.at(-1)!.endMs).toBe(1500);
+  const expected = [["witnesses",1500,9500],["healed",9500,25500],["credits",25500,39500]];
+  expect(plan.timeline.slice(-3).map(t=>[t.editorialBeatId,t.startMs,t.endMs])).toEqual(expected);
+  const result = {status:"approved",calls:0,summary:"Synthetic fixture",contributions:{picture_editor:edit}};
+  db.prepare("INSERT INTO production_runs(id,project_id,phase,brief_hash,brief_json,status,result_json,created_at)VALUES('close','p','editing',?,?,'approved',?,1)").run(crewBriefHash(brief,"editing"),JSON.stringify(brief),JSON.stringify(result));
+  const cut = renderEditorialCut(db,root,"p","close");
+  const audio = db.prepare("SELECT a.*,m.original_segment_id FROM audio_segments a LEFT JOIN composite_audio_source_map m ON m.composite_segment_id=a.id").all() as any[];
+  const preview = readProgrammePreview(db,"p",{id:cut.renderId,total_duration_ms:39500,historical:false},audio,()=>true,
+    (path,hash)=>createHash("sha256").update(readFileSync(join(root,"assets",path))).digest("hex")===hash);
+  expect(preview.issues).toEqual([]);
+  expect(preview.timeline.slice(-3).map(t=>[t.editorialBeatId,t.startMs,t.endMs])).toEqual(expected);
+  db.exec("UPDATE editorial_beats SET status='held' WHERE id='healed'");
+  expect(()=>readAcceptedEditorialClosing(db,root,"p")).toThrow("closing needs complete");
+},30000);
+
 function addClosingTitles() {
   for (const [index,[id,color]] of ([["credits","yellow"],["domain","white"]] as const).entries()) {
     const path = `${id}.mp4`, start = 7777 + index*250;

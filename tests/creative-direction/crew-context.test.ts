@@ -135,6 +135,28 @@ describe("immutable project brief", () => {
     expect(b.source.reference.map(v => v.verse)).toEqual([1, 2]);
     expect(b.source.reference[1]!.text).toBe("how it continues for 40 days.");
   });
+  it("plans Hatam Mark 7:16 from the source and rejects any other gap", () => {
+    db.exec(`UPDATE projects SET chapter=7;
+      UPDATE scenes SET verse_start='Mark 7:14',verse_end='Mark 7:23';
+      UPDATE shots SET verse_ref='Mark 7:16';
+      UPDATE audio_segments SET verse_ref='Mark 7:16';`);
+    const chapter = Array.from({length:37}, (_,i) => i+1);
+    const supply = (gap: number) => {
+      file("source/hatam/mark-7/mark-7-text.docx", docx(chapter.map(v => v+"Original.").join(" ")));
+      file("reference/english/mark-7/mark-7-text.docx", docx(chapter.filter(v => v!==gap).map(v => v+"Reference.").join(" ")));
+    };
+    supply(16);
+    const brief = loadCrewBrief(db, directory, "p", "planning");
+    expect(brief.source.text[15]).toMatchObject({verse:16,text:"Original."});
+    expect(brief.source.reference.map(v=>v.verse)).toEqual(chapter.filter(v=>v!==16));
+    expect(brief.shots[0]?.verseRef).toBe("Mark 7:16");
+    expect(brief.producerNotes.some(n=>n.id==="hatam-mark-7-16")).toBe(true);
+    supply(15);
+    expect(() => loadCrewBrief(db, directory, "p", "planning")).toThrow("coverage differ");
+    supply(16);
+    file("source/hatam/mark-7/mark-7-text.docx", docx(chapter.filter(v=>v!==16).map(v=>v+"Original.").join(" ")));
+    expect(() => loadCrewBrief(db, directory, "p", "planning")).toThrow("coverage differ");
+  });
   it("rejects cross-project verse references and incomplete source coverage", () => {
     db.exec("UPDATE shots SET verse_ref='John 2:1'");
     expect(() => loadCrewBrief(db, directory, "p", "planning")).toThrow("another book");

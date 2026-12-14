@@ -61,7 +61,7 @@ export function parseChapterTitle(docxPath: string, chapter: number): string | n
 // A verse may continue the previous sentence: the approved English Mark 2
 // reference writes "26how ...". Accept lowercase immediately after a
 // number, without also treating ordinary prose such as "40 days" as a verse.
-const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“'])|(?=[a-zà-ÿ]))/g;
+const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“'])|(?=[a-zà-ÿ]|\([A-Z]))/g;
 
 /**
  * Splits one paragraph's text into its verse(s). A paragraph normally
@@ -83,6 +83,12 @@ function splitParagraphIntoVerses(line: string): Array<{ verse: number; text: st
     verses.push({ verse: marker.verse, text: line.slice(start, end).trim() });
   }
   return verses;
+}
+
+/** Producer-confirmed ESV omission. Both planning and voicing still require the Hatam verse. */
+export function sourceOnlyVerse(project: {language:string; book:string; chapter:number}, verse: number): boolean {
+  return project.language.toLowerCase() === "hatam" && project.book.toLowerCase() === "mark" &&
+    project.chapter === 7 && verse === 16;
 }
 
 export interface VerseRecord {
@@ -113,16 +119,36 @@ export function parseSourceTextByVerse(docxPath: string): VerseRecord[] {
   const lines = xmlToParagraphLines(xml);
 
   const records: VerseRecord[] = [];
+  let inQuotedStanza = false;
   lines.forEach((line, paragraphIndex) => {
+    const previous = records.at(-1);
+    const previousParagraph = previous?.continuationParagraphIndices?.at(-1) ?? previous?.paragraphIndex;
+    // In the English Mark 7 quotation a verse begins on a new line as
+    // "7 in vain ...". Require consecutive numbering inside the quotation
+    // so ordinary quantities such as "40 days" remain prose.
+    if (line.startsWith("“‘") && previous?.text.endsWith(",") && previousParagraph === paragraphIndex - 1) {
+      inQuotedStanza = true;
+    }
+    const poetry = inQuotedStanza && line.match(/^(\d{1,3})\s+(?=[a-z])/);
+    if (poetry && previous && Number(poetry[1]) === previous.verse + 1) {
+      line = poetry[1] + line.slice(poetry[0].length);
+    }
     const verses = splitParagraphIntoVerses(line);
     const firstMarker = [...line.matchAll(VERSE_MARKER)][0];
     const prefix = firstMarker ? line.slice(0, firstMarker.index).trim() : "";
-    const previous = records.at(-1);
+    // Preserve unnumbered lines of the same quotation across Word paragraphs.
+    const stanzaLine = inQuotedStanza;
+    if (line.includes("’") || !/[,;]$/.test(line)) inQuotedStanza = false;
+    if (stanzaLine && !firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
+        /^[“‘a-z]/.test(line) && /[,;.’”]$/.test(line)) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
     // Mark 5:9's reply is at the start of the paragraph containing v10.
     // Preserve these supplied words on v9; they are neither a heading nor
     // part of v10. Require adjacent paragraphs and consecutive verse numbers
     // so an unrelated preface is not silently attached to earlier Scripture.
-    const previousParagraph = previous?.continuationParagraphIndices?.at(-1) ?? previous?.paragraphIndex;
     if (prefix && previous && previousParagraph === paragraphIndex - 1 && verses[0]?.verse === previous.verse + 1) {
       previous.text += " " + prefix;
       (previous.continuationParagraphIndices ??= []).push(paragraphIndex);

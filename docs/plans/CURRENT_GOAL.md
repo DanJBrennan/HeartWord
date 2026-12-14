@@ -1,6 +1,411 @@
 # Current Goal
 
-## Hatam Mark 7: Draft D selected and confirmed alignment selections applied (2026-12-11)
+## Hatam Mark 7 published December 14, 2026
+
+Dan approved V3 and authorized website distribution with separate audio.
+The [live chapter](https://heartlanguagemedia.com/#hatam-mark-7) has
+360p, 540p and 720p video and a lossless copy of the film's AAC stream
+in M4A. The 266 MB HD web encode fits the dashboard upload limit. The
+494 MB master and editable V3 remain intact. All four public downloads
+matched the staged SHA-256 hashes and returned attachment headers.
+Checked the expanded entry at 390 px. See the
+[release manifest](file:///C:/Users/danbr/HeartWordData/revisions/hatam-mark-7-web-20261214/release.json).
+The earlier private distribution status is superseded for these four files.
+
+## Hatam Mark 7: produce and review the finished film (2026-12-12)
+
+Dan authorized autonomous production with progress updates. Preserve the
+editable chapter, render and review at full resolution and normal speed
+with audio, and check the closing holds before credits. Field distribution
+and public release remain separate.
+
+### December 13 opening retake
+
+[V3 opening](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-20261213-v3/Opening.mp4)
+and the adjacent full film use LTX opening take 03 from 00:10.500 to
+00:18.500. The V2 fixed floor against the moving shot produced a visible
+seam. This replacement uses 192 consecutive frames with a gentle camera
+push, no composite and no cut at 00:15.500. Check Andrew's head angle
+and the bread height on the cut to the existing close-up at 00:18.500.
+Only shot 0.03 changed. The encoded audio matches V2. The opening was
+sampled with sound. Continuous full-film review with sound remains open.
+
+### December 13 private revision
+
+[V2 film and editable package](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-20261213-v2/)
+preserve V1 separately. The vessels stay fixed per angle from 00:10.500
+through 00:18.500. At 07:57.167 the picture cuts to the healed man's
+smile under the unchanged reader. The score covers the opening, the
+mother's return home and the solo reaction into credits. Leave the
+mother's reply and the eight seconds of shared astonishment unscored.
+The sixteen-second solo hold remains intact. All six stems sum exactly.
+Restoring 2,152 files and reassembling the 66 shots reproduced the
+same MP4 (SHA-256 ec4173abe62f0023c22d2ac77932dce54ced9479116224ae5c428be834a2afe9).
+The changed passages have sampled picture and audio checks. Continuous
+720p review at normal speed with sound is still outstanding.
+
+### Earlier production notes
+
+The [working picture review](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/production/Markus-7-Tyre-review.html#1)
+now begins with a 60-frame title at 24 fps. Editable title, opening frames
+and reference hashes are in `assets/preparation/hatam-mark7-opening-20261212`.
+The native opening reads back at 26.500 s and all seven editorial
+beats now have media. The second 0.03 keeps the torn piece in Andrew's
+right hand. bread-cut.py removes a double exposure with a cut at 15.500
+and interpolates within each angle. Check fingers at the grip, then
+follow the bread into the arrival. Package scan clear for 1,498 files.
+Shots 1.01–1.19 and 2.01–2.15 have selected frames.
+The Mac queue continues with the meal, listeners and seven indoor takes
+after the opening. Indoor pairs 2.10 and 2.12 carry frame 144 into the
+second six seconds. Inspect Andrew's shoulder fold at 2.14 and Jesus's
+hairline at 2.15. Both primary reviews passed despite auxiliary scores
+of 68 with matching descriptions. Exclude the first
+1.10 for eye contact with camera and smiling. The 1.11 cue at 01:50.130
+includes a pause before the audible M at 01:50.620. Check broad vowels
+against a quieter take. The first four Modal charges for these shots total
+$3.62070126. The 7:16 appeal is on camera from 03:41.230 to 03:46.307.
+Cut directly to the three seated inside at 2.05, retaining the approved
+green bands on Andrew despite the first critique. The visible cast in
+Draft D identifies Andrew for the questioning reaction. Andrew's revised
+1.08 passed likeness and wardrobe. At 1.09 the seated party is intentionally
+outside the reverse on the visitors. The 13 scene 1–2 speaking windows have
+hashed performance audio in addition to their original cues. Use the
+`pictureInMs` offsets in `production/modal/*-performance.json` for picture
+only, keeping the chapter dialogue fixed. The review now includes the
+first 8.530 s of the canon kneeling shot at 05:48.500. Exclude the first
+3.09 for an invented visitor. Frames 132 and 240 from 3.04 guide a new
+solo shot queued after the ending. The second 3.10 keeps the mother
+alone in samples. The first 200 frames of 3.03 include the approach and
+kneeling. Check the sandal and mat at the reverse. The first 203 frames
+of 3.05 are in the edit. Sampled the 1,384-frame 3.03–3.08 excerpt over
+the reader, first reply and listening cuts. The mother looks left to Jesus
+and her hands settle before the reverse. Omit the generated breath.
+The 1,897-frame 3.01–3.08 excerpt includes the joined 3.02. The
+1056 × 594 crop from the upper left removes an unintended visitor at
++10.59 s. Recheck Jesus's gaze at +7.2–8.5 s. The 615-frame 4.14–5.01
+excerpt ends with 192 frames of shared astonishment. Check the change
+in the speaker's eyeline at the cut. The 1,335-frame closing excerpt
+`checks/Markus-7-4.14-to-Credits-d5ef33e9e118.mp4` has zero timing drift.
+HeartWord reads back 8 s together, 16 s on the healed man and 14 s of
+credits. Frame 192 of the first portrait generated the continuation.
+The eyes stay down across the join at film 08:53.792. Checked adjacent
+frames and listened through both holds into the credits. Location sound
+continues across the join. Both source takes and their hashes are in the
+selection records. The package scan found zero problems in 1,388 files
+after correcting four relative references. Continuous review is pending.
+The solo 3.09 retake keeps the kneeling mother alone for all 151
+selected frames. The final reverse looks up screen left. In the
+2,336-frame `checks/Markus-7-3.01-to-3.11-3417432f622c.mp4`, sampled
+picture and listened from 06:17.592 through the end of Tyre. The full
+reply plays on her face, her hand settles, Jesus listens and begins
+speaking in frame. His voice continues over her listening until the
+pause before the reader. Her look down at home leads to the resting
+daughter. Recheck the broad vowels and her fingers at normal speed.
+All 66 picture slots are filled as of December 13. The Mac finished
+2.14 at 16:58 Eastern. Andrew looks down as Jesus continues.
+The [private review cut](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-20261213/Markus-7-Hatam.mp4)
+runs 13,339 frames at 24 fps, 1280 × 720 with stereo sound.
+The adjacent HeartWord package restored 2,139 files in a fresh root.
+The restored edit rebuilt an identical MP4 with SHA-256
+1426891ee5e849e218cc85208c97a3ceb1700734e2e5b10202d67d55f46d32ff.
+Restored native finishing reads 59 clips, 66 timeline entries and 130
+audio intervals with no structural findings. Posted costs total $31.56.
+See [review notes](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-20261213/Review.md)
+for speech changes, joins and closing frames. Audio reviewed in
+successive sections with sampled picture. Continuous normal-speed
+720p viewing with sound is still outstanding. Keep private.
+The follow-up [shot checks](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-20261213/Shot-checks.csv)
+cover a full-size sample of each shot, all 13,339 frame timestamps
+and the exported mix. Review.md records the 26 audio boundaries,
+the internal cuts at 07:32.708 and 07:33.833, and the 08:53.792
+join. Recheck the wide vowels, belt roll, Andrew's gaze, cool
+teeth at 04:59 and motion softness at 07:25.583 at normal speed.
+
+The new 1.18 crop excludes an extra
+head. At 04:00.500 Jesus meets Andrew's look before the answer.
+At 04:11.000 Andrew lowers his gaze. andrew-listens.py ends before
+he looks at the camera. The 2.10 and 2.12 joins hold across frame
+144. At 04:32.625 the reader continues briefly over Jesus before
+the next line. The interior ambience uses filtered room sound from
+2.08, excluding a thump in 2.05. The six tracks reproduce the mix.
+The second 1.08 holds the bread in Andrew's right hand without
+another bite. In the first 1.09 the scribe turned away before the
+reverse. visitor-look.py uses 86 frames over 130 to maintain his
+screen-left gaze at 01:36.417. Sampled the new 411-frame excerpt
+with sound through the first words. The 1,080-frame 1.19–2.05 excerpt has
+no clock drift. The Hatam appeal cuts directly to the room. Use the
+first 63 frames of 2.05 interpolated to 149 to avoid both disciples
+looking into the lens. Check the knee and hand at speed. The crowd
+returns at 03:41.230. The brief onset just before the cast at
+03:41.990 belongs to the original verse 16 opening. Preserve it
+and recheck articulation against voicing/16-compare.wav.
+In the 761-frame
+0.04–1.03 excerpt Andrew turns as sandals approach. He holds a torn
+piece in his right hand and takes a single bite under the reader.
+Check the cut from his left hand on the raised knee to his lap, and
+the visitor's position at the right edge before returning to 1.04.
+In the 470-frame bedside-to-road excerpt, Jesus leads in cream and
+blue and Andrew continues right in the tighter angle. Road ambience
+and sandal scuffs now under the reader at 06:56.125. Listened over the
+transition and checked all six stems sum exactly. Check headroom and
+sleeve fringe in motion. Reject the first 4.03 for a modern watch.
+The working edit starts 4.04 at 07:16.375 and 4.05 at 07:23.500,
+avoiding the generated ring while keeping the man visible through
+verse 32. Jesus reaches out and leads him into shade. Omit dog barks.
+The second 4.03 keeps the helpers in place without a visible watch in
+samples. Frame 4.04 on the two witnesses making the request, retaining
+the man's shoulder at left. The 181 frames of 4.06 use takes 3, 4 and
+2 in that order. Exclude Jesus touching his own ears in take 1 and the
+early tongue gesture in take 2. Inspect both cuts and the final contact
+again at speed. The expulsion peaks at 07:33.972 in the reader's pause.
+Sigh before the command at 07:43.410. At 07:50 a bird call accompanies
+the man's first reaction. The second 4.09 reaches the next pose at
+07:55. Use only the Hatam recording under 4.10. Check the tighter
+three-person framing of 4.12 at speed and the first phrase at 4.14.
+The 5,688-frame Tyre-to-credits working excerpt is
+`checks/Markus-7-3.01-to-Credits-92ad69214c7c.mp4` with zero clock drift.
+The six stems sum exactly and the project scan found zero problems
+in 1,445 files. Sampled picture and audio only. Master review pending.
+Exclude the second 1.10
+for camera gaze and overstatement. The review uses the third 1.10
+with a crop and feathered patch of empty wall from frame zero over an
+intruding hand. Recheck the edge, teeth and eyeline. The 2.07 crop
+removes malformed fingers. Check softness at master size. Preserve
+both reframe.cjs recipes and hash receipts in the editable assembly.
+The review includes quieter 1.11 and 2.09 retakes, 1.13, 1.15, 1.17,
+2.02 and 2.04. Check 2.09 for a smile on the last consonant. Modal
+shots 1.19, 2.11 and 2.15 are in the review. Both 2.13 takes show teeth
+on the same vowel at +3.42. The second has a lower gaze. Check at speed.
+The ledger reached $31.55653336 including $0.41423885 in late usage
+across 14 Modal apps. All 28 reservations are settled. The extra 2.13
+take added $0.92523469 to the earlier $30.63129867 total. Run cost-report.py
+for the ledger and per-shot CSVs. The $45 reserve is outside these amounts.
+Repeat production/modal/refresh-billing.py then late.cjs check and
+post after settlement. A second pass reported zero additional cost.
+See `production/motion-review.json` for sample observations.
+Continuous master review and final mix are pending.
+
+The working review now opens at the title and plays a stereo audition.
+In production/voicing run check-joins.py, courtyard-fill.py and sound-pass.py
+in that order. All 19 original cue hashes and samples match dialogue-pass.
+Listened to the source and cast sides of all 13 entrances and exits in
+paired two-second windows. At film 03:41.990 the cast lost the G in
+Gino. The conform restores the first 48 ms from the aligned Hatam audio
+and blends to cast over 31 ms. Reduce the sharp transient on dihyet for
+35 ms. The attempted original release doubled the ending and was discarded.
+Check this line and all joins again with moving picture. The original
+reply at 06:20.590–06:28.290 is sample-identical at reader gain in
+the dialogue stem. The mother stays on camera until 06:29.086.
+
+The separate courtyard fill uses quiet source gaps under the first four
+cast passages to avoid cutting away the recorded crowd. Opening and Tyre
+exteriors are guide tracks. Check repeated birds and replace against
+actual motion. The working sound review uses exact millisecond timings.
+The 24 fps WAV finishes the full recording before the next frame boundary
+(1,712 extra samples). Zero-based frames 12427–12618 are for the witnesses,
+12619–13002 for the healed man and 13003–13338 for credits with the ensemble.
+Confirm the images when rendered. The 24 fps stem has 26,678,000 samples
+per channel. Keep all 491.256 seconds of chapter audio at original speed.
+
+Run production/picture-clock.py after rebuilding the working review.
+Markus-7-picture-24fps.csv has 66 slots, 27 with moving picture or cards,
+and checks the full duration of all 19 dialogue windows. Clamp fractional
+edge samples to the end frames for 2.15, 3.06, 3.08 and 4.14. Check in
+motion. The 776-frame Markus-7-reply-timing.mp4 is a test excerpt from
+frame 8772 through 9547. Jesus continues offscreen into 3.09 beyond the
+test. The first render led the visible P and B closures. In reply-timing.py
+the silent lead absorbs two 25 fps source frames of picture delay while
+the voice stays fixed. Checked closures at excerpt +15.53 and +22.23,
+hands settling, the last syllable and the reverse at +23.583. The reader
+introduces Jesus over his silent reaction before he answers. His high
+eyeline and the mother's intake still need normal-speed review. The
+browser approximates this offset. Use the frame map in the MP4 receipt.
+
+Run prepare-edit.py for separate 720p clips and edit/Markus-7-edit.csv.
+All 19 speaking windows have motion candidates. Empty media fields are
+unfinished slots. Keep the originals and the matching frame receipts.
+check-reply-edit.py compared all 776 frames to the timing test, minimum
+SSIM 0.989. This checks picture correspondence only. prepare-stems.py
+verified that the six tracks in edit/audio sum to the exact 24 fps mix.
+Use placement.csv for sample offsets with mono at unity on both channels.
+
+The 720p browser review now loads the prepared clips where available.
+Keep the original motion paths for the frame map. Run rebuild-tyre-review.py
+again after prepare-edit.py. assemble-range.py takes contiguous shot pairs
+such as 3.03-3.04 and refuses empty picture slots. The seven sampled section
+checks in checks/section-review.json have exact 24 fps timestamps. The
+3.04 crop hides the mat change and 4.07 uses a tighter view and one source
+frame of picture delay for the F in Efata. Check both for softness at speed.
+In closing run closing-lead.py before voicing/sound-pass.py. The new
+location stem starts 31 seconds before the witnesses' hold. Six footfalls
+from 3.03 are in the exterior track. All six tracks still sum to the
+stereo master audition. Match these beds to final location sound during
+review. No new paid takes for these changes.
+
+Before packaging, repeat verify-remote.py check then save for completed
+Mac takes. The first 15 references now resolve through the existing
+recovery projection. Seven outputs matched SHA-256 on both machines.
+Eight deleted temporary uploads matched retained source hashes and
+request paths in completed receipts. Project package inspection returned
+zero missing references. Include the editable production files explicitly
+at export. Exclude machine-specific projection backups in preservation.
+
+The [timing review](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/production/Markus-7-dialogue-review.html)
+plays the approved Draft D timing with the cast dialogue or original reader.
+Dan selected the canon mother, daughter and healed man over draft likenesses.
+The adjacent `Markus-7-canon-references.json` identifies the exact assets,
+shot IDs and hashes for 18 views including Jesus reverse references.
+The arrival matches the corrected v2 file with Jesus in cream and blue.
+Portraits guide identity only. Group compositions still require review.
+The wordless opening and ending are silent in this review. The 491.256 s
+dialogue mix, cue WAVs, receipts and rebuild script are in the adjacent
+`voicing` folder. All 13 quotes match the confirmed CSV, including the
+new continuous groups for 6–8 and 16. The 12 ElevenLabs takes used 3,611
+reported subscription credits. The mother retains the source recording.
+All 19 approved speaking windows are bound to their shots (153.673 s).
+The exact 48 kHz cue files match the dialogue mix sample for sample in
+`assets/generated/hatam/mark-7/modal-inputs`. Check actual lip-sync and
+joins in the film. Shot 4.14 must animate only the spokesperson.
+
+After the initial citation failure, run
+`b2570494-8d97-4f2e-9298-b584560b3273` passed on its first 15 calls.
+Planning ledger total across both attempts is $4.219894.
+The $200 ceiling includes a $45 conservative preproduction allowance.
+The production folder contains the 720p Modal reply test adapted from
+`da23734` in `modal/reply.cjs` and the Mac bedside job in `bedside.cjs`.
+The first reply take `50f1277e-9247-4bee-b867-b0f68d6b4cf3` is held.
+The 1312×704 picture starts articulating late and overstates several
+syllables. The original 7.700 s audio is intact. Sample review and charge
+evidence are retained. The Modal report settled at $0.75073117.
+`modal/full-reply.cjs` uses reservation
+`d727a551-fba9-46be-a323-5733a3964f7b` ($1.78 maximum) for a separate
+11.286 s performance with verified 2.790 s and 0.796 s quiet handles.
+Two hourly Modal rows settled this second take at $0.91436648.
+The [Tyre working review](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/production/Markus-7-Tyre-review.html)
+plays this test and the canon daughter's bedside shot against the
+chapter track. See `motion-review.json` for sampled observations.
+Her gestures settle by the end, though facial tension and the early
+intake need normal-speed review. Keep the original assembled speech.
+The Mac output for 3.11 survived a database lock and was registered
+from the verified receipt without a second generation.
+
+The Mark 7 keyframe handoff now checks the current plan and approved
+canon using its own source files. 866 tests and typecheck passed.
+Six selected keyframes cover 3.01–03, 3.05–06 and 3.08. The replacement
+portraits supersede the two low-scoring candidates. For 3.03 review the
+whole descent from the selected standing start to the kneeling endpoint.
+3.05 deliberately shows Jesus from behind. Verify 3.08's low gaze in
+motion. The reversible preview flip of 3.04, 3.07 and 3.09 matches the
+entrance axis. Verify costume, light and hand continuity before export.
+Exclude first 3.08 and 3.06 takes for lettering and eye direction.
+Their Modal charges settled at $0.78513434 and $0.88416799. Revised 3.08
+(`81960b8c-6a10-4ff2-a93f-f543597cf33d`, $0.67612665) is in the working
+review for comparison. Samples show clear background, high gaze and
+broad gestures. Check against the kneeling reverse before selection.
+3.06 revision `c3a38cdf-5f82-434b-a9b5-f9a179539df4` ($0.88963332)
+plays into the mother's reply in the same review. Check high gaze and
+hands in motion before selecting. Selected 4.04–07 and 4.11 frames.
+For 4.06 the auxiliary profile score was 68 despite affirmative visual
+evidence and a passing primary review. Check the hands against
+`4.06-reader.wav` from 423.000 to 430.556 s on the source clock.
+The initial pose covers only the first touch. Preserve gesture order.
+Verify collar continuity between the close and standing references.
+First 4.07 ($0.71444853) ends on an open mouth. The [revised command](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/production/Markus-7-Tyre-review.html#457056)
+($0.71992688) has 900 ms of extra picture. Lips close at +8.13 s.
+The working review carries the picture 320 ms into the explanation,
+cutting at film 465270 ms. Original audio and approved source timings
+remain intact. Confirm this in the editable assembly. 4.11 ($0.73919628)
+shows a hand on the chest before speech, released early. Check the
+first vowel and gesture against the actual cut. After a locked review charge,
+SQLite recovery and quick checks succeeded. The 4.11 second review
+has exactly one $0.025106 ledger entry. Use PERSIST on all writes.
+Shots 4.12–14 have selected frames. The revised 4.14 shows the elder's
+rose tunic and beard, resolving the earlier wardrobe attribution error.
+The [final witness review](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/production/Markus-7-Tyre-review.html#500169)
+uses the 17.587 s Modal take ($1.29202678) with a 1.321 s lead and
+2.146 s tail. The samples show a silent listener and the speaker
+settling after the final consonant. Check hands at speed. Browser
+readback confirmed both timed transitions, currently reference stills.
+The `mac-tyre.cjs` local queue follows the bedside shot with 3.10,
+3.01, 3.04 and 3.09 in sequence. `mac-tyre-second.cjs` waits behind
+it for a stationary 3.10 replacement, 3.03, 3.05 and a two-part
+continuous 3.02. Exclude first 3.10 for an extra figure at +3.825 s.
+The first 8.345 s of the completed 3.01 push are in the working review.
+Listen to the birds and insects separately when mixing.
+Direct Ethernet 2 and SSH to 192.168.77.2 are restored. The refreshed
+encrypted Desktop session and local-only Fast inference were verified.
+The `closing` audition keeps ambience alone through both holds and
+starts the final 14 s of the ensemble study with credits. Draft D's
+location sound takes priority over the composer's earlier entrance.
+The two-card 14 s silent credits candidate, editable text and
+recording metadata are in `assets/preparation/hatam-mark7-credits-20261212`.
+The 480×270 check preserved the full address. The title and credits are
+selected on editorial beats 1 and 7 via production/select-cards.cjs.
+The working review switches to credits at 541.756 s and ends at 555.756 s.
+Four opening beats and both closing reactions are registered for
+generation. The shared reaction starts at 517.756 s and the healed
+man's uninterrupted shot runs from 525.756 to 541.756 s. The editable
+assembly and preview passed a synthetic export test for this sequence
+including the final source sample. All 867 tests and typecheck passed.
+Verify the actual pictures, sound and credits separately before delivery.
+The Mac queue continues into `mac-ending.cjs` after Tyre. 5.01 uses
+the four witnesses in 4.12. 5.02 starts on the canon first-hearing image.
+Use frames 0–191 of each 8 s pass and carry frame 192 into the next
+pass. Inspect the continuation for any visible seam or change of pace.
+Next in the same local queue is `mac-healing.cjs`. Twelve input checks
+passed, covering the journey and all non-speaking shots in scene 4.
+Use direct canon arrival and first hearing. 4.06 uses two guided takes
+sharing the middle pose in `4.06/gesture-guides.json`. Trim and retime
+against the narration only after checking contact and the spitting action.
+For 4.08 the profile score was 68 despite a match in the report. Check
+shoulder contact and release. 4.10 must show the man lowering his own
+hand and speaking plainly, with the reader alone audible. Andrew's green
+stripes and belt match standing v2 including the journey. Check 1.01's
+profile, Andrew's right hand, and the vessel positions across the meal.
+
+### Draft D storyboard approved
+
+Dan approved the full storyboard review. Project note
+`ac1c6fa1-5618-42d7-83ad-827be9db87f2` records the reviewed HTML and CSV
+hashes. All 59 source shots matched the saved project on readback.
+The crew reference check and individual media reviews remain separate.
+
+The [shot review](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark7-story-drafts-20261211/Markus-7-Draft-D-shot-plan.html)
+and companion CSV are linked in the project notes. The first pass proposes
+four opening views including the title, 59 source shots across the four
+saved scenes and two closing holds. It covers all 91 original intervals
+and 13 confirmed quotations. Review the proposed cuts within long speeches
+by ear before binding performances.
+
+The 59 source shots are saved as planned in the four scenes. The review
+page and CSV include the saved cast and Hatam passage context. Andrew
+represents the unnamed disciple as an editable staging choice. The opening
+is proposed. The ending record flags the two holds for assembly because
+the travel handoff cannot represent them.
+
+Dan directed use of Hatam where the English reference omits a verse.
+The bound ESV includes 15 and skips 16. The crew brief now reads all
+37 Hatam verses, the 36 supplied English verses (including 3 and the
+poetry in 6–7), and all 59 source shots. The reference hold is resolved.
+Use Hatam for any citation spanning 7:16. Shot 2.04 keeps Jesus on screen
+for the full 3:15.490–3:19.060 line. Source, alignment and storyboard
+hashes remain unchanged. The crew still needs to review the plan.
+
+Use Modal for the 19 Mark 7 speaking views and keep the Mac available
+for other video. The existing LongCat workflow is a standalone pilot.
+Verify full-duration speech and framing before running the chapter batch.
+No Mark 7 lip-sync jobs have been submitted.
+
+Draft D images are 640×360. The approved mother’s reply, daughter’s bedside
+and healed man’s first-hearing references are already 1672×941.
+
+Shot 3.07 stays on the mother from 5:51.300 to 6:02.586, including her
+original 5:54.090–6:01.790 reply. Jesus listens in reverse before answering
+at 6:04.700. After the decoded recording ends at 8:11.256, stay with the
+witnesses together for eight seconds and the healed man for sixteen.
+With the proposed 26.5-second opening, credits enter at film time 9:01.756.
+
+### Draft selection and alignment history
 
 Dan selected Draft D for Mark 7 and authorized audio alignment. The Hatam
 Mark 7 project records the exact selected export as production guidance.
@@ -91,7 +496,7 @@ and scene breakdown saved the four sections, Mark 7:1–13, 14–23, 24–30, an
 31–37. The Draft D planning brief carries eleven humanizing beats, including
 eight seconds for the witnesses and sixteen seconds on the healed man.
 `Markus-7-Draft-D-scene-planning.md` is in the Mark 7 review folder and
-linked in the project's producer notes. Detailed shot coverage is pending.
+linked in the project's producer notes.
 Dan confirmed that the closing credits must display
 `heartlanguagemedia.com`. The Mark 7 credit card follows the full Draft D
 story ending, including the closing hold on the healed man.

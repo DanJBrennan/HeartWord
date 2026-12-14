@@ -1,5 +1,15 @@
 # Heart Language Media website
 
+## Hatam Mark 7 release on December 14, 2026
+
+Dan approved V3 for the website and standalone soundtrack. The live
+catalog now lists 23 downloads. Mark 7 adds 360p, 540p, 720p and M4A.
+The Cloudflare response header rule `Hatam Mark 7 offline downloads`
+sets attachment disposition only for the four exact R2 paths. The
+site ZIP, media and verification manifest are under
+`HeartWordData/revisions/hatam-mark-7-web-20261214`. All four public
+files matched their local hashes. The live chapter expanded at 390 px.
+
 Status: first public release live on December 11, 2026.
 [Heart Language Media](https://heartlanguagemedia.com/)
 

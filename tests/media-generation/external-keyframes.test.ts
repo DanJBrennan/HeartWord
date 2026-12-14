@@ -23,6 +23,7 @@ function png(width = 2048, height = 1152): Buffer {
   b.writeUInt32BE(13, 8); b.write("IHDR", 12); b.writeUInt32BE(width, 16); b.writeUInt32BE(height, 20);
   return b;
 }
+const docx=(text:string)=>{const name=Buffer.from("word/document.xml"),bytes=Buffer.from(`<w:document><w:p><w:r><w:t>${text}</w:t></w:r></w:p></w:document>`);const local=Buffer.alloc(30);local.writeUInt32LE(0x04034b50);local.writeUInt16LE(name.length,26);const central=Buffer.alloc(46);central.writeUInt32LE(0x02014b50);central.writeUInt32LE(bytes.length,20);central.writeUInt16LE(name.length,28);const end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(1,10);end.writeUInt32LE(local.length+name.length+bytes.length,16);return Buffer.concat([local,name,bytes,central,name,end]);};
 function brief(): KeyframeBrief {
   const context = getKeyframeContext(db, dir, "shot");
   const reviewed=loadCrewBrief(db,dir,"project","planning");
@@ -47,7 +48,6 @@ beforeEach(() => {
   writeFileSync(join(dir, "result.png"), png());
   db.exec("UPDATE characters SET scope_book='mark' WHERE id='person';INSERT INTO audio_segments(id,project_id,layer,source_path,start_ms,end_ms,verse_ref,created_at)VALUES('audio','project','original_reading','source.wav',0,8000,'Mark 2:1-2',1)");
   writeFileSync(join(dir,"assets/source.wav"),"synthetic source");
-  const docx=(text:string)=>{const name=Buffer.from("word/document.xml"),bytes=Buffer.from(`<w:document><w:p><w:r><w:t>${text}</w:t></w:r></w:p></w:document>`);const local=Buffer.alloc(30);local.writeUInt32LE(0x04034b50);local.writeUInt16LE(name.length,26);const central=Buffer.alloc(46);central.writeUInt32LE(0x02014b50);central.writeUInt32LE(bytes.length,20);central.writeUInt16LE(name.length,28);const end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(1,10);end.writeUInt32LE(local.length+name.length+bytes.length,16);return Buffer.concat([local,name,bytes,central,name,end]);};
   for(const path of ["source/hatam/mark-2/mark-2-text.docx","reference/english/mark-2/mark-2-text.docx"]){const target=join(dir,"assets",path);mkdirSync(join(target,".."),{recursive:true});writeFileSync(target,docx("1Synthetic words. 2More synthetic words."));}
 });
 afterEach(() => db.close());
@@ -77,18 +77,22 @@ describe("external keyframe handoff", () => {
     }
     expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts").get()!.n).toBe(0);
   });
-  it("prepares approved Hatam Mark 5 with catalog source hashes while keeping other chapters scoped out", () => {
-    db.exec("UPDATE projects SET chapter=5; UPDATE scenes SET verse_start='Mark 5:1',verse_end='Mark 5:2'; UPDATE shots SET verse_ref='Mark 5:1-2'; UPDATE audio_segments SET verse_ref='Mark 5:1-2'");
-    for (const path of ["source/hatam/text/Mark/Mark 5.docx", "source/english-esv/text/Mark/Mark 5.docx"]) {
+  it.each([5, 7])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter) => {
+    const last = chapter === 7 ? 37 : 2;
+    db.exec(`UPDATE projects SET chapter=${chapter}; UPDATE scenes SET verse_start='Mark ${chapter}:1',verse_end='Mark ${chapter}:${last}'; UPDATE shots SET verse_ref='Mark ${chapter}:1-${last}'; UPDATE audio_segments SET verse_ref='Mark ${chapter}:1-${last}'`);
+    for (const path of [`source/hatam/text/Mark/Mark ${chapter}.docx`, `source/english-esv/text/Mark/Mark ${chapter}.docx`]) {
       const target=join(dir,"assets",path); mkdirSync(join(target,".."),{recursive:true});
-      writeFileSync(target,readFileSync(join(dir,"assets/source/hatam/mark-2/mark-2-text.docx")));
+      const verses = Array.from({length: last}, (_, i) => i + 1);
+      const reference = path.includes("english-esv");
+      writeFileSync(target, docx(verses.filter(v => !reference || v !== 16).map(v => v + "Synthetic words.").join(" ")));
     }
     brief();
-    const prepared=prepareKeyframe(db,dir,"shot","16:9 synthetic Mark 5 view","Producer-approved chapter preparation");
-    expect(prepared.sources.map(s=>s.path)).toEqual(["source/hatam/text/Mark/Mark 5.docx","source/english-esv/text/Mark/Mark 5.docx"]);
+    const prepared=prepareKeyframe(db,dir,"shot",`16:9 synthetic Mark ${chapter} view`,"Producer-approved chapter preparation");
+    expect(prepared.sources.map(s=>s.path)).toEqual([`source/hatam/text/Mark/Mark ${chapter}.docx`,`source/english-esv/text/Mark/Mark ${chapter}.docx`]);
+    if (chapter === 7) expect(prepared.sources.map(s => s.verses.length)).toEqual([37, 36]);
     expect(prepared.sources.every(s=>s.sha256===sha256(readFileSync(assetPath(dir,s.path))))).toBe(true);
     db.exec("UPDATE projects SET chapter=6");
-    expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("producer-approved Mark 4 and 5");
+    expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("producer-approved Mark 4, 5 and 7");
   });
   it("keeps candidate canon reviews distinct from chapter creative guidance until promotion",()=>{
     const before=crewBriefHash(loadCrewBrief(db,dir,"project","planning"),"planning");
@@ -273,6 +277,8 @@ describe("external keyframe handoff", () => {
   });
   it("allows whole-pixel aspect rounding but rejects portrait and undersized images", () => {
     expect(readLandscapePng(png(1672, 941))).toEqual({ width: 1672, height: 941 });
+    expect(readLandscapePng(png(1671, 941))).toEqual({ width: 1671, height: 941 });
+    expect(() => readLandscapePng(png(1671, 942))).toThrow("16:9");
     expect(() => readLandscapePng(png(1024, 1536))).toThrow("16:9");
     expect(() => readLandscapePng(png(320, 180))).toThrow("16:9");
     expect(() => readLandscapePng(Buffer.from("not a png"))).toThrow("PNG");

@@ -36,7 +36,7 @@ export function readProgrammePreview(db: DatabaseSync, projectId: string,
     if (!finite(render.total_duration_ms) || render.total_duration_ms === 0) throw new Error("Recorded duration is invalid.");
     const shotIds = new Set((db.prepare("SELECT sh.id FROM shots sh JOIN scenes sc ON sc.id=sh.scene_id WHERE sc.project_id=?").all(projectId) as Array<{ id: string }>).map(item => item.id));
     const closing = db.prepare(`SELECT id,duration_ms,timeline_start_ms,timeline_end_ms,status,approved_by FROM editorial_beats
-      WHERE project_id=? AND placement='post_source' AND beat_type='title_card' ORDER BY timeline_start_ms,sequence`).all(projectId);
+      WHERE project_id=? AND placement='post_source' AND beat_type IN ('bridge','title_card') ORDER BY timeline_start_ms,sequence`).all(projectId);
     const closingMs = closing.reduce((n,b) => n + Number(b.duration_ms),0), closingStart = render.total_duration_ms - closingMs;
     let closingCursor = closingStart, savedClosingCursor = Number(closing[0]?.timeline_start_ms ?? 0);
     const closingRanges = new Map<string,{startMs:number;endMs:number}>();
