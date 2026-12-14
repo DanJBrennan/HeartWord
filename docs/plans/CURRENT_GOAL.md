@@ -1,5 +1,16 @@
 # Current Goal
 
+## Hatam reading comparison (December 14, 2026)
+
+The [three private samples](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Reading-Comparison/)
+use 05:39.500–06:55.500 of V3, Mark 7:25–30. Compare standard captions,
+gold word highlighting and a bouncing ball. The 149 words come from the
+approved document. Timing was estimated by ear against the finished mix,
+with word cues about 105 ms early. Check the mother's faster reply near
+00:41 of the sample with a Hatam reader before extending to the chapter.
+All three MP4s decoded fully with matching audio and 1,824 frames each.
+The published film is unchanged.
+
 ## Hatam Mark 7 published December 14, 2026
 
 Dan approved V3 and authorized website distribution with separate audio.
