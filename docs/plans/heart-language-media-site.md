@@ -1,5 +1,99 @@
 # Heart Language Media website
 
+## Search and sharing on December 14, 2026
+
+Use `HeartWordData/revisions/hlm-discovery-20261214/site` as the latest
+baseline. The 103-file Cloudflare release adds organization, website,
+language and literacy metadata, canonical links and sharing previews.
+Each of the 11 public videos has a linked page, still, player, download
+options and VideoObject using the existing media. Keep these pages and
+the video sitemap in sync when adding films. Only the Mark 7:24–30
+talking book sample is public. The regional study remains the only PDF.
+
+Checked 37 media links, 14 HTML pages and 15 sitemap locations. Verified
+changed files against the release on the live domain and confirmed that
+robots.txt advertises the sitemap. Tested the Read Along page at phone
+width and played the public stream from the library link. The release
+folder contains the ZIP, manifest and verification script (`python check.py live`).
+
+## Portrait comparison on December 14, 2026
+
+The `HeartWordData/revisions/hlm-portraits-20261214/site`
+78-file release adds eight WebP portraits and updates only
+regions.html and regions.css. The sibling sources.json records the active
+HeartWord Papuan headshots and BVET Global Horn of Africa portraits.
+Verified all ten public files against the manifest and checked paired
+framing at 1100 and 375 pixels. The comparison link is /regions#compare.
+
+## Regional casts on December 14, 2026
+
+Published [Where to test first](https://heartlanguagemedia.com/regions#explore)
+and [the study](https://heartlanguagemedia.com/Regional-canon-study.pdf).
+Use `HeartWordData/revisions/hlm-regions-20261214/site` as the new baseline.
+The sibling build.py, page.html and manifest.json document the release.
+The 70-file hlm-regions.zip has SHA-256
+`3E9EDACA49D1DFCE0D92730F1178D792A95DB0A00BD60B64AA8745F57F2E166B`.
+All eight new or changed files matched production byte for byte.
+The other 62 stayed unchanged. The complete talking book and print edition
+remain private.
+
+Checked script syntax, desktop and phone layout, Hatam by code and direct
+link, Hausa across borders, zoom and fit adjustments. At 80% assumed fit,
+eight areas give 3,012 languages and ten give 3,279 out of the 6,190
+estimated candidates. All 6,713 inventory entries are searchable.
+
+## Hatam Mark 3 and 4 on December 14, 2026
+
+Replaced both placeholders using the approved r15 Mark 3 archive and
+the v73 Mark 4 preservation package, identical to the working master.
+Both 720p files are unchanged. The smaller videos and standalone audio
+retain the encoded AAC streams. Extended the Cloudflare attachment rule
+to eight new exact paths. The library has 37 distinct downloads.
+[Release hashes and sizes](file:///C:/Users/danbr/HeartWordData/revisions/hlm-mark-3-4-20261214/release.json)
+match the public downloads. Tested all eight streams at 390 px.
+
+## Browser playback on December 14, 2026
+
+The [library](https://heartlanguagemedia.com/#downloads) builds one
+player from the existing format links. Choose Watch or Listen to start
+loading media. Changing resolution keeps the current chapter position.
+Staging in Chrome played the start of all 29 distinct files, including
+both Nepali voice tests. Verified seeking on Mark 6 HD, reciprocal pause
+with the talking book, live Mark 5 audio and video at 390 px, all prior
+download URLs and the five changed public file hashes. No R2 object or
+attachment rule changes. [Deployment manifest](file:///C:/Users/danbr/HeartWordData/revisions/hlm-streaming-20261214/manifest.json).
+
+## Literacy menu and talking book sample on December 14, 2026
+
+Both main navigation menus link to [Literacy](https://heartlanguagemedia.com/#literacy).
+The reader covers only Mark 7:24–30. The existing Read Along and Indonesian
+examples retain their anchors. Verified the 18 changed or added files
+against the [release manifest](file:///C:/Users/danbr/HeartWordData/revisions/hatam-mark7-literacy-web-20261214/manifest.json).
+Tested navigation and slower playback at 390 px on staging and playback,
+pause and highlighting in production. The full book and PDF are private
+pending Ryan's feedback.
+
+## Mark 7 with Indonesian subtitles on December 14, 2026
+
+[One story, two languages](https://heartlanguagemedia.com/#indonesian-subtitles)
+shows how a family can watch together using Hatam audio and TB text.
+The Mark 7:28 preview played through 10.5 seconds. At 390 px the link
+expanded the 360p, 540p, 720p and shared M4A choices. Added the three
+MP4 paths to the Mark 7 attachment rule. After refreshing the cached HD
+URL, all four public downloads matched the [release record](file:///C:/Users/danbr/HeartWordData/revisions/hatam-mark-7-tb-web-20261214/release.json).
+The deployment archive and site files are beside it.
+
+## Mark 7 Read Along on December 14, 2026
+
+The [literacy example](https://heartlanguagemedia.com/#read-along)
+includes nine seconds of Hatam Mark 7:28. The film craft page explains
+how highlighting works offline. The separate Read Along entry adds
+three exact video paths to the existing attachment rule and shares
+the original M4A. The library has 26 distinct downloads. The
+[release record](file:///C:/Users/danbr/HeartWordData/revisions/hatam-mark-7-read-along-web-20261214/release.json)
+includes the verified public hashes. The updated site and deployment
+archive are beside it.
+
 ## Hatam Mark 7 release on December 14, 2026
 
 Dan approved V3 for the website and standalone soundtrack. The live
@@ -114,8 +208,8 @@ address. Ryan will review his profile after posting.
 | Item | Release status |
 | --- | --- |
 | Hatam Mark 2:1–12 pilot | Recovered the archived BVET v56 assembled film, 4 min 50 sec. Published 1080p, 720p, 540p, 360p and audio-only. Public watch link is Dan’s [YouTube upload](https://youtu.be/lBiO_og_XNU). |
-| Hatam Mark 3 | Archived `Markus-3.mp4` at 720p staged. Verify the archive copy is the intended public cut. |
-| Hatam Mark 4 | Preserved v73 `Markus-4.mp4` at 720p staged. Verify the archive copy is the intended public cut. |
+| Hatam Mark 3 | Published r15 at 360p, 540p and 720p with audio-only. |
+| Hatam Mark 4 | Published v73 at 360p, 540p and 720p with audio-only. |
 | Hatam Mark 5 | R9 delivery to Ryan published at 360p, 540p and 720p with audio-only. |
 | Hatam Mark 6 | Published the latest full-length cut, v5e from December 6, 14 min 14 sec, at 720p, 540p and 360p with audio-only. |
 | Meyah Mark 4 | Published the finished 720p master, 480p and 240p video copies, and audio-only. |
@@ -149,8 +243,7 @@ all 19 file sizes, media types and download names to the upload manifest, and
 three sample byte-range responses matched the staged files. The production HTML
 and each referenced site asset matched the deployment folder.
 
-Remaining work includes selecting the Hatam Mark 3 and 4 release cuts and
-implementing automatic publishing.
+Automatic publishing remains open.
 
 ## How we make films and instrument studies (2026-12-12)
 

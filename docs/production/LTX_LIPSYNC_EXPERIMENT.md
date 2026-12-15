@@ -1,5 +1,46 @@
 # Local LTX lip-sync — production preference and test record
 
+## Nepali Mark 7 fallback
+
+Use the standalone local Fast A2V runner when Modal funds are insufficient.
+This is an operator decision. Check the Modal job and billing records first
+to avoid duplicating an in-flight performance. Wait for the Mac's current
+render to finish. The ordinary scene-motion provider does not lip-sync.
+
+Prepare one evidence JSON file per window from the approved performance
+and `HeartWordData/revisions/nepali-mark7-canon-20261214/approved-roster.json`.
+Use `passage` (e.g. `Mark 7:27`), `characterName`, `textNepali`, a
+`performancePrompt` describing the Nepali speaker, and these objects.
+
+- `portrait` carries the roster's region, path, sha256, status, versionId as
+  `character_version_id` and verified `canon_status` of approved.
+- `audio` carries language Nepali, approved status, the matching
+  `voice_version_id`, asset-relative `source_path` and sha256. Verify
+  approval against production records first. The runner reads evidence
+  and hashes, without querying the voice database or granting approval.
+- `shortExcerpt` has startSeconds from the performance and durationSeconds
+  of 3–4. Preserve one continuous chapter master for final assembly.
+- Optional `continuityFrame` uses the previous native 1280×704 take's
+  sourceVideoPath, sourceVideoSha256, retainedFrames and zero-based frameIndex
+  equal to retainedFrames minus one, with approved status and matching
+  character_version_id. Check framing and reject text before carrying over.
+  The first window uses a roster portrait. Restrict it to suitable close-ups.
+
+In PowerShell set $take to a fresh absolute directory and $packet to the
+verified evidence JSON. Preparation is offline. Run submits one local take.
+
+```powershell
+npm.cmd run ltx:lipsync -- prepare-performance --root "$take" --source-evidence "$packet"
+./scripts/experiments/ltx-session.ps1 -ExperimentArgs @('run','--case','performance','--root',$take)
+npm.cmd run ltx:lipsync -- review --case performance --root "$take"
+```
+
+Inspect the performance folder before retrying any interruption. Check
+identity, first syllable, final consonant, joins and lip timing before
+accepting. The December 14 preflight confirmed Mac Fast availability
+and offline stereo timing with synthetic audio. A Nepali take still needs
+approved audio and visual review.
+
 ## Preferred production technique — producer decision, October 30, 2026
 
 Dan reviewed the short Jesus/Peter results, found three- and four-second

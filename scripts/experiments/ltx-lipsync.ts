@@ -53,6 +53,40 @@ function ffmpeg(args: string[]) {
 function probe(path: string) {
   return JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-of", "json", path], { env: childEnvironment(), windowsHide: true, encoding: "utf8" }));
 }
+interface NepaliEvidence {
+  passage: string; textNepali: string; characterName: string;
+  portrait: { status: string; canon_status: string; region: string; character_version_id: string; sha256: string; path: string };
+  audio: { status: string; language: string; voice_version_id: string; source_path: string; sha256: string };
+  shortExcerpt: {startSeconds: number; durationSeconds: number};
+  performancePrompt: string;
+  continuityFrame?: ContinuityFrame & {status: string; character_version_id: string};
+}
+type CastEntry = {character: string; versionId: string; status: string; region: string; path: string; sha256: string};
+
+export function checkNepaliPerformance(e: NepaliEvidence, roster: CastEntry[]) {
+  const {portrait: p, audio: a, shortExcerpt: clip, continuityFrame: frame} = e;
+  if (!/^Mark 7:\d+\b/.test(e.passage) || !e.textNepali?.trim() || !e.performancePrompt?.trim()
+      || !clip || !Number.isFinite(clip.startSeconds) || clip.startSeconds < 0
+      || !Number.isFinite(clip.durationSeconds) || clip.durationSeconds < 3 || clip.durationSeconds > 4)
+    throw new Error("Require Nepali Mark 7 text, direction and a 3–4 second source window.");
+  if (p.region !== "South Asia - Nepali" || p.status !== "approved" || p.canon_status !== "approved"
+      || !roster.some(r => r.status === "approved" && r.region === p.region && r.character === e.characterName
+        && r.versionId === p.character_version_id && r.path === p.path && r.sha256 === p.sha256))
+    throw new Error("Reference must match the approved Nepali cast.");
+  if (a.status !== "approved" || a.language !== "Nepali" || a.voice_version_id !== p.character_version_id
+      || !/^[a-f0-9]{64}$/.test(a.sha256) || !a.source_path || /(^[\\/]|:|\.\.)/.test(a.source_path))
+    throw new Error("Require an approved Nepali performance for this character version.");
+  if (frame && (frame.status !== "approved" || frame.character_version_id !== p.character_version_id))
+    throw new Error("Require approved continuity for this character version.");
+}
+
+function verifyNepaliSources(e: NepaliEvidence) {
+  const roster = join(getDataDir(), "revisions", "nepali-mark7-canon-20261214", "approved-roster.json");
+  checkNepaliPerformance(e, Object.values(JSON.parse(readFileSync(roster, "utf8")).cast));
+  for (const [path, expected] of [[e.portrait.path, e.portrait.sha256], [e.audio.source_path, e.audio.sha256]] as const)
+    if (hash(join(getDataDir(), "assets", path)) !== expected) throw new Error("Nepali source changed.");
+}
+
 function review(root: string, name: CaseName) {
   const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
   const duration = String(manifest.reviewDurationSeconds ?? manifest.requestOptions?.durationSeconds ?? 6);
@@ -84,8 +118,8 @@ function review(root: string, name: CaseName) {
   json(join(dir, "verification.json"), { rawSha256: hash(raw), inputAudioSha256: hash(audio), raw: probe(raw), review: probe(join(dir, "review.mp4")), decodeStdout: decoded,
     soundtrack: "Review uses supplied WAV encoded to AAC, never generated voice. WAV retained losslessly. Native output remains in raw.mp4.",
     pictureTiming: name === "clean" ? "A2V received the complete speech at t=0. Review restores 0.500s of closed-mouth canon picture before generated frame 0 and uses the unchanged original speech.wav. No voice words or source speed changed. Raw generation retained independently." : "Native picture timing unchanged.",
-    comparison: "Static approved canon headshot left, LTX right. The still is an identity reference, not a lip-sync baseline. Judge sync against the supplied Hatam speech.",
-    verdict: "Pending Dan and native Hatam review; technical validity is not lip-sync adequacy." });
+    comparison: "Static approved canon headshot left, LTX right. The still is an identity reference, not a lip-sync baseline. Judge sync against the supplied speech.",
+    verdict: "Pending Dan and native speaker review; technical validity is not lip-sync adequacy." });
 }
 
 async function main() {
@@ -107,7 +141,9 @@ async function main() {
     const generationDuration = shortExcerpt ? 5 : 10;
     const requestOptions: PerformanceOptions = {durationSeconds:generationDuration,prompt:evidence.performancePrompt};
     buildRequest("performance", "/reference.png", "/performance.wav", requestOptions);
-    if (evidence.portrait.status !== "approved" || evidence.portrait.canon_status !== "approved" || evidence.portrait.region !== "Papuan" || evidence.audio.voice_version_id !== evidence.portrait.character_version_id) throw new Error("Approved Papuan picture/voice-version evidence is required.");
+    const nepali = evidence.portrait.region === "South Asia - Nepali";
+    if (nepali) verifyNepaliSources(evidence);
+    else if (evidence.portrait.status !== "approved" || evidence.portrait.canon_status !== "approved" || evidence.portrait.region !== "Papuan" || evidence.audio.voice_version_id !== evidence.portrait.character_version_id) throw new Error("Approved Papuan picture/voice-version evidence is required.");
     const image = join(getDataDir(), "assets", evidence.portrait.path), source = join(getDataDir(), "assets", evidence.audio.source_path);
     if (hash(image) !== evidence.portrait.sha256 || hash(source) !== evidence.audio.sha256) throw new Error("Pinned source changed.");
     const continuityFrame = evidence.continuityFrame as ContinuityFrame | undefined;
@@ -120,25 +156,27 @@ async function main() {
     }
     const sourceStream = probe(source).streams.find((s: {codec_type:string}) => s.codec_type === "audio");
     const sourceSeconds = Number(probe(source).format.duration), channels = Number(sourceStream.channels);
-    if (!(sourceSeconds > 0 && sourceSeconds <= 10) || ![1,2].includes(channels)) throw new Error("Complete source performance must fit ten seconds and be mono/stereo.");
+    if (!(sourceSeconds > 0 && (nepali || sourceSeconds <= 10)) || ![1,2].includes(channels)) throw new Error("Require mono/stereo speech within the performance duration limit.");
     if (shortExcerpt && shortExcerpt.startSeconds + shortExcerpt.durationSeconds > sourceSeconds) throw new Error("Short excerpt exceeds its retained source.");
     mkdirSync(root, {recursive:true});
-    copyFileSync(image, join(root, "reference.png")); copyFileSync(source, join(root, "original-speech.mp3"));
+    const original = nepali ? "original-performance.audio" : "original-speech.mp3";
+    copyFileSync(image, join(root, "reference.png")); copyFileSync(source, join(root, original));
     if (continuityFrame) {
       renameSync(join(root, "reference.png"), join(root, "canon-reference.png"));
       copyFileSync(resolve(continuityFrame.sourceVideoPath), join(root, "continuity-source.mp4"));
       ffmpeg(["-i", join(root, "continuity-source.mp4"), "-vf", `select=eq(n\\,${continuityFrame.frameIndex})`, "-frames:v", "1", join(root, "continuity-source-frame.png")]);
       // Preserve native coordinates. Caption-band edge padding is entirely
       // outside the delivered y<550 crop; never crop/zoom the carried face again.
-      ffmpeg(["-i", join(root, "continuity-source-frame.png"), "-vf", "crop=1280:550:0:0,pad=1280:704:0:0:color=black,fillborders=bottom=154:mode=smear", "-frames:v", "1", join(root, "reference.png")]);
+      if (nepali) copyFileSync(join(root, "continuity-source-frame.png"), join(root, "reference.png"));
+      else ffmpeg(["-i", join(root, "continuity-source-frame.png"), "-vf", "crop=1280:550:0:0,pad=1280:704:0:0:color=black,fillborders=bottom=154:mode=smear", "-frames:v", "1", join(root, "reference.png")]);
     }
     ffmpeg(["-i", source, "-c:a", "pcm_s16le", join(root, "original-speech.wav")]);
     const sampleRate = Number(sourceStream.sample_rate);
     const excerptFilter = shortExcerpt ? `atrim=start_sample=${Math.round(shortExcerpt.startSeconds*sampleRate)}:end_sample=${Math.round((shortExcerpt.startSeconds+shortExcerpt.durationSeconds)*sampleRate)},asetpts=PTS-STARTPTS,` : "";
     ffmpeg(["-i", join(root, "original-speech.wav"), "-af", `${excerptFilter}${channels === 1 ? "pan=stereo|c0=c0|c1=c0," : ""}apad`, "-t", String(generationDuration), "-c:a", "pcm_s16le", join(root, "performance.wav")]);
     json(join(root, "source-evidence.json"), evidence, true);
-    const files = Object.fromEntries(["reference.png","original-speech.mp3","original-speech.wav","performance.wav","source-evidence.json",...(continuityFrame ? ["canon-reference.png","continuity-source.mp4","continuity-source-frame.png"] : [])].map(f=>[f,hash(join(root,f))]));
-    json(join(root, "manifest.json"), {experiment:"mark5-performance-v1",createdAt:new Date().toISOString(),passage:evidence.passage,characterName:evidence.characterName,textHatam:evidence.textHatam,english:evidence.english,textIsWholeLineContext:!!shortExcerpt,requestOptions,reviewDurationSeconds:shortExcerpt?.durationSeconds,shortExcerpt,files,sourceSeconds,sourceChannels:channels,submittedChannels:2,referenceProvenance:continuityFrame ? {kind:"derived_previous_last_retained_frame",...continuityFrame,approvedCanonSha256:evidence.portrait.sha256,captionRemoval:"Top 1280x550 unchanged; bottom 154px edge-padded outside delivery crop. Native coordinates preserved; canon not modified or reapproved."} : {kind:"approved_canon"},timing:shortExcerpt ? "Original PCM excerpt only; no inserted lead, holds, offsets or speed changes. Tail silence fills the five-second backend minimum where necessary; review takes only the requested excerpt duration." : "No added lead, no cuts, no offsets, no speed changes. Complete source performance retained; only tail silence added to ten seconds."}, true);
+    const files = Object.fromEntries(["reference.png",original,"original-speech.wav","performance.wav","source-evidence.json",...(continuityFrame ? ["canon-reference.png","continuity-source.mp4","continuity-source-frame.png"] : [])].map(f=>[f,hash(join(root,f))]));
+    json(join(root, "manifest.json"), {experiment:nepali ? "nepali-mark7-performance-v1" : "mark5-performance-v1",createdAt:new Date().toISOString(),passage:evidence.passage,characterName:evidence.characterName,...(nepali ? {textNepali:evidence.textNepali} : {textHatam:evidence.textHatam}),english:evidence.english,textIsWholeLineContext:!!shortExcerpt,requestOptions,reviewDurationSeconds:shortExcerpt?.durationSeconds,shortExcerpt,files,sourceSeconds,sourceChannels:channels,submittedChannels:2,referenceProvenance:continuityFrame ? {kind:"derived_previous_last_retained_frame",...continuityFrame,approvedCanonSha256:evidence.portrait.sha256,captionRemoval:nepali ? "None" : "Top 1280x550 unchanged; bottom 154px edge-padded outside delivery crop. Native coordinates preserved; canon not modified or reapproved."} : {kind:"approved_canon"},timing:shortExcerpt ? "Original PCM excerpt only; no inserted lead, holds, offsets or speed changes. Tail silence fills the five-second backend minimum where necessary; review takes only the requested excerpt duration." : "No added lead, no cuts, no offsets, no speed changes. Complete source performance retained; only tail silence added to ten seconds."}, true);
     console.log(`Prepared original-timing performance: ${root}`); return;
   }
   if (mode === "prepare") {
@@ -172,10 +210,19 @@ async function main() {
     console.log(`Prepared experiment: ${root}`); return;
   }
   const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
-  if (manifest.experiment !== "mark5-canon-v1" && manifest.experiment !== "mark5-performance-v1") throw new Error("This runner requires the revised Mark 5 canon experiment. Prepare a fresh folder; do not run the superseded Luma package.");
-  if (manifest.experiment === "mark5-performance-v1" && name !== "performance") throw new Error("This packet supports only --case performance.");
+  const nepali = manifest.experiment === "nepali-mark7-performance-v1";
+  if (!nepali && manifest.experiment !== "mark5-canon-v1" && manifest.experiment !== "mark5-performance-v1") throw new Error("Unknown LTX package. Prepare a fresh folder.");
+  if ((nepali || manifest.experiment === "mark5-performance-v1") && name !== "performance") throw new Error("This packet supports only --case performance.");
   if (!manifest.files[cases[name].audio]) throw new Error("This case needs newly prepared pinned audio. Use prepare with a fresh --root.");
   for (const [file, expected] of Object.entries(manifest.files)) if (hash(join(root, file)) !== expected) throw new Error(`Pinned input changed: ${file}`);
+  if (nepali) {
+    const e = JSON.parse(readFileSync(join(root, "source-evidence.json"), "utf8"));
+    verifyNepaliSources(e);
+    if (!manifest.files["source-evidence.json"] || !manifest.files["reference.png"]
+        || manifest.requestOptions?.prompt !== e.performancePrompt || manifest.requestOptions.durationSeconds !== 5
+        || manifest.reviewDurationSeconds !== e.shortExcerpt.durationSeconds)
+      throw new Error("Nepali performance settings changed.");
+  }
   if (mode === "review") { review(root, name); console.log(join(root, name, "compare-canon.mp4")); return; }
   if (mode !== "run") throw new Error("Use prepare, run or review.");
   const token = process.env.LTX_TOKEN?.trim();

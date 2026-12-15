@@ -1,5 +1,196 @@
 # Current Goal
 
+## Next production — Mark 7 in Nepali, December 14, 2026
+
+Start a fresh thread in HeartWord on `codex/mark7-production-prep`. Aim for a
+complete, editable Nepali chapter with a reviewed master. First locate the
+Nepali chapter recording and matching text, verify the edition and align
+verses, speakers and pauses. Check the 48 poses with Dan and establish voice
+approvals before shooting. Use the approved roster below. The local
+`HeartWordData` directory holds the actual cast, media and database outside Git.
+
+Use the approved Hatam V3 and Draft D as creative references. Rebuild the
+timing from Nepali. Give the mother's reply room. Preserve the intended
+eight-second shared astonishment and sixteen-second healed-man close where
+the recording permits. Check stationary jars, transitions, clothing and
+audible dialogue at mouth openings. Consult the Nepali scoring note below.
+Review the full master at normal speed with sound and record chapter-clock
+findings before handoff. Obtain Dan's approval before publication.
+
+Use Modal first for lip-sync so the Mac can render other shots. Dan will set
+the workspace spending control himself. Verify the saved setting and available
+headroom before use. Treat $12.50 as the ceiling for new Modal work on this
+chapter, including outstanding reservations and retries. Track gross usage
+separately from credits and actual charges. Reconcile pending jobs before
+switching. If the next take cannot fit or funds run out, stop paid submissions
+and use the [local LTX fallback](../production/LTX_LIPSYNC_EXPERIMENT.md#nepali-mark-7-fallback).
+No automatic provider switch. Report progress, actual spend and unresolved costs.
+
+Dan sent the cast handout to Ehab and told Ryan about the website and the
+[Arfak local curriculum opportunity](https://www.antaranews.com/berita/5913479/pegunungan-arfak-gandeng-setara-foundation-kembangkan-muatan-lokal).
+Keep Hatam audio with Indonesian TB subtitles for each chapter as a separate
+future initiative. Ryan is the sole evaluation contact. Keep the complete
+talking book and print PDF private pending his response.
+
+## Website discovery, December 14, 2026
+
+Published and verified the HLM structured data, video sitemap and 11 individual
+video pages. Use `HeartWordData/revisions/hlm-discovery-20261214/site` as the
+website baseline. The full talking book and printable edition remain private.
+See [website release notes](heart-language-media-site.md).
+
+## Nepali live-action cast for Mark 7, December 14, 2026
+
+Dan approved the 13 Nepali faces and the standing Jesus B costume shown in
+the cast gallery. All 13 character and version records are now approved.
+The 14 approved assets match approved-roster.json. Jesus A and C remain
+superseded. No Nepali voices, shot assignments or new poses were approved.
+
+[Review 48 numbered poses](file:///C:/Users/danbr/HeartWordData/revisions/nepali-mark7-canon-20261214/Mark-7-Nepali-poses.html).
+The 16 sheets are review material only. See poses/review.json beside the
+gallery for IDs, source hashes, prompts and shot references. The younger
+scribe observes the meal. Only Andrew holds bread. The last three views
+are silent reactions. Keep review sheets out of production inputs.
+The approved cast handout is in output/pdf/Mark-7-Nepali-Cast.pdf within
+the same revision. Dan shared it privately with Ehab.
+
+### Earlier selection of Jesus (superseded by cast approval above)
+
+Dan selected **Jesus B**. Use his exact v1-B headshot for the Nepali
+identity. A and C remain archived as superseded. Only the face is
+approved. The new standing pose and costume await review, so v1-B remains
+a candidate under the character tool's full visual approval rule.
+
+[Review all 13 roles](file:///C:/Users/danbr/HeartWordData/revisions/nepali-mark7-canon-20261214/Mark-7-Nepali-cast.html).
+The adjacent roster.json maps the 59 reference shots to the Nepali IDs,
+asset hashes and dialogue roles. Andrew, the younger scribe and five
+witnesses complete the draft headshot list. Keep the three companions
+consistent through the final scene. The Nepali groups and their spokespeople
+are separate from the Hatam cast. No shots or voices were assigned.
+The twelve supporting faces, pose sets, costumes and community fit remain
+open for review. The private ZIP contains the gallery and 14 images.
+
+### Initial options before selection
+
+Dan requested a separate Nepali draft canon. HeartWord region
+`South Asia - Nepali` uses the study's broader geography for planning.
+Community fit elsewhere remains open. Dan identified the Horn of Africa
+portraits as Illustrated Bible assets. Keep them separate from film casting.
+
+[Compare Jesus A, B and C and the five supporting drafts](file:///C:/Users/danbr/HeartWordData/revisions/nepali-mark7-canon-20261214/Nepali-Mark-7.html).
+The adjacent manifest.json records version and asset IDs, prompts and hashes.
+The eight headshots are candidates only. Jesus and Peter are global within
+the cast. The principal scribe belongs to Mark. The mother, daughter and
+man Jesus heals belong to Mark 7. Peter is a possible disciple for continuity,
+with no individual speech assignment. No existing cast, voice, shot or film
+was replaced. No public release of these drafts.
+
+The [portrait comparison](https://heartlanguagemedia.com/regions#compare)
+is live as of December 14, 2026. It pairs existing Papuan and Horn of Africa
+portraits of Jesus, Peter, Andrew and John son of Zebedee. No canon changed.
+
+## Regional cast map published, December 14, 2026
+
+[Regional casts](https://heartlanguagemedia.com/regions) now explains how
+local feedback guides cast reuse and when a new region requires a new film.
+Visitors can find a language, compare assumptions and download the study.
+The 19 test areas are proposals. The map does not assign production casts.
+See [website release notes](heart-language-media-site.md) for verification.
+
+## Regional canon planning study, December 14, 2026
+
+The [study](file:///C:/Users/danbr/HeartWordData/research/regional-canon-20261214/Regional-canon-study.pdf)
+and [scenario planner](file:///C:/Users/danbr/HeartWordData/research/regional-canon-20261214/Canon-planner.html)
+estimate language counts in candidate test areas. Local fit and production
+readiness are unmeasured. No new canon, casting assignment, film regeneration
+or change to Hatam's Papuan requirement was authorized by this study.
+
+## Hatam Mark 3 and 4 published December 14, 2026
+
+[Mark 3](https://heartlanguagemedia.com/#hatam-mark-3) uses Dan's
+approved r15. [Mark 4](https://heartlanguagemedia.com/#hatam-mark-4)
+uses preserved v73. Both have 360p, 540p, original 720p and M4A.
+All eight public files matched their staged hashes and began playing
+in Chrome. Full decoding and sampled frames were checked. No new
+continuous viewing with sound was performed for this distribution pass.
+
+## Library streaming published December 14, 2026
+
+The [live library](https://heartlanguagemedia.com/#downloads) plays
+the existing 29 distinct R2 downloads on request. The video selector
+defaults to 360p on phones for Hatam and 240p for Meyah. All prior
+download URLs remain unchanged. No chapter media was duplicated.
+
+## Literacy sample published December 14, 2026
+
+The [Literacy menu](https://heartlanguagemedia.com/#literacy) opens
+the seven-page Hatam talking book sample for Mark 7:24–30. The full
+chapter talking book and printable PDF remain private pending Ryan's
+feedback. Keep both out of public releases until Dan authorizes publication.
+
+## Mark 7 Hatam talking book for evaluation, December 14, 2026
+
+Dan requested a full chapter for Ryan and Walter to evaluate. The
+[offline talking book](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Book/Markus-7-Hatam.html)
+and [A5 PDF](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Book/Markus-7-Hatam.pdf)
+use V3 stills, the film soundtrack in the digital edition and the approved
+Read Along wording. The cover carries the chapter announcement. Both
+editions use reading pages 1–42, dividing verses 4, 19, 22, 24 and 37 at
+phrase breaks. The two covers bring the print count to 44. Page 32 is
+the mother's reply. Use the printed numbers when collecting feedback.
+
+Verified the text against the Hatam document, all 43 audio decodes,
+1,006 highlight positions in a simulated player, PDF text bounds and
+rendered page previews. Browser playback and fluent review of the page
+breaks and word timing remain open. The Indonesian controls follow the
+prototype. The generation and test files are in HeartWordData/revisions/hatam-mark7-book.
+No public release or email.
+
+## Hatam Mark 7 with Indonesian subtitles published December 14, 2026
+
+Dan approved the TB edition for release. The [live example](https://heartlanguagemedia.com/#indonesian-subtitles)
+plays the mother's reply and links to the [four download choices](https://heartlanguagemedia.com/#hatam-mark-7-tb).
+The three videos and shared Hatam M4A matched the staged hashes.
+This supersedes the private status below.
+
+## Hatam Mark 7 with Indonesian subtitles, December 14, 2026
+
+Dan chose Terjemahan Baru (TB) as the Indonesian Scripture standard
+for all Hatam projects. The [workflow](../USER_WORKFLOW.md) records
+the decision. The private [720p subtitled film](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Indonesian-TB/Markus-7-Hatam-Indonesia-TB.mp4)
+and [WebVTT](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Indonesian-TB/Markus-7.id.vtt)
+use [Markus 7 TB](https://alkitab.sabda.org/bible.php?book=Mrk&chapter=7&tab=text)
+from Lembaga Alkitab Indonesia. The announcement and all 37 verses
+use 128 phrase cues on V3's Hatam clock. Verse 26 retains TB's
+introduction before the request, so correspondence there is by verse.
+The export folder retains the source, timing decisions and build script.
+Full decode, 13,339 frames, matching encoded audio, subtitle text and
+midpoint brightness checks passed. Sampled frames only. Continuous
+normal-speed audiovisual review and fluent timing review remain open.
+The website and both approved editions are unchanged.
+
+## Hatam Mark 7 Read Along published December 14, 2026
+
+Dan approved the captioned film for website distribution. The
+[reading practice section](https://heartlanguagemedia.com/#read-along)
+uses the mother's reply in Mark 7:28. The separate Read Along entry
+offers 360p, 540p and 720p with the existing identical soundtrack.
+Public file hashes matched. At 390 px the preview played through and
+the download link expanded the new chapter. The original remains available.
+
+## Hatam Mark 7 read-along film (December 14, 2026)
+
+Dan chose the yellow word highlight in sample 2. The separate
+[full read-along MP4](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Read-Along/Markus-7-Hatam-Read-Along.mp4)
+uses 180 lines covering the spoken announcement and all 37 verses.
+It retains V3's encoded audio and 13,339 frames. All 149 word cues in
+verses 25–30 match the sample on the chapter clock. Each of the 1,006
+word positions passed a yellow-pixel check on a frame during its cue.
+The Timing folder retains the word CSV, plain VTT, renderer and verification.
+Word onsets are estimated by ear with a target 105 ms lead. Review used
+audio in sections and sampled frames. A continuous normal-speed viewing
+with audio and fluent timing review remain open. No website changes.
+
 ## Hatam reading comparison (December 14, 2026)
 
 The [three private samples](file:///C:/Users/danbr/HeartWordData/exports/Hatam-Mark-7-Reading-Comparison/)

@@ -526,6 +526,14 @@ Hatam Mark, verified Hatam remains the authority; other translations and
 back-translations may inform structure but never substitute for Hatam
 lexical evidence.
 
+For all Hatam projects, use **Terjemahan Baru (TB)** from Lembaga
+Alkitab Indonesia for Indonesian Scripture quotations and subtitles.
+Use the published wording, including verse numbers as mapped to the
+approved Hatam text and performance. If a verse boundary or phrase order
+differs, record the mapping for review. Do not silently substitute TB2,
+BIMK, a paraphrase or a machine translation. This standard applies only
+to the Indonesian layer. Hatam governs the film and its timing.
+
 The Story Creator acts as an expert cinematographer and director. It turns
 the selected Scripture chapter, selected-language text, and matching English
 text into a believable production script made of scenes and multi-shot

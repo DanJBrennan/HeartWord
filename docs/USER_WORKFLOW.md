@@ -3,6 +3,16 @@
 This describes the end-to-end flow from the user's point of view (Dan, or
 whoever runs the pipeline for a given language/chapter).
 
+## Indonesian Scripture for Hatam projects
+
+Use [Terjemahan Baru (TB)](PRODUCT_VISION.md) for Indonesian subtitles
+and Scripture quotations across all Hatam books and chapters. Walter
+Kennedy identified TB in his March 20, 2026 email on Proverbs 12, and
+Dan confirmed the standard on December 14, 2026. Check the edition before
+importing a chapter and keep the source reference with the export.
+Time readable phrases to the approved Hatam recording. Save subtitled
+copies separately so the original and Hatam Read Along remain available.
+
 ## Navigation
 
 Open the normal app at `http://127.0.0.1:4000/` after `npm start`. It serves the
@@ -89,7 +99,10 @@ below. See the [draft film design and examples](design/shot-planning.md#pre-alig
    assembled line for sync and visible joins. See the
    [procedure and current automation gap](production/LTX_LIPSYNC_EXPERIMENT.md):
    the verified standalone workflow supports this; the normal automatic stage
-   still uses Kling until this technique is integrated.
+   still uses Kling until this technique is integrated. For Nepali Mark 7,
+   use Modal first within the chapter limit and the
+   [local fallback](production/LTX_LIPSYNC_EXPERIMENT.md#nepali-mark-7-fallback)
+   for remaining performances if funds run short.
 6. Assemble scenes into a single chapter video with continuous audio.
 
 ## Review and edit

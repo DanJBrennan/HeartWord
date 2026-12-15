@@ -1,5 +1,22 @@
 import { expect, it } from "vitest";
-import { assertLocal, buildRequest, prompt, shortReviewFrames, validateContinuityFrame } from "../../scripts/experiments/ltx-lipsync.js";
+import { assertLocal, buildRequest, checkNepaliPerformance, prompt, shortReviewFrames, validateContinuityFrame } from "../../scripts/experiments/ltx-lipsync.js";
+
+it("pins Nepali Mark 7 fallback to approved identities, speech and short timing", () => {
+  const cast = {character:"Jesus", versionId:"B", region:"South Asia - Nepali", status:"approved", path:"headshot.png", sha256:"a".repeat(64)};
+  const packet = {
+    passage:"Mark 7:27", textNepali:"परीक्षण", characterName:cast.character, performancePrompt:"Speak in sync.",
+    portrait:{...cast, character_version_id:"B", canon_status:"approved"},
+    audio:{voice_version_id:"B", language:"Nepali", status:"approved", source_path:"test.wav", sha256:"b".repeat(64)},
+    shortExcerpt:{startSeconds:0, durationSeconds:3}
+  };
+  const check = (change: Partial<typeof packet>) => checkNepaliPerformance({...packet,...change},[cast]);
+  expect(() => check({})).not.toThrow();
+  expect(() => check({passage:"Mark 5:36"})).toThrow();
+  expect(() => check({portrait:{...packet.portrait,path:"review.png"}})).toThrow();
+  for (const change of [{status:"draft"},{voice_version_id:"A"},{language:"Hatam"},{source_path:"../test.wav"}])
+    expect(() => check({audio:{...packet.audio,...change}})).toThrow();
+  expect(() => check({shortExcerpt:{startSeconds:0,durationSeconds:5}})).toThrow();
+});
 
 it("requires positively verified local inference and rejects forced or preferred cloud", () => {
   const health = { status: "ok", models_loaded: true, active_model: "fast" };
