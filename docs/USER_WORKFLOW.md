@@ -74,6 +74,24 @@ authority. Missing timing/footage and stale connections remain explicit.
 
 ## Pipeline run (autonomous)
 
+### Use a storyboard from another language
+
+After target ingestion, speaker review and scene breakdown, open **Casting &
+direction → Production crew → Find approved plans** before creating shots.
+Preview the same chapter in another language. Check the local cast matches,
+the flagged emotional direction, and each shot against the target Scripture
+and recording. Adapt actions that mention the old cast or timing. Choose
+offscreen speech when appropriate. Select speaking intervals only when
+confirmed by the recording. Unbound speech still requires timing review.
+Approve the adapted plan to create editable shots. Existing shots are protected.
+
+Use the existing Codex keyframe prepare and import commands in
+`scripts/keyframes.ts`. Open **Load or refresh keyframes** to see shot IDs
+and review imported stills. For a questionable still, type a specific question
+and choose **Ask Gemini about this still**. This uses the existing film budget.
+Read the saved answer, then approve the still or prepare a revised candidate.
+Approval of the plan or an image does not authorize publication.
+
 ### Planned draft review for Hatam Mark 7
 
 Open Hatam → Mark → 7 and watch two full-chapter still-keyframe drafts before
@@ -91,18 +109,22 @@ below. See the [draft film design and examples](design/shot-planning.md#pre-alig
 3. For each scene: decide which canon characters appear, what the action/
    blocking is, and what each character says.
 4. Generate the scene's visuals (background, characters, camera).
-5. Lip-sync each character's on-screen speech to the corresponding slice of the
-   source-language audio. Dan's October 30 preferred production technique is
-   local LTX Fast: short speech sections up to four seconds, carrying each
-   section's last retained frame into the next starting image. Preserve the
-   continuous original audio timing, remove generated text and review each
-   assembled line for sync and visible joins. See the
-   [procedure and current automation gap](production/LTX_LIPSYNC_EXPERIMENT.md):
-   the verified standalone workflow supports this; the normal automatic stage
-   still uses Kling until this technique is integrated. For Nepali Mark 7,
-   use Modal first within the chapter limit and the
-   [local fallback](production/LTX_LIPSYNC_EXPERIMENT.md#nepali-mark-7-fallback)
-   for remaining performances if funds run short.
+5. Lip-sync on-camera speech with LongCat 1.6 on Modal. In the shot list,
+   choose **LongCat performance** after binding the exact utterance. Use
+   **1 Tender**, **2 Gentle**, **3 Conversational**, **4 Firm** or
+   **5 Forceful**. New undirected shots start at 3. Choose a level using the
+   source delivery and scene context. The selection guides the next take and
+   leaves the voice, source timing and existing footage intact.
+   Chapter preparation defaults to H100. If the 1.6 weights are missing,
+   preflight selects 1.5. To request 1.5 directly, check **Use LongCat 1.5
+   backup on Modal** before starting the run.
+   Inspect the raw shot at any caption warning. Only clear a false alarm after
+   viewing the take. If 1.6 generated lettering, leave the warning in place,
+   [reconcile the charge](design/audio-and-speakers.md#modal-longcat)
+   and select the backup for a replacement. Both takes retain their costs.
+   Ordinary clip approval remains separate. The
+   [local LTX procedure](production/LTX_LIPSYNC_EXPERIMENT.md#nepali-mark-7-fallback)
+   remains available when Modal funds run short.
 6. Assemble scenes into a single chapter video with continuous audio.
 
 ## Review and edit

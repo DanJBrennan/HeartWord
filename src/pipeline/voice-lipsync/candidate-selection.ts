@@ -3,6 +3,16 @@ import type { DatabaseSync } from "node:sqlite";
 import { getDataDir } from "../../db/client.js";
 import { validateAttemptRevision, recordMediaAcceptance } from "../creative-direction/crew-store.js";
 
+export function captionWarning(db:DatabaseSync, projectId:string, shotId:string, attemptId:string) {
+  return db.prepare("SELECT note FROM review_notes WHERE project_id=? AND subject_type='shot' AND subject_id=? AND source='qc' AND resolved=0 AND instr(note,?)=1")
+    .get(projectId,shotId,`Caption warning for ${attemptId} at `)?.note;
+}
+
+function checkCaptionReview(db:DatabaseSync, projectId:string, shotId:string, attemptId:string) {
+  const warning = captionWarning(db,projectId,shotId,attemptId);
+  if (warning) throw new Error(String(warning)+" Resolve the warning after inspecting the raw shot, or select the 1.5 backup after metering.");
+}
+
 /** Explicit selection after human or recorded automated review. A returned
  * provider candidate has no timeline authority until this action; retrying
  * afterwards reuses the selected clip. Automated selection records QC evidence
@@ -11,6 +21,7 @@ export function acceptLipSyncCandidate(db: DatabaseSync, projectId: string, atte
   if(selection && (!selection.reviewer?.trim() || !selection.evidence?.trim()))throw new Error("Automated selection needs a named reviewer and actual review evidence; human approval cannot be inferred.");
   const attempt=db.prepare(`SELECT ga.id,ga.shot_id,ga.status,ga.result_asset_path,b.source_end_ms-b.source_start_ms duration_ms FROM generation_attempts ga JOIN shots sh ON sh.id=ga.shot_id JOIN scenes sc ON sc.id=sh.scene_id JOIN shot_utterance_bindings b ON b.shot_id=sh.id WHERE ga.id=? AND sc.project_id=? AND ga.operation='lip_sync'`).get(attemptId,projectId) as {id:string;shot_id:string;status:string;result_asset_path:string|null;duration_ms:number}|undefined;
   if (!attempt || !attempt.result_asset_path) throw new Error("Lip-sync candidate is not retained in this project.");
+  checkCaptionReview(db,projectId,attempt.shot_id,attemptId);
   const covered=db.prepare("SELECT id FROM coverage_beats WHERE shot_id=? LIMIT 1").get(attempt.shot_id);
   if (covered) throw new Error("Covered lip-sync must be accepted for its exact coverage beat, not the whole shot.");
   const existing=db.prepare("SELECT id FROM clips WHERE generation_attempt_id=?").get(attemptId) as {id:string}|undefined;
@@ -46,6 +57,7 @@ export function acceptCoveredLipSyncCandidate(db: DatabaseSync, projectId: strin
       needs_lip_sync:number;utterance_duration_ms:number;
     }|undefined;
   if (!row || !row.result_asset_path || row.beat_status!=="accepted" || row.beat_type!=="lip_sync_insert" || row.needs_lip_sync!==1 || row.audio_start_ms<0 || row.audio_end_ms>row.utterance_duration_ms || row.audio_end_ms<=row.audio_start_ms) throw new Error("Candidate and approved speaking coverage beat do not match.");
+  checkCaptionReview(db,projectId,row.shot_id,attemptId);
   const existing=db.prepare("SELECT id,timeline_start_ms,timeline_end_ms FROM clips WHERE generation_attempt_id=?").get(attemptId) as {id:string;timeline_start_ms:number;timeline_end_ms:number}|undefined;
   if (existing) {
     if (existing.timeline_start_ms!==row.audio_start_ms || existing.timeline_end_ms!==row.audio_end_ms) throw new Error("Candidate was selected for a different interval.");

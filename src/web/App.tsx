@@ -93,6 +93,7 @@ interface Shot {
   coverage_plan: string;
   coverage_notes: string | null;
   keyframe_path: string | null;
+  caption_warning?: string | null;
   latest_human_note: string | null;
   latest_human_note_resolved: number | null;
   latest_qc_note: string | null;
@@ -129,6 +130,57 @@ const QC_STATUS_LABELS: Record<string, string> = {
   escalate: "⚠ QC: escalated (Critic found a severe issue)",
   hold_for_review: "⚑ QC: held for human review"
 };
+
+function CaptionReview({projectId,shotId,warning}:{projectId:string;shotId:string;warning:string}) {
+  const {attemptId,path,note}=JSON.parse(warning);
+  const [cleared,setCleared]=useState(false);
+  const [error,setError]=useState("");
+  async function markClean(){
+    try {
+      await api(`/projects/${projectId}/shots/${shotId}/caption-review`,{method:"POST",body:JSON.stringify({attemptId,reviewedClean:true})});
+      setCleared(true);
+    } catch(e){setError((e as Error).message)}
+  }
+  if(cleared)return <p>Warning cleared. The take still needs normal approval.</p>;
+  return <div>
+    <p role="alert">{note} If lettering is visible, leave the warning open and use the 1.5 backup after reconciling the charge.</p>
+    <video controls preload="metadata" width="480" style={{maxWidth:"100%"}} src={`/media/${path}`}/>
+    <p><button type="button" onClick={()=>void markClean()}>I checked this take and found no captions</button></p>
+    {error && <p role="alert">{error}</p>}
+  </div>;
+}
+
+function ShotPerformance({projectId,shotId}:{projectId:string;shotId:string}) {
+  const [level,setLevel] = useState<number>();
+  const [message,setMessage] = useState("");
+  const [saving,setSaving] = useState(false);
+  const path = `/projects/${projectId}/shots/${shotId}`;
+  useEffect(()=>{
+    let active=true;
+    api<{direction:{performanceLevel?:number}|null}>(path+"/avatar-direction").then(({direction})=>{
+      if(active)setLevel(direction?.performanceLevel ?? (direction ? 0 : 3));
+    }).catch(e=>{if(active)setMessage(e.message)});
+    return ()=>{active=false};
+  },[path]);
+  async function save(next:number) {
+    setSaving(true);
+    try {
+      await api(path+"/performance-level",{method:"POST",body:JSON.stringify({level:next,idempotencyKey:crypto.randomUUID()})});
+      setLevel(next);
+      setMessage("Saved for the next render. Existing takes are unchanged.");
+    } catch(e) {setMessage((e as Error).message)}
+    finally {setSaving(false)}
+  }
+  return <div className="hint">
+    <label>LongCat performance{" "}
+      <select value={level ?? 0} disabled={level===undefined || saving} onChange={e=>void save(Number(e.target.value))}>
+        <option disabled value={0}>Saved direction</option>
+        {["Tender","Gentle","Conversational","Firm","Forceful"].map((name,i)=>
+          <option key={name} value={i+1}>{i+1} - {name}</option>)}
+      </select>
+    </label>{" "}<span role="status">{saving ? "Saving..." : message}</span>
+  </div>;
+}
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, {
@@ -203,6 +255,8 @@ export default function App() {
   const [reviewError, setReviewError] = useState<string | null>(null);
   const [zoomedKeyframe, setZoomedKeyframe] = useState<{ path: string; label: string } | null>(null);
   const [pipelineBusy, setPipelineBusy] = useState(false);
+  const [backup,setBackup] = useState(false);
+  const [modalGpu, setModalGpu] = useState<"" | "A100-80GB" | "H100">("");
   const [pipelineResult, setPipelineResult] = useState<PipelineRunResult | null>(null);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [canonReadiness, setCanonReadiness] = useState<CanonReadiness | null>(null);
@@ -276,6 +330,7 @@ export default function App() {
     // Invalidating its epoch here would strand the existing polling effect
     // (which is keyed by chapter ID) and clear the producer's loaded controls.
     if(selectedProjectRef.current===id)return;
+    setModalGpu(""); setBackup(false);
     selectionEpochRef.current++; selectedProjectRef.current = id; setSelectedProjectId(id); setScenesWithShots([]); setIntroPlan(null); setEndingPlan(null); setCastMasterSegments([]); setReviewDrafts({}); setReviewError(null); setCastingResult(null); setCastingError(null); setMediaGenResult(null); setMediaGenError(null); setImageGenerationCosts(null); setVideoGenerationCosts(null); setCastMasterResult(null); setCastMasterError(null); setCastingBusy(false); setMediaGenBusy(false); setCastMasterBusy(false); setReviewBusyShotId(null); setZoomedKeyframe(null); setPipelineBusy(false); setPipelineResult(null); setPipelineError(null); setCanonReadiness(null);
   }
 
@@ -284,7 +339,10 @@ export default function App() {
     const projectId = activeProject.id, epoch = selectionEpochRef.current;
     setPipelineBusy(true); setPipelineResult(null); setPipelineError(null);
     try {
-      const result = await api<PipelineRunResult>(`/projects/${projectId}/run`, { method: "POST" });
+      const result = await api<PipelineRunResult>(`/projects/${projectId}/run`, {
+        method: "POST",
+        ...(modalGpu || backup ? { body: JSON.stringify({ lipSyncProvider: "modal", modalGpu: modalGpu || "H100", ...(backup ? {modalVersion:"1.5"} : {}) }) } : {}),
+      });
       if (selectedProjectRef.current !== projectId || selectionEpochRef.current !== epoch) return;
       setPipelineResult(result);
       await refresh();
@@ -511,6 +569,15 @@ export default function App() {
         {!activeProject && <p className="empty">Open a chapter workspace first.</p>}
         {activeProject && <>
           <p className="hint">Start with the verified chapter inputs. HeartWord will stop here when source alignment or another required producer review is needed; it does not skip those safeguards.</p>
+          <label>
+            Lip-sync provider{" "}
+            <select value={modalGpu} onChange={(event) => setModalGpu(event.target.value as typeof modalGpu)} disabled={pipelineBusy}>
+              <option value="">Studio default (Modal 1.6 unless configured)</option>
+              <option value="H100">Modal LongCat · H100 (default)</option>
+              <option value="A100-80GB">Modal LongCat · A100 80 GB</option>
+            </select>
+          </label>{" "}
+          <label><input type="checkbox" checked={backup} onChange={e=>setBackup(e.target.checked)} disabled={pipelineBusy}/> Use LongCat 1.5 backup on Modal</label>{" "}
           <button type="button" onClick={() => void startChapterPreparation()} disabled={pipelineBusy}>
             {pipelineBusy ? "Preparing chapter…" : "Start ingestion and chapter preparation"}
           </button>
@@ -552,8 +619,8 @@ export default function App() {
       <section data-tool-panel="production">
         <h2>Casting &amp; direction</h2>
         <p className="hint">
-          Creates the initial shots from the chapter’s reference text, then brings in the filmmaking specialists.
-          Reviewing an existing storyboard preserves its shots and approved takes. Provider charges apply.
+          Reuse an approved storyboard for another language or create one from the chapter’s reference text.
+          A new crew plan uses paid calls. Previewing and adapting an approved plan is local.
         </p>
         {!activeProject && <p className="empty">No project yet — create one above first.</p>}
         {activeProject && (
@@ -595,6 +662,8 @@ export default function App() {
                           {shot.needs_lip_sync ? `, lip-sync: ${shot.dialogue_character ?? "?"}` : ""}]
                         </span>
                       )}
+                      {!!shot.needs_lip_sync && <ShotPerformance key={activeProject.id+shot.id} projectId={activeProject.id} shotId={shot.id}/>}
+                      {shot.caption_warning && <CaptionReview key={shot.caption_warning} projectId={activeProject.id} shotId={shot.id} warning={shot.caption_warning}/>}
                       {shot.verse_ref && <span className="hint"> ({shot.verse_ref})</span>}
                       {shot.coverage_plan === "covered_sequence" && (
                         <p className="hint">Needs covered-sequence coverage: {shot.coverage_notes}</p>

@@ -33,14 +33,10 @@ Desktop's local LTX 2.5 Fast image-to-video API. It implements the existing
 and the per-shot candidate API, and shares retained attempts, cost ledger,
 canon review and timeline acceptance. It creates no separate pipeline stage.
 Veo and Kling remain selectable during the extended comparison period.
-Lip-sync has a separate producer preference: on October 30 Dan chose local LTX
-Fast A2V short speaking clips (up to four seconds) chained from the preceding
-last retained frame, with unchanged continuous audio and no text. See
-[audio and speakers](audio-and-speakers.md#lip-sync) and the
-[verified procedure and current wiring](../production/LTX_LIPSYNC_EXPERIMENT.md).
-The automatic lip-sync stage is still wired to Kling Avatar; changing the
-scene-motion selector does not implement A2V chaining. This October 30 preference
-supersedes the October 6 Kling-first lip-sync decision.
+Speaking shots default to [Modal LongCat 1.6 with 1.5 backup](audio-and-speakers.md#modal-longcat).
+Changing the ordinary scene-motion provider leaves that selection alone.
+The [local LTX speaking procedure](../production/LTX_LIPSYNC_EXPERIMENT.md)
+remains available separately.
 
 Normal generation requests 720p, 24 fps, 5–10-second shots (currently 8s for
 ordinary coverage). The provider validates Dan's proven duration matrix,

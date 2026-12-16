@@ -108,6 +108,8 @@ export interface CrewContribution {
 }
 export interface CrewEvent { role: CrewRole; round: number; prompt: string; output: CrewContribution | null; error: string | null; rejectedOutput?:unknown }
 export interface CrewResult {
+  adaptation?: { sourceRunId: string; sourceLanguage: string; sourceProjectId: string;
+    shots: Array<{ sourceShotId: string; targetShotId: string }>; review: "producer" };
   creativeFeedback?: CreativeFeedback;
   /** Explicit new-run contract; absent on historical plans, never backfilled. */
   emotionalTreatmentRequired?: true;

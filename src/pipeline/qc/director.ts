@@ -51,6 +51,7 @@ import { discoverSourcePaths } from "../ingestion/source-catalog.js";
 import { checkCanonicalLikeness, isLikenessAligned } from "./canonical-likeness.js";
 import {approvedWardrobeQcReference,assertWardrobeReviewBasis} from "../../characters/wardrobe-refinement.js";
 import { checkSceneFidelity, isSceneFidelityAligned } from "./scene-fidelity.js";
+import { hasAdaptedPlan } from "../creative-direction/crew-context.js";
 import { formatCriticFindings, parseCriticFindings, runCritic, type CriticCharacterReference, type CriticFinding, type CriticReport } from "./critic.js";
 import { decideGenerationStatus, MAX_AUTOMATIC_RETRIES, type DirectorDecision } from "./director-verdict.js";
 import { matchesBeatScope, stripBeatTag, tagNote, type NoteScope } from "./beat-scope.js";
@@ -269,6 +270,11 @@ function getProjectIdForShot(db: ReturnType<typeof getDb>, shotId: string): stri
   return row.project_id;
 }
 
+// The legacy composite critic uses Hatam-specific casting instructions.
+function checkAutomaticCritic(db:ReturnType<typeof getDb>,shotId:string) {
+  if (hasAdaptedPlan(db,getProjectIdForShot(db,shotId))) throw new Error("Use Production crew to ask for a second opinion on this adapted shot.");
+}
+
 export interface ShotReviewReport {
   /** Complete reported review-call estimate; omitted if any call is unreported. */
   costUsd?: number;
@@ -369,6 +375,7 @@ export async function runShotReview(shotId: string): Promise<ShotReviewReport> {
   if (!shot) {
     throw new Error(`runShotReview: no shot found with id ${shotId}`);
   }
+  checkAutomaticCritic(db,shotId);
   if (!shot.generation_attempt_id || !shot.generated_path) {
     throw new Error(`runShotReview: shot ${shotId} has no accepted keyframe to review yet.`);
   }
@@ -506,6 +513,7 @@ export async function runKeyframeCandidateReview(attemptId: string): Promise<Sho
   if (!candidate?.generated_path) {
     return runCoverageBeatCandidateReview(attemptId);
   }
+  checkAutomaticCritic(db,candidate.id);
   assertWardrobeReviewBasis(db,attemptId);
   const generatedAbsPath = join(dataDir, "assets", candidate.generated_path);
   if (!existsSync(generatedAbsPath)) throw new Error(`Candidate asset is missing: ${candidate.generated_path}`);
@@ -640,6 +648,7 @@ async function runCoverageBeatCandidateReview(attemptId: string): Promise<ShotRe
      WHERE cka.id = ?`
   ).get(attemptId) as CoverageBeatCandidateRow | undefined;
   if (!candidate) throw new Error(`No keyframe candidate found for id: ${attemptId}`);
+  checkAutomaticCritic(db,candidate.shot_id);
   assertWardrobeReviewBasis(db,attemptId);
   const generatedAbsPath = join(dataDir, "assets", candidate.result_asset_path);
   if (!existsSync(generatedAbsPath)) throw new Error(`Candidate asset is missing: ${candidate.result_asset_path}`);

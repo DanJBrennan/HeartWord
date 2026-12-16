@@ -8,6 +8,7 @@ import { discoverSourcePaths, resolveAndBindSourcePaths } from "../ingestion/sou
 import { parseVerseRange } from "../scene-breakdown/build-scenes.js";
 import type { Stage } from "../types.js";
 import { hasJoinedByScene } from "./disciple-timeline.js";
+import { hasAdaptedPlan } from "../creative-direction/crew-context.js";
 import { runProductionCrew } from "../creative-direction/crew-store.js";
 import { IMPLIED_EMOTION_POLICY } from "../creative-direction/implied-emotion.js";
 import {
@@ -322,6 +323,12 @@ const buildCasting: Stage = async (projectId) => {
 
   if (!project) {
     return { ok: false, reasoning: `Casting failed: no project with id ${projectId}.` };
+  }
+  if (hasAdaptedPlan(db,projectId)) {
+    try {
+      const plan=await runProductionCrew(projectId,"planning");
+      return {ok:plan.status==="approved",reasoning:plan.summary};
+    } catch(error) { return {ok:false,reasoning:(error as Error).message}; }
   }
   if (project.language.toLowerCase() !== "hatam") return { ok: false, reasoning: "Configure and approve the regional canon for this language before storyboard generation." };
 

@@ -119,8 +119,8 @@ export function readConfirmedSpeechRuns(db: DatabaseSync, projectId: string, roo
   });
 }
 
-export function speechCoverageSegments(db: DatabaseSync, projectId: string) {
-  const runs = readConfirmedSpeechRuns(db, projectId);
+export function speechCoverageSegments(db: DatabaseSync, projectId: string, root = getDataDir()) {
+  const runs = readConfirmedSpeechRuns(db, projectId, root);
   const segments = db.prepare("SELECT id,verse_ref AS verseRef,speaker_character_id AS speakerId,start_ms AS startMs,end_ms AS endMs FROM audio_segments WHERE project_id=? AND layer='original_reading' ORDER BY start_ms,id").all(projectId) as Array<{ id: string; verseRef: string | null; speakerId: string | null; startMs: number; endMs: number }>;
   const exists = (table: string) => !!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(table);
   const superseded = new Set<string>();

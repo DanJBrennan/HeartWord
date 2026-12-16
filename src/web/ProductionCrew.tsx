@@ -1,3 +1,4 @@
+import { AdaptPlan } from "./AdaptPlan";
 import { useEffect, useState } from "react";
 import { CreativeFeedback } from "./CreativeFeedback";
 
@@ -90,6 +91,7 @@ export function ProductionCrew({ projectId, onUpdated }: { projectId: string; on
     <h2>Production crew</h2>
     <p>Plan the chapter together, review the assembled film, and inspect why each choice was made. Approved takes and the source recording are retained.</p>
     {backup && <p role="status"><strong>Disaster backup{backup.stale ? " overdue" : ""}:</strong> {backup.summary}</p>}
+    {(!plan || planResult?.adaptation) && <AdaptPlan request={request} mediaUrl={mediaUrl} key={plan?.id??"new"} base={base} disabled={running} adapted={!!planResult?.adaptation} act={act}/>}
     <section aria-label="Advance emotional treatment">
       <h3>Advance emotional treatment · {plan?.status ?? "not planned"}</h3>
       {treatment ? <>
@@ -127,7 +129,7 @@ export function ProductionCrew({ projectId, onUpdated }: { projectId: string; on
     </details>}
     <div className="crew-actions">
       {lessonUnavailable && <p className="hint">Correction lessons unavailable: {lessonUnavailable} Other chapter review controls remain available.</p>}
-      <button disabled={running} onClick={() => void act("plan", { maxCalls: 30 })}>{running ? "Crew working…" : "Create / review storyboard"}</button>
+      <button disabled={running} onClick={() => void act("plan", { maxCalls: 30 })}>{running ? "Crew working…" : planResult?.adaptation ? "Check adapted plan" : "Create / review storyboard"}</button>
       <button disabled={running} onClick={() => void act("review-cut", { maxCalls: 17 })}>Review assembled cut</button>
       <button disabled={running} onClick={() => void act("edit-cut")}>Build Picture Editor cut</button>
       <button disabled={running || finish?.status !== "awaiting_assets"} onClick={() => finish && void act(`soundtrack/${finish.id}`)}>Generate requested music / effects</button>

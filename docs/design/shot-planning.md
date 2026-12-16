@@ -1,5 +1,23 @@
 # Storyboard and Shot Planning
 
+## Cross-language reuse
+
+The producer can start an unplanned chapter from a current approved planning
+revision of the same book and chapter in a different language. The normal
+source, speaker, regional canon and reference checks apply. The preview
+shows possible matches by role name, source-specific language and timing
+to revise, and the target verse and interval evidence. The server rechecks
+the source revision and preview inputs during the approval transaction.
+
+Retain shot order, blocking, framing, camera movement and emotional intent.
+Assign target scenes by starting verse and calculate coverage from target
+speech. Target quotes replace source-edition quotations. Never copy bindings,
+pause durations, sound cues, cast assets, attempts, costs or review decisions.
+Unbound speech stays unbound. Save new shots and an accepted producer revision
+with source project, run and shot links. A repeated planning request validates
+the saved plan locally. A stale plan holds for reconciliation without a paid
+fallback. Source and target revisions remain independent after adoption.
+
 ## Scope
 
 How a chapter's storyboard and shot plan actually gets produced: the

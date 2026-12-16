@@ -157,6 +157,25 @@ describe("immutable project brief", () => {
     file("source/hatam/mark-7/mark-7-text.docx", docx(chapter.filter(v=>v!==16).map(v=>v+"Original.").join(" ")));
     expect(() => loadCrewBrief(db, directory, "p", "planning")).toThrow("coverage differ");
   });
+  it("requires the approved Nepali region and unchanged references for Mark 7 editing", () => {
+    db.exec("UPDATE projects SET language='nepali'");
+    expect(() => loadCrewBrief(db, directory, "p", "editing")).toThrow("regional production canon");
+    db.exec(`UPDATE projects SET chapter=7;
+      UPDATE scenes SET verse_start='Mark 7:14',verse_end='Mark 7:23';
+      UPDATE shots SET verse_ref='Mark 7:16';
+      UPDATE audio_segments SET verse_ref='Mark 7:16';`);
+    const verses = Array.from({ length: 37 }, (_, i) => i + 1);
+    file("source/nepali/mark-7/mark-7-text.docx", docx(verses.map(v => v+"Original.").join(" ")));
+    file("reference/english/mark-7/mark-7-text.docx", docx(verses.filter(v => v !== 16).map(v => v+"Reference.").join(" ")));
+    const edit = () => loadCrewBrief(db, directory, "p", "editing");
+    expect(edit).toThrow("South Asia - Nepali");
+    db.exec("UPDATE characters SET region='South Asia - Nepali'");
+    const brief = edit();
+    expect(brief.canon[0]?.region).toBe("South Asia - Nepali");
+    expect(brief.producerNotes.find(n => n.id === "nepali-mark-7-16")?.note).toContain("Nepali ULB");
+    db.exec("UPDATE character_assets SET content_hash='changed'");
+    expect(edit).toThrow("Canon file changed");
+  });
   it("rejects cross-project verse references and incomplete source coverage", () => {
     db.exec("UPDATE shots SET verse_ref='John 2:1'");
     expect(() => loadCrewBrief(db, directory, "p", "planning")).toThrow("another book");
@@ -235,5 +254,104 @@ describe("immutable project brief", () => {
     expect(loadCrewBrief(db, directory, "p", "finishing").render!.audioMap).toEqual(manifest.audioMap);
     expect(() => importCutManifest(db, directory, "p", manifest)).toThrow("immutable");
     expect(() => assertEditorialRebuildable(db, "p")).toThrow("existing editor");
+  });
+});
+import { vi } from "vitest";
+import { adaptPlan, previewPlan, planSources } from "../../src/pipeline/creative-direction/adapt-plan.js";
+import { runProductionCrew, directionsFromRun } from "../../src/pipeline/creative-direction/crew-store.js";
+import { prepareKeyframe, importKeyframe, acceptKeyframe } from "../../src/pipeline/media-generation/external-keyframes.js";
+import { secondOpinion } from "../../src/pipeline/qc/second-opinion.js";
+import * as gemini from "../../src/providers/gemini-text.js";
+import { reconcileAvatarBudget } from "../../src/pipeline/voice-lipsync/performance-direction.js";
+
+describe("producer adaptation of an approved chapter",()=>{
+  beforeEach(()=>{
+    db.exec(`UPDATE projects SET chapter=7;
+      UPDATE scenes SET verse_start='Mark 7:1',verse_end='Mark 7:37';
+      UPDATE shots SET verse_ref='Mark 7:1-37',framing='medium',needs_lip_sync=1,dialogue_character_id='c',
+        continuity_notes='Donor only, source 00:08';
+      UPDATE audio_segments SET verse_ref='Mark 7:1-37',speaker_character_id='c';
+      INSERT INTO projects(id,language,book,chapter,created_at,updated_at) VALUES ('n','nepali','mark',7,1,1);
+      INSERT INTO scenes(id,project_id,sequence,verse_start,verse_end,created_at) VALUES ('local','n',1,'Mark 7:1','Mark 7:37',1);
+      INSERT INTO characters(id,name,scope_kind,canon_status,region,created_at,updated_at) VALUES('nc','Witness','global','approved','South Asia - Nepali',1,1);
+      INSERT INTO character_versions(id,character_id,version_label,status,created_at) VALUES ('nv','nc','v1','approved',1);
+      INSERT INTO character_assets(id,character_version_id,category,path,created_at) VALUES ('na','nv','headshot','local.png',1);
+      INSERT INTO audio_segments(id,project_id,layer,source_path,start_ms,end_ms,verse_ref,speaker_character_id,created_at)
+        VALUES ('naudio','n','original_reading','local.wav',0,3300,'Mark 7:1-37','nc',1);`);
+    const verses=Array.from({length:37},(_,i)=>i+1);
+    for(const lang of ["hatam","nepali"]) file("source/"+lang+"/mark-7/mark-7-text.docx",docx(verses.map(v=>v+lang+" words.").join(" ")));
+    file("reference/english/mark-7/mark-7-text.docx",docx(verses.filter(v=>v!==16).map(v=>v+"Reference.").join(" ")));
+    file("local.wav",fixtureWave(3300)); file("local.png","local reference");
+    const b=loadCrewBrief(db,directory,"p","planning");
+    db.prepare("INSERT INTO production_runs(id,project_id,phase,brief_hash,brief_json,status,result_json,created_at) VALUES('approved','p','planning',?,?,'approved',?,1)")
+      .run(crewBriefHash(b,"planning"),JSON.stringify(b),JSON.stringify({contributions:{creative_director:{emotionalTreatment:fixtureTreatment(b)}}}));
+  });
+  afterEach(()=>{vi.restoreAllMocks();vi.unstubAllEnvs();});
+  function choices(){
+    const p=previewPlan(db,directory,"n","p");
+    return {token:p.token,approved:true,cast:{c:"nc"},actions:{shot:"Watch the doorway."},offscreen:[],progression:p.progression,beats:p.beats};
+  }
+  it("previews without spending and creates an independent editable production revision",async()=>{
+    const paid=vi.spyOn(gemini,"generateJsonWithImagesMetered").mockRejectedValue(new Error("unexpected paid call"));
+    const input=choices();
+    expect(loadCrewBrief(db,directory,"p","planning").shots[0]?.action).toBe("Roof intact");
+    expect(db.prepare("SELECT count(*) n FROM shots").get()!.n).toBe(1);
+    const saved=adaptPlan(db,directory,"n","p",input);
+    const run=requireCurrentPlan(db,directory,"n");
+    const b=JSON.parse(run.brief_json);
+    expect(b.shots[0]).toMatchObject({sceneId:"local",characterIds:["nc"],dialogueCharacterId:"nc",sourceSegmentId:null});
+    expect(b.audio[0]).toMatchObject({endMs:3300,path:"local.wav"});
+    expect(run.brief_json).not.toContain("Donor only");
+    expect(directionsFromRun(run,b.shots[0].id)).toContain("Watch the doorway.");
+    expect(JSON.parse(run.result_json!).contributions.creative_director.emotionalTreatment.beats[15].sourceTrigger.quote).toContain("nepali");
+    expect(await runProductionCrew("n","planning",{db,dataDir:directory})).toMatchObject({calls:0,runId:saved.runId});
+    expect(paid).not.toHaveBeenCalled();
+    expect(()=>adaptPlan(db,directory,"n","p",input)).toThrow(/protected/);
+    expect(requireCurrentPlan(db,directory,"p").id).toBe("approved");
+    file("local.wav",fixtureWave(3400));
+    await expect(runProductionCrew("n","planning",{db,dataDir:directory})).rejects.toThrow(/stale/);
+    expect(paid).not.toHaveBeenCalled();
+  });
+  it("binds only an explicitly selected interval from the new performance",()=>{
+    const input=choices();
+    const binding={segment:"naudio",startMs:200,endMs:3100,evidence:"Reviewed fixture"};
+    expect(()=>adaptPlan(db,directory,"n","p",{...input,bindings:{shot:{...binding,endMs:8000}}})).toThrow(/interval/);
+    adaptPlan(db,directory,"n","p",{...input,bindings:{shot:binding}});
+    expect(JSON.parse(requireCurrentPlan(db,directory,"n").brief_json).shots[0]).toMatchObject({
+      sourceSegmentId:"naudio",utterance:{startMs:200,endMs:3100}});
+  });
+  it("rejects invalid mappings, changed inputs, unapproved sources and partial adoption",()=>{
+    const input=choices();
+    expect(()=>adaptPlan(db,directory,"n","p",{...input,approved:false})).toThrow(/approve/);
+    expect(()=>adaptPlan(db,directory,"n","p",{...input,cast:{c:"c"}})).toThrow(/approved target/);
+    expect(()=>adaptPlan(db,directory,"n","p",{...input,progression:""})).toThrow(/direction/);
+    expect(db.prepare("SELECT 1 FROM shots WHERE scene_id='local'").get()).toBeUndefined();
+    db.exec("UPDATE audio_segments SET end_ms=3200 WHERE project_id='n'");
+    expect(()=>adaptPlan(db,directory,"n","p",input)).toThrow(/changed/);
+    db.exec("UPDATE projects SET chapter=6 WHERE id='n'");
+    expect(planSources(db,"n")).toEqual([]);
+    db.exec("UPDATE projects SET chapter=7 WHERE id='n';UPDATE production_runs SET status='held'");
+    expect(planSources(db,"n")).toEqual([]);
+  });
+  it("meters only the requested pending still, honors the budget and keeps producer approval separate",async()=>{
+    adaptPlan(db,directory,"n","p",choices());
+    const shot=String(db.prepare("SELECT id FROM shots WHERE scene_id='local'").get()!.id);
+    const packet=prepareKeyframe(db,directory,shot,"16:9 frame","Test");
+    const png=Buffer.alloc(33);png.set([137,80,78,71,13,10,26,10]);png.write("IHDR",12);png.writeUInt32BE(1280,16);png.writeUInt32BE(720,20);
+    file("shot.png",png);
+    const {attemptId}=importKeyframe(db,directory,packet,join(directory,"assets/shot.png"),"Producer review");
+    const paid=vi.spyOn(gemini,"generateJsonWithImagesMetered").mockResolvedValue({result:{assessment:"Check the mouth."},usage:{totalTokenCount:7},costUsd:0.02} as never);
+    vi.stubEnv("HEARTWORD_CREW_CALL_UPPER_BOUND_USD","1");
+    const ask=()=>secondOpinion(db,directory,"n",attemptId,"Is the mouth visible?");
+    await expect(ask()).rejects.toThrow(/reconcile/);
+    expect(paid).not.toHaveBeenCalled();
+    reconcileAvatarBudget(db,{projectId:"n",actor:"test",evidence:"mock",unreportedUpperBoundUsd:0,outstandingUpperBoundUsd:0,idempotencyKey:"test"});
+    expect((await ask()).summary).toContain("Check the mouth.");
+    expect(paid.mock.calls[0]![0]).toContain("South Asia - Nepali");
+    expect(db.prepare("SELECT amount_usd FROM cost_ledger_entries WHERE generation_attempt_id=?").get(attemptId)?.amount_usd).toBe(.02);
+    expect(db.prepare("SELECT status FROM generation_attempts WHERE id=?").get(attemptId)?.status).toBe("hold_for_review");
+    acceptKeyframe(db,attemptId,directory);
+    await expect(ask()).rejects.toThrow(/pending/);
+    expect(paid).toHaveBeenCalledTimes(1);
   });
 });

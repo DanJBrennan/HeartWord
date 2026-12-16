@@ -9,6 +9,19 @@ let root = "";
 vi.mock("../../src/db/client.js", () => ({ getDataDir: () => root }));
 const put = (path: string, value = "source") => { const full = join(root, "assets", path); mkdirSync(dirname(full), { recursive: true }); writeFileSync(full, value); };
 const project = { id: "mark-3", language: "hatam", book: "mark", chapter: 3 };
+it("pairs Nepali ULB text only with the corresponding Davar chapter", async () => {
+  root = mkdtempSync(join(tmpdir(), "heartword-catalog-"));
+  const {discoverSourcePaths} = await import("../../src/pipeline/ingestion/source-catalog.js");
+  const p = {language:"nepali", book:"mark", chapter:7};
+  put("source/nepali/text/ULB/Mark/Mark 7.docx");
+  put("source/english-esv/text/Mark/Mark 7.docx");
+  put("source/nepali/audio/ULB/Mark/MRK_005.mp3");
+  expect(()=>discoverSourcePaths(p)).toThrow("Davar audio");
+  const audioRelPath="source/nepali/audio/ULB/Mark/MRK_007.mp3";
+  put(audioRelPath);
+  expect(discoverSourcePaths(p)).toMatchObject({audioRelPath,provenance:"catalog"});
+  expect(()=>discoverSourcePaths(p,"drama")).toThrow();
+});
 function corpus() {
   put("source/hatam/text/Mark/Mark 3.docx", "hatam text");
   put("source/english-esv/text/Mark/Mark 3.docx", "english reference");

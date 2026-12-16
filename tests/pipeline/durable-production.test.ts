@@ -12,6 +12,15 @@ let db: import("node:sqlite").DatabaseSync;
 let dataDir = "";
 vi.mock("../../src/db/client.js", () => ({ getDb: () => db, getDataDir: () => dataDir }));
 const sync = vi.fn();
+const modalOptions = vi.fn();
+vi.mock("../../src/providers/modal/index.js", async original => ({
+  ...await original<typeof import("../../src/providers/modal/index.js")>(),
+  checkModalLongCat: async (_gpu:string,version="1.6") => ({version,reservationUsd:1.6}),
+  ModalLongCatLipSyncProvider: class {
+    constructor(...args:unknown[]) { modalOptions(...args); }
+    sync = sync;
+  },
+}));
 vi.mock("../../src/providers/kling/index.js", () => ({ KlingLipSyncProvider: class { sync = sync; } }));
 vi.mock("../../src/providers/elevenlabs.js", () => ({ reVoiceAudio: vi.fn(async (_voice: string, path: string) => ({ audioBuffer: readFileSync(path) })) }));
 async function fixtureCrewContribution(prompt: string) {
@@ -120,7 +129,7 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     expect(db.prepare("SELECT status FROM production_runs WHERE id='review:r'").get()).toMatchObject({ status: "approved" });
   }, 30000);
 
-  it("builds real cast-master intervals, never syncs narration, and resumes accepted exact utterances", async () => {
+  it.each(["kling","modal"])("builds real cast-master intervals and gates %s candidates", async provider => {
     dataDir = mkdtempSync(join(tmpdir(), "heartword-speaking-")); cleanup.push(dataDir); mkdirSync(join(dataDir, "assets"));
     db = new DatabaseSync(":memory:"); db.exec(readFileSync("src/db/schema.sql", "utf8"));
     const assets = join(dataDir, "assets"); mkdirSync(join(assets, "source", "synthetic", "mark-1"), { recursive: true });
@@ -150,11 +159,36 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     const { reconcileAvatarBudget } = await import("../../src/pipeline/voice-lipsync/performance-direction.js");
     reconcileAvatarBudget(db,{projectId:"p",actor:"Synthetic test",evidence:"All provider calls are mocked in this fixture; no external charges or outstanding work.",unreportedUpperBoundUsd:0,outstandingUpperBoundUsd:0,idempotencyKey:"fixture-avatar-budget"});
     vi.stubEnv("HEARTWORD_CREW_CALL_UPPER_BOUND_USD","1");
-    expect((await runVoiceLipSync("p")).ok).toBe(false); expect(sync).toHaveBeenCalledTimes(2);
+    if (provider==="modal") {
+      const {savePerformanceDirection,reconcileModalLipSyncCharge}=await import("../../src/pipeline/voice-lipsync/performance-direction.js");
+      const {acceptLipSyncCandidate}=await import("../../src/pipeline/voice-lipsync/candidate-selection.js");
+      savePerformanceDirection(db,{projectId:"p",actor:"fixture",shotIds:["a"],idempotencyKey:"fixture-tender",direction:{
+        version:1,baseline:{id:"test",evidence:"spoken line"},sourceEvidence:"approved binding",intent:{},overrides:{},
+        reason:"quiet",continuityGroup:"a",requiredControls:[],performanceLevel:1}});
+      const metering={appId:"ap-test",callId:"fc-test",outputSha256:"a".repeat(64)};
+      const take={media:{path:"returned.mp4"},cost:null,metering,provenance:{provider:"modal",model:"LongCat-Video-Avatar-1.6",prompt:"fixture"}};
+      sync.mockResolvedValueOnce({...take,captionCheck:{status:"suspect",firstMs:920,frames:25}});
+      const result=await runVoiceLipSync("p",["a"]);
+      expect(result.reasoning).toContain("Caption warning");
+      expect(modalOptions.mock.calls[0]?.[3]).toBe("1.6");
+      expect(sync.mock.calls[0]?.[3].avatarDirection.performanceLevel).toBe(1);
+      const id=String(db.prepare("SELECT id FROM generation_attempts WHERE operation='lip_sync'").get()!.id);
+      expect(()=>acceptLipSyncCandidate(db,"p",id)).toThrow("Caption warning");
+      reconcileModalLipSyncCharge(db,"p",id,{...metering,meteredUsd:.3,actor:"fixture",evidence:"test report"});
+      await runVoiceLipSync("p",["a"]);
+      expect(sync).toHaveBeenCalledTimes(1);
+      sync.mockResolvedValueOnce({...take,metering:{...metering,appId:"ap-b",callId:"fc-b"},provenance:{...take.provenance,model:"LongCat-Video-Avatar-1.5"}});
+      const backup=await runVoiceLipSync("p",["a"],{provider:"modal",modalVersion:"1.5"});
+      expect(backup.reasoning).toContain("Recorded 1");
+      expect(modalOptions.mock.calls[1]?.[3]).toBe("1.5");
+      expect(db.prepare("SELECT COUNT(*) n FROM clips").get()).toMatchObject({n:0});
+      return;
+    }
+    expect((await runVoiceLipSync("p",undefined,{provider:"kling"})).ok).toBe(false); expect(sync).toHaveBeenCalledTimes(2);
     expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts WHERE operation='lip_sync'").get()).toMatchObject({ n: 2 });
     const { acceptLipSyncCandidate } = await import("../../src/pipeline/voice-lipsync/candidate-selection.js");
     for (const row of db.prepare("SELECT id FROM generation_attempts WHERE operation='lip_sync'").all() as Array<{id:string}>) acceptLipSyncCandidate(db, "p", row.id);
-    expect((await runVoiceLipSync("p")).ok).toBe(true); expect(sync).toHaveBeenCalledTimes(2);
+    expect((await runVoiceLipSync("p",undefined,{provider:"kling"})).ok).toBe(true); expect(sync).toHaveBeenCalledTimes(2);
     expect(db.prepare("SELECT COUNT(*) n FROM clips").get()).toMatchObject({ n: 2 });
     // The ordinary narration image has a real accepted final-video clip;
     // no artificial narration lip-sync is created.

@@ -124,6 +124,12 @@ input {
 }
 .production-crew { margin: 1rem 0; padding: 1rem; border: 1px solid #556; border-radius: 8px; }
 .crew-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.plan-reuse { min-width: 0; border: 1px solid #718096; border-radius: .5rem; padding: 1rem; }
+.plan-reuse legend { font-weight: 650; padding: 0 .4rem; }
+.plan-reuse details { padding: .5rem 0; border-top: 1px solid #71809655; overflow-wrap: anywhere; }
+.plan-reuse summary { cursor: pointer; }
+.plan-reuse select { max-width: 100%; }
+.plan-reuse button { margin: .35rem .4rem .35rem 0; }
 .production-crew label { display: block; margin: .75rem 0; }
 .production-crew textarea { display: block; width: 95%; min-height: 4rem; }
 .production-crew pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30rem; overflow: auto; }

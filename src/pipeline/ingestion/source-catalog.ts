@@ -21,7 +21,19 @@ const relativeToAssets = (assets: string, path: string) => path.replace(`${asset
 function sourceCandidates(project: SourceProject, edition: "non_drama" | "drama", dataDir: string, includeCatalog = true): SourcePaths[] {
   const assets = join(dataDir,"assets"), legacy = join(assets,"source",project.language,`${project.book}-${project.chapter}`);
   const candidates: SourcePaths[] = [{docxPath:join(legacy,`${project.book}-${project.chapter}-text.docx`),audioPath:join(legacy,`${project.book}-${project.chapter}-fcbh-audio.mp3`),referencePath:join(assets,"reference","english",`${project.book}-${project.chapter}`,`${project.book}-${project.chapter}-text.docx`),audioRelPath:`source/${project.language}/${project.book}-${project.chapter}/${project.book}-${project.chapter}-fcbh-audio.mp3`,edition:"non_drama",provenance:"legacy"}];
-  if (!includeCatalog || project.language !== "hatam") return candidates;
+  if (!includeCatalog) return candidates;
+  if (project.language === "nepali" && project.book === "mark" && edition === "non_drama") {
+    const chapter = String(project.chapter);
+    const audioRelPath = `source/nepali/audio/ULB/Mark/MRK_${chapter.padStart(3, "0")}.mp3`;
+    candidates.push({
+      docxPath: join(assets, "source", "nepali", "text", "ULB", "Mark", `Mark ${chapter}.docx`),
+      audioPath: join(assets, audioRelPath), audioRelPath,
+      referencePath: join(assets, "source", "english-esv", "text", "Mark", `Mark ${chapter}.docx`),
+      edition, provenance: "catalog"
+    });
+    return candidates;
+  }
+  if (project.language !== "hatam") return candidates;
   const index=books.indexOf(project.book); if(index<0 && project.book!=="genesis") return candidates;
   const book=title(project.book), chapter=String(project.chapter), fileset=edition==="drama"?"HADLAIN2DA":"HADLAIN1DA";
   const audioDir=join(assets,"source","hatam","audio",edition==="drama"?"Hatam_had_LAI_NT_Drama":"Hatam_had_LAI_NT_Non-Drama");
@@ -71,12 +83,14 @@ export function inspectSourceAvailability(db: DatabaseSync, project: SourceProje
 export function discoverSourcePaths(project: SourceProject, edition: "non_drama" | "drama" = "non_drama", dataDir: string = getDataDir(), requireAudio = true): SourcePaths {
   const legacy=sourceCandidates(project,edition,dataDir,false)[0]!;
   if(existsSync(legacy.docxPath)&&(!requireAudio||existsSync(legacy.audioPath))) return legacy;
-  if(project.language!=="hatam") throw new Error(`No source catalog is configured for language '${project.language}'.`);
   const catalog=sourceCandidates(project,edition,dataDir)[1];
+  if(!catalog && project.language!=="hatam") throw new Error(`No source catalog is configured for language '${project.language}'.`);
   if(!catalog) throw new Error(`No Hatam FCBH catalog entry exists for ${project.book} ${project.chapter}.`);
-  const candidates: Array<[string,string]> = [["Hatam text",catalog.docxPath],["English reference",catalog.referencePath],...(requireAudio?[["Hatam FCBH audio",catalog.audioPath] as [string,string]]:[])];
+  const nepali = project.language === "nepali";
+  const label = nepali ? "Nepali ULB" : "Hatam";
+  const candidates: Array<[string,string]> = [[label+" text",catalog.docxPath],["English reference",catalog.referencePath],...(requireAudio?[[nepali ? "Davar audio" : "Hatam FCBH audio",catalog.audioPath] as [string,string]]:[])];
   const missing=candidates.filter(([,path])=>!existsSync(path)).map(([name])=>name);
-  if(missing.length) throw new Error(`Source catalog is incomplete for Hatam ${title(project.book)} ${project.chapter}: missing ${missing.join(", ")}.`);
+  if(missing.length) throw new Error(`Source catalog is incomplete for ${label} ${title(project.book)} ${project.chapter}: missing ${missing.join(", ")}.`);
   return catalog;
 }
 

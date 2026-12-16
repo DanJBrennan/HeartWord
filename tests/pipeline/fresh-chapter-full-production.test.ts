@@ -54,6 +54,7 @@ function mp4(path: string, color: string) { mkdirSync(dirname(path), { recursive
 
 it("takes a fresh reviewed chapter through real common stages without provider calls", async () => {
   vi.stubEnv("HEARTWORD_VIDEO_PROVIDER","veo");
+  vi.stubEnv("HEARTWORD_LIPSYNC_PROVIDER","kling"); // This fixture mocks Kling Avatar.
   delete process.env.GEMINI_API_KEY;
   root=mkdtempSync(join(tmpdir(),"hw-full-fresh-")); const assets=join(root,"assets"), source=join(assets,"source","hatam","mark-5"); mkdirSync(source,{recursive:true});
   writeFileSync(join(source,"mark-5-text.docx"),docx(["MARKUS 5","Synthetic published heading","(Mat. 1:1)","1Approved narration.","2Approved spoken line.","3Approved second spoken line."]));

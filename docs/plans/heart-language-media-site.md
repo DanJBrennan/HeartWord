@@ -1,5 +1,56 @@
 # Heart Language Media website
 
+## Nepali Mark 7 Read-Along published December 15, 2026
+
+Dan approved publication. Deployment `2ba2437a` replaced `9f920779`.
+Use `HeartWordData/revisions/hlm-nepali-read-along-20261215/site` as
+the current 113-file baseline. Both Nepali editions are marked New.
+The [Read-Along page](https://heartlanguagemedia.com/nepali-mark-7-read-along)
+credits Davar Audio Bibles and shares the film soundtrack. The three
+new MP4s passed full public SHA-256 and attachment checks. Tested 360p
+on the watch page and switched from 540p to 720p in the mobile library.
+All changed public files matched after propagation. The catalog has
+44 media links, 13 video records and 17 sitemap locations.
+Run `python check.py live` from the release directory.
+
+## Nepali Mark 7 published December 15, 2026
+
+Dan approved the film and requested publication. Use
+`HeartWordData/revisions/hlm-nepali-mark7-20261215/site` as the
+111-file baseline. Deployment `9f920779` replaced `0bd0319b`.
+The homepage features [Mark 7 in Nepali](https://heartlanguagemedia.com/nepali-mark-7)
+with a New label. The [library](https://heartlanguagemedia.com/#nepali-mark-7)
+offers 360p, 540p, 720p and M4A. All four R2 paths have attachment
+headers. Verified full downloads against release.json, checked the
+changed live files and tested playback at 390 px including a quality
+switch. All 37 previous download links remain in the 41-link catalog.
+The site includes 12 video records and 16 sitemap entries.
+
+The 221.2 MB 720p file is a web encode to fit the 300 MB uploader
+limit. The 405.5 MB production master is unchanged. Every version
+retains its AAC stream. The Read-Along was published separately above.
+Run `python check.py live` in the release directory to check this deployment.
+
+## How Do We Do That? December 15, 2026
+
+Use `HeartWordData/revisions/hlm-process-20261215/site` as the current
+109-file baseline. Dan approved publication of the [Nepali Mark 7:28
+example](https://heartlanguagemedia.com/#how-do-we-do-that) only.
+Cloudflare deployment `0bd0319b` supersedes `fd112e33`. The wave player
+loads a local copy of the WAV on approach to support seeking even when
+the host replies to a byte-range request with the whole file. Confirmed
+live seeking to 5.1 seconds through the end, film playback and reciprocal
+pause, phone layout at 390 px, all changed hashes and the 37 existing
+download links. Use `python check.py live` in the release directory.
+
+The original 48 kHz Davar reading starts at sample 10127674. The wave
+uses all 392000 samples of that excerpt. The film uses the first 196
+frames of Mother-reply-v3.mp4 with its original voice timing. Both run
+8.167 seconds because the last syllable is still ahead at 7.5 seconds.
+Preserve the attribution and the distinction between the original
+Davar reading and the adapted character voice. The rest of Mark 7
+in Nepali remains private.
+
 ## Search and sharing on December 14, 2026
 
 Use `HeartWordData/revisions/hlm-discovery-20261214/site` as the latest

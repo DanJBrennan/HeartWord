@@ -20,14 +20,27 @@ export function productionAssetPath(dataDir: string, path: string): string {
   if (!rel || rel === ".." || rel.startsWith("..\\") || rel.startsWith("../") || isAbsolute(rel)) throw new Error("Asset must be inside HeartWord's assets directory.");
   return absolute;
 }
-export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: string, phase: CrewPhase): CrewBrief {
+/** Legacy projects without planning history keep the ordinary crew and critic. */
+export function hasAdaptedPlan(db:DatabaseSync,projectId:string):boolean {
+  if (!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='production_runs'").get()) return false;
+  const row=db.prepare(`SELECT json_extract(result_json,'$.adaptation.review') AS mode FROM production_runs
+    WHERE project_id=? AND phase='planning' ORDER BY created_at DESC,rowid DESC LIMIT 1`).get(projectId);
+  return row?.mode==="producer";
+}
+
+export function planningRegion(project: {language:string; book:string; chapter:number}) {
+  const language = project.language.toLowerCase();
+  if (language === "hatam") return "Papuan";
+  if (language === "nepali" && project.book.toLowerCase() === "mark" && project.chapter === 7) return "South Asia - Nepali";
+  throw new Error("Configure and approve a regional production canon before planning another language.");
+}
+
+export function loadChapterSource(db: DatabaseSync, dataDir: string, projectId: string, phase: CrewPhase) {
   const project = db.prepare("SELECT id, language, book, chapter FROM projects WHERE id = ?").get(projectId) as CrewBrief["project"] | undefined;
   if (!project) throw new Error("Project not found.");
-  if (project.language.toLowerCase() !== "hatam") throw new Error("Configure and approve a regional production canon before planning another language.");
-  // The current production-corpus decision has one explicit language-to-canon
-  // authority. Lesson matching below uses the actual selected canon region,
-  // rather than treating this policy value as a universal regional default.
-  const approvedRegion = project.language.toLowerCase() === "hatam" ? "Papuan" : null;
+  const language = project.language.toLowerCase();
+  const mark7 = project.book.toLowerCase() === "mark" && project.chapter === 7;
+  const approvedRegion = planningRegion(project);
   // Catalog-aware (falls back to the legacy per-chapter layout automatically)
   // and respects this function's own injected dataDir, unlike calling
   // discoverSourcePaths with its default (the real HEARTWORD_DATA_DIR) would
@@ -46,11 +59,9 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
   };
   const sourceVerses = source.text.map(v => v.verse);
   const referenceVerses = source.reference.map(v => v.verse);
-  // Dan confirmed Hatam Mark 7:16 as authoritative despite the ESV gap.
-  // Keep the two texts distinct so a reference quote cannot cite verse 16.
-  const hatamMark7 = project.book.toLowerCase() === "mark" && project.chapter === 7;
+  // Keep the two texts distinct when the English reference skips verse 16.
   const sourceOnly16 = sourceOnlyVerse(project, 16) && !referenceVerses.includes(16);
-  if ((hatamMark7 && (sourceVerses.length !== 37 || sourceVerses.some((v, i) => v !== i + 1))) ||
+  if ((mark7 && (sourceVerses.length !== 37 || sourceVerses.some((v, i) => v !== i + 1))) ||
       sourceVerses.filter(v => !sourceOnly16 || v !== 16).join(",") !== referenceVerses.join(",")) {
     throw new Error("Source and reference verse coverage differ; review source material first.");
   }
@@ -118,6 +129,11 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     source.hashes.push(digest(JSON.stringify(castMaster)));
     for (const row of castMaster) source.hashes.push(digest(readFileSync(productionAssetPath(dataDir, String(row.source_path)))));
   }
+  return { project, language, approvedRegion, sources, source, checkRef, sourceVerses, sourceOnly16, audio };
+}
+
+export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: string, phase: CrewPhase): CrewBrief {
+  const { project, language, approvedRegion, sources, source, checkRef, sourceVerses, sourceOnly16, audio } = loadChapterSource(db, dataDir, projectId, phase);
   const shots = db.prepare(`SELECT s.id, s.scene_id AS sceneId, sc.sequence AS sceneSequence, s.sequence,
     s.verse_ref AS verseRef, s.action, s.framing, s.camera_movement AS cameraMovement,
     s.continuity_notes AS continuity, sc.lighting_continuity AS lighting, s.needs_lip_sync AS needsLipSync,
@@ -152,7 +168,7 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
       (lower(scope_book) = lower(?) AND (scope_kind = 'book' OR scope_chapter = ?)))`)
       .get(id, approvedRegion, project.book, project.chapter) as Omit<CrewBrief["canon"][number], "versionId"> | undefined;
     const versions = db.prepare("SELECT id FROM character_versions WHERE character_id = ? AND status = 'approved'").all(id) as Array<{ id: string }>;
-    if (!character || versions.length !== 1) throw new Error(`Character ${id} needs one approved, project-appropriate Papuan canon version.`);
+    if (!character || versions.length !== 1) throw new Error(`Character ${id} needs one approved, project-appropriate ${approvedRegion} canon version.`);
     const assets = db.prepare("SELECT path, content_hash FROM character_assets WHERE character_version_id = ? ORDER BY path").all(versions[0]!.id) as Array<{ path: string; content_hash: string | null }>;
     if (!assets.length) throw new Error(`Missing approved reference assets for ${character.name}.`);
     for (const asset of assets) {
@@ -172,8 +188,8 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     AND NOT (r.subject_type='character_version' AND r.note LIKE 'HeartWord wardrobe refinement v1%')
     AND NOT EXISTS (SELECT 1 FROM edit_commands e WHERE e.project_id=r.project_id AND e.command_type='accept_media_candidate' AND json_extract(e.payload,'$.reviewNoteId')=r.id)
     ORDER BY r.created_at, r.id`).all(projectId) as CrewBrief["producerNotes"];
-    if (sourceOnly16) producerNotes.push({ id: "hatam-mark-7-16", subjectId: projectId,
-      note: "Use the approved Hatam text and recording for Mark 7:16. The English reference skips it. Cite source text for verse 16 and any range containing it. Preserve the full performance." });
+    if (sourceOnly16) producerNotes.push({ id: `${language}-mark-7-16`, subjectId: projectId,
+      note: `Use the approved ${language === "nepali" ? "Nepali ULB" : "Hatam"} text and recording for Mark 7:16. The English reference skips it. Cite source text for verse 16 and any range containing it. Preserve the full performance.` });
     if (phase === "planning") {
       const opening = db.prepare("SELECT plan_json FROM chapter_intro_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
       if (opening) producerNotes.push({ id: "chapter-intro-plan", subjectId: projectId,

@@ -2,6 +2,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { DatabaseSync } from "node:sqlite";
 import { validateAvatarDirection, type AvatarDirection } from "../../providers/kling/avatar-direction.js";
+import type { ModalLongCatGpu } from "../../providers/modal/index.js";
+import type { ProvisionalLipSyncResult } from "../../providers/types.js";
 
 function scope(db: DatabaseSync, projectId: string, shotIds: string[]) {
   return shotIds.map(shotId => {
@@ -87,14 +89,23 @@ export function checkFilmSpend(db:DatabaseSync,projectId:string,upperBoundUsd:nu
 }
 /** Historical API name retained for existing stage-5 and producer callers. */
 export const checkAvatarSpend = checkFilmSpend;
-export function reserveAvatarSpend(db:DatabaseSync,projectId:string,shotId:string,upperBoundUsd:number) {
+type AvatarReservation = { reservationId: string; shotId: string; upperBoundUsd: number; modalGpu?: ModalLongCatGpu };
+
+export function findOutstandingAvatarReservation(db: DatabaseSync, projectId: string, shotId: string): AvatarReservation | undefined {
+  const row = db.prepare(`SELECT r.payload FROM edit_commands r
+    WHERE r.project_id=? AND r.command_type='reserve_avatar_spend' AND json_extract(r.payload,'$.shotId')=?
+    AND NOT EXISTS(SELECT 1 FROM edit_commands s WHERE s.project_id=r.project_id AND s.command_type='settle_avatar_spend'
+      AND json_extract(s.payload,'$.reservationId')=json_extract(r.payload,'$.reservationId'))
+    ORDER BY r.sequence DESC LIMIT 1`).get(projectId, shotId);
+  return row ? JSON.parse(String(row.payload)) as AvatarReservation : undefined;
+}
+
+export function reserveAvatarSpend(db:DatabaseSync,projectId:string,shotId:string,upperBoundUsd:number,modalGpu?:ModalLongCatGpu) {
   db.exec("BEGIN IMMEDIATE");
   try {
-    const prior=db.prepare(`SELECT r.id FROM edit_commands r WHERE r.project_id=? AND r.command_type='reserve_avatar_spend' AND json_extract(r.payload,'$.shotId')=?
-      AND NOT EXISTS(SELECT 1 FROM edit_commands s WHERE s.project_id=r.project_id AND s.command_type='settle_avatar_spend' AND json_extract(s.payload,'$.reservationId')=json_extract(r.payload,'$.reservationId'))`).get(projectId,shotId);
-    if(prior)throw new Error("An Avatar request for this shot is still outstanding; query its existing task and reconcile before retrying.");
+    if(findOutstandingAvatarReservation(db,projectId,shotId)) throw new Error("A speaking request for this shot is still outstanding; reconcile the original request before retrying.");
     checkAvatarSpend(db,projectId,upperBoundUsd);
-    const reservationId=randomUUID();append(db,projectId,"reserve_avatar_spend",{reservationId,shotId,upperBoundUsd},`avatar-reservation:${reservationId}`);
+    const reservationId=randomUUID();append(db,projectId,"reserve_avatar_spend",{reservationId,shotId,upperBoundUsd,modalGpu},`avatar-reservation:${reservationId}`);
     db.exec("COMMIT");return reservationId;
   }catch(error){db.exec("ROLLBACK");throw error;}
 }
@@ -104,4 +115,62 @@ export function settleAvatarSpend(db:DatabaseSync,projectId:string,reservationId
   const attempt=db.prepare("SELECT ga.shot_id FROM generation_attempts ga JOIN shots s ON s.id=ga.shot_id JOIN scenes sc ON sc.id=s.scene_id WHERE ga.id=? AND sc.project_id=?").get(attemptId,projectId);
   if(!reservation || !attempt || attempt.shot_id!==JSON.parse(String(reservation.payload)).shotId || !db.prepare("SELECT id FROM cost_ledger_entries WHERE project_id=? AND generation_attempt_id=?").get(projectId,attemptId))throw new Error("Record the matching terminal attempt and ledger charge before settling its reservation.");
   append(db,projectId,"settle_avatar_spend",{reservationId,attemptId},`avatar-settled:${reservationId}`);
+}
+
+type RetainedModalRender = ProvisionalLipSyncResult["metering"] & { reservationId: string; shotId: string; attemptId: string; reservedUsd: number };
+
+/** The reservation covers the provisional charge until a producer reconciles
+ * the app's itemized report. The legacy attempt row still needs numeric cost. */
+export function retainModalLipSyncRender(db: DatabaseSync, projectId: string, shotId: string,
+  reservationId: string, attemptId: string, metering: ProvisionalLipSyncResult["metering"]) {
+  const reservation = findOutstandingAvatarReservation(db, projectId, shotId);
+  if (reservation?.reservationId !== reservationId) throw new Error("The saved Modal render needs its original open reservation.");
+  const retained: RetainedModalRender = { reservationId, shotId, attemptId, reservedUsd: reservation.upperBoundUsd, ...metering };
+  append(db, projectId, "retain_modal_lip_sync_render", retained, `modal-render:${reservationId}`);
+}
+
+export function pendingModalLipSyncMetering(db: DatabaseSync, projectId: string): RetainedModalRender[] {
+  const rows = db.prepare(`SELECT m.payload FROM edit_commands m
+    JOIN generation_attempts ga ON ga.id=json_extract(m.payload,'$.attemptId') AND ga.operation='lip_sync' AND ga.provider='modal'
+    WHERE m.project_id=? AND m.command_type='retain_modal_lip_sync_render'
+    AND NOT EXISTS(SELECT 1 FROM edit_commands s WHERE s.project_id=m.project_id AND s.command_type='settle_avatar_spend'
+      AND json_extract(s.payload,'$.reservationId')=json_extract(m.payload,'$.reservationId'))
+    ORDER BY m.sequence`).all(projectId);
+  return rows.map(row => JSON.parse(String(row.payload)) as RetainedModalRender);
+}
+
+export function reconcileModalLipSyncCharge(db: DatabaseSync, projectId: string, attemptId: string,
+  input: { appId: string; callId: string; meteredUsd: number; actor: string; evidence: string }) {
+  const { appId, callId, meteredUsd, actor, evidence } = input;
+  if (typeof appId !== "string" || typeof callId !== "string" || typeof meteredUsd !== "number" || !Number.isFinite(meteredUsd) ||
+      meteredUsd < 0 || typeof actor !== "string" || !actor.trim() || typeof evidence !== "string" || !evidence.trim()) {
+    throw new Error("Modal metering reconciliation needs the original app and call IDs, verified usage, a producer, and report evidence.");
+  }
+  const charge = { attemptId, appId, callId, meteredUsd, actor: actor.trim(), evidence: evidence.trim() };
+  const key = `modal-metering:${attemptId}`;
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const prior = db.prepare("SELECT project_id,payload FROM edit_commands WHERE idempotency_key=?").get(key);
+    if (prior) {
+      if (prior.project_id !== projectId || digest(JSON.parse(String(prior.payload))) !== digest(charge)) {
+        throw new Error("This Modal charge already has a different reconciliation.");
+      }
+      db.exec("COMMIT");
+      return { attemptId, meteredUsd, reused: true };
+    }
+    const render = pendingModalLipSyncMetering(db, projectId).find(item => item.attemptId === attemptId);
+    if (!render || render.appId !== appId || render.callId !== callId) {
+      throw new Error("The itemized Modal charge must match this project's provisional render and its original app and call.");
+    }
+    db.prepare("UPDATE generation_attempts SET cost_usd=? WHERE id=?").run(meteredUsd, attemptId);
+    db.prepare("INSERT INTO cost_ledger_entries(id,project_id,generation_attempt_id,amount_usd,created_at) VALUES(?,?,?,?,?)")
+      .run(randomUUID(), projectId, attemptId, meteredUsd, Date.now());
+    settleAvatarSpend(db, projectId, render.reservationId, attemptId);
+    append(db, projectId, "reconcile_modal_lip_sync_charge", charge, key);
+    db.exec("COMMIT");
+    return { attemptId, meteredUsd, reused: false };
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
 }

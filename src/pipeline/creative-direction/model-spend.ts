@@ -21,7 +21,9 @@ export function reserveCrewModelSpend(db: DatabaseSync, projectId: string, event
 export function settleCrewModelSpend(db: DatabaseSync, projectId: string, reservationId: string, eventId: string, costUsd: number | null) {
   if (costUsd === null) return;
   const reservation = db.prepare("SELECT payload FROM edit_commands WHERE project_id=? AND command_type='reserve_crew_spend' AND json_extract(payload,'$.reservationId')=?").get(projectId,reservationId);
-  const event = db.prepare("SELECT cost_usd FROM production_events WHERE id=?").get(eventId);
+  const event = eventId.startsWith("keyframe-opinion:")
+    ? db.prepare("SELECT amount_usd AS cost_usd FROM cost_ledger_entries WHERE id=? AND project_id=?").get(eventId,projectId)
+    : db.prepare("SELECT cost_usd FROM production_events WHERE id=?").get(eventId);
   if (!reservation || JSON.parse(String(reservation.payload)).eventId !== eventId || event?.cost_usd !== costUsd) throw new Error("Crew charge must be retained against its exact reservation/event before settlement.");
   db.prepare(`INSERT INTO edit_commands (id,project_id,sequence,command_type,payload,idempotency_key,applied_at)
     SELECT ?,?,COALESCE(MAX(sequence),0)+1,'settle_crew_spend',?,?,? FROM edit_commands WHERE project_id=?`)

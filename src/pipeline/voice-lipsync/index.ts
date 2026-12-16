@@ -1,19 +1,34 @@
 /** Stage 5 owns the complete cast master and speaking-picture treatment.
  * Narration is never sent to lip-sync: only an on-camera, cast speaker with
  * an approved voice, accepted keyframe, and aligned source segment is eligible. */
+import { captionWarning } from "./candidate-selection.js";
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { getDb, getDataDir } from "../../db/client.js";
 import { productionAuthorization, bindAttemptRevision } from "../creative-direction/crew-store.js";
 import { KlingLipSyncProvider } from "../../providers/kling/index.js";
+import { checkModalLongCat, defaultModalLongCatGpu, isModalLongCatGpu, ModalLongCatLipSyncProvider, modalLongCatPrompt, modalRenderDirectory, type ModalLongCatGpu } from "../../providers/modal/index.js";
 import { runVoicing } from "../voicing/index.js";
 import type { StageResult } from "../types.js";
 import { resolveSpeechRunCastAudio } from "./speech-run-audio.js";
-import { checkAvatarSpend,readPerformanceDirection,reserveAvatarSpend,settleAvatarSpend } from "./performance-direction.js";
+import { checkAvatarSpend,findOutstandingAvatarReservation,readPerformanceDirection,reserveAvatarSpend,retainModalLipSyncRender,settleAvatarSpend } from "./performance-direction.js";
 import { AVATAR_RESERVATION_RATE_USD } from "../../providers/kling/avatar-direction.js";
 
 type ReadyShot = { id: string; verse_ref: string | null; dialogue_character_id: string; keyframe: string | null; voice_id: string | null; version_id: string | null; locked_visual_facts:string|null; binding_id:string|null; source_segment_id:string|null; start_ms:number|null; end_ms:number|null; source_hash:string|null };
-export const runVoiceLipSync = (projectId:string,onlyShotIds?:readonly string[]):Promise<StageResult> => observeWork(projectId, "voice_lipsync", () => runVoiceLipSyncImpl(projectId,onlyShotIds));
-const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds?:readonly string[]):Promise<StageResult> => {
+function lipSyncCharacter(shot: ReadyShot) {
+  return { characterId: shot.dialogue_character_id, characterVersionId: shot.version_id!,
+    lockedVisualFacts: shot.locked_visual_facts ? JSON.parse(shot.locked_visual_facts) : undefined };
+}
+
+export interface VoiceLipSyncOptions {
+  provider?: "kling" | "modal";
+  modalGpu?: ModalLongCatGpu;
+  modalVersion?: "1.6" | "1.5";
+  performancePrompts?: Record<string,string>;
+}
+export const runVoiceLipSync = (projectId:string,onlyShotIds?:readonly string[],options:VoiceLipSyncOptions={}):Promise<StageResult> => observeWork(projectId, "voice_lipsync", () => runVoiceLipSyncImpl(projectId,onlyShotIds,options));
+const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[]|undefined,options:VoiceLipSyncOptions):Promise<StageResult> => {
   const db = getDb();
   const allShots = db.prepare(`SELECT sh.id,sh.verse_ref,sh.dialogue_character_id,
     (SELECT result_asset_path FROM generation_attempts WHERE shot_id=sh.id AND operation='generate' AND status='accepted' ORDER BY created_at DESC LIMIT 1) keyframe,
@@ -34,19 +49,67 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds?:readonly string
   try { for (const shot of shots) directions.set(shot.id,readPerformanceDirection(db,projectId,shot.id)); }
   catch (error) { return {ok:false,reasoning:(error as Error).message}; }
   const pendingShots=shots.filter(shot=>!db.prepare(`SELECT c.id FROM clips c JOIN generation_attempts ga ON ga.id=c.generation_attempt_id WHERE ga.shot_id=? AND ga.operation='lip_sync' AND ga.status='accepted'`).get(shot.id));
-  for(const shot of pendingShots){
-    const prior=db.prepare("SELECT id FROM generation_attempts WHERE shot_id=? AND operation='lip_sync' LIMIT 1").get(shot.id);
+  const dataDir = getDataDir();
+  const recoveries = new Map(pendingShots.flatMap(shot => {
+    const reservation = findOutstandingAvatarReservation(db, projectId, shot.id);
+    if (!reservation || db.prepare("SELECT 1 FROM edit_commands WHERE project_id=? AND idempotency_key=?")
+      .get(projectId,`modal-render:${reservation.reservationId}`)) return [];
+    // Legacy Modal reservations did not store a GPU. The original request's
+    // reservation-keyed receipt identifies the provider on those runs.
+    return reservation.modalGpu || existsSync(join(modalRenderDirectory(dataDir, reservation.reservationId), "modal.json"))
+      ? [[shot.id, reservation] as const] : [];
+  }));
+  const recovering = recoveries.size > 0;
+  const workShots = recovering ? pendingShots.filter(shot => recoveries.has(shot.id)) : shots;
+  function blockingTake(shotId:string) {
+    const attempts = db.prepare("SELECT id,status,provider,model FROM generation_attempts WHERE shot_id=? AND operation='lip_sync' ORDER BY created_at DESC").all(shotId);
+    return attempts.find(a => !(options.provider==="modal" && options.modalVersion==="1.5" &&
+      a.status==="hold_for_review" && a.provider==="modal" && a.model==="LongCat-Video-Avatar-1.6" &&
+      captionWarning(db,projectId,shotId,String(a.id))));
+  }
+  for (const shot of (recovering ? workShots : pendingShots)) {
+    const prior=blockingTake(shot.id);
     if(prior)return {ok:false,reasoning:`Lip-sync candidate ${prior.id} is retained for ${shot.id}; resolve its existing review before new spending.`};
   }
-  if(pendingShots.length)try { productionAuthorization(db,getDataDir(),projectId); checkAvatarSpend(db,projectId,0); }catch(error){return {ok:false,reasoning:(error as Error).message};}
+  if (pendingShots.length) try {
+    productionAuthorization(db, dataDir, projectId);
+    if (!recovering) checkAvatarSpend(db, projectId, 0);
+  } catch (error) { return {ok:false,reasoning:(error as Error).message}; }
+  const provider = options.provider ?? process.env.HEARTWORD_LIPSYNC_PROVIDER ?? "modal";
+  if (!recovering && provider !== "kling" && provider !== "modal") return {ok:false,reasoning:"Choose kling or modal explicitly; no provider fallback was attempted."};
+  // An explicit run choice takes precedence over the server's default GPU.
+  let modalGpu: ModalLongCatGpu = defaultModalLongCatGpu;
+  let modalReservationUsd = 0;
+  let modalVersion = options.modalVersion;
+  if (!recovering && provider === "modal" && pendingShots.length) {
+    const requestedGpu = options.modalGpu ?? process.env.HEARTWORD_MODAL_GPU ?? defaultModalLongCatGpu;
+    if (!isModalLongCatGpu(requestedGpu)) return {ok:false,reasoning:"Choose A100-80GB or H100 for Modal LongCat."};
+    modalGpu = requestedGpu;
+    try {
+      for (const shot of pendingShots) {
+        const visible = db.prepare("SELECT COUNT(*) count FROM shot_characters WHERE shot_id=?").get(shot.id) as { count: number };
+        if (visible.count !== 1) throw new Error(`Modal LongCat needs a single visible speaker in shot ${shot.id}.`);
+        modalLongCatPrompt(lipSyncCharacter(shot), directions.get(shot.id), options.performancePrompts?.[shot.id]);
+      }
+      const checked = await checkModalLongCat(modalGpu, options.modalVersion);
+      modalReservationUsd = checked.reservationUsd;
+      modalVersion = checked.version;
+      checkAvatarSpend(db, projectId, modalReservationUsd);
+    } catch (error) {
+      return {ok:false,reasoning:(error as Error).message};
+    }
+  }
+
   // Only after every speaking shot has safe, explicit source identity may the
   // stage build/reuse the cast master (which can involve paid re-voicing).
-  const master = await runVoicing(projectId);
+  const master = recovering
+    ? { ok: true, reasoning: "Reusing the retained cast audio for Modal recovery." }
+    : await runVoicing(projectId);
   if (!master.ok) return master;
-  const sync = new KlingLipSyncProvider(); let made = 0;
-  for (const shot of shots) {
+  let made = 0;
+  for (const shot of workShots) {
     const visible = (db.prepare(`SELECT COUNT(*) count FROM shot_characters WHERE shot_id=?`).get(shot.id) as { count: number }).count;
-    if (visible !== 1) return { ok: false, reasoning: `${master.reasoning} Voice/lip-sync is held for ${shot.id}: the generic Kling Avatar treatment can animate every detected face and is unsafe for an ensemble. Use the reviewed face-targeted treatment before submission.` };
+    if (visible !== 1) return { ok: false, reasoning: `${master.reasoning} Voice/lip-sync is held for ${shot.id}: the selected speaking treatment has no verified face-targeting capability for an ensemble. Use the reviewed face-targeted treatment before submission.` };
     // Do not let the first line by a recurring speaker stand in for a later
     // one. Stage 3's verse binding is the stable cross-stage identity.
     const matching = db.prepare(`SELECT a.source_path,a.start_ms,a.end_ms,m.source_hash,m.voice_version_id,o.start_ms original_start,o.end_ms original_end FROM audio_segments a JOIN composite_audio_source_map m ON m.composite_segment_id=a.id JOIN audio_segments o ON o.id=m.original_segment_id WHERE a.project_id=? AND a.layer='composite_cast_master' AND m.original_segment_id=?`).all(projectId,shot.source_segment_id) as Array<{source_path:string;start_ms:number;end_ms:number;source_hash:string;voice_version_id:string|null;original_start:number;original_end:number}>;
@@ -67,34 +130,72 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds?:readonly string
     } catch (error) { return { ok: false, reasoning: (error as Error).message }; }
     const selected = db.prepare(`SELECT c.id FROM clips c JOIN generation_attempts ga ON ga.id=c.generation_attempt_id WHERE ga.shot_id=? AND ga.operation='lip_sync' AND ga.status='accepted'`).get(shot.id) as {id:string}|undefined;
     if (selected) continue;
-    const prior = db.prepare(`SELECT id,status FROM generation_attempts WHERE shot_id=? AND operation='lip_sync' ORDER BY created_at DESC LIMIT 1`).get(shot.id) as { id:string; status:string } | undefined;
+    const prior=blockingTake(shot.id);
     if (prior) return { ok: false, reasoning: `${master.reasoning} Voice/lip-sync is held: shot ${shot.id} already has retained lip-sync candidate ${prior.id} (${prior.status}); review or explicitly supersede it before another paid request.` };
-    const upperBoundUsd=Math.ceil(Math.max(2000,audio.endMs-audio.startMs)/1000)*AVATAR_RESERVATION_RATE_USD;
-    let reservationId:string;
-    let authorization:ReturnType<typeof productionAuthorization>;
-    try { authorization=productionAuthorization(db,getDataDir(),projectId); }
-    catch(error){return {ok:false,reasoning:(error as Error).message};}
-    try { reservationId=reserveAvatarSpend(db,projectId,shot.id,upperBoundUsd); }
-    catch(error){return {ok:false,reasoning:(error as Error).message};}
-    // Lost/rejected responses leave their reservation outstanding. No implicit
-    // retry or debit-to-zero; the next run holds for reconciliation.
+    const recovery = recoveries.get(shot.id);
+    const upperBoundUsd = provider === "modal" ? modalReservationUsd
+      : Math.ceil(Math.max(2000, audio.endMs - audio.startMs) / 1000) * AVATAR_RESERVATION_RATE_USD;
+    let authorization: ReturnType<typeof productionAuthorization>;
+    try { authorization = productionAuthorization(db, dataDir, projectId); }
+    catch (error) { return {ok:false,reasoning:(error as Error).message}; }
+    let reservationId: string;
+    try {
+      reservationId = recovery?.reservationId
+        ?? reserveAvatarSpend(db, projectId, shot.id, upperBoundUsd, provider === "modal" ? modalGpu : undefined);
+    } catch (error) { return {ok:false,reasoning:(error as Error).message}; }
+
+    const syncOptions = { avatarDirection: directions.get(shot.id), requestId: reservationId,
+      authorizeSubmission: authorization.assertCurrent,
+      productionRevision: { runId: authorization.runId, briefHash: authorization.briefHash } };
+    const character = lipSyncCharacter(shot);
+    const frame = { path: shot.keyframe! };
     let result;
-    try { authorization.assertCurrent(); result = await sync.sync({ characterId: shot.dialogue_character_id, characterVersionId: shot.version_id!,lockedVisualFacts:shot.locked_visual_facts ? JSON.parse(shot.locked_visual_facts) : undefined }, audio, { path: shot.keyframe! }, {avatarDirection:directions.get(shot.id),requestId:reservationId,authorizeSubmission:authorization.assertCurrent,productionRevision:{runId:authorization.runId,briefHash:authorization.briefHash}}); }
-    catch(error){return {ok:false,reasoning:`Avatar request remains outstanding (${reservationId}): ${(error as Error).message}`};}
+    try {
+      authorization.assertCurrent();
+      if (recovery || provider === "modal") {
+        const modal = new ModalLongCatLipSyncProvider(dataDir, modalGpu, options.performancePrompts?.[shot.id], modalVersion);
+        result = recovery
+          ? await modal.recover(character, audio, frame, syncOptions, recovery.modalGpu)
+          : await modal.sync(character, audio, frame, syncOptions);
+      } else {
+        const sync = new KlingLipSyncProvider();
+        result = await sync.sync(character, audio, frame, syncOptions);
+      }
+    } catch (error) {
+      return { ok:false, reasoning:`Speaking request remains outstanding (${reservationId}): ${(error as Error).message}` };
+    }
     if (!result.media) return { ok: false, reasoning: `Lip-sync provider returned no media for ${shot.id}; no clip was selected.` };
     const now = Date.now(), attempt = randomUUID();
+    const warning = result.cost === null && result.captionCheck?.status === "suspect"
+      ? `Caption warning for ${attempt} at ${result.captionCheck.firstMs} ms. Check for unwanted lettering before selecting this shot.` : "";
     // A provider completion is evidence, never producer approval.  Keep the
     // candidate and cost, but do not create a timeline clip until the
     // producer accepts this particular attempt.
     db.exec("BEGIN IMMEDIATE");
     try {
-      db.prepare(`INSERT INTO generation_attempts (id,shot_id,provider,model,operation,prompt,status,result_asset_path,cost_usd,created_at) VALUES (?,?,?,?,?,?,'hold_for_review',?,?,?)`).run(attempt, shot.id, result.provenance.provider, result.provenance.model, "lip_sync", result.provenance.prompt,result.media.path, result.cost.usd, now);
-      db.prepare(`INSERT INTO cost_ledger_entries (id,project_id,generation_attempt_id,amount_usd,created_at) VALUES (?,?,?,?,?)`).run(randomUUID(), projectId, attempt, result.cost.usd, now);
-      settleAvatarSpend(db,projectId,reservationId,attempt);
+      if (result.cost === null && db.prepare("SELECT id FROM edit_commands WHERE idempotency_key=?").get(`modal-render:${reservationId}`)) {
+        db.exec("COMMIT");
+        continue;
+      }
+      // The attempt schema requires a number. A provisional Modal attempt has
+      // an open reservation and no booked ledger entry until reconciliation.
+      db.prepare(`INSERT INTO generation_attempts (id,shot_id,provider,model,operation,prompt,status,result_asset_path,cost_usd,created_at) VALUES (?,?,?,?,?,?,'hold_for_review',?,?,?)`).run(attempt, shot.id, result.provenance.provider, result.provenance.model, "lip_sync", result.provenance.prompt,result.media.path, result.cost?.usd ?? 0, now);
+      if (result.cost === null) {
+        retainModalLipSyncRender(db, projectId, shot.id, reservationId, attempt, result.metering);
+      } else {
+        db.prepare(`INSERT INTO cost_ledger_entries (id,project_id,generation_attempt_id,amount_usd,created_at) VALUES (?,?,?,?,?)`).run(randomUUID(), projectId, attempt, result.cost.usd, now);
+        settleAvatarSpend(db,projectId,reservationId,attempt);
+      }
       bindAttemptRevision(db,projectId,attempt,authorization);
-      db.prepare(`INSERT INTO review_notes (id,project_id,subject_type,subject_id,source,note,resolved,created_at) VALUES (?,?,'shot',?,'qc',?,0,?)`).run(randomUUID(), projectId, shot.id, `Lip-sync candidate ${attempt} returned by ${result.provenance.provider}; producer review is required before it can become a clip.`, now);
+      if (warning) db.prepare("INSERT INTO review_notes (id,project_id,subject_type,subject_id,source,note,resolved,created_at) VALUES (?,?,'shot',?,'qc',?,0,?)")
+        .run(randomUUID(),projectId,shot.id,warning,now);
+      const fallback = modalVersion==="1.5" && options.modalVersion===undefined && !recovery
+        ? " LongCat 1.6 weights unavailable during preflight. Used the 1.5 backup." : "";
+      const pendingMetering = result.cost === null ? " Modal usage remains provisional until billing reconciliation." : "";
+      db.prepare(`INSERT INTO review_notes (id,project_id,subject_type,subject_id,source,note,resolved,created_at) VALUES (?,?,'shot',?,'qc',?,0,?)`).run(randomUUID(), projectId, shot.id, `Lip-sync candidate ${attempt} returned by ${result.provenance.model}; producer review is required before it can become a clip.${fallback}${pendingMetering}`, now);
       db.exec("COMMIT");
     }catch(error){db.exec("ROLLBACK");throw error;}
+    if (warning) return {ok:false,reasoning:warning};
     made++;
   }
   return made === 0 ? { ok: true, reasoning: `${master.reasoning} Every speaking treatment already has an accepted selected clip; narration was not lip-synced.` } : { ok: false, reasoning: `${master.reasoning} Recorded ${made} speaking lip-sync candidate(s), all held for producer review; narration was not lip-synced.` };

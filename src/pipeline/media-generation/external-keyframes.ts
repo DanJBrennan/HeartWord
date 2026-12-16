@@ -1,3 +1,4 @@
+import { planningRegion } from "../creative-direction/crew-context.js";
 import { createHash, randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { constants, copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -126,7 +127,8 @@ export function keyframeSetReferences(db: DatabaseSync, dataDir: string, shotId:
     AND m.library_status='reusable_reference' AND m.kind IN ('image','frame') ORDER BY m.id`).all(shotId);
   for (const row of library) {
     const path = String(row.path), provenance = JSON.parse(String(row.provenance_json));
-    if (provenance.origin?.language !== "hatam" || provenance.origin?.canonRegion !== "Papuan") throw new Error("Set reference has incompatible language/regional provenance.");
+    const project = db.prepare("SELECT language, book, chapter FROM projects JOIN scenes ON scenes.project_id=projects.id WHERE scenes.id=?").get(String(target?.scene_id)) as KeyframeContext["project"];
+    if (provenance.origin?.language !== project.language.toLowerCase() || provenance.origin?.canonRegion !== planningRegion(project)) throw new Error("Set reference has incompatible language/regional provenance.");
     const hash = sha256(readFileSync(assetPath(dataDir,path)));
     if (provenance.generation?.contentHash !== hash) throw new Error("Set reference hash mismatch.");
     if (!paths.has(path)) { paths.add(path); refs.push({path,sha256:hash,recordRef:`media_library_items:${row.id}`,role:"reviewed_set_reference"}); }
@@ -207,15 +209,16 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
     JOIN scenes sc ON sc.project_id = p.id WHERE sc.id = ?`).get(scene.id) as KeyframeContext["project"];
   // This bridge is deliberately scoped to the active production, not an implicit
   // approval of other books, languages or regional canons.
-  if (project.language.toLowerCase() !== "hatam" || project.book.toLowerCase() !== "mark" || ![2, 4, 5, 7].includes(project.chapter)) {
-    throw new Error("The external keyframe handoff currently supports Hatam Mark 2 and the producer-approved Mark 4, 5 and 7 plans only.");
+  const region = planningRegion(project);
+  if (project.book.toLowerCase() !== "mark" || ![2, 4, 5, 7].includes(project.chapter)) {
+    throw new Error("The external keyframe handoff currently supports Hatam Mark 2 and the producer-approved Mark 4, 5 and 7 plans, plus Nepali Mark 7.");
   }
   const cast = db.prepare(`SELECT c.id, c.name, c.region, c.canon_status FROM shot_characters sh
     JOIN characters c ON c.id = sh.character_id WHERE sh.shot_id = ? ORDER BY c.id`).all(shotId) as
     Array<{ id: string; name: string; region: string; canon_status: string }>;
   const references: KeyframeContext["references"] = [];
   for (const character of cast) {
-    if (character.region !== "Papuan") throw new Error(`Wrong regional canon: ${character.name}`);
+    if (character.region !== region) throw new Error(`Wrong regional canon: ${character.name}`);
     if (character.canon_status !== "approved") throw new Error(`Character is not approved: ${character.name}`);
     const versions = db.prepare(`SELECT id, version_label FROM character_versions
       WHERE character_id = ? AND status = 'approved'`).all(character.id) as Array<{ id: string; version_label: string }>;
@@ -267,7 +270,7 @@ export function prepareKeyframe(db: DatabaseSync, dataDir: string, shotId: strin
   prompt += keyframeFilmDirection(filmInput);
   const sourcePaths = discoverSourcePaths(context.project, undefined, dataDir, false);
   const sources = [
-    { role: "verified Hatam source", path: relative(join(dataDir, "assets"), sourcePaths.docxPath).replace(/\\/g, "/") },
+    { role: context.project.language.toLowerCase()==="hatam" ? "verified Hatam source" : `verified ${context.project.language} source`, path: relative(join(dataDir, "assets"), sourcePaths.docxPath).replace(/\\/g, "/") },
     { role: "English reference", path: relative(join(dataDir, "assets"), sourcePaths.referencePath).replace(/\\/g, "/") }
   ].map(source => {
     const path = assetPath(dataDir, source.path);
@@ -350,6 +353,20 @@ export function importKeyframe(db: DatabaseSync, dataDir: string, brief: Keyfram
   return { attemptId: brief.id, imagePath: saved, provenancePath };
 }
 
+export function validatePendingKeyframe(db:DatabaseSync,dataDir:string,attempt:{id:string;shot_id:string;result_asset_path:string}) {
+  const attemptId=attempt.id;
+  const project=db.prepare("SELECT sc.project_id FROM shots sh JOIN scenes sc ON sc.id=sh.scene_id WHERE sh.id=?").get(attempt.shot_id)!;
+  validateAttemptRevision(db,dataDir,String(project.project_id),attemptId);
+  const image=assetPath(dataDir,attempt.result_asset_path);
+  const saved=JSON.parse(readFileSync(image.replace(/\.png$/,".json"),"utf8")) as KeyframeBrief & {resultHash:string};
+  validateReferenceFiles(dataDir,saved);
+  if(saved.id!==attempt.id || sha256(readFileSync(image))!==saved.resultHash)throw new Error("Candidate image/provenance changed before acceptance.");
+  const current=getKeyframeContext(db,dataDir,attempt.shot_id);
+  if(sha256(JSON.stringify(current))!==saved.contextHash)throw new Error("Keyframe reference context changed before acceptance.");
+  validateKeyframeFilm(requireCurrentPlan(db,dataDir,current.project.id),attempt.shot_id,saved.filmInput);
+  return {current,image};
+}
+
 export function acceptKeyframe(db: DatabaseSync, attemptId: string, dataDir=getDataDir()): { attemptId: string; shotId: string } {
   const attempt = db.prepare(`SELECT ga.id, ga.shot_id, ga.status, ga.provider, ga.result_asset_path
     FROM generation_attempts ga WHERE ga.id = ?`).get(attemptId) as
@@ -361,15 +378,7 @@ export function acceptKeyframe(db: DatabaseSync, attemptId: string, dataDir=getD
   db.exec("BEGIN IMMEDIATE");
   try {
     if(attempt.status!=="accepted"){
-      const project=db.prepare("SELECT sc.project_id FROM shots sh JOIN scenes sc ON sc.id=sh.scene_id WHERE sh.id=?").get(attempt.shot_id)!;
-      validateAttemptRevision(db,dataDir,String(project.project_id),attemptId);
-      const image=assetPath(dataDir,attempt.result_asset_path);
-      const saved=JSON.parse(readFileSync(image.replace(/\.png$/,".json"),"utf8")) as KeyframeBrief & {resultHash:string};
-      validateReferenceFiles(dataDir,saved);
-      if(saved.id!==attempt.id || sha256(readFileSync(image))!==saved.resultHash)throw new Error("Candidate image/provenance changed before acceptance.");
-      const current=getKeyframeContext(db,dataDir,attempt.shot_id);
-      if(sha256(JSON.stringify(current))!==saved.contextHash)throw new Error("Keyframe reference context changed before acceptance.");
-      validateKeyframeFilm(requireCurrentPlan(db,dataDir,current.project.id),attempt.shot_id,saved.filmInput);
+      validatePendingKeyframe(db,dataDir,attempt);
     }
     db.prepare(`UPDATE generation_attempts SET status='accepted' WHERE id=?`).run(attempt.id);
     db.prepare(`UPDATE shots SET status='keyframe_approved' WHERE id=?`).run(attempt.shot_id);

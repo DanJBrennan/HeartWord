@@ -1,3 +1,6 @@
+import { adaptPlan, planSources, previewPlan } from "../../pipeline/creative-direction/adapt-plan.js";
+import { pendingFrame, secondOpinion } from "../../pipeline/qc/second-opinion.js";
+import { acceptKeyframe, keyframeStatus } from "../../pipeline/media-generation/external-keyframes.js";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Router, type Request } from "express";
@@ -105,6 +108,33 @@ productionRouter.get("/monitor", (req, res) => {
     ...negotiations.map(event => { const latest = negotiations.find(other => other.idea_id === event.idea_id); const current = latest?.id === event.id; return { id:event.id, kind:"negotiation" as const, sender:event.role, round:event.round, current, status:(current && (event.verdict === "request_changes" || event.verdict === "forced_final") ? "held" : "completed") as ProductionMonitorEvent["status"], context:event.narration_span_verse_ref, summary:event.content, createdAt:event.created_at }; })
   ].sort((a,b) => b.createdAt-a.createdAt);
   res.json(buildProductionMonitor(events));
+});
+productionRouter.get("/plan-sources", (req,res) => {
+  res.json(planSources(getDb(),getProjectId(req)));
+});
+productionRouter.get("/plan-sources/:source", (req,res) => {
+  try { res.json(previewPlan(getDb(),getDataDir(),getProjectId(req),req.params.source!)); }
+  catch(error) { res.status(409).json({error:(error as Error).message}); }
+});
+productionRouter.post("/plan-sources/:source", (req,res) => {
+  try { res.json(adaptPlan(getDb(),getDataDir(),getProjectId(req),req.params.source!,req.body)); }
+  catch(error) { res.status(409).json({error:(error as Error).message}); }
+});
+productionRouter.get("/adapted-frames", (req,res) => {
+  const db=getDb(), project=getProjectId(req);
+  const opinions=db.prepare("SELECT subject_id,note FROM review_notes WHERE project_id=? AND source='qc' AND note LIKE 'Gemini second opinion for %' ORDER BY created_at DESC").all(project);
+  res.json({frames:keyframeStatus(db,project),opinions});
+});
+productionRouter.post("/adapted-frames/:id/opinion", async (req,res) => {
+  try { res.json(await secondOpinion(getDb(),getDataDir(),getProjectId(req),req.params.id!,req.body?.question)); }
+  catch(error) { res.status(409).json({error:(error as Error).message}); }
+});
+productionRouter.post("/adapted-frames/:id/accept", (req,res) => {
+  try {
+    const db=getDb(),root=getDataDir(),project=getProjectId(req);
+    const frame=pendingFrame(db,root,project,req.params.id!);
+    res.json(acceptKeyframe(db,frame.id,root));
+  } catch(error) { res.status(409).json({error:(error as Error).message}); }
 });
 productionRouter.post("/plan", async (req, res) => {
   const projectId = getProjectId(req);

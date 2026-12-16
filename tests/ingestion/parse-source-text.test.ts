@@ -8,6 +8,11 @@ function source(paragraphs:string[]){
 }
 beforeEach(()=>vi.clearAllMocks());
 describe("source verse continuations",()=>{
+  it("recognizes Nepali verse starts without splitting a quantity within the verse",()=>{
+    source(["मर्कूस ७","1 उहाँहरू 40 दिन","3 (फरिसी र सबै यहूदी","16 यदि कुनै मानिससित"]);
+    expect(parseSourceTextByVerse("fixture.docx").map(v=>[v.verse,v.text]))
+      .toEqual([[1,"उहाँहरू 40 दिन"],[3,"(फरिसी र सबै यहूदी"],[16,"यदि कुनै मानिससित"]]);
+  });
   it("keeps parenthetical verse openings and numbered poetry across paragraphs",()=>{
     source(["Mark 7","2They saw. 3(For the people) 6He said, “As written,","“‘First line,","second line;","7 in the next line,","last line.’","8 Continue.”","Another heading","9Next verse."]);
     const verses=parseSourceTextByVerse("fixture.docx");

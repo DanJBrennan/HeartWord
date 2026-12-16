@@ -1,5 +1,32 @@
 # Automated Quality Control
 
+## Unwanted captions on LongCat takes
+
+Scan the raw candidate before intentional titles or Read-Along subtitles.
+Decode every frame and look for a dense row of narrow bright strokes in
+the lower center for at least three successive frames. Record the first
+suspect time on the shot and the result beside the media. A decoding error
+holds recovery. An unresolved warning blocks both whole-shot and coverage
+selection. A producer may clear a false alarm after inspecting the raw take.
+An explicit 1.5 replacement of a flagged 1.6 take requires its own reservation
+after metering. Preserve the first take and its evidence.
+
+This heuristic targets the white lettering observed on the Mark 7 scribe.
+Dark, brief or differently positioned text can escape it. Inspect the full
+picture during normal review even when the automatic check passes.
+
+## Second opinions on adapted storyboards
+
+An adapted chapter uses the existing Codex still handoff and producer review.
+Automatic image generation and whole-chapter image criticism stop at missing
+or pending stills. The explicit question on one pending candidate uses one
+metered Gemini request with the target Scripture, action, image and matching
+approved regional references. Verify the current revision and image provenance
+before reservation. Record the answer in shot review notes and the reported
+estimate against the attempt. Unknown usage retains the reservation. The
+answer never accepts an image. Motion, audio and final review gates still apply.
+
+
 Oversized ordinary motion files use a local review-only H264 copy before the
 first model submission. It preserves every decoded frame, native dimensions,
 frame rate and duration, strips the separately reviewed native sound, and retains

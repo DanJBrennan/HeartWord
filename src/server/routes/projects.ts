@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { Router } from "express";
 import { getDataDir, getDb } from "../../db/client.js";
 import { adoptRecoveredPipeline, runPipeline } from "../../pipeline/orchestrator.js";
+import { defaultModalLongCatGpu, isModalLongCatGpu } from "../../providers/modal/index.js";
 import { runVoicing } from "../../pipeline/voicing/index.js";
 import { runCasting } from "../../pipeline/casting/index.js";
 import { runMediaGeneration } from "../../pipeline/media-generation/index.js";
@@ -16,7 +17,7 @@ import { buildProductionCrewView, type NegotiationLogEntry } from "../production
 import { createReuseCandidate, extractLibraryFrame, registerGeneratedMediaLibraryItems, registerStandaloneLibraryAsset, reviewSetReference } from "../../pipeline/media-generation/media-library.js";
 import { bindShotUtterance } from "../../pipeline/voice-lipsync/utterance-binding.js";
 import { acceptLipSyncCandidate } from "../../pipeline/voice-lipsync/candidate-selection.js";
-import { readPerformanceDirection,savePerformanceDirection,reconcileAvatarBudget } from "../../pipeline/voice-lipsync/performance-direction.js";
+import { readPerformanceDirection,savePerformanceDirection,reconcileAvatarBudget,pendingModalLipSyncMetering,reconcileModalLipSyncCharge } from "../../pipeline/voice-lipsync/performance-direction.js";
 import { acceptFinalVideoCandidate, generateNonSpeakingVideoCandidate } from "../../pipeline/media-generation/final-video.js";
 import { createVideoProviders, videoBackend } from "../../providers/video-selection.js";
 import { attestSourceAlignment } from "../../pipeline/ingestion/source-review.js";
@@ -134,7 +135,21 @@ projectsRouter.post("/:id/run", async (req, res) => {
     return;
   }
 
-  const result = await runPipeline(req.params.id);
+  const provider = req.body?.lipSyncProvider;
+  const gpu = req.body?.modalGpu;
+  const version = req.body?.modalVersion;
+  if (version !== undefined && (provider !== "modal" || !["1.5","1.6"].includes(version))) {
+    res.status(400).json({error:"Choose LongCat 1.6 or 1.5 on Modal."});
+    return;
+  }
+  if ((provider !== undefined && provider !== "modal") ||
+      (gpu !== undefined && (provider !== "modal" || !isModalLongCatGpu(gpu)))) {
+    res.status(400).json({ error: "Select Modal LongCat with A100-80GB or H100, or use the configured lip-sync provider." });
+    return;
+  }
+  const result = provider === "modal"
+    ? await runPipeline(req.params.id, { provider, modalGpu: gpu ?? defaultModalLongCatGpu, ...(version ? {modalVersion:version} : {}) })
+    : await runPipeline(req.params.id);
   res.json(result);
 });
 
@@ -399,7 +414,9 @@ projectsRouter.get("/:id/dailies", (req,res) => {
     WHERE sc.project_id=? AND ga.operation IN ('generate_draft','generate_final_video','generate_guided','lip_sync') AND ga.result_asset_path IS NOT NULL
       AND (cutover.started_at IS NULL OR ga.created_at >= cutover.started_at)
     ORDER BY sc.sequence,sh.sequence,ga.created_at,ga.id`).all(req.params.id) as Array<Record<string,unknown>>;
-  res.json({attempts,frameSamples:["start","quarter","middle","three-quarter","end"],reel:{status:"awaiting_new_accepted_pilot_clips",path:null,note:"The rolling reel will be rendered only from accepted restart-pilot clips; earlier Mark 4 footage remains retained evidence, not reel material."}});
+  const provisional = new Set(pendingModalLipSyncMetering(db, req.params.id).map(row => row.attemptId));
+  const reviewAttempts = attempts.map(attempt => provisional.has(String(attempt.attempt_id)) ? { ...attempt, cost_usd: null } : attempt);
+  res.json({attempts:reviewAttempts,frameSamples:["start","quarter","middle","three-quarter","end"],reel:{status:"awaiting_new_accepted_pilot_clips",path:null,note:"The rolling reel will be rendered only from accepted restart-pilot clips; earlier Mark 4 footage remains retained evidence, not reel material."}});
 });
 
 // Runs the composite-cast-master generation (the audio half of stage 5 --
@@ -435,6 +452,40 @@ projectsRouter.get("/:id/shots/:shotId/avatar-direction", (req,res) => {
   try { res.json({direction:readPerformanceDirection(getDb(),req.params.id,req.params.shotId) ?? null}); }
   catch (error) { res.status(400).json({error:(error as Error).message}); }
 });
+projectsRouter.post("/:id/shots/:shotId/caption-review", (req,res) => {
+  const {id,shotId}=req.params;
+  const {attemptId,reviewedClean}=req.body ?? {};
+  if (reviewedClean!==true || typeof attemptId!=="string" || !attemptId) {
+    res.status(400).json({error:"Confirm that you inspected the raw take and found no unwanted text."});
+    return;
+  }
+  const result=getDb().prepare(`UPDATE review_notes SET resolved=1,note=note || ' Producer inspected the raw take and confirmed a false alarm.'
+    WHERE project_id=? AND subject_type='shot' AND subject_id=? AND source='qc' AND resolved=0
+      AND instr(note,?)=1 AND EXISTS(SELECT 1 FROM generation_attempts
+        WHERE id=? AND shot_id=? AND operation='lip_sync' AND status='hold_for_review')`)
+    .run(id,shotId,`Caption warning for ${attemptId} at `,attemptId,shotId);
+  if(!result.changes){res.status(409).json({error:"No matching active caption warning."});return}
+  res.json({cleared:true});
+});
+projectsRouter.post("/:id/shots/:shotId/performance-level", (req,res) => {
+  try {
+    const db = getDb();
+    const {id:projectId,shotId} = req.params;
+    const {level,idempotencyKey} = req.body;
+    if (![1,2,3,4,5].includes(level)) throw new Error("Choose a performance level from 1 to 5.");
+    const existing = readPerformanceDirection(db,projectId,shotId);
+    const direction = {
+      ...(existing ?? {
+        version:1 as const, baseline:{id:"spoken-line", evidence:"Producer direction for the bound utterance"},
+        intent:{}, overrides:{}, requiredControls:[], continuityGroup:shotId,
+        reason:"Producer selected performance for this shot", sourceEvidence:"Bound speech for "+shotId,
+      }),
+      performanceLevel:level,
+    };
+    savePerformanceDirection(db,{projectId,shotIds:[shotId],direction,actor:"producer",idempotencyKey});
+    res.status(201).json({direction});
+  } catch(error) { res.status(400).json({error:(error as Error).message}); }
+});
 projectsRouter.post("/:id/avatar-direction", (req,res) => {
   try { res.status(201).json(savePerformanceDirection(getDb(),{...req.body,projectId:req.params.id})); }
   catch (error) { res.status(400).json({error:(error as Error).message}); }
@@ -442,6 +493,19 @@ projectsRouter.post("/:id/avatar-direction", (req,res) => {
 projectsRouter.post("/:id/avatar-budget", (req,res) => {
   try { reconcileAvatarBudget(getDb(),{...req.body,projectId:req.params.id});res.status(201).json({saved:true}); }
   catch(error){res.status(400).json({error:(error as Error).message});}
+});
+projectsRouter.get("/:id/modal-metering", (req, res) => {
+  const db = getDb();
+  if (!db.prepare("SELECT id FROM projects WHERE id=?").get(req.params.id)) {
+    res.status(404).json({ error: "Project not found." });
+    return;
+  }
+  res.set("Cache-Control", "no-store").json({ pending: pendingModalLipSyncMetering(db, req.params.id) });
+});
+projectsRouter.post("/:id/lip-sync-candidates/:attemptId/modal-metering", (req, res) => {
+  try {
+    res.json(reconcileModalLipSyncCharge(getDb(), req.params.id, req.params.attemptId, req.body ?? {}));
+  } catch (error) { res.status(400).json({ error: (error as Error).message }); }
 });
 projectsRouter.post("/:id/lip-sync-candidates/:attemptId/accept", (req,res) => {
   try { res.status(201).json(acceptLipSyncCandidate(getDb(),req.params.id,req.params.attemptId)); }
@@ -558,6 +622,12 @@ projectsRouter.get("/:id/shots", (req, res) => {
     `SELECT s.id, s.sequence, s.action, s.status, s.verse_ref, s.framing, s.camera_movement,
             s.needs_lip_sync, s.coverage_plan, s.coverage_notes,
             dc.name AS dialogue_character,
+            (SELECT json_object('attemptId',ga.id,'path',ga.result_asset_path,'note',rn.note)
+             FROM generation_attempts ga JOIN review_notes rn ON rn.subject_id=ga.shot_id
+             WHERE ga.shot_id=s.id AND ga.operation='lip_sync' AND ga.status='hold_for_review'
+             AND rn.subject_type='shot' AND rn.source='qc' AND rn.resolved=0
+             AND instr(rn.note,'Caption warning for ' || ga.id || ' at ')=1
+             ORDER BY ga.created_at DESC LIMIT 1) AS caption_warning,
             (SELECT GROUP_CONCAT(c.name, ', ') FROM shot_characters sc JOIN characters c ON c.id = sc.character_id WHERE sc.shot_id = s.id) AS characters,
             (SELECT ga.result_asset_path FROM generation_attempts ga
              WHERE ga.shot_id = s.id AND ga.operation = 'generate' AND ga.result_asset_path IS NOT NULL

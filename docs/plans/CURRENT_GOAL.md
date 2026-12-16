@@ -1,5 +1,374 @@
 # Current Goal
 
+### December 16 · LongCat direction and caption review integrated
+
+The automatic speaking stage defaults to Modal LongCat 1.6 at the 720p
+preset with 1.5 available at preflight or by producer selection. The
+[chapter workflow](../USER_WORKFLOW.md) describes the per-shot five-level
+direction control, provisional metering and review of unwanted captions.
+The existing cast timing, accepted footage and ordinary scene-motion
+provider remain independent. No release was regenerated.
+
+The local scan detected the unwanted text on the original 1.6 scribe
+at 920 ms. It cleared the 1.5 scribe, two other 1.6 comparisons and all
+five Jesus direction tests. The encoder preserved all 330816 audio samples
+in a local test with 173 synthetic frames. All 889 tests, type checking and
+web build passed. Both authenticated cache checks returned a $1.89 H100
+reservation. No paid GPU run was made with the integrated worker.
+The last observed December workspace headroom was about $0.80.
+
+### December 16 · Five performance directions tested
+
+Open `HeartWordData/revisions/longcat16-comparison/levels/Review.html`
+under the user profile. The five LongCat 1.6 takes use Nepali Mark 7 shot
+1.13, identical reference and voice, seed 71, 480p and 25 fps. Only the
+performance directions change. Levels 1–3 produced similar mouth movement.
+Levels 4–5 had wider openings and more hand movement. Treat the five terms
+as directing language. This test does not establish five discrete levels of
+jaw movement. No caption artifact was detected in sampled frames or in the
+lower-frame scan. Modal reported $1.26 for the stopped app. No production
+defaults, billing settings or published assets changed.
+
+### December 15 · LongCat Avatar 1.6 comparison complete
+
+Modal has a separate `heartword-longcat-avatar16-weights` volume. The
+on-demand runner and local review player are in
+`HeartWordData/revisions/longcat16-comparison` under the user profile.
+Open `Review.html` to compare the unretimed Nepali Mark 7 shots 3.07b,
+1.13 and 1.10. Modal reported $2.78 including setup. Both GPU runs stopped.
+In sampled frames 1.6 reduced extreme jaw opening on the mother and Jesus,
+but added spurious text on the scribe's robe. No consistent timing advantage
+was established. Production still uses 1.5 and neither release changed.
+
+### December 15 · Cross-language storyboard reuse
+
+Use [the producer workflow](../USER_WORKFLOW.md#use-a-storyboard-from-another-language)
+after target scene breakdown and before new casting. The approved Hatam Mark 7
+revision b2570494 passed the current-plan check. An isolated preview matched
+59 shots and 13 roles. Historical Nepali timing needs explicit narrator review
+at 18, 19 and 34 to meet the standard attribution gate in a fresh adaptation.
+Shot 4.11 has no matching on-camera speaker. Simulated confirmations and
+localized directions were used only in memory to exercise the full import.
+Both released projects remain unchanged. Gemini image opinions were mocked.
+
+
+### December 15 · Both Nepali Mark 7 editions approved and published
+
+Dan approved the [Read-Along](https://heartlanguagemedia.com/nepali-mark-7-read-along)
+and requested publication. Both editions are marked New. The
+[Read-Along library entry](https://heartlanguagemedia.com/#nepali-mark-7-read-along)
+offers 360p, 540p and the unchanged approved 720p file. All three passed
+622 highlight checks each, retained the audio and played on the live site.
+See heart-language-media-site.md for release 2ba2437a. No new paid generation.
+
+Dan approved the film and authorized publication. The [film page](https://heartlanguagemedia.com/nepali-mark-7)
+and [download entry](https://heartlanguagemedia.com/#nepali-mark-7) are live.
+See heart-language-media-site.md for deployment 9f920779 and media checks.
+The approved production master remains unchanged.
+
+The [local Read-Along](file:///C:/Users/danbr/HeartWordData/exports/Nepali-Mark-7-Read-Along/Mark-7-Nepali-Read-Along.mp4)
+has a private Timing folder containing the alignment, renderer,
+word CSV, VTT and checks. The 622 words include the announcement.
+The 133 lines use the Nepali text from speaker-clock.csv, aligned
+against cast-review.wav with local Whisper and adjusted after checking
+pauses and the mother's reply. Yellow highlighting targets a 105 ms
+lead. Each word passed a highlight check on a frame during its cue.
+The verse text, 7764 frames and encoded AAC match the approved source.
+Agent review used selected frames and audio excerpts. It did not include
+continuous viewing or independent fluent Nepali timing review.
+
+### December 15 · Nepali Mark 7 production complete
+
+Dan took responsibility for the uninterrupted final viewing with sound
+and requested closure of the production goal. The private master and
+editable project are delivered. No final viewing result or publication
+approval is recorded. Only the approved website excerpt is public.
+Modal closed at $11.06 gross. No further work is queued.
+
+### December 15 update at 15:15 Eastern
+
+Independent FCPXML reconstruction matched all 67 source hashes and
+picture cuts. Rebuilding the mix from the timeline differed by at most
+one 16-bit PCM step. Full 1x ffplay run with virtual sound and display
+completed in 324.2 seconds, ending 3 ms apart on the player clocks.
+Mark-7-Nepali-player.log is in the production folder. This machine check
+does not establish perceptual lip sync. Continuous viewing with sound
+remains open. No changes to the film, project or spending.
+
+### December 15 update at 15:08 Eastern
+
+Nepali Mark 7 private master and editable project delivered for review.
+Under HeartWordData/revisions/nepali-mark7-production use Mark-7-Nepali.mp4,
+Mark-7-Nepali.fcpxml and Mark-7-Nepali-review.md. Keep media paths stable.
+link.cjs attach COMMITTED once. Do not rerun it or re-ingest. Project
+ab34afbb-5c38-4941-a81c-5484c836f1c8 reopened in finishing with matching
+SHA-256, 59 linked shots, 59 source intervals, nine cues, 13 identities,
+three closing beats and zero structural findings. Assembly remains in
+progress for review. No final approval recorded.
+
+The real-time technical comparison passed all 7764 frames and 646 audio
+windows with zero measured lag against the mix. Reviewed the full audio
+in consecutive sections, sampled every picture piece at 720p and checked
+all 11 cast entrances in consecutive frames. Continuous normal-speed
+viewing with sound remains unassessed. See review notes for timestamps,
+expressive mouth shapes, nod softness and implied spitting. Preserve
+the approved mother v3 shift. No pending render or provider work.
+Modal closed at $11.05991815 gross. ElevenLabs used 2790 included credits.
+Only the approved How Do We Do That sample is public. Keep chapter private.
+
+### December 15 update at 15:02 Eastern
+
+First complete master in nepali-mark7-production/Mark-7-Nepali.mp4.
+All 7764 frame timestamps exact, 323.500 s both tracks. No active
+renders. 5.02b continues from frame 192 of 5.02. Ear and tongue contact
+checked frame by frame. Use the first 27 frames of 4.06b with the
+downward gesture and leave the description to the reader. Reject b2
+because the hand comes up to the mouth. 4.09-reaction uses an unused
+two-shot before he speaks. 4.13 ends at 6690 to keep the speaker looking
+toward the elder. See hearing-edit.py and conform.py.
+
+native-package.py Mark-7-Nepali.mp4 and edit-xml.py passed, as did
+the complete link.cjs check rollback. Attach only after master checks.
+Mark-7-Nepali.fcpxml has 67 picture and 11 audio elements, including
+the muted original recording. Keep all revisions paths stable. No
+further provider submissions. Complete sound and picture review,
+record limitations, run link.cjs attach once and confirm the live
+project. Keep the master private. Only the website sample is public.
+
+### December 15 update at 10:16 Eastern
+
+Use Teaching-review-v2.mp4, which replaces the grinning disciple with
+2.14b at the same timing. 4.01 is ready and lake.ps1 continues through
+4.06c before ending.ps1. 51 of 67 pieces, 6256 frames. Modal stopped
+at $11.05991815. No additional paid submissions.
+
+loadCrewBrief now selects South Asia - Nepali for Nepali Mark 7 and
+keeps the project, approval and asset checks. The real project reads
+13 characters, 59 shots and 59 source intervals. Typecheck and all
+871 tests passed. First rollback trial of link.cjs check succeeded.
+No timeline changes committed. Under the production folder regenerate
+assembly-check.py, export.py NAME 0.01 6.01 and native-package.py NAME.mp4
+after all pieces are in. From the repo root use node --require tsx/cjs
+with link.cjs check, then attach once verified. The native clips group
+the title over the recorded lead with 1.01 and the first 46 frames
+of shared reaction over the source tail with 4.14. The remaining
+reaction, final close and credits follow as separate editorial beats.
+Preserve all pieces in the external edit. Use the full mix for review.
+
+### December 15 update at 07:22 Eastern
+
+The Mac completed Tyre and courtyard motion. room.ps1 is rendering,
+followed by lake.ps1 and ending.ps1. 42 pieces, 5,235 frames checked.
+Tyre-review.mp4 is the private excerpt at 4197–5571. At 1.07 cut before
+the disciple grows a head covering. Meal-v2.mp4 uses cut points 121,
+241, 587, 746 and 831. In 1.05 both jar bases move with the stone ledge
+as the camera eases in. At 2026 use the 39 unused frames of 1.12 in
+listener-edit.py to avoid the younger man's smirk. The selected file
+is conform/1.16-reaction.mp4. See assembly-check.py for the full list.
+
+Use conform/title.mp4 and conform/credits.mp4, remuxed at timescale
+24000. The first title export lost 55 frames when the filter reset.
+export.py now keeps the frame counter across changes in clip metadata.
+Courtyard-review.mp4 verified 2,532 frames, uninterrupted timestamps
+and matching 105.5 s of chapter mix. Run python assembly-check.py
+before export.py. Full viewing with sound is still required.
+
+### December 15 update at 02:55 Eastern
+
+All four scene-sync takes have returned and are conformed. Check brief
+softness as Jesus nods at 2:12 in 2.07 and the expressive second half
+of 2.13 with the listener coverage. 27 pieces, 3,542 frames so far.
+The Mac hold is cleared. After A2V the resident-only check failed
+before any 3.11 submission. motion.cjs now uses the existing LTX
+adapter in mark6-recovery-pilot that verifies local-only policy and
+supports downloaded Fast. No files changed in that checkout. Confirmed
+3.11 began at 02:54. Watch finish-tyre-2.log then meal.log. Do not
+restart active jobs. The Mac took about 15 minutes per five seconds
+and 30 minutes for ten seconds. No change to settled spend.
+
+### December 15 update at 02:08 Eastern
+
+Reject local-sync/2.02. The roster portrait held its lips closed over
+the speech, with a plain studio wall. Use scene-sync/2.02 instead.
+scene-packets.py preserves the original approved portrait separately,
+checks the source references for the matching scene frame and verifies
+identical speech. The courtyard retry clearly articulates the line.
+conform.py uses its first 96 frames at 2601–2697. The local scene takes
+2.07, 2.09 and 2.13 are running serially under scene-take.ps1. Their
+caller removes mac-lipsync.hold once all three hashes check, resuming
+3.11 and 3.09. Inspect scene-*.log and the performance folders first.
+The four local windows and adjacent silent shots have matching frame
+boundaries in conform.py and assembly-check.py. No further Modal work.
+
+### December 15 update at 01:36 Eastern
+
+Paid submissions stopped. All 16 Modal receipts, including both rejected
+takes, were reconciled at $11.05991815 gross. A further $1.78 reservation
+would exceed $12.50. The dashboard showed $37.46 workspace usage, $30
+credits and $7.46 charges at 01:35. Keep the per-job ledger and dashboard
+figures separate. See modal-stop.json. Do not resubmit 2.04 on LTX.
+
+3.05 and 3.10 returned. Tyre-middle.mp4 carries the revised cuts from
+4598 through 5328. The appeal leads into his answer without a gap.
+Room-15-v2.mp4 starts at 4087, leaving 29 more listener frames at the
+front to avoid a wide jaw. Match the end of 2.14 accordingly. 2.04
+uses Crowd-appeal.mp4. 23 pieces conformed, 3169 frames.
+
+After 3.10 finished, 3.11.waiting confirmed idle. Started local A2V
+2.02 at 01:36 using local-take.ps1. Inspect local-2.02.log and
+local-sync/2.02/performance before continuing. For the remaining local
+windows 2.07, 2.09 and 2.13 use the same script from the repo root,
+serially. Keep mac-lipsync.hold while using the Mac for A2V, then remove
+it to let finish-tyre.ps1 resume. Check the workspace processes first.
+
+### December 15 update at 01:09 Eastern
+
+Both 4.07 and 2.11 have returned. Use Command-v2.mp4 with the right
+edge cropped to remove an extra profile. Check the strong mouth shapes
+on the command and Room-11.mp4 at 2:32 with the adjacent footage.
+Gross posted $9.9163, $11.1121 with 2.11 reserved. Modal showed $6.35
+charges at 01:05. One guarded 2.15 launch is waiting for 2.11 to settle.
+Check quiet-2.15.log and modal/2.15 before any further submission.
+The Mac queue checks for mac-lipsync.hold in next.ps1 after a take
+returns. Wait for the corresponding *.waiting receipt before local A2V.
+Remove the hold only when the Mac is clear to resume motion.
+
+In the Nepali production folder, assembly-check.py reads the live
+project without writing to the database. It checks the 59 shot IDs,
+59 audio intervals including gaps, and 67 picture pieces. 19 pieces
+verified, 2,712 frames. The local backup boundaries are provisional.
+Use score.py for four original synthesized sarangi-inspired cues,
+atmosphere.py for five synthesized ambience beds and soundtrack.py
+for music/Mark-7-Nepali-mix.wav. No native LTX ambience is included.
+3.01–3.04 had animal calls, breath or footfalls to avoid under the
+mother's appeal. The mix has 15,528,000 mono samples, no speech delay,
+−20.1 LUFS integrated, −1.2 dBTP. Listen with the finished picture.
+The mother's reply and the group reaction have no score. The first
+phrase after the witnesses enters at 294 seconds under the man's close.
+
+### December 15 update at 01:03 Eastern
+
+Use Tyre-arrival-v2.mp4 for 3.01–3.04. The new cut at frame 4598
+lets the mother finish bowing. A left crop removes an extra person
+at the edge of 3.04. Preserve the locked v3 timing in the reply.
+3.05 is rendering. All remaining opening images are prepared. The Mac
+motion queue continues through lake.ps1 and ending.ps1. In conform.py
+use 4.06a/b/c at 6010, 6050 and 6086 for the three actions in 7:33.
+Review contact, withdrawal and order in motion. Check the continuation
+after frame 192 of 5.02 before accepting the final sixteen seconds.
+
+Modal 4.07 and 2.11 are outstanding. Posted gross $9.452, $12.306
+including reservations. Reconcile before deciding on 2.15. Five local
+backup packets passed local-check.py against the approved cast audio.
+No backup lip-sync has run. Score for the general Nepali audience using
+the sarangi direction below. Keep the private full chapter separate
+from the published demonstration.
+
+### December 15 update at 00:42 Eastern
+
+Dan approved publication of the eight-second demonstration only. The
+[live section](https://heartlanguagemedia.com/#how-do-we-do-that) works
+with the original Davar waveform and the first 196 frames of the locked
+v3 clip. The website baseline is now `hlm-process-20261215/site` under
+HeartWordData/revisions. See [release notes](heart-language-media-site.md).
+Keep the full chapter private.
+
+For the chapter, use early.py and Tyre-dialogue-v2.mp4 as the working
+3.06–3.08 edit. The last words of Jesus in 7:27 continue over 18 frames
+of the mother listening from frame 5047, avoiding a grimace at 3:30.3.
+Use conform/3.06-short, 3.07-in, 3.07 and 3.08 in order. The 209 locked
+frames still start at 5065. Cut to 3.09 at 5328. The Mac completed 3.03
+and started 3.04. room.ps1 follows listeners.ps1 with eight silent shots.
+All 15 scene two references, 4.01 and 4.14 are prepared. Inspect the new
+3.03 bow against the start of 3.04. Courtyard-exchange.mp4 covers 1.10
+and 1.11. Check the emphatic mouth shapes on 1.11, 1.17 and 1.19 with
+sound before lock. 1.15 uses quiet.py and a different seed.
+
+Modal gross $7.26, $11.27 including 1.19, 4.14 and 1.15 reserves.
+The billing page showed $1.78 charges at 00:31, with credits exhausted.
+Recheck it and meter.py plus exposure.py before switching. 1.19 has
+returned, 4.14 and 1.15 were submitted. Pending speech angles after
+those are 1.13, 2.02, 2.04, 2.07, 2.09, 2.11, 2.13, 2.15 and 4.07.
+Prioritize longer performances within the chapter cap.
+
+## In production — Nepali Mark 7, December 14, 2026
+
+Use [the production folder](file:///C:/Users/danbr/HeartWordData/revisions/nepali-mark7-production/)
+and `assets/source/nepali/SOURCE-MARK-7.md` under HeartWordData. Dan approved
+all 48 poses for direction, the general Nepali audience, and the four
+[Nepali auditions](file:///C:/Users/danbr/HeartWordData/revisions/nepali-mark7-production/Nepali-Voices.html).
+Prithak voices Jesus, Muna the mother, Abi the principal scribe and Prince
+the crowd spokesman. Keep the Davar reader on narration. Credit
+[Davar Audio Bibles](http://davaraudiobibles.org) on screen and in exports.
+Use the new credits.mp4 after the two closing holds. Preserve the recording
+and text attributions and CC BY-SA 4.0 in Credits.txt.
+
+The 287.400 s Davar ULB recording, 37 verse markers and Door43 text match
+the pilot edition. See speaker-clock.csv, dialogue.json, cast-review.wav and
+picture-plan.csv for the working edit. Verse 16 excludes the printed note.
+In 34 only the command is cast. In 36 the narrator reports the instruction.
+All 11 direct-speech passages have candidate takes. ElevenLabs reported
+2,790 included credits including both audition rounds. Check the full mix
+and all joins before final acceptance. A first listen across 22 transitions
+found no clipped words. The non-dialogue samples match the source exactly.
+HeartWord workspace `ab34afbb-5c38-4941-a81c-5484c836f1c8` now has the
+bound Nepali ULB text and Davar audio, 52 original segments, four approved
+voice mappings and 59 planned shots (18 speaking views). The external
+production files still need to be linked into the edit. The project
+stage has not been advanced or signed off. Avoid rerunning ingestion over
+the saved speaker cuts. Title, two closing holds and credits are separate.
+The catalog and parser changes passed 870 tests and typecheck. All 37
+spoken verse texts matched the USFM extract including parenthetical 7:3.
+
+At midnight December 15, Modal 3.07 and 3.07b had returned and reported
+$0.72707852 and $0.87356694 gross. Hold 3.07 for an exaggerated mouth
+at 3:38.4. Use [Mother-reply-v3.mp4](file:///C:/Users/danbr/HeartWordData/revisions/nepali-mark7-production/Mother-reply-v3.mp4).
+Dan saw a delay in v2 and approved the three-frame picture advance in v3.
+Use locked-3.07.json for this shot alone. Preserve the voice timing.
+See modal/3.07b/edit-v3.json for the exact filter. Trim three frames
+AFTER converting to 24 fps, preserving phase. The audio is identical
+to v2. Check the early breath and last syllables
+in motion with surrounding shots. Hold 3.06 for a camera look and strong
+gesture. 3.06b uses a lower eyeline over the mother's shoulder. Keep each $1.78
+reservation until reconciliation. From the production folder run
+`python meter.py` and check each modal/*/modal.json before spending more.
+Do not duplicate pending work. The bridge uses the cached H100 LongCat
+workflow. take.py refreshes meter.py and uses exposure.py to reconcile
+completed takes with metered egress, verified hashes and five minutes
+of billing time. Recheck late usage before switching providers.
+The workspace showed $26.52 gross, fully credited, $42.50 usage limit
+and $12.50 spend limit before launch. The chapter gross ceiling below
+still applies. The Mac completed 3.01 and 3.02 and started
+3.03. Local queue scripts tyre.ps1 and finish-tyre.ps1 wait on receipts
+for 3.04, 3.05, 3.10, 3.11 and 3.09. meal.ps1 then queues 1.01 through
+1.09b. Check active processes and assets/generated/nepali/mark-7/*.mp4.json
+before any restart. 3.08 returned with an emphatic ending. Review the
+first phrase and consider cutting to her earlier. 1.10 submitted.
+Tyre-still-review.mp4 is a timing preview only. Frames 1.01 through
+1.14 and all 11 Tyre frames are in the production folder.
+Use only the hash-checked approved-roster.json assets for cast identity.
+The working timeline at 24 fps is 7,764 frames including the new credits.
+Neither the cut nor publication has been approved.
+
+December 15 at 00:24 Eastern. The refreshed Modal page showed a $20
+workspace spend limit, $42.50 usage limit, $0 charges and $0.14 credit
+remaining at 00:22. The job meter is ahead at $4.13 chapter gross,
+$8.22 including open reservations for 1.10, 1.11 and 3.06b. Keep the
+$12.50 gross chapter ceiling. Run meter.py then exposure.py. Check
+question.log, teach-1.11.log and retake.log before further submissions.
+teaching.py accepts one planned teaching angle at a time. Check the
+actual picture and budget first. No automatic paid queue.
+
+conform.py now prepares frame-counted silent picture for the working
+edit in conform/. 3.07 uses the locked filter. 3.08 ends at frame 5328
+and 3.09 starts there, superseding the planned 5352. This gives her
+reaction another second at the first pause without touching speech.
+Carry the change through to HeartWord on linking. 3.01, 3.02, 3.07
+and 3.08 have initial conforms. All courtyard starting angles are ready.
+listeners.ps1 is waiting on meal.ps1 to render the four reverses.
+Scene 2 references through 2.05 except 2.04 are ready. Return to the
+2.02 angle for 2.04. 2.05 sets the private room axis, teacher on right.
+
 ## Next production — Mark 7 in Nepali, December 14, 2026
 
 Start a fresh thread in HeartWord on `codex/mark7-production-prep`. Aim for a
@@ -36,7 +405,7 @@ talking book and print PDF private pending his response.
 
 Published and verified the HLM structured data, video sitemap and 11 individual
 video pages. Use `HeartWordData/revisions/hlm-discovery-20261214/site` as the
-website baseline. The full talking book and printable edition remain private.
+prior website baseline. The full talking book and printable edition remain private.
 See [website release notes](heart-language-media-site.md).
 
 ## Nepali live-action cast for Mark 7, December 14, 2026

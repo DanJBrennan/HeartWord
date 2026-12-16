@@ -11,7 +11,9 @@ export interface ActingIntent {
   emotionalRegister?: string; intensity?: string; gaze?: string; head?: string;
   body?: string; hands?: string; camera?: string; progression?: string;
 }
+export type PerformanceLevel = 1 | 2 | 3 | 4 | 5;
 export interface AvatarDirection {
+  performanceLevel?: PerformanceLevel;
   version: 1;
   baseline: { id: string; evidence: string; prompt?: string; mode?: "std" | "pro" };
   intent: ActingIntent;
@@ -27,7 +29,9 @@ function keys(value: unknown, allowed: string[]): asserts value is Record<string
   if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some(k => !allowed.includes(k))) throw new Error("Unsupported Avatar field; retain and resolve required controls before spending.");
 }
 export function validateAvatarDirection(value: unknown): asserts value is AvatarDirection {
-  keys(value, ["version", "baseline", "intent", "overrides", "reason", "sourceEvidence", "continuityGroup", "requiredControls"]);
+  keys(value, ["version", "performanceLevel", "baseline", "intent", "overrides", "reason", "sourceEvidence", "continuityGroup", "requiredControls"]);
+  if (value.performanceLevel !== undefined && ![1,2,3,4,5].some(n=>n===value.performanceLevel))
+    throw new Error("Choose a performance level from 1 to 5.");
   if (value.version !== 1) throw new Error("Unsupported Avatar direction version.");
   keys(value.baseline, ["id", "evidence", "prompt", "mode"]);
   keys(value.overrides, ["prompt", "mode"]); keys(value.intent, [...intentFields]);

@@ -61,7 +61,9 @@ export function parseChapterTitle(docxPath: string, chapter: number): string | n
 // A verse may continue the previous sentence: the approved English Mark 2
 // reference writes "26how ...". Accept lowercase immediately after a
 // number, without also treating ordinary prose such as "40 days" as a verse.
-const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“'])|(?=[a-zà-ÿ]|\([A-Z]))/g;
+// The Nepali ULB extract starts each paragraph with an ASCII verse number.
+// Only recognize Devanagari after a number at the beginning of a paragraph.
+const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“'])|(?=[a-zà-ÿ]|\([A-Z])|(?<=^\d{1,3})\s?(?=\(?[अ-ह]))/g;
 
 /**
  * Splits one paragraph's text into its verse(s). A paragraph normally
@@ -85,9 +87,9 @@ function splitParagraphIntoVerses(line: string): Array<{ verse: number; text: st
   return verses;
 }
 
-/** Producer-confirmed ESV omission. Both planning and voicing still require the Hatam verse. */
+/** The ESV omits this verse. Planning and voicing still require the source verse. */
 export function sourceOnlyVerse(project: {language:string; book:string; chapter:number}, verse: number): boolean {
-  return project.language.toLowerCase() === "hatam" && project.book.toLowerCase() === "mark" &&
+  return ["hatam", "nepali"].includes(project.language.toLowerCase()) && project.book.toLowerCase() === "mark" &&
     project.chapter === 7 && verse === 16;
 }
 

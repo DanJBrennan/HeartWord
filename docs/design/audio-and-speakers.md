@@ -60,7 +60,7 @@ accepted raw clip may enter assembly; a newer held take cannot replace it.
 This is local preparation for the existing chapter editor, with no new voice
 request or change to the protected source duration.
 
-**Preferred production technique, Dan's decision 2026-10-30: local LTX 2.5
+**Standalone fallback from 2026-10-30, local LTX 2.5
 Fast A2V, short speaking clips with last-frame carry-over.** Aim for three
 seconds and allow up to four seconds of unchanged source-bound speech per
 section, split at natural pauses. Each continuation uses the preceding clip's
@@ -74,10 +74,8 @@ minimum is filled only with tail silence for short sections. Starting-image
 conditioning is not hard frame locking and does not guarantee later motion.
 See the [preferred procedure, evidence and implementation status](../production/LTX_LIPSYNC_EXPERIMENT.md).
 
-This supersedes the October 6 Kling-first preference. The normal automatic
-stage still constructs `KlingLipSyncProvider`; segmentation/chaining/assembly
-currently use the verified standalone procedure and are not yet integrated
-there. This wiring must not be mistaken for the new production preference.
+The automatic stage uses [Modal LongCat](#modal-longcat). Local LTX
+segmentation and chaining remain a standalone procedure.
 Kling remains available under existing production/source/cost/review gates.
 Ordinary scene-motion provider selection is separate from A2V lip-sync; this
 decision does not authorize synthesized replacement speech or alter canon.
@@ -116,6 +114,53 @@ named `dan-neutral-positive-v1` profile holds if used without an eligible
 treatment or appropriate override. Requested/compiled selection evidence is
 retained; approved takes, exact source speech, model/mode and review/cost gates
 remain unchanged. No automatic regeneration follows the preference.
+
+### Modal LongCat
+
+New single-speaker performances default to LongCat Video Avatar 1.6
+on one Modal H100. The pinned 1.6 checkpoint and the shared base in the
+1.5 volume are read-only for production. An absent 1.6 checkpoint selects
+1.5 before spending. A producer can also explicitly select the 1.5 backup.
+If a request has crossed the paid boundary, recover or reconcile that attempt
+first. Never automatically retry a timeout or submit a second paid take.
+Choose A100 80 GB in the same control when needed. The server can also set
+`HEARTWORD_LIPSYNC_PROVIDER=modal` and optionally `HEARTWORD_MODAL_GPU=A100-80GB`.
+The existing baseline and accepted candidates are independent of this run option.
+
+The worker uses the authenticated Modal Python profile and the
+`heartword-longcat-avatar15-weights` and `heartword-longcat-avatar16-weights` volumes. Check access with
+`python scripts/modal_longcat.py --check`. In a fresh workspace,
+`python scripts/modal_longcat.py --prepare-cache` prepares the pinned model
+weights on CPU. Use `HEARTWORD_MODAL_PYTHON` if the authenticated interpreter
+uses a different executable.
+
+The adapter sends the accepted picture, the exact approved cast-audio window,
+and saved speaking direction. The production settings are 720p, 25 fps,
+93 frames per segment, eight distilled INT8 steps and seed 71. The 1.6
+adapter uses four mixing steps and alpha 1.0. These settings remain fixed
+across the five [performance levels](../USER_WORKFLOW.md). Each level adds
+a verbal acting cue to the existing shot prompt. Existing custom directions
+retain priority when no level is selected. The December 16 test found similar
+mouth openings for levels 1 through 3 and stronger movement for 4 and 5.
+The levels describe acting intent and do not guarantee specific lip distances. Longer lines
+use LongCat's automatic continuation. The adapter checks that the returned
+audio spans the entire submitted line. Producer review still covers visible
+articulation, canon, continuity and word-level sync.
+
+Each submission has one ephemeral Modal app and keeps its app ID, call ID,
+GPU and retained render evidence beside the candidate. Continuing chapter
+preparation with a saved, unregistered Modal clip validates the original
+request, production revision, and complete audio window before restoring that
+clip to producer review. Recovery uses the original reservation and saved MP4.
+
+Modal charges remain provisional, with the full reservation counted against
+the film budget until reconciliation. Read the pending app and call IDs at
+`GET /api/projects/{projectId}/modal-metering`. After verifying the itemized
+Modal charge for the app before credits, post `appId`, `callId`, `meteredUsd`,
+`actor`, and `evidence` to
+`POST /api/projects/{projectId}/lip-sync-candidates/{attemptId}/modal-metering`.
+The request records the verified charge and releases the reservation together.
+Repeating the same reconciliation returns the saved result.
 
 ## Ambience and scene-video audio
 

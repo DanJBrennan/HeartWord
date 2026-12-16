@@ -45,6 +45,10 @@ export function productionRecordForRun(db:DatabaseSync,run:StoredCrewRun|undefin
   }
   return record;
 }
+export function usesProducerReview(run: StoredCrewRun | undefined): boolean {
+  return !!run?.result_json && (JSON.parse(run.result_json) as CrewResult).adaptation?.review === "producer";
+}
+
 export async function runProductionCrew(projectId: string, phase: CrewPhase, options: {
   db?: DatabaseSync; dataDir?: string; maxCalls?: number; call?: CrewRunnerOptions["call"];
   brief?: CrewBrief; media?: CrewRunnerOptions["media"];
@@ -53,6 +57,10 @@ export async function runProductionCrew(projectId: string, phase: CrewPhase, opt
   const dataDir = options.dataDir ?? getDataDir();
   const brief = options.brief ?? loadCrewBrief(db, dataDir, projectId, phase);
   const previous = latestCrewRun(db, projectId, phase);
+  if (phase === "planning" && usesProducerReview(previous)) {
+    const current = requireCurrentPlan(db, dataDir, projectId);
+    return { ...JSON.parse(current.result_json!), runId: current.id, calls: 0 };
+  }
   const planning = phase === "planning" ? previous : latestCrewRun(db, projectId, "planning");
   const prior = productionRecordForRun(db,previous);
   const accepted = db.prepare("SELECT * FROM production_runs WHERE project_id=? AND phase=? AND status='approved' ORDER BY created_at DESC,rowid DESC LIMIT 1").get(projectId, phase) as unknown as StoredCrewRun | undefined;

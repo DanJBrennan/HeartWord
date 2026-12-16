@@ -10,6 +10,7 @@ import type { ProjectRow } from "../ingestion/index.js";
 import { loadSuggestedFix, runShotReview, type SuggestedFix } from "../qc/director.js";
 import { MAX_AUTOMATIC_RETRIES } from "../qc/director-verdict.js";
 import { matchesBeatScope, tagNote } from "../qc/beat-scope.js";
+import { hasAdaptedPlan } from "../creative-direction/crew-context.js";
 import { requireCurrentPlan, directionsFromRun, productionAuthorization, bindAttemptRevision } from "../creative-direction/crew-store.js";
 import type { StageResult } from "../types.js";
 import { acceptFinalVideoCandidate, generateNonSpeakingVideoCandidate } from "./final-video.js";
@@ -432,6 +433,7 @@ export const generateKeyframes = async (projectId: string, onlyShotIds?: string[
   const heldShots: string[] = [];
   const awaitingHumanShots: string[] = [];
 
+  const producerReview = hasAdaptedPlan(db,projectId);
   for (const shot of shots) {
     if (onlyShotIds && !onlyShotIds.includes(shot.id)) continue;
     const scene = sceneById.get(shot.scene_id) ?? { id: shot.scene_id, sequence: 0, lighting_continuity: null, spatial_continuity: null };
@@ -444,6 +446,13 @@ export const generateKeyframes = async (projectId: string, onlyShotIds?: string[
 
     if (latest?.status === "accepted" && latest.result_asset_path && existsSync(join(dataDir, "assets", latest.result_asset_path))) {
       reused++;
+      continue;
+    }
+
+    if (producerReview) {
+      // External candidates retain their hold until the producer accepts them.
+      awaitingHuman++;
+      awaitingHumanShots.push(`scene ${scene.sequence} shot ${shot.sequence} (prepare or review Codex keyframe in Production crew)`);
       continue;
     }
 
@@ -641,6 +650,11 @@ export const generateKeyframes = async (projectId: string, onlyShotIds?: string[
     }
   }
 
+  if (producerReview) return {
+    ok: awaitingHuman === 0,
+    reasoning: `Adapted storyboard. ${reused} approved stills available. ${awaitingHuman} awaiting preparation or producer review. ` +
+      awaitingHumanShots.join(" | ")
+  };
   return {
     ok: failed === 0 && heldForReview === 0 && reviewFailed === 0 && awaitingHuman === 0,
     reasoning:
