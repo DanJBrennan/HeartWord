@@ -1,6 +1,7 @@
 /** Stage 5 owns the complete cast master and speaking-picture treatment.
  * Narration is never sent to lip-sync: only an on-camera, cast speaker with
  * an approved voice, accepted keyframe, and aligned source segment is eligible. */
+import { runColabBatch, type ColabJob, checkColab, ColabHeld, ColabLongCatLipSyncProvider, colabDebit, minimumColabCU, validColabLimit, type ColabUsage } from "../../providers/colab/index.js";
 import { captionWarning } from "./candidate-selection.js";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -12,7 +13,7 @@ import { checkModalLongCat, defaultModalLongCatGpu, isModalLongCatGpu, ModalLong
 import { runVoicing } from "../voicing/index.js";
 import type { StageResult } from "../types.js";
 import { resolveSpeechRunCastAudio } from "./speech-run-audio.js";
-import { checkAvatarSpend,findOutstandingAvatarReservation,readPerformanceDirection,reserveAvatarSpend,retainModalLipSyncRender,settleAvatarSpend } from "./performance-direction.js";
+import { checkAvatarSpend,closeColabReservation,findOutstandingAvatarReservation,readPerformanceDirection,reserveAvatarSpend,retainModalLipSyncRender,settleAvatarSpend } from "./performance-direction.js";
 import { AVATAR_RESERVATION_RATE_USD } from "../../providers/kling/avatar-direction.js";
 
 type ReadyShot = { id: string; verse_ref: string | null; dialogue_character_id: string; keyframe: string | null; voice_id: string | null; version_id: string | null; locked_visual_facts:string|null; binding_id:string|null; source_segment_id:string|null; start_ms:number|null; end_ms:number|null; source_hash:string|null };
@@ -22,7 +23,8 @@ function lipSyncCharacter(shot: ReadyShot) {
 }
 
 export interface VoiceLipSyncOptions {
-  provider?: "kling" | "modal";
+  provider?: "kling" | "modal" | "colab";
+  colabLimitCU?: number;
   modalGpu?: ModalLongCatGpu;
   modalVersion?: "1.6" | "1.5";
   performancePrompts?: Record<string,string>;
@@ -56,7 +58,7 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
       .get(projectId,`modal-render:${reservation.reservationId}`)) return [];
     // Legacy Modal reservations did not store a GPU. The original request's
     // reservation-keyed receipt identifies the provider on those runs.
-    return reservation.modalGpu || existsSync(join(modalRenderDirectory(dataDir, reservation.reservationId), "modal.json"))
+    return reservation.colabLimitCU || reservation.modalGpu || existsSync(join(modalRenderDirectory(dataDir, reservation.reservationId), "modal.json"))
       ? [[shot.id, reservation] as const] : [];
   }));
   const recovering = recoveries.size > 0;
@@ -76,25 +78,34 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     if (!recovering) checkAvatarSpend(db, projectId, 0);
   } catch (error) { return {ok:false,reasoning:(error as Error).message}; }
   const provider = options.provider ?? process.env.HEARTWORD_LIPSYNC_PROVIDER ?? "modal";
-  if (!recovering && provider !== "kling" && provider !== "modal") return {ok:false,reasoning:"Choose kling or modal explicitly; no provider fallback was attempted."};
+  if (!recovering && provider !== "kling" && provider !== "modal" && provider !== "colab") return {ok:false,reasoning:"Choose kling, colab or modal explicitly; no provider fallback was attempted."};
+  let remainingCU = options.colabLimitCU ?? 0;
+  if (!recovering && provider === "colab" && (!validColabLimit(remainingCU) || options.modalGpu || options.modalVersion)) {
+    return {ok:false, reasoning:"Select Colab 1.6 with a compute-unit limit and no Modal overrides."};
+  }
   // An explicit run choice takes precedence over the server's default GPU.
   let modalGpu: ModalLongCatGpu = defaultModalLongCatGpu;
   let modalReservationUsd = 0;
   let modalVersion = options.modalVersion;
-  if (!recovering && provider === "modal" && pendingShots.length) {
-    const requestedGpu = options.modalGpu ?? process.env.HEARTWORD_MODAL_GPU ?? defaultModalLongCatGpu;
-    if (!isModalLongCatGpu(requestedGpu)) return {ok:false,reasoning:"Choose A100-80GB or H100 for Modal LongCat."};
-    modalGpu = requestedGpu;
+  if (!recovering && (provider === "modal" || provider === "colab") && pendingShots.length) {
+    if (provider === "modal") {
+      const requestedGpu = options.modalGpu ?? process.env.HEARTWORD_MODAL_GPU ?? defaultModalLongCatGpu;
+      if (!isModalLongCatGpu(requestedGpu)) return {ok:false,reasoning:"Choose A100-80GB or H100 for Modal LongCat."};
+      modalGpu = requestedGpu;
+    }
     try {
       for (const shot of pendingShots) {
         const visible = db.prepare("SELECT COUNT(*) count FROM shot_characters WHERE shot_id=?").get(shot.id) as { count: number };
-        if (visible.count !== 1) throw new Error(`Modal LongCat needs a single visible speaker in shot ${shot.id}.`);
+        if (visible.count !== 1) throw new Error(`LongCat needs a single visible speaker in shot ${shot.id}.`);
         modalLongCatPrompt(lipSyncCharacter(shot), directions.get(shot.id), options.performancePrompts?.[shot.id]);
       }
-      const checked = await checkModalLongCat(modalGpu, options.modalVersion);
-      modalReservationUsd = checked.reservationUsd;
-      modalVersion = checked.version;
-      checkAvatarSpend(db, projectId, modalReservationUsd);
+      if (provider === "colab") await checkColab(remainingCU);
+      else {
+        const checked = await checkModalLongCat(modalGpu, options.modalVersion);
+        modalReservationUsd = checked.reservationUsd;
+        modalVersion = checked.version;
+        checkAvatarSpend(db, projectId, modalReservationUsd);
+      }
     } catch (error) {
       return {ok:false,reasoning:(error as Error).message};
     }
@@ -103,11 +114,13 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
   // Only after every speaking shot has safe, explicit source identity may the
   // stage build/reuse the cast master (which can involve paid re-voicing).
   const master = recovering
-    ? { ok: true, reasoning: "Reusing the retained cast audio for Modal recovery." }
+    ? { ok: true, reasoning: "Reusing the retained cast audio for LongCat recovery." }
     : await runVoicing(projectId);
   if (!master.ok) return master;
   let made = 0;
-  for (const shot of workShots) {
+  const batch: ColabJob[] = [];
+  let held: StageResult | undefined;
+  async function processShot(shot: ReadyShot, preparing: boolean): Promise<StageResult | undefined> {
     const visible = (db.prepare(`SELECT COUNT(*) count FROM shot_characters WHERE shot_id=?`).get(shot.id) as { count: number }).count;
     if (visible !== 1) return { ok: false, reasoning: `${master.reasoning} Voice/lip-sync is held for ${shot.id}: the selected speaking treatment has no verified face-targeting capability for an ensemble. Use the reviewed face-targeted treatment before submission.` };
     // Do not let the first line by a recurring speaker stand in for a later
@@ -129,11 +142,15 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
       }
     } catch (error) { return { ok: false, reasoning: (error as Error).message }; }
     const selected = db.prepare(`SELECT c.id FROM clips c JOIN generation_attempts ga ON ga.id=c.generation_attempt_id WHERE ga.shot_id=? AND ga.operation='lip_sync' AND ga.status='accepted'`).get(shot.id) as {id:string}|undefined;
-    if (selected) continue;
+    if (selected) return;
     const prior=blockingTake(shot.id);
     if (prior) return { ok: false, reasoning: `${master.reasoning} Voice/lip-sync is held: shot ${shot.id} already has retained lip-sync candidate ${prior.id} (${prior.status}); review or explicitly supersede it before another paid request.` };
     const recovery = recoveries.get(shot.id);
-    const upperBoundUsd = provider === "modal" ? modalReservationUsd
+    const colabLimit = recovery ? recovery.colabLimitCU : provider === "colab" ? remainingCU : undefined;
+    if (colabLimit !== undefined && !recovery && colabLimit < minimumColabCU) {
+      return {ok:false, reasoning:`Colab stopped before ${shot.id}. Insufficient CU remaining. Retained ${made} candidate(s) for review.`};
+    }
+    const upperBoundUsd = colabLimit !== undefined ? 0 : provider === "modal" ? modalReservationUsd
       : Math.ceil(Math.max(2000, audio.endMs - audio.startMs) / 1000) * AVATAR_RESERVATION_RATE_USD;
     let authorization: ReturnType<typeof productionAuthorization>;
     try { authorization = productionAuthorization(db, dataDir, projectId); }
@@ -141,18 +158,32 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     let reservationId: string;
     try {
       reservationId = recovery?.reservationId
-        ?? reserveAvatarSpend(db, projectId, shot.id, upperBoundUsd, provider === "modal" ? modalGpu : undefined);
+        ?? reserveAvatarSpend(db, projectId, shot.id, upperBoundUsd, provider === "modal" ? modalGpu : undefined, colabLimit);
     } catch (error) { return {ok:false,reasoning:(error as Error).message}; }
 
+    if (preparing) {
+      recoveries.set(shot.id, {reservationId,shotId:shot.id,upperBoundUsd,colabLimitCU:colabLimit});
+    }
     const syncOptions = { avatarDirection: directions.get(shot.id), requestId: reservationId,
       authorizeSubmission: authorization.assertCurrent,
       productionRevision: { runId: authorization.runId, briefHash: authorization.briefHash } };
     const character = lipSyncCharacter(shot);
     const frame = { path: shot.keyframe! };
     let result;
+    let colabUsage: ColabUsage | undefined;
     try {
       authorization.assertCurrent();
-      if (recovery || provider === "modal") {
+      if (colabLimit !== undefined) {
+        const colab = new ColabLongCatLipSyncProvider(dataDir, colabLimit, options.performancePrompts?.[shot.id]);
+        if (preparing) {
+          batch.push(await colab.prepare(character, audio, frame, syncOptions));
+          return;
+        }
+        result = recovery ? await colab.recover(character, audio, frame, syncOptions)
+          : await colab.sync(character, audio, frame, syncOptions);
+        colabUsage = result.colab;
+        remainingCU -= colabDebit(colabUsage);
+      } else if (recovery || provider === "modal") {
         const modal = new ModalLongCatLipSyncProvider(dataDir, modalGpu, options.performancePrompts?.[shot.id], modalVersion);
         result = recovery
           ? await modal.recover(character, audio, frame, syncOptions, recovery.modalGpu)
@@ -162,25 +193,37 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
         result = await sync.sync(character, audio, frame, syncOptions);
       }
     } catch (error) {
+      if (preparing) return {ok:false, reasoning:"Colab preparation stopped before submission. " + (error as Error).message};
+      if (error instanceof ColabHeld) {
+        closeColabReservation(db, projectId, shot.id, reservationId, { heldReceipt: error.receiptPath });
+        held ??= {ok:false, reasoning:error.message};
+        return;
+      }
       return { ok:false, reasoning:`Speaking request remains outstanding (${reservationId}): ${(error as Error).message}` };
     }
     if (!result.media) return { ok: false, reasoning: `Lip-sync provider returned no media for ${shot.id}; no clip was selected.` };
     const now = Date.now(), attempt = randomUUID();
-    const warning = result.cost === null && result.captionCheck?.status === "suspect"
+    const warning = "captionCheck" in result && result.captionCheck?.status === "suspect"
       ? `Caption warning for ${attempt} at ${result.captionCheck.firstMs} ms. Check for unwanted lettering before selecting this shot.` : "";
     // A provider completion is evidence, never producer approval.  Keep the
     // candidate and cost, but do not create a timeline clip until the
     // producer accepts this particular attempt.
     db.exec("BEGIN IMMEDIATE");
     try {
+      if (colabLimit !== undefined && db.prepare("SELECT id FROM edit_commands WHERE idempotency_key=?").get(`avatar-settled:${reservationId}`)) {
+        db.exec("COMMIT");
+        return;
+      }
       if (result.cost === null && db.prepare("SELECT id FROM edit_commands WHERE idempotency_key=?").get(`modal-render:${reservationId}`)) {
         db.exec("COMMIT");
-        continue;
+        return;
       }
       // The attempt schema requires a number. A provisional Modal attempt has
       // an open reservation and no booked ledger entry until reconciliation.
       db.prepare(`INSERT INTO generation_attempts (id,shot_id,provider,model,operation,prompt,status,result_asset_path,cost_usd,created_at) VALUES (?,?,?,?,?,?,'hold_for_review',?,?,?)`).run(attempt, shot.id, result.provenance.provider, result.provenance.model, "lip_sync", result.provenance.prompt,result.media.path, result.cost?.usd ?? 0, now);
-      if (result.cost === null) {
+      if (colabUsage) {
+        closeColabReservation(db, projectId, shot.id, reservationId, { attemptId: attempt, usage: colabUsage });
+      } else if (result.cost === null) {
         retainModalLipSyncRender(db, projectId, shot.id, reservationId, attempt, result.metering);
       } else {
         db.prepare(`INSERT INTO cost_ledger_entries (id,project_id,generation_attempt_id,amount_usd,created_at) VALUES (?,?,?,?,?)`).run(randomUUID(), projectId, attempt, result.cost.usd, now);
@@ -191,13 +234,45 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
         .run(randomUUID(),projectId,shot.id,warning,now);
       const fallback = modalVersion==="1.5" && options.modalVersion===undefined && !recovery
         ? " LongCat 1.6 weights unavailable during preflight. Used the 1.5 backup." : "";
-      const pendingMetering = result.cost === null ? " Modal usage remains provisional until billing reconciliation." : "";
+      const pendingMetering = colabUsage
+        ? ` Colab ${colabUsage.gpu}, estimated ${colabUsage.estimatedCU.toFixed(2)} CU, ${colabUsage.recoveries} checkpoint recoveries.`
+        : result.cost === null ? " Modal usage remains provisional until billing reconciliation." : "";
       db.prepare(`INSERT INTO review_notes (id,project_id,subject_type,subject_id,source,note,resolved,created_at) VALUES (?,?,'shot',?,'qc',?,0,?)`).run(randomUUID(), projectId, shot.id, `Lip-sync candidate ${attempt} returned by ${result.provenance.model}; producer review is required before it can become a clip.${fallback}${pendingMetering}`, now);
       db.exec("COMMIT");
     }catch(error){db.exec("ROLLBACK");throw error;}
-    if (warning) return {ok:false,reasoning:warning};
+    if (warning) {
+      if (!colabUsage) return {ok:false,reasoning:warning};
+      held ??= {ok:false,reasoning:warning};
+    }
     made++;
   }
+  if (!recovering && provider === "colab" && pendingShots.length > 1) {
+    // Reserve and validate the whole group locally. The bridge asks again for
+    // authorization and checks the preceding output before starting each take.
+    let submitted = false;
+    try {
+      for (const shot of pendingShots) {
+        const stop = await processShot(shot, true);
+        if (stop) return stop;
+      }
+      submitted = true;
+      await runColabBatch(batch);
+    } catch (error) {
+      return {ok:false,reasoning:submitted
+        ? "Colab batch interrupted. Verify runtime shutdown and reconcile the original reservations before retrying."
+        : (error as Error).message};
+    } finally {
+      if (!submitted) for (const [shotId, reservation] of recoveries) {
+        closeColabReservation(db,projectId,shotId,reservation.reservationId,{notSubmitted:true});
+      }
+    }
+  }
+  for (const shot of workShots) {
+    if (batch.length && !recoveries.has(shot.id)) continue;
+    const stop = await processShot(shot, false);
+    if (stop) return stop;
+  }
+  if (held) return held;
   return made === 0 ? { ok: true, reasoning: `${master.reasoning} Every speaking treatment already has an accepted selected clip; narration was not lip-synced.` } : { ok: false, reasoning: `${master.reasoning} Recorded ${made} speaking lip-sync candidate(s), all held for producer review; narration was not lip-synced.` };
 };
 import { observeWork } from "../observed-work.js";

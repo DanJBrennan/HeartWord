@@ -5,6 +5,7 @@ import { Router } from "express";
 import { getDataDir, getDb } from "../../db/client.js";
 import { adoptRecoveredPipeline, runPipeline } from "../../pipeline/orchestrator.js";
 import { defaultModalLongCatGpu, isModalLongCatGpu } from "../../providers/modal/index.js";
+import { minimumColabCU, validColabLimit } from "../../providers/colab/index.js";
 import { runVoicing } from "../../pipeline/voicing/index.js";
 import { runCasting } from "../../pipeline/casting/index.js";
 import { runMediaGeneration } from "../../pipeline/media-generation/index.js";
@@ -138,6 +139,15 @@ projectsRouter.post("/:id/run", async (req, res) => {
   const provider = req.body?.lipSyncProvider;
   const gpu = req.body?.modalGpu;
   const version = req.body?.modalVersion;
+  const limit = req.body?.colabLimitCU;
+  if (provider === "colab" || limit !== undefined) {
+    if (provider !== "colab" || !validColabLimit(limit) || limit < minimumColabCU || gpu !== undefined || version !== undefined) {
+      res.status(400).json({error:"Colab requires at least 2.34 CU and no Modal overrides."});
+      return;
+    }
+    res.json(await runPipeline(req.params.id, { provider, colabLimitCU: limit }));
+    return;
+  }
   if (version !== undefined && (provider !== "modal" || !["1.5","1.6"].includes(version))) {
     res.status(400).json({error:"Choose LongCat 1.6 or 1.5 on Modal."});
     return;

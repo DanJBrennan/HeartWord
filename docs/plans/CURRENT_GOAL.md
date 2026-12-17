@@ -1,5 +1,119 @@
 # Current Goal
 
+### December 16 · Colab runtime reuse verified
+
+Modal H100 remains the default. [Colab](../production/COLAB.md) now
+shares one loaded LongCat model across pending single-speaker shots
+in the same run. Restart an already running Studio server to load the
+change. Each shot retains its own approval, checkpoint, receipt and
+producer hold.
+
+The [two-shot benchmark](../production/COMPUTE_REVIEW.md#runtime-reuse--december-16)
+used an 80 GB A100 after G4 was unavailable. Shots 3.07b and 1.13
+completed on one runtime in an estimated 9.27 CU, below the authorized
+10 CU. Confirmed shutdown. The warm 1.13 MP4 matched the cold Colab
+output byte for byte. Both candidates remain private. The live run
+used isolated provider inputs. The chapter workflow was tested offline.
+900 repository tests, 14 bridge tests, typecheck and web build passed.
+Packet.ai remains untested and needs Dan's approval before spending.
+
+### December 16 · Live Colab verification
+
+Colab is configured for this Windows account. Restart any already running
+Studio server to load the private environment. The [live provider test](../production/COMPUTE_REVIEW.md#integrated-provider--december-16)
+on Nepali Mark 7 shot 1.13 passed using automatic fallback to an 80 GB A100.
+Both attempts together cost an estimated 5.15 of the authorized 10 CU.
+Shutdown and local recovery were verified. The isolated take awaits creative
+review and did not change a chapter. Modal H100 remains the default.
+Ask Dan before spending anything on Packet.ai.
+
+### December 16 · Optional Colab integration
+
+Stage 5 now offers [Colab LongCat 1.6](../production/COLAB.md) in chapter
+preparation. Modal H100 remains the default. Enter a run-wide CU limit
+when selecting Colab. The bridge tries G4 then a verified 80 GB A100,
+checks the production revision before each allocation and can restore a
+verified step-2 checkpoint after runtime loss while the local supervisor
+survives. Native CU evidence stays separate from USD. Completed candidates
+still require review. Unknown shutdown prevents automatic resubmission.
+
+The prepared source archive and Python environment are local. The earlier
+runtime-loss experiment below used the prototype. Following the live
+integration test, 899 repository tests, ten Python tests, typecheck and
+the web build passed on the updated implementation.
+
+### December 16 · LongCat 1.6 survived complete Colab runtime loss
+
+[Shot 1.13 recovery evidence](../production/COMPUTE_REVIEW.md#longcat-16-runtime-loss--december-16).
+G4 was unavailable. Two distinct verified 80 GB A100 assignments ran
+the test. The supervisor saved step 2 locally, deleted the runtime during
+step 3, confirmed zero assignments and resumed at step 3 on a new runtime.
+The recovered 173-frame MP4 matched the uninterrupted A100 file exactly.
+Immediate balance change 5.80 CU, estimated allocation windows 6.78 CU
+against a 10 CU limit. Zero runtimes after shutdown. Private review copy
+in `HeartWordData/revisions/colab-api-20261216-longcat/Recovered-113-with-audio.mp4`.
+This proves one inference checkpoint with a surviving local supervisor.
+No production integration or chapter approval. Ask Dan before Packet.ai spend.
+
+### December 16 · Automatic Colab fallback and recovery
+
+[The follow-up experiment](../production/COMPUTE_REVIEW.md#automatic-fallback-and-recovery--december-16)
+passed on the third run. Real G4 capacity failure triggered automatic
+fallback to a verified 80 GB A100. An earlier 40 GB assignment was
+released before upload. A fresh local worker resumed a synthetic stereo
+WAV from a halfway checkpoint on the same runtime after forced exit.
+Download matched the reference exactly. Zero active sessions and zero
+burn after deletion. Estimated 0.57 CU across both API tests against
+10 CU, pending final metering. No live production change. Recovery
+requires the supervisor and remote storage to survive. Full runtime
+loss and LongCat inference recovery remain untested.
+
+### December 16 · Live Colab API test
+
+[Allocation, CUDA execution and shutdown](../production/COMPUTE_REVIEW.md#live-api-experiment--december-16)
+passed on an A100-SXM4-80GB. G4 was eligible but returned
+`NO_RUNTIMES` in the completed operation. Check the operation result
+even when create returns HTTP 200. The fallback was initiated separately
+after confirming zero runtimes. A100 high-memory was ready in 32 seconds.
+Verified 81,920 MiB, a synthetic CUDA calculation, successful DELETE,
+empty inventory and zero burn. No chapter assets left the workstation.
+This test did not qualify automatic failover or production routing.
+Keep Modal as the default. Ask Dan before Packet.ai spend.
+
+### December 16 · Compute review and benchmark baseline
+
+See the [repository map and API findings](../production/COMPUTE_REVIEW.md).
+`npm run benchmark:mark7` reports 73 historical Nepali Mark 7 renders.
+`npm run benchmark:mark7 -- verify` reproduced the snapshot from local
+evidence. Only shot 1.13 matches across LongCat 1.6 providers. With the
+model loaded, Modal H100 took 432.18 s and Colab A100 took 818.48 s.
+Keep production defaults, approval and cost accounting unchanged.
+
+After Dan approved enablement, the Colab API was already enabled on
+recheck. With Colab OAuth and the active project in `x-goog-user-project`,
+all three public GETs succeeded. Without the header, specs still gave
+403. Pro included G4, A100, L4 and T4 eligibility. Capacity, VRAM and
+rates remain unverified. Balance was 194.04 CU with zero runtimes and
+zero burn. The read-only check required no project change or GPU launch.
+Benchmark implementation passed typecheck and 893 tests.
+
+### December 16 · Colab LongCat 1.6 experiment
+
+G4 was selectable but unavailable. With Dan's approval the comparison used
+an A100-SXM4-80GB at 13.1 units/hour. Verify the actual GPU before loading
+weights. Colab also assigned a 40 GB A100 on an earlier request. After
+shutdown Colab showed zero sessions and 194.04 of 200 units remaining
+(5.96 used against the 10-unit limit). No new Modal spend or provider change.
+
+Open `HeartWordData/revisions/colab-g4-20261216/Comparison.mp4` under the
+user profile. See README.md there for inputs, the FlashAttention repair,
+measurements and review limits. Nepali Mark 7 shot 1.13 took 818 s on the
+loaded Colab A100 versus 432 s on the Modal H100. Both yielded 173 frames
+at 25 fps with clear caption scans. Colab caught the short opening phrase
+better but brought both hands into view around 4 s. Both opened early
+after the first phrase. Sampled review only. Keep these experimental takes
+separate from the released film. G4 performance remains unmeasured.
+
 ### December 16 · LongCat direction and caption review integrated
 
 The automatic speaking stage defaults to Modal LongCat 1.6 at the 720p

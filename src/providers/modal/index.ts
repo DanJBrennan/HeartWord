@@ -97,7 +97,7 @@ async function ffmpeg(args: string[]) {
   await runFile("ffmpeg", ["-v", "error", "-xerror", "-nostdin", "-n", ...args], { windowsHide: true });
 }
 
-function within(root: string, path: string): string {
+export function within(root: string, path: string): string {
   const part = relative(root, path);
   if (!part || isAbsolute(part) || part === ".." || part.startsWith(".." + sep)) {
     throw new Error("Modal LongCat inputs and outputs must be inside HeartWord assets.");
@@ -105,7 +105,7 @@ function within(root: string, path: string): string {
   return path;
 }
 
-async function digest(path: string) {
+export async function digest(path: string) {
   const hash = createHash("sha256");
   for await (const bytes of createReadStream(path)) hash.update(bytes);
   return hash.digest("hex");
@@ -132,27 +132,22 @@ async function prepareInputs(directory: string, source: string, reference: strin
   return { speechSha256: await digest(speech), imageSha256: await digest(image) };
 }
 
-export class ModalLongCatLipSyncProvider implements LipSyncProvider {
-  constructor(private readonly dataDir: string, private readonly gpu: ModalLongCatGpu = defaultModalLongCatGpu,
-    private readonly performancePrompt?: string, private readonly version: LongCatVersion = "1.6") {}
-
-  private async inputs(character: CharacterRef, audio: AudioSegmentRef, frame: AssetRef, opts?: Options) {
+export async function longCatInputs(dataDir: string, directory: string, performancePrompt: string | undefined, character: CharacterRef, audio: AudioSegmentRef, frame: AssetRef, opts?: Options) {
     if (!opts?.authorizeSubmission || !character.characterVersionId || !opts.requestId) {
-      throw new Error("Modal LongCat needs an authorized speaking request with current canon and a spending reservation.");
+      throw new Error("LongCat needs an authorized speaking request with current canon and a spending reservation.");
     }
     opts.authorizeSubmission();
-    const directory = modalRenderDirectory(this.dataDir, opts.requestId);
-    const prompt = modalLongCatPrompt(character, opts.avatarDirection, this.performancePrompt);
+    const prompt = modalLongCatPrompt(character, opts.avatarDirection, performancePrompt);
     if (![audio.startMs, audio.endMs].every(Number.isFinite) || audio.startMs < 0 || audio.endMs <= audio.startMs) {
-      throw new Error("Modal LongCat needs an exact positive speaking window.");
+      throw new Error("LongCat needs an exact positive speaking window.");
     }
-    const assets = await realpath(join(this.dataDir, "assets"));
+    const assets = await realpath(join(dataDir, "assets"));
     const source = within(assets, await realpath(resolve(assets, audio.path)));
     const reference = within(assets, await realpath(resolve(assets, frame.path)));
     const stream = (await probe(source)).find(item => item.codec_type === "audio");
     const rate = Number(stream?.sample_rate);
     if (!Number.isSafeInteger(rate) || rate <= 0 || ![1, 2].includes(Number(stream?.channels))) {
-      throw new Error("Modal LongCat needs a measured mono or stereo speaking source.");
+      throw new Error("LongCat needs a measured mono or stereo speaking source.");
     }
     const start = Math.round(audio.startMs * rate / 1000);
     const end = Math.round(audio.endMs * rate / 1000);
@@ -165,8 +160,10 @@ export class ModalLongCatLipSyncProvider implements LipSyncProvider {
     };
   }
 
-  async sync(character: CharacterRef, audio: AudioSegmentRef, frame: AssetRef, opts?: Options): Promise<ProvisionalLipSyncResult> {
-    const input = await this.inputs(character, audio, frame, opts);
+
+export type LongCatInput = Awaited<ReturnType<typeof longCatInputs>>;
+export async function saveLongCatInputs(input: LongCatInput, character: CharacterRef, audio: AudioSegmentRef, frame: AssetRef,
+    opts: Options | undefined, performancePrompt: string | undefined, version: LongCatVersion) {
     const { assets, directory, source, reference, start, end, rate, expected } = input;
     const parent = resolve(directory, "..");
     await mkdir(parent, { recursive: true });
@@ -174,15 +171,58 @@ export class ModalLongCatLipSyncProvider implements LipSyncProvider {
     await mkdir(directory);
     const [sourceHash, referenceHash] = await Promise.all([digest(source), digest(reference)]);
     const { speechSha256, imageSha256 } = await prepareInputs(directory, source, reference, start, end, rate);
-    const request: ModalRequest = {
-      version: this.version,
+    const request: Omit<ModalRequest, "gpu"> = {
+      version,
       performanceLevel: opts?.avatarDirection?.performanceLevel ??
-        (this.performancePrompt === undefined && compileAvatarSettings(opts?.avatarDirection).settings.prompt === undefined ? 3 : undefined),
-      prompt: expected.prompt, gpu: this.gpu, segments: (end - start) * 25 <= 93 * rate ? "1" : "auto",
+        (performancePrompt === undefined && compileAvatarSettings(opts?.avatarDirection).settings.prompt === undefined ? 3 : undefined),
+      prompt: expected.prompt, segments: (end - start) * 25 <= 93 * rate ? "1" : "auto",
       character, productionRevision: expected.productionRevision,
       source: { path: audio.path, start, end, sampleRate: rate, sha256: speechSha256, inputSha256: sourceHash },
       reference: { path: frame.path, sha256: imageSha256, inputSha256: referenceHash },
     };
+
+    return request;
+}
+
+export async function verifyLongCatMedia(input: LongCatInput, request: Omit<ModalRequest,"gpu">, expectedSha?: string) {
+    const directory = within(input.assets, await realpath(input.directory));
+    const fromJob = async (name: string) => within(directory, await realpath(join(directory, name)));
+    const [speech, image, output] = await Promise.all([fromJob("speech.wav"), fromJob("reference.png"), fromJob("candidate.mp4")]);
+    const [speechHash, imageHash, outputSha256] = await Promise.all([digest(speech), digest(image), digest(output)]);
+    if (speechHash !== request.source.sha256 || imageHash !== request.reference.sha256 ||
+        (expectedSha && expectedSha !== outputSha256)) {
+      throw new Error("Saved LongCat input or media bytes changed.");
+    }
+    const streams = await probe(output);
+    const sound = streams.find(item => item.codec_type === "audio");
+    const picture = streams.find(item => item.codec_type === "video");
+    const samples = input.end - input.start;
+    if (sound?.time_base !== `1/${input.rate}` || sound.duration_ts !== samples || Number(sound.start_time) !== 0 ||
+        picture?.r_frame_rate !== "25/1" || Number(picture.start_time) !== 0 ||
+        !(Number(picture?.duration) >= samples / input.rate - .04 - 1e-6)) {
+      throw new Error("The LongCat candidate does not cover the complete line on its original audio clock.");
+    }
+    await ffmpeg(["-i", output, "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"]);
+    input.authorize();
+    const assetPath = (path: string) => relative(input.assets, path).split(sep).join("/");
+    const captionCheck = await scanCaptions(output);
+
+    input.authorize();
+    return { output, outputSha256, speech, image, assetPath, captionCheck };
+}
+
+export class ModalLongCatLipSyncProvider implements LipSyncProvider {
+  constructor(private readonly dataDir: string, private readonly gpu: ModalLongCatGpu = defaultModalLongCatGpu,
+    private readonly performancePrompt?: string, private readonly version: LongCatVersion = "1.6") {}
+
+  private inputs(character: CharacterRef, audio: AudioSegmentRef, frame: AssetRef, opts?: Options) {
+    return longCatInputs(this.dataDir, modalRenderDirectory(this.dataDir, opts?.requestId ?? "missing"), this.performancePrompt, character, audio, frame, opts);
+  }
+
+  async sync(character: CharacterRef, audio: AudioSegmentRef, frame: AssetRef, opts?: Options): Promise<ProvisionalLipSyncResult> {
+    const input = await this.inputs(character, audio, frame, opts);
+    const { assets, directory } = input;
+    const request: ModalRequest = { ...await saveLongCatInputs(input, character, audio, frame, opts, this.performancePrompt, this.version), gpu: this.gpu };
     await writeFile(join(directory, "request.json"), JSON.stringify(request, null, 2), { flag: "wx" });
 
     input.authorize();
@@ -244,25 +284,7 @@ export class ModalLongCatLipSyncProvider implements LipSyncProvider {
         request.version !== receipt.version || (request.version !== undefined && !["1.5","1.6"].includes(request.version))) {
       throw new Error("Modal LongCat did not retain matching app and call evidence for a completed render.");
     }
-    const [speech, image, output] = await Promise.all([fromJob("speech.wav"), fromJob("reference.png"), fromJob("candidate.mp4")]);
-    const [speechHash, imageHash, outputSha256] = await Promise.all([digest(speech), digest(image), digest(output)]);
-    if (speechHash !== request.source.sha256 || imageHash !== request.reference.sha256 ||
-        (receipt.outputSha256 && receipt.outputSha256 !== outputSha256)) {
-      throw new Error("Saved Modal LongCat input or media bytes changed.");
-    }
-    const streams = await probe(output);
-    const sound = streams.find(item => item.codec_type === "audio");
-    const picture = streams.find(item => item.codec_type === "video");
-    const samples = input.end - input.start;
-    if (sound?.time_base !== `1/${input.rate}` || sound.duration_ts !== samples || Number(sound.start_time) !== 0 ||
-        picture?.r_frame_rate !== "25/1" || Number(picture.start_time) !== 0 ||
-        !(Number(picture?.duration) >= samples / input.rate - .04 - 1e-6)) {
-      throw new Error("The Modal LongCat candidate does not cover the complete line on its original audio clock.");
-    }
-    await ffmpeg(["-i", output, "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"]);
-    input.authorize();
-    const assetPath = (path: string) => relative(input.assets, path).split(sep).join("/");
-    const captionCheck = await scanCaptions(output);
+    const { output, outputSha256, speech, image, assetPath, captionCheck } = await verifyLongCatMedia(input, request, receipt.outputSha256);
     const provenance = { provider: "modal", model: `LongCat-Video-Avatar-${request.version ?? "1.5"}`, prompt: request.prompt };
     const metering = { appId: receipt.appId!, callId: receipt.callId!, outputSha256 };
     const { meteredUsd: observedMeteredUsd, ...renderReceipt } = receipt;

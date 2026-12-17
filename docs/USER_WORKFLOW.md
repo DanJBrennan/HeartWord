@@ -109,7 +109,7 @@ below. See the [draft film design and examples](design/shot-planning.md#pre-alig
 3. For each scene: decide which canon characters appear, what the action/
    blocking is, and what each character says.
 4. Generate the scene's visuals (background, characters, camera).
-5. Lip-sync on-camera speech with LongCat 1.6 on Modal. In the shot list,
+5. Lip-sync on-camera speech with LongCat 1.6 on Modal by default. In the shot list,
    choose **LongCat performance** after binding the exact utterance. Use
    **1 Tender**, **2 Gentle**, **3 Conversational**, **4 Firm** or
    **5 Forceful**. New undirected shots start at 3. Choose a level using the
@@ -118,6 +118,12 @@ below. See the [draft film design and examples](design/shot-planning.md#pre-alig
    Chapter preparation defaults to H100. If the 1.6 weights are missing,
    preflight selects 1.5. To request 1.5 directly, check **Use LongCat 1.5
    backup on Modal** before starting the run.
+   To use [Colab](production/COLAB.md) instead, choose **Colab LongCat 1.6**
+   under **Lip-sync provider** and enter the total compute units for the run.
+   HeartWord tries G4 first and verifies 80 GB of GPU memory on A100 fallback.
+   Multiple pending shots in the same run share one loaded model. All shots
+   and retries share the allowance. The runtime closes before producer review.
+   Check each returned candidate before selecting it.
    Inspect the raw shot at any caption warning. Only clear a false alarm after
    viewing the take. If 1.6 generated lettering, leave the warning in place,
    [reconcile the charge](design/audio-and-speakers.md#modal-longcat)

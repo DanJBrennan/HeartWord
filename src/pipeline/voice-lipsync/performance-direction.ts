@@ -89,7 +89,7 @@ export function checkFilmSpend(db:DatabaseSync,projectId:string,upperBoundUsd:nu
 }
 /** Historical API name retained for existing stage-5 and producer callers. */
 export const checkAvatarSpend = checkFilmSpend;
-type AvatarReservation = { reservationId: string; shotId: string; upperBoundUsd: number; modalGpu?: ModalLongCatGpu };
+type AvatarReservation = { reservationId: string; shotId: string; upperBoundUsd: number; modalGpu?: ModalLongCatGpu; colabLimitCU?: number };
 
 export function findOutstandingAvatarReservation(db: DatabaseSync, projectId: string, shotId: string): AvatarReservation | undefined {
   const row = db.prepare(`SELECT r.payload FROM edit_commands r
@@ -100,12 +100,12 @@ export function findOutstandingAvatarReservation(db: DatabaseSync, projectId: st
   return row ? JSON.parse(String(row.payload)) as AvatarReservation : undefined;
 }
 
-export function reserveAvatarSpend(db:DatabaseSync,projectId:string,shotId:string,upperBoundUsd:number,modalGpu?:ModalLongCatGpu) {
+export function reserveAvatarSpend(db:DatabaseSync,projectId:string,shotId:string,upperBoundUsd:number,modalGpu?:ModalLongCatGpu,colabLimitCU?:number) {
   db.exec("BEGIN IMMEDIATE");
   try {
     if(findOutstandingAvatarReservation(db,projectId,shotId)) throw new Error("A speaking request for this shot is still outstanding; reconcile the original request before retrying.");
     checkAvatarSpend(db,projectId,upperBoundUsd);
-    const reservationId=randomUUID();append(db,projectId,"reserve_avatar_spend",{reservationId,shotId,upperBoundUsd,modalGpu},`avatar-reservation:${reservationId}`);
+    const reservationId=randomUUID();append(db,projectId,"reserve_avatar_spend",{reservationId,shotId,upperBoundUsd,modalGpu,colabLimitCU},`avatar-reservation:${reservationId}`);
     db.exec("COMMIT");return reservationId;
   }catch(error){db.exec("ROLLBACK");throw error;}
 }
@@ -173,4 +173,14 @@ export function reconcileModalLipSyncCharge(db: DatabaseSync, projectId: string,
     db.exec("ROLLBACK");
     throw error;
   }
+}
+
+// Colab consumes prepaid native units. Keep its usage in the reservation
+// history without adding a fabricated dollar conversion to the film ledger.
+export function closeColabReservation(db: DatabaseSync, projectId: string, shotId: string, reservationId: string,
+  evidence: { attemptId: string; usage: import("../../providers/colab/index.js").ColabUsage } | { heldReceipt: string } | { notSubmitted: true }) {
+  const reservation = findOutstandingAvatarReservation(db, projectId, shotId);
+  if (reservation?.reservationId !== reservationId || !reservation.colabLimitCU) throw new Error("Missing Colab reservation.");
+  append(db, projectId, "settle_avatar_spend", { reservationId, shotId, provider: "colab", ...evidence },
+    `avatar-settled:${reservationId}`);
 }

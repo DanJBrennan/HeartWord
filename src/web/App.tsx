@@ -256,7 +256,8 @@ export default function App() {
   const [zoomedKeyframe, setZoomedKeyframe] = useState<{ path: string; label: string } | null>(null);
   const [pipelineBusy, setPipelineBusy] = useState(false);
   const [backup,setBackup] = useState(false);
-  const [modalGpu, setModalGpu] = useState<"" | "A100-80GB" | "H100">("");
+  const [colabLimit, setColabLimit] = useState("");
+  const [modalGpu, setModalGpu] = useState<"" | "A100-80GB" | "H100" | "colab">("");
   const [pipelineResult, setPipelineResult] = useState<PipelineRunResult | null>(null);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [canonReadiness, setCanonReadiness] = useState<CanonReadiness | null>(null);
@@ -330,7 +331,7 @@ export default function App() {
     // Invalidating its epoch here would strand the existing polling effect
     // (which is keyed by chapter ID) and clear the producer's loaded controls.
     if(selectedProjectRef.current===id)return;
-    setModalGpu(""); setBackup(false);
+    setModalGpu(""); setBackup(false); setColabLimit("");
     selectionEpochRef.current++; selectedProjectRef.current = id; setSelectedProjectId(id); setScenesWithShots([]); setIntroPlan(null); setEndingPlan(null); setCastMasterSegments([]); setReviewDrafts({}); setReviewError(null); setCastingResult(null); setCastingError(null); setMediaGenResult(null); setMediaGenError(null); setImageGenerationCosts(null); setVideoGenerationCosts(null); setCastMasterResult(null); setCastMasterError(null); setCastingBusy(false); setMediaGenBusy(false); setCastMasterBusy(false); setReviewBusyShotId(null); setZoomedKeyframe(null); setPipelineBusy(false); setPipelineResult(null); setPipelineError(null); setCanonReadiness(null);
   }
 
@@ -341,7 +342,8 @@ export default function App() {
     try {
       const result = await api<PipelineRunResult>(`/projects/${projectId}/run`, {
         method: "POST",
-        ...(modalGpu || backup ? { body: JSON.stringify({ lipSyncProvider: "modal", modalGpu: modalGpu || "H100", ...(backup ? {modalVersion:"1.5"} : {}) }) } : {}),
+        ...(modalGpu === "colab" ? { body: JSON.stringify({ lipSyncProvider: "colab", colabLimitCU: Number(colabLimit) }) }
+          : modalGpu || backup ? { body: JSON.stringify({ lipSyncProvider: "modal", modalGpu: modalGpu || "H100", ...(backup ? {modalVersion:"1.5"} : {}) }) } : {}),
       });
       if (selectedProjectRef.current !== projectId || selectionEpochRef.current !== epoch) return;
       setPipelineResult(result);
@@ -571,14 +573,19 @@ export default function App() {
           <p className="hint">Start with the verified chapter inputs. HeartWord will stop here when source alignment or another required producer review is needed; it does not skip those safeguards.</p>
           <label>
             Lip-sync provider{" "}
-            <select value={modalGpu} onChange={(event) => setModalGpu(event.target.value as typeof modalGpu)} disabled={pipelineBusy}>
+            <select value={modalGpu} onChange={(event) => { setModalGpu(event.target.value as typeof modalGpu); setBackup(false); }} disabled={pipelineBusy}>
               <option value="">Studio default (Modal 1.6 unless configured)</option>
               <option value="H100">Modal LongCat · H100 (default)</option>
               <option value="A100-80GB">Modal LongCat · A100 80 GB</option>
+              <option value="colab">Colab LongCat 1.6 · G4 then A100 80 GB</option>
             </select>
           </label>{" "}
-          <label><input type="checkbox" checked={backup} onChange={e=>setBackup(e.target.checked)} disabled={pipelineBusy}/> Use LongCat 1.5 backup on Modal</label>{" "}
-          <button type="button" onClick={() => void startChapterPreparation()} disabled={pipelineBusy}>
+          {modalGpu === "colab" ? <>
+            <label>Colab compute units for this run <input type="number" min="2.34" step="any" value={colabLimit}
+              disabled={pipelineBusy} onChange={e => setColabLimit(e.target.value)} /></label>
+            <p className="hint">Sends the approved speaking image, speech and prompt to Colab. Allow at least 2.34 CU for startup and cleanup. Shots and retries share the limit. Usage can post late.</p>
+          </> : <label><input type="checkbox" checked={backup} onChange={e=>setBackup(e.target.checked)} disabled={pipelineBusy}/> Use LongCat 1.5 backup on Modal</label>}{" "}
+          <button type="button" onClick={() => void startChapterPreparation()} disabled={pipelineBusy || (modalGpu === "colab" && !(Number(colabLimit) >= 2.34))}>
             {pipelineBusy ? "Preparing chapter…" : "Start ingestion and chapter preparation"}
           </button>
           {pipelineError && <p className="error">{pipelineError}</p>}

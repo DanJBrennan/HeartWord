@@ -1,0 +1,1247 @@
+{
+  "version": 1,
+  "chapter": "Nepali Mark 7",
+  "captured": "2026-12-16",
+  "productionApproval": null,
+  "mac": {
+    "model": "ltx-2.5-fast",
+    "hardware": "Mac mini MPS",
+    "timing": "provider_elapsed",
+    "providerUsd": 0,
+    "shots": [
+      {
+        "shot": "1.01",
+        "image": "f5f737a6f571b9981f4d2e7006fbe228be6b6d55820d664f7afd079f40a65bb1",
+        "prompt": "4a2b19d1ada173a6c57035f1a0a43b41636a9fdf9e249168c78b780b59cfa00c",
+        "seed": 2042428656,
+        "requestedMs": 6000,
+        "preset": "720p",
+        "elapsedMs": 1087721,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 145,
+          "sha256": "9effcdb72a19c9cab7d512569fa5ac098519d34ddf04cb07a2bca09fc11bc639"
+        }
+      },
+      {
+        "shot": "1.02",
+        "image": "278c7cab167036601dd42af9829aaca53c397a1001d7ad59529e918afdf0b5e6",
+        "prompt": "5c39364151f98da238686dc4a78ca2eaafcb597f33e71b14a55c4a8724843733",
+        "seed": 155335697,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 915360,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "69b89abc14b771903b8bcaa441a10d8154e694ab2a2d685c28047cdec8af199c"
+        }
+      },
+      {
+        "shot": "1.03",
+        "image": "a9a0d3c16a28e79d1b2a073ae8bda0507e77feee57a41b12d5bb903f4c939574",
+        "prompt": "3641d28da73bcbba58a8d27a26940e864b239ed6ba4f8c50fc97f8be392e4e84",
+        "seed": 986894413,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 903514,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "844b2e4c44b098758020ccd5c672a7062a21aa27d006e467d5bc73a37f987378"
+        }
+      },
+      {
+        "shot": "1.04",
+        "image": "ddcc5e374b778d215fa41e974f2a029c9512863dd4bdf3abfb4cd255c9f4a911",
+        "prompt": "8931371e7868e718fb7c7a485c9085df877ec890b517f245c6ce61a6e948ba8e",
+        "seed": 2051739053,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 906251,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "68c42ff425b42fc3f9f4397a7b582d5ea33fdd71bef6d5c7083a0a29ae454870"
+        }
+      },
+      {
+        "shot": "1.05",
+        "image": "f6bb95a0a7cb5177e3f0af8a3951a43faa2e24da8a1913df0db4fe862da15ea7",
+        "prompt": "bfb20753322c750f00ccc88bf7dfefe8f48eafe9833066fd0022c5097d576555",
+        "seed": 1582471755,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 911616,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "46d6b70cb87253eabcdd584da79ca567076d1eb59295e4481988dc5ffa43b545"
+        }
+      },
+      {
+        "shot": "1.06",
+        "image": "e5f2eb7166f51491c1b2ea2780aeafd8e08529b589c2bec11a9c50bb364f4b0c",
+        "prompt": "0ac6c63c5aadb75dd2f7294434f52da23d506a5792ee6ea8db5411f9adba8d8d",
+        "seed": 209533865,
+        "requestedMs": 6000,
+        "preset": "720p",
+        "elapsedMs": 1083064,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 145,
+          "sha256": "d4c0ccf7fff81f24814cd511fa2f5efe8dba248f75dc5c8b00ce86c1fca47b8f"
+        }
+      },
+      {
+        "shot": "1.07",
+        "image": "f591458c57663b56b4f7b929512d93b5109e2822a002a004b674e1e871a9ea65",
+        "prompt": "91d32f42983a7d177fe5af00e1c846a5a62cbdb3a48ecca0ece5bd9c181c6383",
+        "seed": 72934377,
+        "requestedMs": 6000,
+        "preset": "720p",
+        "elapsedMs": 1079245,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 145,
+          "sha256": "04679b2ace4e93b0a1b64fae8adeaa2ed72a1f9330649310afad960208a637a6"
+        }
+      },
+      {
+        "shot": "1.08",
+        "image": "642abe98a5dac10c93bbe85e5253c1b07411953abecea20f30a6df36e8bc19ea",
+        "prompt": "f748020391cae34bfeb2fefe1905b727dd064c1f8e33189a7de4ec659cc29a8d",
+        "seed": 1530320134,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 912897,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "06dd6cf58860e04c9d52adaeab9468d0a0e51fa26bc924f6ca529df3cc5f76ae"
+        }
+      },
+      {
+        "shot": "1.09b",
+        "image": "f58b51dee24ba5c46482a457fba249fa08133c4917825b6de3aa17779df15f9d",
+        "prompt": "948d0ac390e4e31b362b768c5933261b291027271738229bab6907b2db178b0c",
+        "seed": 1117878334,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 920997,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "4be008c4115f85394e3be9634e30ae6cc00885299d79484d1c395b80015eb2c9"
+        }
+      },
+      {
+        "shot": "1.12",
+        "image": "5080128c790b58925db0dd7b3694f16d58fa53086ffc3930563e2afa564ba6ce",
+        "prompt": "b0503c4b6dcc2df6bf561c5c494e03ed87faf5fd5407e1049291442ad619269b",
+        "seed": 345152180,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1424663,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "89206b051087ed709ced4ce5dd93798fb3b161ee3a74851449b208d334a8d5d5"
+        }
+      },
+      {
+        "shot": "1.14",
+        "image": "3b56e2f93c3dd18bc4e5156b8c6068bd053664b635ed230c2b3a63962c9196ff",
+        "prompt": "db8404c2c59b124d67dd33d28e7ef9e0b31f3d1bf92db70574eccc79e147cd77",
+        "seed": 2049347385,
+        "requestedMs": 6000,
+        "preset": "720p",
+        "elapsedMs": 1089374,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 145,
+          "sha256": "8456ec9eaccc527651a441a334c40ae278abd73af1dbf93be956a0bfa7f8be47"
+        }
+      },
+      {
+        "shot": "1.16",
+        "image": "faaa83299f32c97a2e8b8db25c6e6d850f1874fb86c7094c9ccee2722bad24d7",
+        "prompt": "d4258e5c712fcbef1fee78374a2abfe184f86be591db6bd6f9d100e7fbe61153",
+        "seed": 2108153021,
+        "requestedMs": 10000,
+        "preset": "720p",
+        "elapsedMs": 1812129,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 241,
+          "sha256": "2e229814d8069ca094e9ad35932065e0fc9cd771cb93eb8b2a3b897d25dea55a"
+        }
+      },
+      {
+        "shot": "1.18",
+        "image": "06a68a588b6e3dc3feda79324caf95489c6fcfdf0929419498a75af4229d89fb",
+        "prompt": "045c39da87942fd77cb0b515383c25c75ed6d314b09c9579f6cc882c4b82c3f2",
+        "seed": 116573386,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 917344,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "d2298ef0d1aee503a7664c9f3f67808f1c2b0a1597596226ad103511da92a042"
+        }
+      },
+      {
+        "shot": "2.01",
+        "image": "b1ccea8920f8b2d19545ce95e875f367d17c99421a5927930cf1ee745615b545",
+        "prompt": "6a8c2abfb9be2a6cbcc82fc887ed241cfd3ad931d2d4292ea5c76f9594b590dc",
+        "seed": 29581718,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 911725,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "487c36b6ca36eb499ef01f2d8a129d120ee312a19461a165317691215b2c40d1"
+        }
+      },
+      {
+        "shot": "2.03",
+        "image": "c2191515e9426edae6844990c4e278590b8b6dc9b693502d1676e92ae30240f5",
+        "prompt": "c3c13ac5b3a62ab00ca0687b6cd50e4813e70d19d27a37dd9582a53d65d70a4f",
+        "seed": 125993721,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1428385,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "71975eb74f9f93f5eabcd31d47b4d6f870a04395430b75034e31ecc4ec2bd044"
+        }
+      },
+      {
+        "shot": "2.05",
+        "image": "45a16b5abc29d25eca6e7151a8753c136e668b758b774670101987d71a1f5f83",
+        "prompt": "f0cb960259f0f74810e2dca9302c1d2632e751a22dd6eacd9a303bccf3deeccf",
+        "seed": 1821530048,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 907413,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "1b9a34c1070f2d59556cee164806325cb1aa0eee5778b9d37aee5e9069c53118"
+        }
+      },
+      {
+        "shot": "2.06",
+        "image": "14da46ca73d10b4e0695e9bf18d756ee1f00bcc8fc6939d72f2e3cfb879a6dab",
+        "prompt": "33f923c2c5a7bba323ec079b2bbfa0a97eeb97f47808a69f85ad7e9b0da8d5e9",
+        "seed": 1602477412,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904224,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "5ae8b29ae38132a0c2a60112ca776ee43dc7cc1d47afaba3f162678ed6327180"
+        }
+      },
+      {
+        "shot": "2.08",
+        "image": "14da46ca73d10b4e0695e9bf18d756ee1f00bcc8fc6939d72f2e3cfb879a6dab",
+        "prompt": "6482fccb869746f42297b23b240a1817781ed1699a463da0afe1fb49e1d5c803",
+        "seed": 47233349,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1425369,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "8f34280338e8703f512f1d97a41bfe53a4dc7e24df6d6c9bc1ad7581c3abe63c"
+        }
+      },
+      {
+        "shot": "2.10",
+        "image": "45a16b5abc29d25eca6e7151a8753c136e668b758b774670101987d71a1f5f83",
+        "prompt": "ea8c5e203f32ced8d6214bbcdbfa235f64faf9ff10dd7502c6b6001936211134",
+        "seed": 1667969033,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 905576,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "f916f68cf8dc3447349445ef3116b19ebda4b8da2b2a2f9a30d9de2f7d4db49c"
+        }
+      },
+      {
+        "shot": "2.12",
+        "image": "dd5c4baeb3477c366d45df76256c9eb66b1407f354559fa14e2721e25f463b01",
+        "prompt": "10206265e143cef4aedd5ab40c15488949cc372da7a17285ac213a8f4478c62a",
+        "seed": 1578153711,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1431478,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "525fbb49c7c96f4f40654b46bc53b5c7efba37c4c6a1e7514aaab01b0b1ac6c6"
+        }
+      },
+      {
+        "shot": "2.14",
+        "image": "14da46ca73d10b4e0695e9bf18d756ee1f00bcc8fc6939d72f2e3cfb879a6dab",
+        "prompt": "0aa360034212d591a707b6615ec307b5efe05b3a9c05f8e11ddc36badcfd279c",
+        "seed": 1610276461,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 907711,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "30321bcbf625b1fad337c18cd000ca1e3ef923f2127122ca9375942b08c22172"
+        }
+      },
+      {
+        "shot": "2.14b",
+        "image": "14da46ca73d10b4e0695e9bf18d756ee1f00bcc8fc6939d72f2e3cfb879a6dab",
+        "prompt": "dc249be39e7049683367618367b1f2e51b86d23f1524359cfedccb44938eb73a",
+        "seed": 2000915673,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 910037,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "6d06037d371a4dd2c9e345b483ec7a71ddc6cf600727f26a6056fa2bdff5ee55"
+        }
+      },
+      {
+        "shot": "3.01",
+        "image": "dd869249153c1d2a4579af119452725b60726f41765e42a4bd73265fbab74290",
+        "prompt": "0c4486d939cc41e14a6ec819f0356947d8d27c883ed952f335f486cfc8b40e3f",
+        "seed": 1222699108,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 902232,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "aa4f2a11277cc196678d025b43dceb71e4f812063d22a5267563bb8485b6f4f5"
+        }
+      },
+      {
+        "shot": "3.02",
+        "image": "d75dc5b77b6162c55ea552f4576626d386e6cab4d5c7aa87093a2b264ddd84b2",
+        "prompt": "5fc36aa67c8dc5006ced61a94e2964973b2ad8505eba2121a7b5063d84f67af3",
+        "seed": 764667059,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1423112,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "bd90b550a60532481836ee63d29e1a82b54fdca4f7569f90ce57603e63546b5b"
+        }
+      },
+      {
+        "shot": "3.03",
+        "image": "2962d21dec1ef62f3362d37087a7926af3357e26ddb6c6263ed837afc78c08ab",
+        "prompt": "cfb9e3054375aa09eb2329f4a81931f860f59a9eef44d9737196bb18aef3a22a",
+        "seed": 1972509613,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 898137,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "8ff16a8d4e9a09f6c5b79141be3828d958affe0315881e55842e1c14481de992"
+        }
+      },
+      {
+        "shot": "3.04",
+        "image": "6ef0114735dad752bfe2d6d283a9a99ef507c126769e2c7a3cd0c2436760ae25",
+        "prompt": "8f284e8f73fbae7071108d09e2cc5823493217c12610571a7823881ef4687b5b",
+        "seed": 1530504460,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 900425,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "da62b65418cb1b8820146fe79059531dcfe249c23da85e7923284bfb266ea355"
+        }
+      },
+      {
+        "shot": "3.05",
+        "image": "48c312a1c6cabc0678f14bcfb55b6137efb1d026aae7d9b9cb75383619788e87",
+        "prompt": "b048623e0ac804c08fc946f34ecca952b285d57c28482d687d2df5e9d31dae7c",
+        "seed": 1720021226,
+        "requestedMs": 10000,
+        "preset": "720p",
+        "elapsedMs": 1811181,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 241,
+          "sha256": "08fe36d9be649f293903b8dd971b39278b0f156483374a55681b24021f33a37a"
+        }
+      },
+      {
+        "shot": "3.09",
+        "image": "d79f0fbcb3cda94eb886a408bdde9ccfbedf4a9a025fb63d9c2f5a09bdef75a8",
+        "prompt": "ee3a64945efccd893a84c7966c901df5d8c07541bfb2c755d46a4a94ff9bbc89",
+        "seed": 319733322,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 914374,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "b52f99e6e5e503c3972dbbf753eeaf8f3057ca795d772da5d4be3caf6f79bfcb"
+        }
+      },
+      {
+        "shot": "3.10",
+        "image": "1c665ad9396c38038907039c491cb41ee8ae1922bd0c570515b7b08fa7fb29c2",
+        "prompt": "516d519fed74ac3da77175fa36324231187c1a4a6c909ab454bb0d145ac18b13",
+        "seed": 1415645584,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904181,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "8207c411db1c7840d73c86b857ad9f18336c6ff362e8ff8fe707830dc6cb2871"
+        }
+      },
+      {
+        "shot": "3.11",
+        "image": "57e97cc792c5d70e922842072369d72bfbb935d3f7b1a9544d620f2682daf50e",
+        "prompt": "8ddc0878b84131f08ebc5cb52d5f2b7e2ec270a6736f7647b421334e4a8ed312",
+        "seed": 1732546942,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 903223,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "912e038b01c9dc05f0a925a517281d0878a9fbb2ec87d6fd97d319070dd10f15"
+        }
+      },
+      {
+        "shot": "4.01",
+        "image": "6d40a5163efe7d4b4033523b08d1f2285b19ecf504cd0fee20fd59b0d2ecf46b",
+        "prompt": "b436760822bd6e0ab53270fba1d4f68e31110fbae356e11bdef5295e1d285cd8",
+        "seed": 1829593282,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 906530,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "72374834a14a6a689dc41b828c7ce6fc08c32ea906bda0d7efb0a40fc1a17b99"
+        }
+      },
+      {
+        "shot": "4.02",
+        "image": "fc36000bff647335a12006f8125c9724ace537b59a39e1cd0522b2398148735f",
+        "prompt": "8742203993d502d5664dd80d36a5120fd9d2f300dfd7b04ccaf14ffaca5465c9",
+        "seed": 1175937661,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904710,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "1a18f1cef977a9e59aaf8d88ab19c406ccfe4ec0a9a5dc997c17694137b3370b"
+        }
+      },
+      {
+        "shot": "4.03",
+        "image": "f46286572a66faa8b8b59b0ced213c5625a9b84b0cc4df4468eb1d3267fc6233",
+        "prompt": "0f9ef09afc38d18376233a0c8665dae75be94acc863eb59382c30fddf066c0c8",
+        "seed": 1255889888,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 905252,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "061e544ff1e64e37a5afd717c740b869825b0eb08e3edf10940122c69bbb4fc9"
+        }
+      },
+      {
+        "shot": "4.04",
+        "image": "1e30a5442aa4303c77c3db622f032125617b7b95d107b20267683cb49b508afa",
+        "prompt": "506ae6f27d57ab6512ca718ec58d2aeed517c8cfdf590b38313de296ed02f2cd",
+        "seed": 196459783,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904985,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "34815788bafae7639a174bc881bc7c023ab1fdfb208d38872fa61eea24d220e0"
+        }
+      },
+      {
+        "shot": "4.05",
+        "image": "9f3d382266365e9f7ea24dfa8e727a3c5a18e02540952dd1771ff1e24d383394",
+        "prompt": "e2d27aeaab673a8518c8ac1ce4814b70f8ea3ebd96765277c60250bb269c8992",
+        "seed": 1151591095,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 907211,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "1cb5a72778210e4810850411c15281d73d1c78f76bb38fde5255743d6941a1b7"
+        }
+      },
+      {
+        "shot": "4.06a",
+        "image": "268bec09482a5a4dade822ca54475f6ea2aaf549dd5a4e335e5aab3a1dc49dd7",
+        "prompt": "dc8416e01bf503f20973155a684d9b224c58645b72368cc1c99806f87efd3810",
+        "seed": 775077143,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 902782,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "17a7bffc5d90af5a1a250124556c706122e5c6e7d58a18de190e145cb6e36db7"
+        }
+      },
+      {
+        "shot": "4.06b",
+        "image": "944bef4bb4fab03ed5495607f17926642d3b1b0d093bede5f0ac041d82cdc543",
+        "prompt": "c894be5dc327841231aa338201e7524aca510688d8be37a1ec0e2e0da6b609b8",
+        "seed": 586964418,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904831,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "0a675f24d8fe766b944a6f6daf9fe54b9167903455e61b16edd9c06f1602f9cb"
+        }
+      },
+      {
+        "shot": "4.06b2",
+        "image": "944bef4bb4fab03ed5495607f17926642d3b1b0d093bede5f0ac041d82cdc543",
+        "prompt": "eea5188dd01254eaa02ac738c6e216e2dd5dd52ce0c292ad9262cb8c4ef0dc29",
+        "seed": 1933160307,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 906662,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "1c80e32a0250fa5d79474fd2431d6398da4f5a9bf4b458fbedd88b25c66aa8bc"
+        }
+      },
+      {
+        "shot": "4.06c",
+        "image": "16a021c252c986fcbad67efe8844d4122b75af5a47fb328b275357fa657fd7d2",
+        "prompt": "3197fa539a2ceef7fdc9a05e8dc667290edd2f2ad384281e610448e59998093d",
+        "seed": 1500065936,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 905220,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "394a8b1523b1a5f7f2e9ede955d2bf531618d717ba807e1a320a83c9e2dc78a7"
+        }
+      },
+      {
+        "shot": "4.08",
+        "image": "ca1802d0a28324ecd043bf1e6384cc698d5ee79c52f00661f8469588484a9a1a",
+        "prompt": "80c54801a78df9f4e424de416197eb144c6b57c3760176cec4a294c3b152c592",
+        "seed": 1309767384,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 910586,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "ea8153e3c163b226bfbd2a54c797d80911450abb0992cd65d558b578bcecf78a"
+        }
+      },
+      {
+        "shot": "4.09",
+        "image": "8646967aadcf31b858c83ca45707d2a9d736cfff0f2baafb00258997e064e2d7",
+        "prompt": "3d2c2cb25e63d661396bac823664509e4f875f06b459f77cdb33f0dfe92b0f41",
+        "seed": 855973598,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904312,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "cc64d92337a65a24d37dce0948f5c41290ec508588acd95df5aa91b9a84fdd9b"
+        }
+      },
+      {
+        "shot": "4.10",
+        "image": "bae18498e0ec48bf393f82dc3a807a0d7f49bd29c25a7682f98ab3d815369f61",
+        "prompt": "442eb57a7a593289e9b95e748433cf43eee5b404bd02704ba5f870f24c8e124f",
+        "seed": 428851828,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 910230,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "763d4c5fdbe818fb89f0427bf957f20c916221161edec6acdd046b06abdbf737"
+        }
+      },
+      {
+        "shot": "4.11",
+        "image": "732f908120bff5ea39ad57fd6f271da0bdd8b459e6bacfcdb5d9e9f234ab8d91",
+        "prompt": "a7c8f07216e3ee6563bace99178b3cdb0a72b0dfc698d220dd56560dbd54d035",
+        "seed": 1934455556,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 904022,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "f70bceb405f79c53bc047ace6429e983007c6fecf4ee4dc9d9e54bf82655926c"
+        }
+      },
+      {
+        "shot": "4.12",
+        "image": "22f95e5f7c481704c1465d5b2eb93e8c92edae15adad479a0f83250ef66c6710",
+        "prompt": "c1e1248aa027ecfad8a9f33eec9e437edb2800b0f35cdc739fb9d90ade06254c",
+        "seed": 1158318449,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 902383,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "b4282f29c9117699eedcfaf60354a8a23d63897677e8dd5c3d9f6b255ea9f46d"
+        }
+      },
+      {
+        "shot": "4.13",
+        "image": "5c161d46dc411ae956db411f6ac3f121b8577759d492ccebf59854c4dd92edbc",
+        "prompt": "99ed8b04feafd90649c7b3a4200f291f87edeb32532e16db2054e0b2f0f0f883",
+        "seed": 533541827,
+        "requestedMs": 5000,
+        "preset": "720p",
+        "elapsedMs": 909107,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 121,
+          "sha256": "95f3b24dbbea3076df33f30645f7eeda6d5c51b458bed88fe1c562f57e98e599"
+        }
+      },
+      {
+        "shot": "5.01",
+        "image": "7e8bb21c0c4e3e5131a9722c3bfd910a6db2de5cf7d67187f23aaabb5320621e",
+        "prompt": "ade90aadc98c90934446b09c139f4c368bd88b09471990d4fbb354c3de2a72d8",
+        "seed": 252007341,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1426888,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "e98fda4afa3544e9a10c8993803bf9542d4ab6a6551186e7400dd4b2987cb9cb"
+        }
+      },
+      {
+        "shot": "5.02",
+        "image": "6d36bcd0243d142a73701281035f50698093729e0471ffc380207eb70dfd2eee",
+        "prompt": "d28d552aa7bb068bd2ed1853d164c4bf9e33ea22a55b6e926da9edffa0a70224",
+        "seed": 257086365,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1428288,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "21e3b82971a894c319faaec744a61b31011830ed5111151fc0f0d7d224252777"
+        }
+      },
+      {
+        "shot": "5.02b",
+        "image": "7a9971977ac4e84373b4a1a0e3e99658c7f45827a315da7f69b2f3a3c6dd76d3",
+        "prompt": "f53f70d82f5592dcf7d8f58e643c05adf015c2bdab9efc8ddbf507c20599e112",
+        "seed": 2030298736,
+        "requestedMs": 8000,
+        "preset": "720p",
+        "elapsedMs": 1431333,
+        "output": {
+          "width": 1280,
+          "height": 704,
+          "fps": "24/1",
+          "frames": 193,
+          "sha256": "286ccc8c60a439c12276a154a1a755fc4ab044f955553bf44a6fb9c11df7ed72"
+        }
+      }
+    ]
+  },
+  "modal15": {
+    "model": "LongCat Avatar 1.5",
+    "hardware": "H100 80GB",
+    "timing": "worker_runtime",
+    "metering": "awaiting_metering",
+    "shots": [
+      {
+        "shot": "1.10",
+        "image": "06a68a588b6e3dc3feda79324caf95489c6fcfdf0929419498a75af4229d89fb",
+        "speech": "44c99bc3893209fbfd1c29a234304453c60a8a69ad24905c6b2f4649fb3bb208",
+        "prompt": "235f25be3ba2379ce0fb674d164e97e87b5c78d8e697f9c5af2045bf0bcbb9fa",
+        "requestedMs": 7300,
+        "elapsedMs": 576010,
+        "observedGrossUsd": "0.81288871",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 182,
+          "sha256": "4ef203afc75060c5c4d4b45980daa3b3087a7d388deba948dc83e6e519192e13"
+        }
+      },
+      {
+        "shot": "1.11",
+        "image": "0aa9c0c48cb95d058dd776ee98da54ef0fc46fd7dcf69d7e2d3b364a99039331",
+        "speech": "55bc64fc11551f367a0f842f0effd8432cb37f7d9e81a7ee96328406fcc86f3a",
+        "prompt": "ace4610ef5e1f4d10bee3c9a43fd7903d1130c45184110b852739c1e2f9492fa",
+        "requestedMs": 6976,
+        "elapsedMs": 526892,
+        "observedGrossUsd": "0.73076061",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 174,
+          "sha256": "f7365e24214597420ed6f5384a092b076a2f4c04b11ef1ab0544a660364ed6b2"
+        }
+      },
+      {
+        "shot": "1.13",
+        "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+        "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+        "prompt": "04734f473863ddf134c5f822ec2b1daf2426720f43b9fa522f3174c21b1359e6",
+        "requestedMs": 6892,
+        "elapsedMs": 377352,
+        "observedGrossUsd": "0.53030655",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 172,
+          "sha256": "8f44baca28f9410579c064c96fa4de02465a1a5805e14189dde158220e02de72"
+        }
+      },
+      {
+        "shot": "1.15",
+        "image": "0aa9c0c48cb95d058dd776ee98da54ef0fc46fd7dcf69d7e2d3b364a99039331",
+        "speech": "b7f84436f0deeec02d35500e391672e20e9ccedc9c8db63132ba0c471d57bf72",
+        "prompt": "b28494df5ba31dc095b17c37328cef8f0dbea2ae835eed014d51b48be88b2614",
+        "requestedMs": 7518,
+        "elapsedMs": 565789,
+        "observedGrossUsd": "0.79026119",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 187,
+          "sha256": "92b8c21e461cea318b6ee7e04c388916d8ba615ef5f181aeddd86cfa7e86c239"
+        }
+      },
+      {
+        "shot": "1.17",
+        "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+        "speech": "acdbfb1faeb0dbfa405ad74df16353b54fc935040201bf2412ae5f41307aa0d2",
+        "prompt": "9f988ba45a6cc87e0bda676f257e5506ee495085c9e21818c0d9347320fd5953",
+        "requestedMs": 8768,
+        "elapsedMs": 524308,
+        "observedGrossUsd": "0.72906220",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 219,
+          "sha256": "a4ac0aa43d355e49db0f29201bdfc7bc3118672ad4434b6a1dc645b457789cee"
+        }
+      },
+      {
+        "shot": "1.19",
+        "image": "0aa9c0c48cb95d058dd776ee98da54ef0fc46fd7dcf69d7e2d3b364a99039331",
+        "speech": "9243830d68464c8e6efa8aa37f7d17f2c20798c351aedfaf0440c278ef5afb06",
+        "prompt": "af1672fb8b5ff1defba37879c30b1e3d10025793a5e9df037cb64e2b5906adb5",
+        "requestedMs": 7892,
+        "elapsedMs": 533876,
+        "observedGrossUsd": "0.74051665",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 197,
+          "sha256": "d9b79f0a4ffcdb84431bf42f478078ba775da1818886740d362ee73bf8bde261"
+        }
+      },
+      {
+        "shot": "2.04",
+        "image": "ba4035710ac2c2ae23ba7558ac8e5014a75d76125e708cf8d3a88626de5cb418",
+        "speech": "f633d682b6b42423f1f09174dba611ba7b23b17f06254f00bcf16c695f941fe8",
+        "prompt": "12a4c267af06cd8ef70dcbd7bf3d60d748992c18039f4f2d090e7cd12ceba086",
+        "requestedMs": 4975,
+        "elapsedMs": 390433,
+        "observedGrossUsd": "0.55405750",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 124,
+          "sha256": "145611b55c164cf75fec8b85e36d8638151fb42c95718f65570b9e2163ad91c1"
+        }
+      },
+      {
+        "shot": "2.11",
+        "image": "f80ef2de7ad08f1ba0d07cb7b29d05e9e292a21731303e89c964a0d8b0479ad7",
+        "speech": "4bd2556badefc6a476140fa5f66abbd8e0212367c46f041bf139373ad3f1f699",
+        "prompt": "7e2b1f9c33d428d7b7f5e0ca5d6015371e7b4df62ea28963891f1e33dcf0a810",
+        "requestedMs": 6726,
+        "elapsedMs": 415012,
+        "observedGrossUsd": "0.58423626",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 168,
+          "sha256": "b8eb98b0d55cc5cf148a18aa5653ee25bcd0523dc50fa7da0bfab28db133c176"
+        }
+      },
+      {
+        "shot": "2.15",
+        "image": "f80ef2de7ad08f1ba0d07cb7b29d05e9e292a21731303e89c964a0d8b0479ad7",
+        "speech": "18bc1f4d845b031314f8521a7eef58249b99faf1de8efbdae996040ee450ad74",
+        "prompt": "a52fb72fb37386be1c3d826828cb009933552016745bed63626e0e6434a5283b",
+        "requestedMs": 6642,
+        "elapsedMs": 419706,
+        "observedGrossUsd": "0.58958584",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 166,
+          "sha256": "fb7c960a86f6d5be92ed404c37a6ef308f316cda3dd33533b6f24d4037ff13f9"
+        }
+      },
+      {
+        "shot": "3.06",
+        "image": "0d47d0cfa406d4dd6da413d6d5e9510e3d98e42a8c90c79f1556384a0c7983d4",
+        "speech": "1990217acc7031d893f1b45df12d5fc80dfa36c5c729569e7e1bac506d61c165",
+        "prompt": "28ac3a2d08c28fd8355dc1f09c27d042d6c28f9e873e2283f4a1cbdbb3e66e94",
+        "requestedMs": 8550,
+        "elapsedMs": 517948,
+        "observedGrossUsd": "0.72411675",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 213,
+          "sha256": "7715a63d04789bd1c94d3804a26ba56ef9de0c113bd721defdc916145e5d1499"
+        }
+      },
+      {
+        "shot": "3.06b",
+        "image": "cc85eb2ce7dab35ad32ccde106cfea86efd337ea5e369f2e44a96f437fd2d5b5",
+        "speech": "9f834b0135967ad7bb54478717fc123e55bcb1f233bff855aec747cbe4c8d1c3",
+        "prompt": "bfab33e3040e4a88fbf45c33fbaa3e0474a040f2ae6238ffce33c83734f4af80",
+        "requestedMs": 9400,
+        "elapsedMs": 559291,
+        "observedGrossUsd": "0.78115112",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 235,
+          "sha256": "725852b3c4a612a5c19678f2de0495d7d72f68f6b0ad1a772e489e344e3f7a34"
+        }
+      },
+      {
+        "shot": "3.07",
+        "image": "bd9bf5b7842b430ebb84899ecddfabcf8d1e41f289cecd3cbf50f021b19eee83",
+        "speech": "f93664aa26aadef3d7712b353e884369721cf3ceeb9b353e46e3800dec9538af",
+        "prompt": "d6ce9677d8ff97e0b511fc392949faa0c81d8a74acbd0eba6ab5697ef865de46",
+        "requestedMs": 8800,
+        "elapsedMs": 520345,
+        "observedGrossUsd": "0.72707852",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 220,
+          "sha256": "6cc99494ea2c15e798760549cd7a9994bb7712c6eaa99a5ab8a23f2abb481560"
+        }
+      },
+      {
+        "shot": "3.07b",
+        "image": "bd9bf5b7842b430ebb84899ecddfabcf8d1e41f289cecd3cbf50f021b19eee83",
+        "speech": "e6ffd77b823f19c2ef44e0f1e2dc7a260d846b8cdfcc433dea48ac7aa2bc9d12",
+        "prompt": "7a4531174a8bfb27af11b83c658c1343a472f4c1c582119c09fbea61de94e21f",
+        "requestedMs": 9680,
+        "elapsedMs": 629850,
+        "observedGrossUsd": "0.87356694",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 242,
+          "sha256": "ea49395f67c8d4139f1ffab042a431d4d1146206cb42d4bb7ded0823970e67c6"
+        }
+      },
+      {
+        "shot": "3.08",
+        "image": "c501cf0b9fbdad0bdde8ce91fd2420d7598ba3efa2114c031af3aca21e12b553",
+        "speech": "14f5c03940237dcaa9a6eac1c7cbe3c0ac71f23012b9e747a8a6d69d893286ae",
+        "prompt": "3c6c594f52bbd1ffa2ad98b86ed04c1289b00f84c8afa02091d64e69cf230982",
+        "requestedMs": 4050,
+        "elapsedMs": 393976,
+        "observedGrossUsd": "0.55520519",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 101,
+          "sha256": "269e91658c82398212158f904c72dea70847656031db2bfe1111ce478bb1b8f8"
+        }
+      },
+      {
+        "shot": "4.07",
+        "image": "9269303a362153d5032b0d168e2ec7fdc0db9aa7188107676409e17c1f63df01",
+        "speech": "d3644dde8be45d0970abf14829075bcb25003dc8661fb7d940e133676d2108a1",
+        "prompt": "96a0a824a8f22f60cab5f7cc91ecd5e146748a30c926bd093afe1f2529a914b2",
+        "requestedMs": 5650,
+        "elapsedMs": 416498,
+        "observedGrossUsd": "0.58630725",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 141,
+          "sha256": "9e59015fad7313569975e9ea9aa6ee43134c86590d4a733bce66f906b14d745e"
+        }
+      },
+      {
+        "shot": "4.14",
+        "image": "6fd6f23672bd2dab325c36a546b0f53851af1ec07caa4a7abf54d01f50a9a44b",
+        "speech": "7022e37dee37cda652fca0518999a07ea7f986d7aab0c45a511dde268ee88bb4",
+        "prompt": "b8647a0cdfc63f1326059f73300cdaa64627b4821b9fcf586e6a8f0aede55a2d",
+        "requestedMs": 7480,
+        "elapsedMs": 540386,
+        "observedGrossUsd": "0.75081687",
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 187,
+          "sha256": "4df484afc104e40b1c6d1561101cb77b17a341f6e68c4216ca34c7ebde53ceca"
+        }
+      }
+    ]
+  },
+  "longcat16": {
+    "revision": "acfc628244201fc53fb6fe8a8903c5bac9bdf68f",
+    "seed": 71,
+    "steps": 8,
+    "mixSteps": 4,
+    "mixAlpha": 1,
+    "precision": "INT8 distilled",
+    "modal": {
+      "hardware": "H100 80GB",
+      "torch": "2.6.0",
+      "flashAttention": "2.7.4.post1",
+      "comparison": {
+        "preset": "720p",
+        "appGrossUsd": "2.76752603",
+        "batchPeakAllocatedGB": 54.465787904,
+        "shots": [
+          {
+            "shot": "3.07b",
+            "image": "bd9bf5b7842b430ebb84899ecddfabcf8d1e41f289cecd3cbf50f021b19eee83",
+            "speech": "e6ffd77b823f19c2ef44e0f1e2dc7a260d846b8cdfcc433dea48ac7aa2bc9d12",
+            "prompt": "7a4531174a8bfb27af11b83c658c1343a472f4c1c582119c09fbea61de94e21f",
+            "requestedMs": 9680,
+            "label": "3.07b",
+            "elapsedMs": 810840,
+            "timing": "startup_and_first_shot",
+            "output": {
+              "width": 1312,
+              "height": 704,
+              "fps": "25/1",
+              "frames": 253,
+              "sha256": "036ce6b4ec3b698ca6c41f3310fa7bbe7b0f7f3777506e5168e9831f982769fc"
+            }
+          },
+          {
+            "shot": "1.13",
+            "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+            "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+            "prompt": "04734f473863ddf134c5f822ec2b1daf2426720f43b9fa522f3174c21b1359e6",
+            "requestedMs": 6892,
+            "label": "1.13",
+            "elapsedMs": 432180,
+            "timing": "warm_shot",
+            "output": {
+              "width": 1312,
+              "height": 704,
+              "fps": "25/1",
+              "frames": 173,
+              "sha256": "fb0b42372f6f764d502f485196597e025dafa3403f400f46d0acb1ad4fe0f02b"
+            }
+          },
+          {
+            "shot": "1.10",
+            "image": "06a68a588b6e3dc3feda79324caf95489c6fcfdf0929419498a75af4229d89fb",
+            "speech": "44c99bc3893209fbfd1c29a234304453c60a8a69ad24905c6b2f4649fb3bb208",
+            "prompt": "235f25be3ba2379ce0fb674d164e97e87b5c78d8e697f9c5af2045bf0bcbb9fa",
+            "requestedMs": 7300,
+            "label": "1.10",
+            "elapsedMs": 642130,
+            "timing": "warm_shot",
+            "output": {
+              "width": 1312,
+              "height": 704,
+              "fps": "25/1",
+              "frames": 253,
+              "sha256": "c288d25f650684bb75128aa8ec724fe3f322baea3163835c96eab75e3fbac9c2"
+            }
+          }
+        ]
+      },
+      "directions": {
+        "preset": "480p",
+        "appGrossUsd": "1.26281282",
+        "batchPeakAllocatedGB": 44.322416128,
+        "shots": [
+          {
+            "shot": "1.13",
+            "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+            "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+            "prompt": "59b37be0bacdc016460e00de8ecc27a99ac10e6791d6675a516b5319b7e80f20",
+            "requestedMs": 6892,
+            "label": "L1",
+            "elapsedMs": 301060,
+            "timing": "startup_and_first_shot",
+            "output": {
+              "width": 832,
+              "height": 480,
+              "fps": "25/1",
+              "frames": 173,
+              "sha256": "0f29d555a1557c51c399ee61150947522bb4de65dce85c2c927629a72b031df6"
+            }
+          },
+          {
+            "shot": "1.13",
+            "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+            "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+            "prompt": "dcbfdc1fcdb8b448ed91aa045586b23a9e98435aa3c017098e90b88a4e19cc39",
+            "requestedMs": 6892,
+            "label": "L5",
+            "elapsedMs": 138920,
+            "timing": "warm_shot",
+            "output": {
+              "width": 832,
+              "height": 480,
+              "fps": "25/1",
+              "frames": 173,
+              "sha256": "03ad0b741d74b6ecf8108a10d73920e6058ef85e000db16ea1904950f11e76f8"
+            }
+          },
+          {
+            "shot": "1.13",
+            "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+            "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+            "prompt": "d619e2e7549300c487be1e57f6ffa37f7f07b175c2d716ddd02aa65692990ec1",
+            "requestedMs": 6892,
+            "label": "L3",
+            "elapsedMs": 138860,
+            "timing": "warm_shot",
+            "output": {
+              "width": 832,
+              "height": 480,
+              "fps": "25/1",
+              "frames": 173,
+              "sha256": "8df691378765571a0b247fc86af69b10539dd312bde9a95befeb35c0c800a7c2"
+            }
+          },
+          {
+            "shot": "1.13",
+            "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+            "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+            "prompt": "95371b8f7dd2354ddd49dd35821360df5f2d28ae61a2b75080ab3f831b16d65b",
+            "requestedMs": 6892,
+            "label": "L2",
+            "elapsedMs": 138270,
+            "timing": "warm_shot",
+            "output": {
+              "width": 832,
+              "height": 480,
+              "fps": "25/1",
+              "frames": 173,
+              "sha256": "3e08ef8e5fa01df783910afa9fb3426d88c27bb6b0f04cda546ece7e95758c04"
+            }
+          },
+          {
+            "shot": "1.13",
+            "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+            "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+            "prompt": "26bd3f7cdc88c0cdd952e361f20f0df0822a834ff2135440c200927f49aa5b3e",
+            "requestedMs": 6892,
+            "label": "L4",
+            "elapsedMs": 138690,
+            "timing": "warm_shot",
+            "output": {
+              "width": 832,
+              "height": 480,
+              "fps": "25/1",
+              "frames": 173,
+              "sha256": "2eb4a97cf2fe9a695c31f3403839d4d61926c4584e1681f41743f4a1c65ce4e0"
+            }
+          }
+        ]
+      }
+    },
+    "colab": {
+      "requested": "G4",
+      "hardware": "A100-SXM4-80GB",
+      "torch": "2.8.0+cu128",
+      "flashAttention": "2.8.3",
+      "rateCUPerHour": 13.1,
+      "experimentCU": 5.96,
+      "elapsedToCompletionMs": 1523000,
+      "modelAndShotMs": 1045388,
+      "peakAllocatedGB": 54.440770048,
+      "peakReservedGB": 69.061312512,
+      "priorFailure": "missing flash_attn before first step",
+      "shot": {
+        "shot": "1.13",
+        "image": "a1cbf4ee6b0e7a8c3a8e6a8ce58b38a79a880c7e7241fd0c6eb0bb1af6aba655",
+        "speech": "8bf8a55473ac90ffbaea41abd1bbb4d3d8b572347d8851b5b7a0aece17ddf0f5",
+        "prompt": "04734f473863ddf134c5f822ec2b1daf2426720f43b9fa522f3174c21b1359e6",
+        "requestedMs": 6892,
+        "preset": "720p",
+        "timing": "warm_shot",
+        "elapsedMs": 818478,
+        "output": {
+          "width": 1312,
+          "height": 704,
+          "fps": "25/1",
+          "frames": 173,
+          "sha256": "c8c95c6e44adeed345d71b1ce065a3acdff56c5e7047b750015d3d1f0ad1c86d"
+        }
+      }
+    },
+    "review": {
+      "shot": "1.13",
+      "preset": "720p",
+      "scope": "sampled",
+      "captionScan": "both clear",
+      "mouthGapCorrelation": 0.933,
+      "notes": "Colab articulated the opening better. Both reopened early. Colab hands visible at 4 s."
+    }
+  }
+}

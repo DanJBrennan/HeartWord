@@ -172,7 +172,7 @@ function validCompletion(projectId: string, stage: string, input: string, depend
   return row && outputIsStillUsable(projectId, stage) ? row : undefined;
 }
 
-export async function runPipeline(projectId: string, lipSync?: Pick<VoiceLipSyncOptions, "provider" | "modalGpu" | "modalVersion">): Promise<OrchestratorRunResult> {
+export async function runPipeline(projectId: string, lipSync?: Pick<VoiceLipSyncOptions, "provider" | "modalGpu" | "modalVersion" | "colabLimitCU">): Promise<OrchestratorRunResult> {
   const db = getDb(); const results: OrchestratorRunResult["results"] = []; let dependency = hash("root");
   try { readConfirmedSpeechRuns(db, projectId); }
   catch (error) { return { projectId, results: [{ stage: "scene_breakdown", ok: false, reasoning: (error as Error).message }], stoppedAt: "scene_breakdown" }; }

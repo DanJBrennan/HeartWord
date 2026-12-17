@@ -13,6 +13,18 @@ let dataDir = "";
 vi.mock("../../src/db/client.js", () => ({ getDb: () => db, getDataDir: () => dataDir }));
 const sync = vi.fn();
 const modalOptions = vi.fn();
+const colabLimits: number[] = [];
+vi.mock("../../src/providers/colab/index.js", async original => ({
+  ...await original<typeof import("../../src/providers/colab/index.js")>(),
+  checkColab: vi.fn(),
+  runColabBatch: vi.fn(async jobs => { expect(jobs).toHaveLength(2); }),
+  ColabLongCatLipSyncProvider: class {
+    constructor(_root: string, limit: number) { colabLimits.push(limit); }
+    prepare = async (...args: unknown[]) => args;
+    recover = sync;
+    sync = sync;
+  },
+}));
 vi.mock("../../src/providers/modal/index.js", async original => ({
   ...await original<typeof import("../../src/providers/modal/index.js")>(),
   checkModalLongCat: async (_gpu:string,version="1.6") => ({version,reservationUsd:1.6}),
@@ -129,7 +141,7 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     expect(db.prepare("SELECT status FROM production_runs WHERE id='review:r'").get()).toMatchObject({ status: "approved" });
   }, 30000);
 
-  it.each(["kling","modal"])("builds real cast-master intervals and gates %s candidates", async provider => {
+  it.each(["kling","modal","colab"])("builds real cast-master intervals and gates %s candidates", async provider => {
     dataDir = mkdtempSync(join(tmpdir(), "heartword-speaking-")); cleanup.push(dataDir); mkdirSync(join(dataDir, "assets"));
     db = new DatabaseSync(":memory:"); db.exec(readFileSync("src/db/schema.sql", "utf8"));
     const assets = join(dataDir, "assets"); mkdirSync(join(assets, "source", "synthetic", "mark-1"), { recursive: true });
@@ -159,6 +171,23 @@ describe.skipIf(!ffmpeg)("durable production recovery", () => {
     const { reconcileAvatarBudget } = await import("../../src/pipeline/voice-lipsync/performance-direction.js");
     reconcileAvatarBudget(db,{projectId:"p",actor:"Synthetic test",evidence:"All provider calls are mocked in this fixture; no external charges or outstanding work.",unreportedUpperBoundUsd:0,outstandingUpperBoundUsd:0,idempotencyKey:"fixture-avatar-budget"});
     vi.stubEnv("HEARTWORD_CREW_CALL_UPPER_BOUND_USD","1");
+    if (provider==="colab") {
+      const opts = {provider, colabLimitCU:10} as const;
+      expect((await runVoiceLipSync("p",undefined,{provider})).reasoning).toContain("limit");
+      expect(sync).not.toHaveBeenCalled();
+      sync.mockResolvedValue({media:{path:"returned.mp4"},cost:{usd:0},
+        provenance:{provider,model:"LongCat-Video-Avatar-1.6",prompt:"fixture"},
+        colab:{gpu:"A100",estimatedCU:3,startingCU:100,endingCU:98,recoveries:1}});
+      const result=await runVoiceLipSync("p",undefined,opts);
+      expect(result.reasoning).toContain("held for producer review");
+      expect(colabLimits).toEqual([10,10,10,10]);
+      expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts WHERE provider='colab' AND status='hold_for_review'").get()?.n).toBe(2);
+      expect(db.prepare("SELECT COUNT(*) n FROM cost_ledger_entries c JOIN generation_attempts g ON c.generation_attempt_id=g.id WHERE g.provider='colab'").get()?.n).toBe(0);
+      expect(db.prepare("SELECT COUNT(*) n FROM edit_commands WHERE command_type='settle_avatar_spend' AND json_extract(payload,'$.usage.recoveries')=1").get()?.n).toBe(2);
+      expect((await runVoiceLipSync("p",undefined,opts)).reasoning).toContain("retained");
+      expect(sync).toHaveBeenCalledTimes(2);
+      return;
+    }
     if (provider==="modal") {
       const {savePerformanceDirection,reconcileModalLipSyncCharge}=await import("../../src/pipeline/voice-lipsync/performance-direction.js");
       const {acceptLipSyncCandidate}=await import("../../src/pipeline/voice-lipsync/candidate-selection.js");

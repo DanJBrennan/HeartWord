@@ -1,4 +1,7 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { PassThrough } from "node:stream";
+import { runColabBatch, checkColab, ColabLongCatLipSyncProvider, colabDebit } from "../../src/providers/colab/index.js";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,7 +14,7 @@ vi.mock("node:child_process", async importOriginal => {
   return {
     ...actual,
     execFile: Object.assign((...args: Parameters<typeof actual.execFile>) => actual.execFile(...args), {
-      [promisify.custom]: (command: string, args: string[], options: object) => command === "fixture-modal"
+      [promisify.custom]: (command: string, args: string[], options: object) => ["fixture-modal","fixture-colab"].includes(command)
         ? remote(args)
         : promisify(actual.execFile)(command, args, options),
     }),
@@ -29,6 +32,7 @@ const ffmpeg = (args: string[]) => execFileSync("ffmpeg", ["-v", "error", "-y", 
 
 beforeEach(() => {
   vi.stubEnv("HEARTWORD_MODAL_PYTHON", "fixture-modal");
+  vi.stubEnv("HEARTWORD_COLAB_PYTHON", "fixture-colab");
   directory = mkdtempSync(join(tmpdir(), "heartword-modal-test-"));
   assets = join(directory, "assets");
   mkdirSync(assets);
@@ -52,6 +56,93 @@ function completedRemote(args: string[], status = "awaiting_metering") {
   }));
   return { stdout: "", stderr: "" };
 }
+
+describe("Colab LongCat lip-sync provider", () => {
+  const options = { requestId:"colab-test", authorizeSubmission:vi.fn(), productionRevision:{runId:"r",briefHash:"h"} };
+  it("requires sufficient native credits before creating media", async () => {
+    await expect(checkColab(0)).rejects.toThrow(/limit/);
+    expect(remote).not.toHaveBeenCalled();
+    remote.mockResolvedValueOnce({stdout:'{"ready":true,"balanceCU":9}'});
+    await expect(checkColab(10)).rejects.toThrow(/preflight/);
+    expect(remote.mock.calls[0][0]).toContain("--check");
+  });
+  it("validates an exact returned candidate, holds it, and reopens without a new allocation", async () => {
+    const provider = new ColabLongCatLipSyncProvider(directory,10);
+    remote.mockImplementationOnce((args:string[]) => {
+      const root = args[args.indexOf("--directory")+1]!;
+      const hash = (file:string) => createHash("sha256").update(readFileSync(join(root,file))).digest("hex");
+      ffmpeg(["-f","lavfi","-i","color=green:s=64x64:r=25:d=1","-i",join(root,"speech.wav"),
+        "-c:v","libx264","-c:a","aac",join(root,"candidate.mp4")]);
+      writeFileSync(join(root,"colab.json"), JSON.stringify({status:"completed",version:"1.6",gpu:"A100",
+        hardware:"NVIDIA A100-SXM4-80GB, 81920",limitCU:10,estimatedCU:4,startingCU:100,endingCU:95,recoveries:1,
+        shutdownVerified:true,requestSha256:hash("request.json"),outputSha256:hash("candidate.mp4")}));
+    });
+    const take=await provider.sync(character,source,reference,options);
+    expect(take).toMatchObject({status:"hold_for_review",provenance:{provider:"colab"},captionCheck:{frames:25}});
+    expect(colabDebit(take.colab)).toBe(5);
+    expect((await provider.recover(character,source,reference,options)).media).toEqual(take.media);
+    await expect(provider.recover(character,{...source,startMs:0},reference,options)).rejects.toThrow(/changed/);
+    writeFileSync(join(assets,take.media!.path),"tampered");
+    await expect(provider.recover(character,source,reference,options)).rejects.toThrow(/bytes changed/);
+    expect(remote).toHaveBeenCalledTimes(1);
+  },20000);
+  it("keeps uncertain dispatches outstanding without resubmission",async()=>{
+    remote.mockRejectedValueOnce(new Error("sensitive provider URL"));
+    const provider=new ColabLongCatLipSyncProvider(directory,10);
+    await expect(provider.sync(character,source,reference,options)).rejects.toThrow(/inventory/);
+    await expect(provider.recover(character,source,reference,options)).rejects.toThrow(/inventory/);
+    expect(remote).toHaveBeenCalledTimes(1);
+  });
+  it("checks the first candidate and rejects a changed second input before reusing a runtime",async()=>{
+    const provider = new ColabLongCatLipSyncProvider(directory,10);
+    const first=await provider.prepare(character,source,reference,{...options,requestId:"first"});
+    const second=await provider.prepare(character,source,reference,{...options,requestId:"second"});
+    const stdin = new PassThrough(), stdout = new PassThrough();
+    const replies:string[]=[];
+    const check=vi.spyOn(first,"check").mockResolvedValue(undefined);
+    remote.mockImplementationOnce((args:string[]) => {
+      expect(JSON.parse(readFileSync(args[args.indexOf("--batch")+1]!,"utf8"))).toEqual(["first","second"]);
+      const response = new Promise<void>(resolve => {
+        stdin.on("data", bytes => {
+          replies.push(bytes.toString().trim());
+          if (replies.length===1) {
+            writeFileSync(join(second.dir,"request.json"),"{}");
+            setImmediate(()=>stdout.write("authorize 1\n"));
+          } else resolve();
+        });
+        setImmediate(()=>stdout.write("authorize 0\n"));
+      });
+      return Object.assign(response,{child:{stdin,stdout}});
+    });
+    await runColabBatch([first,second]);
+    expect(check).toHaveBeenCalledOnce();
+    expect(replies).toEqual(["approved","hold"]);
+    expect(remote).toHaveBeenCalledOnce();
+  },20000);
+  it("checks current production authority separately for every allocation",async()=>{
+    const stdin = new PassThrough(), stdout = new PassThrough();
+    const replies:string[]=[];
+    let current = true;
+    remote.mockImplementationOnce(() => {
+      const response = new Promise<void>(resolve => {
+        stdin.on("data", bytes => {
+          replies.push(bytes.toString().trim());
+          if (replies.length === 1) {
+            current = false;
+            setImmediate(() => stdout.write("authorize\n"));
+          } else resolve();
+        });
+        setImmediate(() => stdout.write("authorize\r\n"));
+      });
+      return Object.assign(response,{child:{stdin,stdout}});
+    });
+    const provider=new ColabLongCatLipSyncProvider(directory,10);
+    await expect(provider.sync(character,source,reference,{...options,authorizeSubmission:()=>{
+      if (!current) throw new Error("stale");
+    }})).rejects.toThrow(/inventory/);
+    expect(replies).toEqual(["approved","hold"]);
+  });
+});
 
 describe("Modal LongCat lip-sync provider", () => {
   it("rejects unknown versions and invalid levels before rendering",async()=>{

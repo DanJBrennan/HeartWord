@@ -74,7 +74,7 @@ minimum is filled only with tail silence for short sections. Starting-image
 conditioning is not hard frame locking and does not guarantee later motion.
 See the [preferred procedure, evidence and implementation status](../production/LTX_LIPSYNC_EXPERIMENT.md).
 
-The automatic stage uses [Modal LongCat](#modal-longcat). Local LTX
+The automatic stage defaults to [Modal LongCat](#modal-longcat). Local LTX
 segmentation and chaining remain a standalone procedure.
 Kling remains available under existing production/source/cost/review gates.
 Ordinary scene-motion provider selection is separate from A2V lip-sync; this
@@ -114,6 +114,26 @@ named `dan-neutral-positive-v1` profile holds if used without an eligible
 treatment or appropriate override. Requested/compiled selection evidence is
 retained; approved takes, exact source speech, model/mode and review/cost gates
 remain unchanged. No automatic regeneration follows the preference.
+
+### Optional Colab LongCat
+
+The [Colab provider](../production/COLAB.md) runs the same single-speaker
+1.6 treatment with an explicit per-run CU allowance. It shares the exact
+approved speech extraction, reference preparation, direction, timing,
+caption check and producer hold with Modal. Fallback changes only GPU
+allocation within Colab. Keep the original provider and production revision
+on recovery. A verified local checkpoint permits a new runtime to resume
+after step 2 of the first segment. A completed receipt permits local
+recovery without allocation. Unconfirmed shutdown holds the reservation.
+Record native usage on the reservation history separately from USD.
+
+For multiple pending Colab shots, prepare each reservation locally and run
+them sequentially on the same loaded model. Verify the preceding take and
+recheck the next authorization before sending new media. Only the model
+and runtime persist across takes. Reinitialize the random generator, speech
+features, checkpoint state and output directory for each shot. A replacement
+uses the current shot's checkpoint only. Preserve earlier completed outputs
+and require verified shutdown before publishing terminal receipts.
 
 ### Modal LongCat
 
