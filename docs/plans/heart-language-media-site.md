@@ -1,10 +1,306 @@
 # Heart Language Media website
 
+## Nepali biographies · December 17, 2026 · Private review only
+
+In `HeartWordData/revisions/hlm-nepali-stories-20261217`, Review.html embeds
+all 33 additions. Nepali-biographies.zip also holds individual MP3s. Keep
+both private. The source was the published English text from ed808bbe.
+The 33 stock Alice readings used Eleven v3, language ne, speed 0.95 and
+7,577 included credits. No new charge is needed to rebuild the review.
+The journal is charges.json. Do not regenerate unchanged readings.
+
+Run qc.py, stage.py and review.py in that directory with Python. Use
+serve.cjs on localhost port 8180 and run test.cjs and playlist.cjs with Node.
+The separate draft site matches all 42 recordings to the English story key
+and portrait IDs. Each interface has 369 profile placements including
+directory chapters. The unfiltered directory uses the first chapter per
+portrait, so chapter filters expose additional stories.
+
+Review notes are in notes.txt and the listening guide. Start with 06, 09,
+16 and 19. Review the alternate labels in 13 and 17, the film interpretation
+in 20, and child suitability in 29–33. Confirm names and accent with a
+fluent Nepali reviewer. Before publishing, incorporate the approved pairs
+from private/cast-ne-additions.json into scripts/cast_nepali.py alongside
+the existing Mark 7 rules and carry over the draft discover.js change to
+preserve first occurrence order in shared recordings. The normal repo build
+still targets the nine approved recordings. Only site contents are for deployment.
+
+## Listen & Play · December 17, 2026 · Published
+
+Use `HeartWordData/revisions/hlm-children-20261217/site` for future staging.
+Production version `ed808bbe` replaced `d2db2592` at 15:34 UTC.
+All 1,042 hashes matched after rollout retries. All 52 changed files matched
+on three further passes. Run `python live.py` for hashes and use Node with
+`live-home.cjs`, `audit-pages.cjs`, `audit-play.cjs`, `live-end.cjs` and
+`live-jump.cjs` for the verified live flows. Mobile Chrome checks covered
+36 pages, three homepages, print layouts, games, playlist completion and
+scene playback across 11 editions. Printing was simulated in the browser.
+Check the homepage link, directory filters and each film's cast section in all
+three interfaces. Portrait speakers play one story. The playlist advances through
+distinct recording URLs in the selected language and stops at the end. The
+matching activity uses distinct portraits and names, offers a picture hint,
+and links to the existing scene. Printing uses the current portrait selection.
+No child accounts, scores, or activity history are stored.
+
+Related portraits share a chapter and, where indicated, the same film cue.
+This makes no claim about who met in Scripture. Nepali narration currently
+covers nine Mark 7 stories. Other stories indicate the English fallback.
+Keep private review records outside the site archive.
+
+## Watch this character · December 17, 2026 · Published
+
+The 1,040 public files in `HeartWordData/revisions/hlm-scenes-20261216/site`
+are packaged in that release's cast.zip.
+Cloudflare production version `d2db2592` replaced `561cca0e` (rollback).
+All 1,040 public hashes matched with `python live.py`. Run `node live-all.cjs`
+to verify the 104 live scene starts, `node live-jump.cjs` for profile and
+directory playback and `node live-blocked.cjs` for autoplay and chapter switching.
+Keep review.html, proof/, private/ and the tests outside the upload.
+Use `node serve.cjs` locally at 127.0.0.1:8178. Run `node all.cjs`
+to exercise each distinct start and save frames, `node jump.cjs` for
+playback and return navigation, `node blocked.cjs` for autoplay fallback
+and directory switching, and `python audit.py` for the link checks,
+private frame review page, hashes and archive.
+
+Film and directory links use the same #watch-person-… fragment for each
+role within an edition. The film player looks up its local cue, checks the
+media duration and seeks. The browser may require a second tap to play.
+The directory uses the primary film. Chapter profiles retain alternate
+editions. PDF links still open the profile, which includes the new control.
+The [cast workflow](../USER_WORKFLOW.md#character-scene-links) generates
+the private selection report and supports reviewed timing corrections.
+
+## Historical release · Nepali interface and Mark 7 biographies · December 16, 2026
+
+Cloudflare version `561cca0e` used the 1,038 public files under
+`HeartWordData/revisions/hlm-nepali-ui-20261216/site`.
+Its predecessor was `3204dbb0`. Only site contents are in
+`cast.zip`. In the release directory, `python live.py` checked every public
+hash and `node live.cjs` tested all 22 Nepali pages and language switching.
+`node films.cjs` verified playback starts and share destinations for all
+13 portraits in both editions. `node stream.cjs` sampled both films and
+soundtracks. `node test.cjs live` and `python head.py` checked English and
+Indonesian playback and the 42 downloads. Run `node serve.cjs` there and open
+`http://127.0.0.1:8177/ne/`. Use `node check.cjs`, `node test.cjs`,
+`python verify_ne.py` and `node offline.cjs` for verification. The latter
+checks the self-contained reviewer file outside the public folder.
+QR and WhatsApp links target production URLs.
+
+The first draft was produced from a copy of the library site using
+`scripts.cast_nepali.stage(site, pilot_audio_directory)` with both arguments
+as Paths. The audio source is `nepali-mark7-biographies-20261216/audio`.
+Subsequent full cast runs on a staging site containing ne/index.html rebuild
+the Nepali pages and verify the copied audio. The English paragraph hash and
+portrait IDs identify the matching story. If wording or audio changes, review
+the new pair together before updating scripts/cast-ne-mark7.json. Refresh the
+offline review file from the corrected source pilot as well. For future
+chapters review the interface, film descriptions and names in
+scripts/cast-ne.json. New English content can remain untranslated.
+
+For fluent review, check the narrator's accent and pronunciation of Jesus,
+Andrew, Christ and Phoenicia, children's vocabulary, the names used for
+each portrait and the Hatam and Meyah transliterations. English biographies
+outside the pilot and English cast PDF links are marked in the Nepali UI.
+Longer ministry and regional material retains English detail with Nepali
+introductions. Nepali is an explicit choice. Indonesia's country default
+and the English default elsewhere remain unchanged.
+
+## Historical release · Language libraries · December 16, 2026
+
+Cloudflare version `3204dbb0` used the 784 public assets from
+`HeartWordData/revisions/hlm-libraries-20261216/site`. Its predecessor
+was the speaker release `1a6abea3`.
+Only the site contents are packaged in `cast.zip`. All 784 live file
+hashes matched. Use `python live.py` to repeat the comparison, `node live.cjs`
+for navigation, layout and sharing, `node stream.cjs` to sample the three
+libraries, and `node test.cjs live` for biography playback.
+Serve extensionless URLs locally with `node serve.cjs` at 127.0.0.1:8176.
+Run `node checks.js` against that preview and `node test.cjs` for audio.
+`python verify.py` checks page links, profile controls, QR destinations,
+unchanged assets and media links against the speaker release and packages
+the public files. `python head.py` checks live download headers.
+
+The public catalog remains the source of language, edition, thumbnail and
+size data. Staging builds both sets of libraries and the sitemap, and adds
+sharing to film pages, chapter profiles and the character directory.
+No messages are sent by staging. Use the localized production URL when
+checking QR codes after publication. Keep the existing /qr/ image directory
+with both languages. The latest main edition in catalog order for each
+language supplies its featured film. Edit ministry and partner material on
+the new about.html and partner.html pages in both languages after migration.
+The homepages route older section bookmarks to those pages with JavaScript.
+
+## Historical release · Biography audio · December 16, 2026
+
+Version `1a6abea3` used the 336 public files in
+`HeartWordData/revisions/hlm-speakers-20261216/site`. Its predecessor was `3679f2c5`.
+Only `site/` goes into `cast.zip`. Its sibling `private/` contains original
+MP3s, the request ledger and local reading lists for possible future languages.
+Keep these private. The speaker is independent of film dialogue, subtitle
+timing, character voices and the original chapter recording. ElevenLabs
+Multilingual v2 stock voice Alice reads the English and Indonesian paragraphs
+at 0.95 speed. Language and paragraph hashes identify the web MP3s.
+The first 84 files used 19,629 included credits. Follow the
+[audio workflow](../USER_WORKFLOW.md#biography-audio) for future releases.
+
+`package.py` checks all 738 profile controls, `qa.py` decodes all recordings
+and reports level, duration and approximate speaking rate. `test.cjs` tests
+playback in Chrome and `verifyweb.py` checks the release hashes and original
+media download links. Use the latter two with `live` after deployment.
+
+## Historical release · Meet the Characters · December 16, 2026
+
+Cloudflare version `3679f2c5` uses the 250 public files in
+`HeartWordData/revisions/hlm-directory-20261216/site`. Rollback is
+`467d8666`. The sibling `package.py` compares 330 localized stories with
+the film profiles and checks the expected release contents. Use `test.cjs`,
+`extra.cjs` and `verifyweb.py` for this release, with the `live` argument
+for production checks. Upload only the public site contents.
+
+The [publication workflow](../USER_WORKFLOW.md#meet-the-cast-at-publication)
+builds both directory pages from the same manifest as the one-page guides.
+`scripts/cast_directory.py` groups by canonical character ID across projects
+and uses the main film per project. The UI includes both English and
+Indonesian search labels. Chapter buttons switch the profile, portrait,
+Scripture references and film URL together. Without JavaScript, links still
+reach the film profiles. Keep the generated pages, CSS, JavaScript, sitemap
+and links from the catalog and film pages together in each deployment.
+
+## Historical release · Clickable cast profiles · December 16, 2026
+
+Production `467d8666` uses the 246 files in
+`HeartWordData/revisions/hlm-profiles-20261216/site`. Rollback is
+`2bf2f9e2`. The sibling `package.py`, `test.cjs`, `deep.cjs` and
+`verifyweb.py` check this release. Only the contents of `site/` are public.
+The original local Nepali guide was updated and its prior version saved as
+`private/previous-nepali.pdf`. Check against this snapshot before future uploads.
+
+Film pages use native fragment links and CSS to display one biography at a time.
+PDF links set the guide language explicitly. Portrait thumbnails are derived
+from the linked PDF squares. Other-film links require the same character ID
+and matching profile. Unnamed groups use chapter-specific entries. The
+translation and profile reports, original labels and scene references stay
+in the private output. Scripted reference checks validate formatting only.
+Review text against Scripture, including supporting passages outside Mark.
+
+Dan approved retaining the Matthew (Levi) and Thaddaeus (Jude) film captions
+without asserting either identification in the biographies. Mark 4's scribes
+are described as a film choice. The four carriers and other unnamed groups
+share group stories rather than fictional personal histories.
+
+## Indonesian cast translation · December 16, 2026
+
+The release command resolves the full list of captions before rendering.
+Chapter-specific decisions in `scripts/cast-id.json` take precedence over
+global decisions, followed by the offline glossary in `scripts/cast_translate.py`.
+It uses Terjemahan Baru names and translates common roles, numbers, titles
+and family relationships without adding identities. For examples see
+[Matthew 1](https://www.bible.com/id/bible/306/MAT.1.TB),
+[Hebrews 11](https://www.bible.com/id/bible/306/HEB.11.TB) and
+[Acts 13](https://www.bible.com/id/bible/306/ACT.13.TB), where verses 9
+and 21 distinguish Saulus and Saul. Role wording is editorial.
+
+Unknown labels, ambiguous terms and duplicate Indonesian captions within
+a cast require [review](../USER_WORKFLOW.md#meet-the-cast-at-publication).
+The private provenance file records each translation and its basis.
+No network translation service or changes to canon records are involved.
+
+## Bilingual guides · December 16, 2026
+
+Production version `2bf2f9e2` uses the 187 files in
+`HeartWordData/revisions/hlm-bilingual-casts-20261216/site`.
+Rollback is `a5737179`. The eight new `-Cast-id.pdf` guides use
+the same approved portraits as the English guides. Only the Indonesian
+catalog and 11 Indonesian chapter pages changed among existing files.
+
+For every future chapter, copy this public baseline to a fresh site folder.
+Follow [Meet the Cast at publication](../USER_WORKFLOW.md#meet-the-cast-at-publication).
+Use the existing chapter template, matching edition IDs in both catalogs,
+local video posters and the film links block. The release command uses
+`scripts/cast_site.py` to discover editions, generate missing thumbnails,
+and add both guide links. `scripts/cast_books.py` recognizes all 66 books
+using lowercase English slugs and supplies Indonesian titles. Numbered books
+use a hyphen after the number (`1-john`). For `psalm` / `psalms` and
+`song-of-solomon` / `song-of-songs`, use the exact spelling in the database.
+Only Meyah Mark 4 uses a different project's cast. Other missing projects
+stop the build instead of borrowing characters from a different book.
+Review new translations, face framing and proof pages before upload. Verify
+the intended language on both the catalog and film pages. Keep the two
+Nepali verse tests separate. The release's sibling `proof.py`, `package.py`,
+`test.cjs` and `verifyweb.py` contain checks specific to this snapshot.
+
+## Historical release · Chapter guides and catalog thumbnails · December 16, 2026
+
+Use Cloudflare version `a5737179` and the 179 public files in
+`HeartWordData/revisions/hlm-chapter-casts-20261216/site` as the baseline.
+The adjacent `build.py` reproduces this release from the previous 140 files
+and `private/` output from HeartWord's `npm run cast:guides` command.
+It derives thumbnails from existing posters, retains the Markus 5 thumbnail,
+and links the same English guide across alternate editions. Both site
+languages label the guides. The two Nepali verse tests share one catalog
+entry and have no chapter guide. Only upload the contents of `site/`.
+
+Guides reflect shot membership and dialogue at generation time. Meyah
+Mark 4 shares the Hatam project's Papuan cast. Hatam Mark 2 stops at verse
+12. When an approved headshot is unavailable, `scripts/cast-frames.json`
+records the reviewed face center (fractions of width and height) and square
+side (fraction of width) keyed by the approved sheet's SHA-256. Review any
+new sheet before adding a frame. The private manifest records the actual
+hash even for legacy assets without database hashes. Run `python proof.py`,
+`node test.cjs` and `python verifyweb.py` in this release folder, then use
+the `live` argument on the last two checks after publishing. Rollback is
+version `5af167c5`. The previous Nepali guide is in `private/original.pdf`.
+
+## Historical release · Nepali Mark 7 cast guide published December 16, 2026
+
+Cloudflare version `5af167c5` replaced `19595562`. Use the 140 public
+files in `HeartWordData/revisions/hlm-cast-20261216/site` as the baseline.
+Its sibling `build.py` layers this release on the previous bilingual site.
+Keep the cast section when rebuilding that site. Upload only `cast.zip`.
+
+The Nepali Mark 7 and Read Along film pages have a `#cast` section below
+the downloads in both interface languages. The catalog entries also link
+to the [original English PDF](https://heartlanguagemedia.com/Mark-7-Nepali-Cast.pdf).
+It describes the film as upcoming, so the pages present the portraits as
+a production guide. The supplied PDF is unchanged. Verified the production
+links, new tabs, portraits, PDF headers and bytes, and layout from 320 to
+1280 pixels with `node test.cjs live`. All 140 live file hashes and 44
+download attachment checks passed with `python verifyweb.py live`.
+
+## English and Indonesian published December 16, 2026
+
+Dan approved publication after testing. Cloudflare Workers Static Assets
+version `19595562` replaced `2ba2437a`. The 135-file release baseline is
+`HeartWordData/revisions/hlm-bilingual-20261216/site`. Share
+[Unduh film Hatam](https://heartlanguagemedia.com/id/#downloads) for direct
+access to the Indonesian catalog. The Hatam section comes first. The language
+switch changes the interface and keeps the current page, query and anchor.
+Film languages, credits, streaming files and download URLs are unchanged.
+
+On the English routes a saved choice takes priority. Otherwise the browser
+reads the country code from same-origin `/cdn-cgi/trace`. ID opens Indonesian,
+with English elsewhere or if the lookup fails. No location permission is
+needed. A VPN can change the detected country. The explicit `/id/` routes
+remain Indonesian even without JavaScript. The switch stores the choice in
+local storage when available.
+
+Keep the sibling release scripts with the baseline. `build.py` uses the
+December 15 source, indexed translations, `dynamic.py` and the language
+assets. Update both languages for later releases. Upload only the public
+contents packaged in `bilingual.zip`. Run `node test.cjs` locally and
+`node test.cjs live`, `python verifyweb.py live` and `node download.cjs`
+against production after publication. The local browser tests simulated ID,
+US and unavailable country data. All 16 Indonesian pages passed at 320,
+390 and 1280 pixels. All 135 live hashes matched and 44 download URLs
+returned attachment headers, including 31 Hatam files. A mobile browser
+test downloaded the complete Hatam Mark 3 360p MP4 through the Indonesian
+catalog. It matched the December 14 SHA-256 and decoded without errors.
+
 ## Nepali Mark 7 Read-Along published December 15, 2026
 
 Dan approved publication. Deployment `2ba2437a` replaced `9f920779`.
 Use `HeartWordData/revisions/hlm-nepali-read-along-20261215/site` as
-the current 113-file baseline. Both Nepali editions are marked New.
+the previous 113-file baseline. Both Nepali editions are marked New.
 The [Read-Along page](https://heartlanguagemedia.com/nepali-mark-7-read-along)
 credits Davar Audio Bibles and shares the film soundtrack. The three
 new MP4s passed full public SHA-256 and attachment checks. Tested 360p

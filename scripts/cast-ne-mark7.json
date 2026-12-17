@@ -1,0 +1,96 @@
+{
+  "/narration/en-4a30c8ebc8d4a87d095b2e76.mp3": {
+    "text": "अन्द्रियास र सिमोन पत्रुस दाजुभाइ थिए। अन्द्रियास माछा मार्ने काम गर्थे। एक दिन ठूलो भीडलाई खाना चाहिएको थियो। अन्द्रियासले येशूलाई एक जना केटासँग जौका पाँचवटा रोटी र दुईवटा माछा छन् भनेर सुनाए। उनलाई लाग्यो, यति थोरै खानाले यति धेरै जनालाई कसरी पुग्ला?",
+    "review": "Check the pronunciation of अन्द्रियास and जौ. दाजुभाइ says the two were brothers without assigning ages.",
+    "sha256": "6eacf8180aa04bc298d1df3baed956fdf4faebdd889379780c276e0d32ee9de4",
+    "file": "01-andrew.mp3",
+    "portraits": [
+      "andrew"
+    ],
+    "script_sha256": "49a9bd82b8ca92bde6dcad14a3815e558dedd95b62ebdeb3920b981382d44e10"
+  },
+  "/narration/en-59e4ab34542f234dcadc0a93.mp3": {
+    "text": "केही मानिसहरूले सुन्न नसक्ने एक जना मानिसलाई येशूकहाँ ल्याए। उनीहरूले येशूलाई ती मानिसमाथि हात राखिदिन बिन्ती गरे। यो चित्र त्यही समूहका एक जनाको हो। मर्कूसले उनीहरूले मिलेर के मागे भनेर लेखेका छन्। तर कसले पहिले बोल्यो भनेर खुलाएका छैनन्।",
+    "review": "Check that the request clearly concerns the man. The three film roles share this reading. Scripture does not identify a first speaker.",
+    "sha256": "275d7d3c6cc097d7b9c59e5eceef139e2e1b0a9764cb6a8b500f52468baf7676",
+    "file": "02-companions.mp3",
+    "portraits": [
+      "spokesperson",
+      "elder-companion",
+      "young-companion"
+    ],
+    "script_sha256": "ce4a22b8d6a50bdf58917521c94fe859ea9295aa5a5b9e90723bfb077c537687"
+  },
+  "/narration/en-0bbc8ccfa56dcff9a2de3c72.mp3": {
+    "text": "येशूले भीडलाई नजिकै बोलाएर सबैलाई ध्यान दिएर सुन्न भन्नुभयो। अरूलाई चोट पुर्‍याउने बोली र व्यवहार मानिसको मनबाटै आउँछन् भनेर उहाँले सिकाउनुभयो। यो चित्रले हामीलाई त्यस दिन उहाँको कुरा सुनिरहेका एक जनाको कल्पना गर्न मदत गर्छ। मर्कूसले सबै श्रोताको नाम दिएका छैनन्।",
+    "review": "Check whether मनबाटै conveys “from within” clearly for children. Both listeners are imagined portraits.",
+    "sha256": "70999f45c0b487c091cf14a7392f2bda274ebc94178c5b4b7757584767703e0a",
+    "file": "03-listeners.mp3",
+    "portraits": [
+      "listener-in-cream",
+      "listener-in-rust"
+    ],
+    "script_sha256": "6e8ce4f9abcea39ad88d9411d76c22f749e3a0c79187bbf3c3b4812f83addd71"
+  },
+  "/narration/en-e79b61cf9a2848225756643d.mp3": {
+    "text": "येशू नासरतबाट आउनुभएको थियो। यूहन्नाले उहाँलाई यर्दन नदीमा बप्तिस्मा दिए। त्यसपछि येशू मानिसहरूलाई परमेश्वरको सुसमाचार सुनाउन गालील जानुभयो। एक रात तालमा आँधी चल्दा उहाँका साथीहरूले उहाँलाई ब्युँझाए। उहाँले बोल्नेबित्तिकै हावा रोकियो र पानी शान्त भयो।",
+    "review": "Listen for यूहन्ना, यर्दन, बप्तिस्मा and ब्युँझाए. साथीहरू follows “friends” in the biography. Would चेलाहरू (disciples) be clearer?",
+    "sha256": "95f43d32d5cd319a85d32ac5799435ef54c2de569491763946c4692dca322774",
+    "file": "04-jesus.mp3",
+    "portraits": [
+      "jesus"
+    ],
+    "script_sha256": "cc309a470d1067bddfc3860e6cb49adc85ed819f9381252ded450aa76bb609a4"
+  },
+  "/narration/en-f588b62553903c4fbe390a11.mp3": {
+    "text": "यी मानिस सुन्न सक्दैनथे र उनलाई बोल्न पनि गाह्रो हुन्थ्यो। केही मानिसहरूले उनलाई येशूकहाँ ल्याए। येशूले उनलाई भीडबाट अलग्गै लैजानुभयो। त्यसपछि उनले सुन्न र प्रस्टसँग बोल्न सके। यो कुरा सुन्नेहरू छक्क परे।",
+    "review": "Check whether the respectful singular यी मानिस and the shift to उनले sound natural to young listeners.",
+    "sha256": "c669284370355e2db81a37c062f841ec45f77e345a3e1a77790d63badc9de755",
+    "file": "05-healed-man.mp3",
+    "portraits": [
+      "man-jesus-heals"
+    ],
+    "script_sha256": "c7f390bacf4a5fc825d5fce9b089e1c6209bc934bb27fbc83d4976fe007a6392"
+  },
+  "/narration/en-1689b4405695c8f266187018.mp3": {
+    "text": "सिमोन र अन्द्रियास दाजुभाइ थिए। उनीहरू माछा मार्दै गर्दा येशूले उनीहरूलाई बोलाउनुभयो। उनीहरू जाल छोडेर उहाँको पछि लागे। येशूले सिमोनको नाम पत्रुस राख्नुभयो। पछि येशूले चेलाहरूलाई सोध्नुभयो, “तिमीहरू मलाई को भन्छौ?” पत्रुसले येशू नै ख्रीष्ट हुनुहुन्छ भनेर जवाफ दिए।",
+    "review": "Mark 8 uses ख्रीष्ट for Messiah. Check whether children know this title or would recognize मसीह more readily. The question is retold.",
+    "sha256": "e2fd7a07af71f7d42bbf80609ea6899dd696abae54aefb35012d579dd5453ab1",
+    "file": "06-peter.mp3",
+    "portraits": [
+      "peter"
+    ],
+    "script_sha256": "5b9249184a9c550d50da9c02df421b3ad581c51730a563026187a2ebb3b6e9b1"
+  },
+  "/narration/en-59d2bf5307d14170975fc99c.mp3": {
+    "text": "केही शास्त्रीहरू यरूशलेमबाट आए। उनीहरूले फरिसीहरूसँग मिलेर येशूलाई सोधे, “तपाईंका चेलाहरू किन परम्पराअनुसार हात नधोई खाना खान्छन्?” यो चित्र तिनै शास्त्रीहरूमध्ये एक जनाको हो। मर्कूसले यो प्रश्न उनीहरू सबैले मिलेर सोधेको कुरा लेखेका छन्।",
+    "review": "Check शास्त्रीहरू (teachers of the law) and फरिसीहरू. Does the retold question make clear that the issue is a traditional practice?",
+    "sha256": "b79ee090ea2dbfbf9e95bb02b9a280ab82f9805f8f87a876290bdd3aae4554cb",
+    "file": "07-scribes.mp3",
+    "portraits": [
+      "principal-scribe",
+      "younger-scribe"
+    ],
+    "script_sha256": "b1d2355bef78c468a7caecf3ede1a64a1239d41ebc3111e8d55c7e2bc97e0de6"
+  },
+  "/narration/en-edfa7a46188e22d7ea691a22.mp3": {
+    "text": "यी सानी बालिकालाई अशुद्ध आत्माले सताएको थियो। उनकी आमा मदत माग्न येशूकहाँ गइन्। येशूले उनलाई त्यो आत्मा उनकी छोरीबाट निस्किसकेको छ भनेर भन्नुभयो। घर फर्कँदा उनले आफ्नी छोरीलाई ओछ्यानमा पल्टिरहेकी भेटिन्। अशुद्ध आत्माले छोरीलाई छोडिसकेको थियो।",
+    "review": "Check that the mother is clearly the one returning home. Is the film’s term अशुद्ध आत्मा understandable to children?",
+    "sha256": "b6f6550962f88efb442741fe7ae334664e9c2a5f1344fb4c4bf3a9a76b74baa8",
+    "file": "08-daughter.mp3",
+    "portraits": [
+      "her-daughter"
+    ],
+    "script_sha256": "7c972108ff455b8cd1dd4009e29b1f344d2190f3855d6f6c922d968fc90992fa"
+  },
+  "/narration/en-347a370cb55251115a4afe6c.mp3": {
+    "text": "यी आमा सिरियाको फोनिकेमा जन्मेकी थिइन्। उनले येशूलाई एउटा घरमा भेटिन्। उनले आफ्नी सानी छोरीबाट अशुद्ध आत्मा निकालिदिन उहाँलाई बिन्ती गरिन्। येशूले छोराछोरीको रोटीको कुरा गर्नुभयो। जवाफमा उनले टेबुलमुनि झरेका रोटीका टुक्राहरूको उदाहरण दिइन्। घर फर्कँदा उनले आफ्नी छोरीलाई निको भएको भेटिन्।",
+    "review": "Check फोनिके against the film and listen for टेबुलमुनि. “Under the table” comes from the English biography. The film’s Nepali text describes pieces falling from the table.",
+    "sha256": "13eeb4e19e710d8d3f6f58042698cf51cc805bea1fd8432a85352c79eb1f730a",
+    "file": "09-mother.mp3",
+    "portraits": [
+      "syrophoenician-mother"
+    ],
+    "script_sha256": "ab0f895da52e373f0cd19634cc856d99fc092424f55049d9e6bf74053f745033"
+  }
+}

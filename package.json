@@ -5,6 +5,7 @@
   "description": "Autonomous pipeline for Scripture videos in low-resource heart languages.",
   "type": "module",
   "scripts": {
+    "cast:guides": "python scripts/cast_guides.py",
     "start": "npm run build:web && tsx src/server/index.ts",
     "dev:server": "tsx watch src/server/index.ts",
     "dev:web": "vite",

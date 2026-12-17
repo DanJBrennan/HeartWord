@@ -1,0 +1,50 @@
+.discover-home,#discover{background:#fff1cd;color:#183c33;border:1px solid #dfc58a;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0;scroll-margin-top:16px}
+.shelf .discover-home{grid-column:1/-1;color:#183c33;text-decoration:none}
+.discover-home strong{font-size:1.25rem}
+#discover[hidden],.discovery [hidden]{display:none!important}
+#discover h2,#cast #discover h2{font:bold 1.45rem/1.35 Georgia,serif;color:inherit;margin:0}
+#discover p,#cast #discover p{margin:4px 0 0;font-size:1rem;color:inherit}
+.discover-actions,.story-nav,.autonext,.portrait-choices,.related-people>div{display:flex;gap:8px;justify-content:center;align-items:center}
+.discover-actions,.story-nav{flex-wrap:wrap}
+.discover-actions button,.discovery button:not(profile-audio button),button.more-story,button.portrait-speaker,.discovery a.watch-person{font:inherit;font-weight:bold;line-height:1.4;cursor:pointer;background:#fff;color:#174738;border:1px solid #bbc9be;border-radius:24px;padding:10px 15px;min-height:44px;text-decoration:none}
+.discover-actions [data-find]{background:#ffce73;border-color:#d59b3b;color:#412905}
+.discover-actions [data-playlist],button.portrait-speaker,.discovery button.primary,.discovery a.watch-person{background:#15533f;color:white;border-color:#15533f}
+#people>li,.portrait-tile{position:relative}
+.portrait-tile>a{display:block}
+button.portrait-speaker{display:grid;place-items:center;position:absolute;top:3px;right:3px;padding:0;width:44px;height:44px;border:2px solid white;box-shadow:0 2px 5px #17332655}
+#discover button:disabled,.discovery button:disabled:not(.correct){opacity:.5;cursor:default}
+.discover-actions button:enabled:hover,.portrait-speaker:hover,.discovery button:enabled:hover,.more-story:hover{box-shadow:0 0 0 3px #d59b3b}
+body:has(.discovery[open]){overflow:hidden}
+dialog.discovery{width:min(94%,540px);height:fit-content;max-height:90dvh;background:#fffaf0;color:#183c33;border:none;border-radius:22px;padding:0;margin:auto;overflow:auto;text-align:center}
+.discovery::backdrop{background:#081f1bd9}
+.discovery-body{padding:24px 16px}
+.discovery button.discovery-close{position:absolute;right:7px;top:7px;font-size:24px;padding:0;width:44px}
+.discovery .story-count{font-weight:bold;color:#855014;margin:0 39px 10px}
+.discovery .story-image,.discovery .hint-picture{display:block;width:116px;aspect-ratio:1;border-radius:50%;object-fit:cover;margin:10px auto}
+#discovery-title{font-size:1.6rem;line-height:1.35;margin:8px 0;color:inherit}
+.discovery profile-audio{display:flex;justify-content:center;margin:14px auto;flex-wrap:wrap}
+.discovery .autonext{margin:10px auto;cursor:pointer}
+.discovery .autonext input{width:22px;height:22px;flex:none;accent-color:#15533f}
+.discovery .story-status{color:#236044;font-weight:bold}
+.discovery .story-bio{text-align:start;line-height:1.6;font-size:1.08rem}
+.discovery .story-refs{font-weight:bold}
+.discovery a.watch-person{display:inline-block;margin:10px auto}
+.discovery .portrait-choices button{padding:3px;min-width:0;flex:1;border-radius:16px;border:3px solid transparent}
+.discovery .portrait-choices button.correct{border-color:#147342}
+.portrait-choices img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;display:block}
+.related-people{margin:15px 0;clear:both}
+.related-people>div{align-items:start;justify-content:start;margin-top:8px}
+#cast .cast-person .related-people a,.story .related-people a{display:block;text-align:center;flex:0 1 105px;overflow-wrap:anywhere;color:#18513d;padding:0;background:none;font-size:.9rem}
+#cast .cast-person .related-people img,.story .related-people img{display:block;width:58px;height:58px;object-fit:cover;border-radius:50%;margin:0 auto 4px;float:none}
+button.more-story{margin:8px 0}
+.portrait-print{display:none}
+@media(max-width:600px){.discover-actions{width:100%}.discover-actions button{flex:auto;padding:9px}#discover{padding:12px}}
+@media print{
+ body:has(>.portrait-print)>:not(.portrait-print){display:none!important}
+ body:has(>.portrait-print){background:white;color:black;margin:0;padding:0;display:block}
+ .portrait-print{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+ .portrait-print article{width:auto;margin:0;padding:4mm;border:1px dashed #777;text-align:center;break-inside:avoid}
+ .portrait-print img{display:block;margin:0 auto;width:32mm;height:32mm;object-fit:cover;border-radius:50%}
+ .portrait-print h2{font-size:15pt;margin:1mm 0;color:black}
+ .portrait-print p,.portrait-print strong,.portrait-print small{font-size:11pt;line-height:1.35;color:black}
+}

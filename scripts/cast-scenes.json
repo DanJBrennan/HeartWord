@@ -1,0 +1,597 @@
+{
+  "hatam-mark-2": {
+    "seconds": 290,
+    "scenes": [
+      {
+        "at": 34,
+        "people": [
+          "elder-companion",
+          "man-in-a-headwrap",
+          "listener-in-cream",
+          "listener-in-rust",
+          "spokesperson",
+          "woman-with-child",
+          "young-companion",
+          "young-woman"
+        ],
+        "group": "Crowd around the house"
+      },
+      {
+        "at": 82,
+        "people": [
+          "friend-1",
+          "friend-2",
+          "friend-3",
+          "friend-4"
+        ],
+        "group": "The four friends at the roof"
+      },
+      {
+        "at": 194,
+        "people": [
+          "healed-paralytic"
+        ]
+      },
+      {
+        "at": 118,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 130,
+        "people": [
+          "principal-scribe",
+          "older-scribe",
+          "younger-scribe",
+          "scribe-with-tablet"
+        ],
+        "group": "Seated scribes reacting"
+      }
+    ]
+  },
+  "hatam-mark-3": {
+    "seconds": 506,
+    "scenes": [
+      {
+        "at": 57,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 105,
+        "people": [
+          "man-with-withered-hand"
+        ]
+      },
+      {
+        "at": 201,
+        "people": [
+          "man-with-unclean-spirit"
+        ]
+      },
+      {
+        "at": 267,
+        "people": [
+          "peter",
+          "andrew",
+          "james-son-of-zebedee",
+          "john-son-of-zebedee",
+          "bartholomew",
+          "james-son-of-alphaeus",
+          "judas-iscariot",
+          "matthew-levi",
+          "philip-the-apostle",
+          "simon-the-zealot",
+          "thaddaeus-jude",
+          "thomas"
+        ],
+        "group": "The appointed disciples together"
+      },
+      {
+        "at": 39,
+        "people": [
+          "principal-scribe",
+          "older-scribe",
+          "younger-scribe"
+        ],
+        "group": "Synagogue leaders seated together"
+      },
+      {
+        "at": 111,
+        "people": [
+          "scribe-with-tablet"
+        ],
+        "group": "Leaders after the healing"
+      },
+      {
+        "at": 141,
+        "people": [
+          "elder-companion",
+          "woman-with-child"
+        ],
+        "group": "Lakeside crowd following Jesus"
+      },
+      {
+        "at": 315,
+        "people": [
+          "man-in-a-headwrap",
+          "spokesperson",
+          "young-companion"
+        ],
+        "group": "People gathered in the house"
+      },
+      {
+        "at": 453,
+        "people": [
+          "listener-in-cream",
+          "listener-in-rust",
+          "young-woman"
+        ],
+        "group": "Listeners seated around Jesus"
+      }
+    ]
+  },
+  "hatam-mark-4": {
+    "seconds": 562,
+    "scenes": [
+      {
+        "at": 51,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 495,
+        "people": [
+          "peter"
+        ]
+      },
+      {
+        "at": 135,
+        "people": [
+          "andrew",
+          "john-son-of-zebedee",
+          "james-son-of-zebedee"
+        ],
+        "group": "The disciples question Jesus"
+      },
+      {
+        "at": 219,
+        "people": [
+          "bartholomew",
+          "james-son-of-alphaeus",
+          "judas-iscariot",
+          "matthew-levi",
+          "philip-the-apostle",
+          "simon-the-zealot",
+          "thaddaeus-jude",
+          "thomas"
+        ],
+        "group": "Disciples hearing the explanation"
+      },
+      {
+        "at": 15,
+        "people": [
+          "elder-companion",
+          "man-in-a-headwrap",
+          "listener-in-cream",
+          "listener-in-rust",
+          "spokesperson",
+          "woman-with-child",
+          "young-companion",
+          "young-woman"
+        ],
+        "group": "Crowd listening from the shore"
+      },
+      {
+        "at": 123,
+        "people": [
+          "principal-scribe",
+          "older-scribe",
+          "younger-scribe",
+          "scribe-with-tablet"
+        ],
+        "group": "Shoreline audience in the film interpretation"
+      }
+    ]
+  },
+  "meyah-mark-4": {
+    "seconds": 810,
+    "scenes": [
+      {
+        "at": 59,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 752,
+        "people": [
+          "peter"
+        ]
+      },
+      {
+        "at": 164,
+        "people": [
+          "andrew",
+          "john-son-of-zebedee",
+          "james-son-of-zebedee"
+        ],
+        "group": "Disciples speaking to Jesus"
+      },
+      {
+        "at": 388,
+        "people": [
+          "bartholomew",
+          "james-son-of-alphaeus",
+          "judas-iscariot",
+          "matthew-levi",
+          "philip-the-apostle",
+          "simon-the-zealot",
+          "thaddaeus-jude",
+          "thomas"
+        ],
+        "group": "Disciples seated with Jesus"
+      },
+      {
+        "at": 17,
+        "people": [
+          "elder-companion",
+          "man-in-a-headwrap",
+          "listener-in-cream",
+          "listener-in-rust",
+          "spokesperson",
+          "woman-with-child",
+          "young-companion",
+          "young-woman"
+        ],
+        "group": "Crowd listening from the shore"
+      },
+      {
+        "at": 45,
+        "people": [
+          "principal-scribe",
+          "older-scribe",
+          "younger-scribe",
+          "scribe-with-tablet"
+        ],
+        "group": "Shoreline audience in the film interpretation"
+      }
+    ]
+  },
+  "hatam-mark-5": {
+    "seconds": 572,
+    "scenes": [
+      {
+        "at": 111,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 99,
+        "people": [
+          "gerasene-man"
+        ]
+      },
+      {
+        "at": 213,
+        "people": [
+          "elder-companion",
+          "spokesperson",
+          "young-companion"
+        ],
+        "group": "Townspeople addressing Jesus"
+      },
+      {
+        "at": 333,
+        "people": [
+          "man-in-a-headwrap",
+          "listener-in-cream",
+          "woman-with-child",
+          "young-woman"
+        ],
+        "group": "Crowd pressing in around Jesus"
+      },
+      {
+        "at": 483,
+        "people": [
+          "listener-in-rust"
+        ],
+        "group": "Mourners at the house"
+      },
+      {
+        "at": 309,
+        "people": [
+          "jairus"
+        ]
+      },
+      {
+        "at": 363,
+        "people": [
+          "woman-with-bleeding"
+        ]
+      },
+      {
+        "at": 393,
+        "people": [
+          "peter"
+        ]
+      },
+      {
+        "at": 438,
+        "people": [
+          "jairus-s-messenger"
+        ]
+      },
+      {
+        "at": 477,
+        "people": [
+          "james-son-of-zebedee",
+          "john-son-of-zebedee"
+        ],
+        "group": "Disciples arriving at the house"
+      },
+      {
+        "at": 525,
+        "people": [
+          "daughter-of-jairus"
+        ]
+      },
+      {
+        "at": 543,
+        "people": [
+          "wife-of-jairus"
+        ],
+        "group": "Parents at the bedside"
+      }
+    ]
+  },
+  "hatam-mark-6": {
+    "seconds": 854,
+    "scenes": [
+      {
+        "at": 94,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 52,
+        "people": [
+          "elder-companion",
+          "listener-in-cream",
+          "listener-in-rust",
+          "spokesperson",
+          "young-companion"
+        ],
+        "group": "Synagogue audience"
+      },
+      {
+        "at": 542,
+        "people": [
+          "man-in-a-headwrap"
+        ],
+        "group": "People approaching the lakeshore"
+      },
+      {
+        "at": 675,
+        "people": [
+          "woman-with-child",
+          "young-woman"
+        ],
+        "group": "Crowd at the end of the meal"
+      },
+      {
+        "at": 227,
+        "people": [
+          "herod-antipas"
+        ]
+      },
+      {
+        "at": 301,
+        "people": [
+          "herodias"
+        ]
+      },
+      {
+        "at": 360,
+        "people": [
+          "herodias-s-daughter"
+        ]
+      },
+      {
+        "at": 264,
+        "people": [
+          "john-the-baptist"
+        ],
+        "group": "John speaking before Herod"
+      },
+      {
+        "at": 453,
+        "people": [
+          "executioner"
+        ],
+        "group": "The servant returns to the banquet"
+      },
+      {
+        "at": 570,
+        "people": [
+          "peter"
+        ]
+      },
+      {
+        "at": 129,
+        "people": [
+          "andrew",
+          "james-son-of-zebedee",
+          "john-son-of-zebedee",
+          "bartholomew",
+          "james-son-of-alphaeus",
+          "judas-iscariot",
+          "matthew-levi",
+          "philip-the-apostle",
+          "simon-the-zealot",
+          "thaddaeus-jude",
+          "thomas"
+        ],
+        "group": "The Twelve gathered for their mission"
+      }
+    ]
+  },
+  "hatam-mark-7": {
+    "seconds": 556,
+    "scenes": [
+      {
+        "at": 87,
+        "people": [
+          "andrew"
+        ]
+      },
+      {
+        "at": 105,
+        "people": [
+          "principal-scribe"
+        ]
+      },
+      {
+        "at": 129,
+        "people": [
+          "younger-scribe"
+        ],
+        "group": "Two scribes listening"
+      },
+      {
+        "at": 117,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 219,
+        "people": [
+          "listener-in-cream",
+          "listener-in-rust"
+        ],
+        "group": "Women listening to Jesus"
+      },
+      {
+        "at": 291,
+        "people": [
+          "peter"
+        ],
+        "group": "The two disciples listening inside"
+      },
+      {
+        "at": 381,
+        "people": [
+          "syrophoenician-mother"
+        ]
+      },
+      {
+        "at": 411,
+        "people": [
+          "her-daughter"
+        ]
+      },
+      {
+        "at": 471,
+        "people": [
+          "man-jesus-heals"
+        ]
+      },
+      {
+        "at": 507,
+        "people": [
+          "spokesperson"
+        ]
+      },
+      {
+        "at": 489,
+        "people": [
+          "young-companion",
+          "elder-companion"
+        ],
+        "group": "Witnesses after the healing"
+      }
+    ]
+  },
+  "nepali-mark-7": {
+    "seconds": 324,
+    "scenes": [
+      {
+        "at": 34,
+        "people": [
+          "andrew"
+        ]
+      },
+      {
+        "at": 42,
+        "people": [
+          "principal-scribe"
+        ]
+      },
+      {
+        "at": 58,
+        "people": [
+          "younger-scribe"
+        ]
+      },
+      {
+        "at": 110,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 114,
+        "people": [
+          "listener-in-cream",
+          "listener-in-rust"
+        ],
+        "group": "Women listening to Jesus"
+      },
+      {
+        "at": 158,
+        "people": [
+          "peter"
+        ],
+        "group": "The two disciples listening inside"
+      },
+      {
+        "at": 214,
+        "people": [
+          "syrophoenician-mother"
+        ]
+      },
+      {
+        "at": 230,
+        "people": [
+          "her-daughter"
+        ]
+      },
+      {
+        "at": 266,
+        "people": [
+          "man-jesus-heals"
+        ]
+      },
+      {
+        "at": 282,
+        "people": [
+          "spokesperson"
+        ]
+      },
+      {
+        "at": 286,
+        "people": [
+          "young-companion",
+          "elder-companion"
+        ],
+        "group": "Witnesses after the healing"
+      }
+    ]
+  }
+}

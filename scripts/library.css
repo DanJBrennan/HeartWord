@@ -1,0 +1,80 @@
+/* Library and sharing controls use the public site's evergreen and paper palette. */
+.site-header .header-row {min-height:4.3rem}
+.header-row nav a {display:flex;align-items:center;min-height:44px}
+.header-row nav a:first-child {color:var(--terra)}
+.hero .hero-grid {min-height:auto;padding-block:clamp(1.5rem,4vw,3.8rem)}
+.hero .hero-actions {margin-top:1rem}
+.hero-frame img {box-shadow:none}
+.shelf,.library-title {padding-block:clamp(1.6rem,4vw,3rem)}
+.shelf h2,.library-title h1 {font:600 clamp(1.65rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.025em;margin:0 0 1rem;max-width:none}
+.library-title p {margin:0}
+.languages,.highlights {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem}
+.languages {margin-bottom:2.2rem}
+.languages a,.highlights a {color:var(--green);text-decoration:none;border:1px solid #bdc8bf;border-radius:.65rem;overflow:hidden;background:var(--white)}
+.languages a {padding:.9rem 1.1rem;font-weight:700;display:flex;justify-content:space-between}
+.languages a:hover,.highlights a:hover {background:#eae8da;border-color:var(--green)}
+.highlights img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.highlights span,.highlights strong {display:block;padding:.8rem 1rem 0}
+.highlights span {font-weight:650;color:var(--terra);font-size:.88rem}
+.highlights strong {font:600 1.45rem/1.2 var(--serif);padding-block:.25rem 1rem}
+.info-links {display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;padding-bottom:1.4rem}
+.info-links a {color:var(--terra);font-weight:650}
+.share {display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start;margin-block:1.1rem;font:600 .9rem/1.35 var(--sans);color:var(--green)}
+main>.share {width:min(92%,70rem);margin:0 auto 1.5rem}
+.share a,.share button,.share details summary {cursor:pointer;min-height:44px;margin:0;display:inline-flex;align-items:center;border:1px solid #99ab9f;color:var(--green);background:white;text-decoration:none;padding:.65rem .9rem;border-radius:.55rem;font:inherit}
+.share [hidden],.share span:empty,.share summary::after {display:none}
+.share a.wa,.share :is(a,button,summary):hover {background:var(--green);color:white}
+.share details[open],.share span,.film-links .share {flex-basis:100%}
+.share details[open] img {display:block;width:196px;height:auto;max-width:100%;margin:.7rem 0;image-rendering:pixelated}
+.share input {width:100%;font:inherit}
+.film-links .share {margin:0}
+#downloads .film-links {padding-inline:1rem}
+#downloads .formats dd:last-child {font-weight:700;color:var(--green);white-space:nowrap}
+#downloads .formats dt a {display:inline-block;padding-block:.45rem}
+#downloads .formats div {align-items:center}
+#downloads .catalog-group>.chapter {margin-bottom:.65rem}
+.save-help {margin:1rem 0;font:500 1rem/1.5 var(--sans);flex-basis:100%;color:var(--green)}
+.save-help summary {padding:.65rem 0;font-weight:650;cursor:pointer}
+.save-help ol {max-width:60ch;padding-left:1.5rem}
+.save-help li {padding-bottom:.65rem}
+.save-help b {display:inline-block;min-width:3.5rem;text-align:center;border-radius:.3rem;background:#e3ebdf}
+.options.downloads {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.options.downloads a {border-radius:.65rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;padding:.85rem;font-size:.95rem}
+.options.downloads small {width:100%;font-weight:500;font-size:.85rem}
+.options.downloads a:first-child {color:white;background:var(--green)}
+.options.downloads a:hover {background:var(--terra);color:white}
+@media(max-width:760px){
+  .site-header .header-row {padding-block:.45rem;gap:0}
+  .site-header .brand {font-size:1.08rem}
+  .site-header .brand img {width:32px;height:32px}
+  .site-header .header-row nav {width:100%;display:flex;justify-content:space-between;gap:0 .55rem;font-size:.81rem}
+  .hero .hero-grid {gap:1.2rem}
+  .hero .hero-text h1 {font-size:clamp(2rem,8.8vw,3rem)}
+  .hero-text p {margin:.75rem 0}
+  .hero-actions a {font-size:.9rem}
+  .languages {gap:.4rem;margin-bottom:1.6rem}
+  .languages a {font-size:.94rem;padding:.75rem .25rem;justify-content:center}
+  .languages span {display:none}
+  .highlights {grid-template-columns:1fr;gap:.65rem}
+  .highlights a {display:grid;grid-template-columns:39% 1fr;align-items:center}
+  .highlights img {height:100%;grid-row:span 2}
+  .highlights strong {font-size:1.16rem;padding:.2rem .75rem .65rem}
+  .highlights span {padding:.65rem .75rem 0}
+  .share a,.share button,.share details summary {padding:.6rem;font-size:.85rem}
+  .library.section {padding-block:1.5rem}
+  #downloads .formats div {grid-template-columns:1fr auto;gap:0 .5rem}
+  #downloads .formats dd:first-of-type {grid-area:2/1/3/3}
+}
+
+html[lang=id] .options.downloads a::before {content:none}
+.site-menu {display:none}
+.reading-links {display:flex;flex-wrap:wrap;gap:1rem;padding-block:.75rem;font-weight:650}
+@media(max-width:760px){
+  .site-menu:not([hidden]) {display:block;cursor:pointer;border:1px solid #98a79f;border-radius:.5rem;color:var(--green);background:white;font:600 .9rem var(--sans);padding:.45rem;min-height:44px}
+  .site-menu:not([hidden])[aria-expanded=false]+#main-navigation {display:none}
+  .site-header .header-row #main-navigation {display:grid;grid-template-columns:1fr 1fr}
+  .hero-actions .text-link {display:none}
+  .hero .hero-actions {margin-top:.65rem}
+  .hero .hero-actions .button {padding:.8rem}
+}
+@media(max-width:355px){.site-header .brand {font-size:.97rem;gap:.35rem}}

@@ -1,0 +1,9 @@
+profile-audio{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.85rem 0;clear:both}
+profile-audio button,profile-audio select{font:600 .96rem/1.25 var(--sans);min-height:44px;cursor:pointer;border-radius:1.5rem;padding:.55rem .9rem}
+profile-audio button{display:inline-flex;gap:.42rem;align-items:center;border:1px solid #183c33;background:#183c33;color:#fffdf7}
+profile-audio button:hover{background:#255747}
+profile-audio select{background:#fffdf7;color:#183c33;border:1px solid #9fafa4;max-width:100%}
+profile-audio svg{width:1.35rem;height:1.35rem;flex:none}
+profile-audio span:empty{display:none}
+profile-audio span{flex-basis:100%;color:#813e24}
+@media(max-width:400px){profile-audio button,profile-audio select{font-size:.9rem;padding:.5rem .65rem}}

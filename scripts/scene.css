@@ -1,0 +1,13 @@
+.story a.watch-person,.cast-person a.watch-person {
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:.25rem .65rem;
+  background:#204b3e;color:#fffdf7;text-decoration:none;
+  border-radius:.55rem;padding:.68rem 1rem;min-height:44px;
+  font:650 1rem/1.45 var(--sans);margin:.15rem 0 .75rem;
+}
+.watch-person small {font-size:.82rem;font-weight:500;color:#ffdda3}
+.story a.watch-person:hover,.cast-person a.watch-person:hover {background:#753d21}
+#film-player {scroll-margin-top:1rem}
+.scene-context:not([hidden]) {display:flex;justify-content:space-between;gap:.5rem 1rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}
+.scene-context a {color:var(--gold);font-weight:650;padding:.4rem 0}
+.scene-context a:focus-visible {outline:2px solid var(--gold)}
+.scene-context span:empty {display:none}

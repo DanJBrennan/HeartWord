@@ -1,0 +1,32 @@
+#cast{margin:2rem 0;scroll-margin-top:1rem;color:#183c33}
+#cast a:focus-visible{outline:3px solid #b95b30;outline-offset:4px}
+.cast-top{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;color:#fffaf1;background:#183c33;padding:1.55rem 1.8rem;border-radius:.8rem}
+#cast h2,#cast h3{font:600 clamp(1.7rem,3vw,2.2rem)/1.1 var(--serif);color:inherit;margin:0 0 .55rem;letter-spacing:-.02em}
+#cast .cast-top p{color:#f6f4e9;font-size:1rem;line-height:1.45}
+.cast-top>a{border:1px solid #8fa89f;border-radius:.45rem;display:grid;gap:.25rem;padding:.75rem 1rem;text-decoration:none;white-space:nowrap}
+.cast-top strong{color:#ffda8c}
+.cast-top>a:hover{background:#285348}
+.cast-top span{color:#e1eae5;font-size:.85rem}
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(134px,43%),1fr));gap:1.35rem 1rem;padding:1.35rem 0}
+.cast-grid a{color:#183c33;font-weight:650;text-decoration:none;font-size:.96rem;line-height:1.25;overflow-wrap:anywhere}
+.cast-grid a:hover span{text-decoration:underline;text-underline-offset:.2em}
+#cast img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:.5rem;display:block;margin-bottom:.5rem}
+.cast-person{display:none;scroll-margin-top:1rem;background:#f5efdf;padding:clamp(1rem,3vw,2rem);margin:1rem 0;border-radius:.75rem;border:1px solid #ddd6c4}
+.cast-person:target{display:grid;grid-template-columns:minmax(140px,28%) 1fr;gap:clamp(1rem,3vw,2rem);align-items:start}
+#cast .cast-person p{color:#21352f;line-height:1.55;font-size:1.1rem;max-width:54ch}
+.cast-person a{color:#864325;text-underline-offset:.2em}
+.all-portraits{font-size:.9rem;display:inline-block;margin-bottom:.85rem}
+.cast-refs{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.1rem;font-size:.98rem}
+.cast-refs b{width:100%;font-size:.85rem;color:#834125}
+.cast-more{font-size:.95rem;margin-top:1.1rem;line-height:1.8}
+@media(max-width:620px){
+ .cast-top{flex-direction:column;align-items:stretch;gap:1rem;padding:1.2rem}
+ .cast-top>a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+ .cast-person:target{display:block}
+ #cast .cast-person img{width:min(42%,135px);float:right;margin:0 0 .75rem .9rem}
+ #cast .cast-person p{font-size:1rem}
+ .cast-refs{clear:both}
+ .cast-grid{gap:1rem .85rem}
+}
+@media print{.cast-person:target{display:block}}
+.cast-top .cast-directory{display:inline-block;font-weight:650;margin-top:.65rem;color:#ffda8c;text-underline-offset:.23em}

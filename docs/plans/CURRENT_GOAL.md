@@ -1,5 +1,135 @@
 # Current Goal
 
+### December 17 · Nepali narration awaiting review
+
+The [private draft](heart-language-media-site.md) adds 33 recordings to the
+nine live stories. Open `HeartWordData/revisions/hlm-nepali-stories-20261217/Review.html`.
+Review pronunciation, Simon's title in story 16 and the wording for children
+before publication. The live baseline below is unchanged.
+
+### December 17 · Listen & Play live
+
+Cloudflare `ed808bbe` serves [Listen & Play](heart-language-media-site.md).
+Stage future releases from `HeartWordData/revisions/hlm-children-20261217/site`.
+Verified all 1,042 files after retries and all 36 localized film and directory
+pages. Nepali narration currently covers nine distinct Mark 7 stories.
+
+### December 17 · Watch this character live
+
+Cloudflare `d2db2592` introduced the approved [scene links](heart-language-media-site.md).
+All 1,040 live file hashes matched. Chrome verified all 104 distinct starts
+across 11 editions, three directory languages, return navigation and blocked
+autoplay. The preflight audit checked 1,107 localized links. Shared crowd and disciple
+scenes give context. Individual faces in the older ensembles are uncertain.
+All 900 repository tests and 26 Python cast tests passed.
+
+### December 16 · Nepali interface and Mark 7 narration live
+
+Cloudflare `561cca0e` was the [Nepali release](heart-language-media-site.md).
+Its rollback files are in `HeartWordData/revisions/hlm-nepali-ui-20261216/site`.
+All 1,038 public hashes matched. Live checks covered 22 Nepali pages at three
+widths, all 13 portraits in the directory and both chapter editions, language
+switching, all nine original recordings and all 42 download headers. The
+218 Nepali QR codes decoded before deployment. Staging passed 900 repository
+and 22 Python cast tests. Fluent wording and pronunciation review remains
+recommended. The offline reviewer file stays private.
+
+### December 16 · Earlier bilingual film libraries release
+
+The [library release](heart-language-media-site.md) was Cloudflare
+version `3204dbb0`. Its rollback files are in
+`HeartWordData/revisions/hlm-libraries-20261216/site`. All 784 production
+files matched the local hashes. Live Chrome checks covered mobile and desktop
+navigation, language switching, copied links, QR display, bookmark redirects,
+English and Indonesian biography playback and video and audio starts in all
+three film languages. The 42 download headers matched. No WhatsApp messages
+were sent. Staging verified 436 QR codes and 738 profile controls. All 900
+repository tests and 18 Python cast tests passed before deployment.
+
+### December 16 · Private Nepali Mark 7 listening pilot
+
+Open `HeartWordData/revisions/nepali-mark7-biographies-20261216/index.html`
+offline. Nine Nepali retellings cover all 13 portraits. The English sources,
+Scripture references and review prompts accompany each clip. The MP3s and
+script are in `Mark-7-Nepali.zip`. ElevenLabs Alice v3 used 2,241 included
+credits for 2m47s. All nine were auditioned, decoded and played offline in
+Chrome at 320 and 1280 px. Ask a fluent Nepali reviewer about the accent,
+variable pronunciation of येशू, ख्रीष्ट for Messiah, फोनिके and vocabulary
+for children before publication. Production remains unchanged.
+
+### December 16 · English and Indonesian biography narration published
+
+The [336-file speaker release](heart-language-media-site.md) is the new
+production baseline, version `1a6abea3`. It contains 84 English and
+Indonesian recordings for the 42 distinct profiles. Both directories and
+the chapter profile panels use the same on-demand MP3s. Future releases
+reuse unchanged recordings and report missing ones before staging.
+Local playback, all 900 repository tests and 14 cast tests passed.
+No Hatam, Meyah or Nepali biography translations or recordings were made.
+
+### December 16 · Meet the Characters directory live
+
+The previous 250-file release introduced the directory.
+[English](https://heartlanguagemedia.com/characters) and
+[Indonesian](https://heartlanguagemedia.com/id/characters) each list 59
+portrayals across eight chapter casts. The existing staged publication
+command now regenerates both directories and updates the sitemap. Keep
+the separate review and deployment step. Films and PDFs are unchanged.
+
+### December 16 · Bilingual character profiles live
+
+Use the [246-file release](heart-language-media-site.md) as the new baseline.
+All 11 chapter editions have clickable portraits in English and Indonesian.
+All 332 portrait links across 16 guides target profiles with Scripture references.
+The [release command](../USER_WORKFLOW.md#meet-the-cast-at-publication) reuses
+the profile library and holds new or incomplete entries for review. Existing
+group portraits describe shared actions. Dan approved the distinctions
+recorded in the release notes. No character approvals or films changed.
+
+### December 16 · Indonesian cast translations automated
+
+The [release workflow](../USER_WORKFLOW.md#meet-the-cast-at-publication)
+automatically translates familiar names and roles. New labels no longer
+all require manual translation. The private `translation-review.json`
+collects uncertain cases for Dan before PDF generation. The current eight
+casts have no unresolved captions. A staging rebuild matched all 187
+published files, so production remains on `2bf2f9e2`.
+
+### December 16 · Automatic book mapping for chapter releases
+
+The [publication command](../USER_WORKFLOW.md#meet-the-cast-at-publication)
+now resolves staged catalog IDs to existing language, book and chapter
+records across 66 books. The release test used temporary projects to
+check 132 English and Indonesian PDFs, thumbnails and both sets of links.
+A fresh build from the real Mark projects matched all 187 files of
+`2bf2f9e2` byte for byte. No deployment, database migration, workspace
+creation or source ingestion change was needed.
+
+### December 16 · Bilingual cast guides published
+
+Use the [187-file release](heart-language-media-site.md) for future changes.
+The Indonesian catalog and all 11 chapter editions now open Indonesian
+one-page guides. English PDFs retain their original URLs and bytes.
+Every new chapter release includes a thumbnail and both guides using
+the [staged site command](../USER_WORKFLOW.md#meet-the-cast-at-publication).
+Publication remains a separate review and deployment step.
+
+### December 16 · Chapter guides and thumbnails published
+
+The [179-file website release](heart-language-media-site.md) supersedes
+the initial Nepali guide. All 11 chapter editions link to one-page guides
+for Hatam Mark 2:1–12 and 3–7, Meyah Mark 4 and Nepali Mark 7. Both catalogs
+have lazy-loaded thumbnails. The local and public Nepali PDF use completed
+film wording. Regenerate from approved portraits using the
+[publication workflow](../USER_WORKFLOW.md). No film or approval changed.
+
+### December 16 · Nepali Mark 7 cast guide published
+
+[Meet the Cast](https://heartlanguagemedia.com/nepali-mark-7#cast)
+opens the original one-page PDF. Both editions and both interface languages
+link to it. Use the [140-file release](heart-language-media-site.md) for
+future site work. No other chapters were changed.
+
 ### December 16 · Colab runtime reuse verified
 
 Modal H100 remains the default. [Colab](../production/COLAB.md) now
@@ -17,7 +147,11 @@ used isolated provider inputs. The chapter workflow was tested offline.
 900 repository tests, 14 bridge tests, typecheck and web build passed.
 Packet.ai remains untested and needs Dan's approval before spending.
 
-### December 16 · Live Colab verification
+### December 16 · Bilingual downloads and live Colab verification
+
+[Heart Language Media](heart-language-media-site.md) now offers English
+and Indonesian across all 16 pages. Share [Unduh film Hatam](https://heartlanguagemedia.com/id/#downloads)
+for direct access. Cloudflare deployment `19595562` passed public checks.
 
 Colab is configured for this Windows account. Restart any already running
 Studio server to load the private environment. The [live provider test](../production/COMPUTE_REVIEW.md#integrated-provider--december-16)

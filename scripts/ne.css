@@ -1,0 +1,27 @@
+@media(max-width:550px) {
+  .language-row .language-pick>* {padding:.55rem .5rem}
+  .language-row {gap:.15rem;font-size:.8rem}
+  .language-row .hatam-link {padding:.3rem 0}
+  .language-pick {margin-left:auto}
+}
+.language-pick [lang=ne], profile-audio select {font-family:system-ui,"Nirmala UI",Mangal,sans-serif;line-height:1.5}
+html[lang=ne] {--sans:"Nirmala UI",Mangal,system-ui,sans-serif;--serif:"Nirmala UI",Mangal,system-ui,sans-serif}
+html[lang=ne] body {font-family:var(--sans);line-height:1.65}
+html[lang=ne] :is(h1,h2,h3,h4,.chapter-label strong,.portrait strong,.intro h1,.hero-text h1,.highlights strong,.brand,.heading h1) {line-height:1.42;letter-spacing:normal;overflow-wrap:anywhere}
+html[lang=ne] .hero-text h1 {font-size:clamp(2rem,5vw,4rem)}
+html[lang=ne] :is(button,select,summary,.button,.options a,.share a,.cast-grid span) {line-height:1.55;letter-spacing:normal;white-space:normal}
+html[lang=ne] :is(.cast-person p,.story p,.heading p,.hero-text p,article>p){line-height:1.8;font-size:1.12rem}
+html[lang=ne] :is(.share a,.share button,.share summary,.chapter-label span,.formats div,.header-row nav,.save-label,.film-links) {font-size:1rem}
+html[lang=ne] .languages a {font-size:1.12rem}
+html[lang=ne] .brand,html[lang=ne] .language-pick [lang=en],html[lang=ne] .language-pick [lang=id]{font-family:system-ui,sans-serif}
+.ne-cast {display:inline-block;color:var(--terra);margin:.7rem 0;font-size:1.08rem;font-weight:650}
+.ne-info,.fallback {display:block;padding:1rem;background:#f2ead6;color:#513925;border-radius:.4rem;line-height:1.7}
+.ne-info {margin-block:1.2rem}
+.fallback {margin-top:1rem;font-size:1rem}
+@media(max-width:560px){
+ html[lang=ne] .intro span,html[lang=ne] .brand {white-space:normal}
+ html[lang=ne] .brand {font-size:.98rem}
+ html[lang=ne] .stream-tools select {min-width:0;max-width:100%}
+ html[lang=ne] .header-row nav {grid-template-columns:auto}
+ html[lang=ne] .library-title h1 {font-size:1.7rem}
+}

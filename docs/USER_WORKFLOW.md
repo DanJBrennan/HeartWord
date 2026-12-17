@@ -152,6 +152,113 @@ user can go back and adjust an individual scene's casting, action, or visuals
 and re-run just that stage rather than the whole chapter — this is a starting
 cut, not a final export.
 
+## Meet the Cast at publication
+
+Every chapter release includes a small catalog thumbnail, one-page
+English and Indonesian cast guides and linked character profiles. After portrait approval and chapter
+review, add the edition and its poster to a fresh staging copy of the site
+in both languages. From HeartWord on the production Windows machine, run
+`npm run cast:guides -- --out C:/Users/danbr/HeartWordData/revisions/cast-review/private --site C:/Users/danbr/HeartWordData/revisions/cast-review/site`.
+Python needs Pillow, ReportLab, PyMuPDF and beautifulsoup4. The command
+uses both staged catalogs to select projects by language, book and chapter, creates missing thumbnails
+from the film posters, and links the matching language PDF from both the
+film and the catalog. Indonesian names and roles are translated automatically
+using the existing captions, Bible names and common role patterns.
+
+If the command flags uncertain captions, open `translation-review.json`
+in the private output folder. Each item shows the original character name,
+verse references, possible translation when available, and why it needs review.
+Add the item's exact key and confirmed caption to `scripts/cast-id.json`
+and repeat the command. A key like `hatam:acts:13|Saul` applies only to
+that chapter. Use an unqualified English label only for a translation that
+is correct everywhere. The generated review report is replaced on each
+translation check. Do not publish an older staging copy after a failed check.
+After translations pass, check `profile-review.json` in the same folder.
+HeartWord matches known profiles, including chapter-specific groups,
+and creates reading prompts for unfamiliar roles from available shot references.
+A shot establishes where the film depicts someone. Check the passage before
+attributing a name, action or line to that person. Supply the checked English
+and Indonesian paragraphs and supporting references in
+`scripts/cast-profiles.json` under the suggested key. Use a qualified
+key such as `mark:7|Her daughter` when a role depends on the chapter.
+Rerun until both review files are empty lists. Test a portrait from each
+language's PDF and film page. A PDF opens the online profile on the main
+edition, so a new chapter's links go live when the staged site is published.
+Review the PDFs and both site languages before publishing only the site folder.
+The same `--site` command rebuilds `/characters` and `/id/characters`
+from both catalogs and the approved profile records. No separate directory
+entry is needed. Select the new chapter in the film filter and check a
+portrait, Scripture references and the link to the film before publishing.
+Recurring characters share one card per canonical identity. Alternate
+editions share their main chapter's entry. A standalone PDF run does not
+change the directory.
+
+### Film libraries and sharing
+
+Keep both homepage chapter cards in sync with each film page. Include a
+file size in the last description field of each format row and use the same
+download URLs on the film page. Staging the full site regenerates the
+language libraries, featured films, Read Along links, and sharing controls
+using the existing guide command. Check the phone view, open each new
+chapter, compare file sizes, and test a QR code before publishing. A new
+address will resolve publicly only after deployment. Keep the staging
+folder and private records separate.
+
+### Character scene links
+
+The full-site cast command automatically adds Listen & play to the English,
+Indonesian and Nepali homepages, character directories and film cast sections.
+It uses the existing approved portraits, profiles, recordings and Scripture
+references. Check the chapter filter, portrait speakers, next story, matching
+activity and print preview before publishing. Shared recordings play once per
+playlist. Nepali pages identify English stories where translation is pending.
+
+The same full-site cast command builds Watch this character links for each
+film profile and directory story. Check `scene-review.json` in the private
+output against the actual encoded film. For new chapters, stage after the
+final render. The selector uses the latest project's render timeline and
+canonical shot cast. It ranks dialogue, single-character shots, close framing,
+smaller groups and longer usable shots, then takes the earliest tie. It
+reports the render, shot, verse, framing and selection reason. Shots shorter
+than one second and unbound editorial inserts are skipped. Check for
+offscreen dialogue or characters missing from a generated group.
+
+Use the English film page runtime in minutes and seconds or set
+`data-duration-seconds` on its video. A missing or incompatible timeline
+or an uncovered character stops the build with the affected profiles in
+the report. For a custom cut or a correction, record the checked film slug,
+runtime, scene starts in seconds and profile anchors without the person-
+prefix in `scripts/cast-scenes.json`. Include a group explanation for
+ensemble scenes. Recheck overrides whenever a film is replaced, even if
+the new duration is identical. Only share timing for alternate editions
+when the image clock is unchanged. Rebuild and preview before deployment.
+
+### Biography audio
+
+Keep the existing `site/narration` folder in the staging copy. Both languages
+must have a recording for each distinct biography before the site build
+can finish. If the release stops, check `private/narration-needed.json`.
+Use `python scripts/cast_speech.py --private PRIVATE --site SITE` with the
+same private and site paths as the guide run. Without a credit allowance
+this only estimates the missing recordings. Review the paragraphs first.
+Either supply reviewed MP3s at the listed paths or, with Dan's authorization,
+add `--credits N` to generate the missing paragraphs using ElevenLabs.
+The cap includes prior requests logged in the same private folder. Use
+`--sample 1` for a pair of samples. Listen for names, complete sentences and
+pace. Rerun the staged guide command, then try Listen and Dengarkan on a
+phone. No credit is spent by the guide command or by visitors.
+Check changed guides for earlier chapters too, since the command rebuilds
+the full catalog from current approvals. Keep `provenance.json` private.
+Give the matching catalog entries a `language-book-chapter` ID such as
+`hatam-genesis-2`, `hatam-1-john-2` or `hatam-song-of-songs-1`. Use the exact
+book slug stored on the project. An edition suffix like `-read-along` gets
+its own poster thumbnail and shares the chapter's PDFs. The command reads
+existing approved projects. It does not enable workspace creation for new books.
+For a single pair of PDFs, replace `--site` and its path with
+`--chapter hatam:1-john:2`. The shorthand `--chapter hatam:6` still means
+Mark 6. With neither option the original eight chapters are built.
+See [website releases](plans/heart-language-media-site.md) for publishing.
+
 ## What the user does NOT have to do manually
 
 Scene breakdown, character casting, blocking/action decisions, and lip-sync are

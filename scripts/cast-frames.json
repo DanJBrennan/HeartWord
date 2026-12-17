@@ -1,0 +1,186 @@
+{
+  "c5b267aec7e64476ce932cab3f3c7b83c841b91f17a3353fab11e7b4c978f59b": {
+    "name": "Crowd witness (elder, grey beard)",
+    "frame": [
+      0.105,
+      0.12,
+      0.12
+    ]
+  },
+  "cd33c942d534bd5c2b0c527f2a54f3c4a356f45a01fb71c2d1c4e4fe64d482d7": {
+    "name": "Crowd witness (man, headwrap)",
+    "frame": [
+      0.104,
+      0.13,
+      0.13
+    ]
+  },
+  "ec3827ce568834f3848d153013dce5b4fb067a45979650e02ff93d46b821a49c": {
+    "name": "Crowd witness (older woman, cream headscarf)",
+    "frame": [
+      0.32,
+      0.17,
+      0.13
+    ]
+  },
+  "8921712925d82e4949699f14e3ea045615c61ae28eb85b55afd81977f17b8fd0": {
+    "name": "Crowd witness (older woman, rust headscarf)",
+    "frame": [
+      0.32,
+      0.146,
+      0.123
+    ]
+  },
+  "a9bfadce4f3e48d71d05474f005eec48f9810e1b4564ed82d7665d7d5a51e41b": {
+    "name": "Crowd witness (stern man, spokesperson)",
+    "frame": [
+      0.49,
+      0.146,
+      0.205
+    ]
+  },
+  "446bae801e3e3b759dd1690e46f8b5d92131d23d42284a76f36ed537bae793d1": {
+    "name": "Crowd witness (woman with child)",
+    "frame": [
+      0.455,
+      0.16,
+      0.118
+    ]
+  },
+  "d4ff77651946c861088d9bd90a71f3a2651e5ed84e0af6508153af314604f441": {
+    "name": "Crowd witness (young man)",
+    "frame": [
+      0.166,
+      0.069,
+      0.073
+    ]
+  },
+  "9c1e85687e45c315fabb40a1853b02019dd2eaa02cf343743b76a641ac2b6c91": {
+    "name": "Crowd witness (young woman)",
+    "frame": [
+      0.13,
+      0.14,
+      0.135
+    ]
+  },
+  "2b093e4995857d1b6005e9e157da62f84c957d56535252a6b6a8babf23867d88": {
+    "name": "Daughter of Jairus",
+    "frame": [
+      0.16,
+      0.4,
+      0.32
+    ]
+  },
+  "607152e145b1466bd8cdf0e9fd1bc1f5b9c467e2e1feb25bae7fe7f5f27256f6": {
+    "name": "Friend 1 (older, rust)",
+    "frame": [
+      0.16,
+      0.76,
+      0.24
+    ]
+  },
+  "4336e77fffbe1e1983439cba8851fe65f0286ae269c51b804683adc0d09e5514": {
+    "name": "Friend 2 (tall, olive)",
+    "frame": [
+      0.16,
+      0.76,
+      0.24
+    ]
+  },
+  "5385876c2931c8b3d2c462785f2ebf68cb6e13f2799de793b3730f9fafe72798": {
+    "name": "Friend 3 (broad, bald, slate-blue)",
+    "frame": [
+      0.16,
+      0.76,
+      0.24
+    ]
+  },
+  "d3c637b5039f3a18a2edf6a388752e94e9abbdfc747e517f0062cee178ce0196": {
+    "name": "Friend 4 (young, brown)",
+    "frame": [
+      0.16,
+      0.76,
+      0.24
+    ]
+  },
+  "b7ccbc17d4f56956ae20b3dfaac7c3e4f89f610f2684e578a0c72bd48ac5c274": {
+    "name": "Healed paralytic",
+    "frame": [
+      0.16,
+      0.76,
+      0.24
+    ]
+  },
+  "a415347ec4546d888705605401496d4787c298070ee636e976ba16a5fb4f90d2": {
+    "name": "Jairus",
+    "frame": [
+      0.14,
+      0.38,
+      0.28
+    ]
+  },
+  "b3d1df93d0d24cc9155b8ecbbff0f4f7ab9f0415752867bf8dff4bfb80ec4796": {
+    "name": "Man with Withered Hand",
+    "frame": [
+      0.5,
+      0.135,
+      0.32
+    ]
+  },
+  "3525a6b59ff6176e138489f1d46f9d128f4afd27f5762eaebcfd718ff232874a": {
+    "name": "Principal scribe",
+    "frame": [
+      0.166,
+      0.066,
+      0.08
+    ]
+  },
+  "74fccfa8c94392cb7196a1f1123f186b8fb6b5e9e812a16a3ef86646d7ca14d4": {
+    "name": "Scribe (middle-aged, tablet-bearer)",
+    "frame": [
+      0.127,
+      0.14,
+      0.125
+    ]
+  },
+  "72a4ab75f12bcc4257b02059685d1f99fcad36e75826e4a1aebc49ca5f7294cd": {
+    "name": "Scribe (older, stout)",
+    "frame": [
+      0.11,
+      0.13,
+      0.12
+    ]
+  },
+  "e4367ddbd7d13634c4e572de022b7699f80df497ddde112d44a3f7537b65371d": {
+    "name": "Scribe (younger, lean)",
+    "frame": [
+      0.868,
+      0.747,
+      0.255
+    ]
+  },
+  "f4bec3cb1592f82706c21c798a49d8dafd78f926dd5d4777f771683b2fad467f": {
+    "name": "Spokesman from House of Jairus",
+    "frame": [
+      0.14,
+      0.32,
+      0.28
+    ]
+  },
+  "f1c59913bb7336d763add8823ad2e6196cd32dcfbd109074482a629f7f93f848": {
+    "name": "Wife of Jairus (mother of the girl)",
+    "frame": [
+      0.145,
+      0.35,
+      0.285
+    ]
+  },
+  "4c3ba0978a8efe6c34eca3f5152d629ea9ca47142791408fb7b2986d31341a9d": {
+    "name": "Woman with the bleeding condition (Mark 5)",
+    "frame": [
+      0.145,
+      0.35,
+      0.285
+    ]
+  }
+}
