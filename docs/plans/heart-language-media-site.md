@@ -1,5 +1,19 @@
 # Heart Language Media website
 
+## Funding section removed · December 17, 2026 · Published
+
+Use `HeartWordData/revisions/hlm-no-funding-20261217/site` for future staging.
+Cloudflare `3f2ebb0a` replaced `ed808bbe`. Only the three homepages and
+three partnership pages changed. The [release patch](hlm-no-funding-20261217.patch)
+applies with `git apply` from the root of a copy of the previous site's
+public files. It reproduces all six published files byte for byte.
+The funding sections, links and legacy
+homepage fragment mappings are gone. All six public hashes matched and
+mobile checks verified the contact and prayer links in all three languages.
+The previous release retains the original content for possible restoration.
+The private Nepali draft predates this change. When resuming it, use this
+new baseline to avoid restoring the funding section.
+
 ## Nepali biographies · December 17, 2026 · Private review only
 
 In `HeartWordData/revisions/hlm-nepali-stories-20261217`, Review.html embeds
@@ -27,7 +41,7 @@ still targets the nine approved recordings. Only site contents are for deploymen
 
 ## Listen & Play · December 17, 2026 · Published
 
-Use `HeartWordData/revisions/hlm-children-20261217/site` for future staging.
+Archived at `HeartWordData/revisions/hlm-children-20261217/site`.
 Production version `ed808bbe` replaced `d2db2592` at 15:34 UTC.
 All 1,042 hashes matched after rollout retries. All 52 changed files matched
 on three further passes. Run `python live.py` for hashes and use Node with

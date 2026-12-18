@@ -1,0 +1,2 @@
+# Preserve the original HTML line endings in this release patch.
+hlm-no-funding-20261217.patch -text whitespace=cr-at-eol

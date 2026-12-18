@@ -1,16 +1,21 @@
 # Current Goal
 
+### December 17 · Funding section removed
+
+Cloudflare `3f2ebb0a` serves the [updated partnership pages](heart-language-media-site.md).
+Stage future releases from `HeartWordData/revisions/hlm-no-funding-20261217/site`.
+Keep the funding section off the site until Dan asks to restore it.
+
 ### December 17 · Nepali narration awaiting review
 
 The [private draft](heart-language-media-site.md) adds 33 recordings to the
 nine live stories. Open `HeartWordData/revisions/hlm-nepali-stories-20261217/Review.html`.
 Review pronunciation, Simon's title in story 16 and the wording for children
-before publication. The live baseline below is unchanged.
+before publication. Rebase the draft on the latest live site before release.
 
 ### December 17 · Listen & Play live
 
-Cloudflare `ed808bbe` serves [Listen & Play](heart-language-media-site.md).
-Stage future releases from `HeartWordData/revisions/hlm-children-20261217/site`.
+Cloudflare `ed808bbe` introduced [Listen & Play](heart-language-media-site.md).
 Verified all 1,042 files after retries and all 36 localized film and directory
 pages. Nepali narration currently covers nine distinct Mark 7 stories.
 

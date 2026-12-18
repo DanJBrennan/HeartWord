@@ -1,0 +1,117 @@
+--- a/index.html
++++ b/index.html
+@@ -467,3 +467,3 @@
+ </section>
+-<div data-anchors="how-do-we-do-that process-title wave-fill literacy lit-title sample-ref sample-count sample-art sample-text sample-prev sample-play sample-replay sample-rate sample-next sample-note score-studies score-studies-title languages languages-title hatam hatam-title hatam-case-study hatam-case-title other-title meyah meyah-field-feedback sougb nepali mission mission-title where-we-fit fit-title who-are-we team-title testimonials testimonials-title" data-info="about" hidden=""></div><div data-anchors="how-we-are-funded funding-title contact contact-title pray-with-us prayer-title" data-info="partner" hidden=""></div></main>
++<div data-anchors="how-do-we-do-that process-title wave-fill literacy lit-title sample-ref sample-count sample-art sample-text sample-prev sample-play sample-replay sample-rate sample-next sample-note score-studies score-studies-title languages languages-title hatam hatam-title hatam-case-study hatam-case-title other-title meyah meyah-field-feedback sougb nepali mission mission-title where-we-fit fit-title who-are-we team-title testimonials testimonials-title" data-info="about" hidden=""></div><div data-anchors="contact contact-title pray-with-us prayer-title" data-info="partner" hidden=""></div></main>
+ <footer class="site-footer">
+--- a/partner.html
++++ b/partner.html
+@@ -46,28 +46,3 @@
+ </header>
+-<main id="main"><div class="wrap library-title"><h1>Partner with us</h1></div><div class="wrap info-links"><a href="#how-we-are-funded">How we are funded</a><a href="#contact">Work with us</a><a href="#pray-with-us">Pray with us</a></div><section aria-labelledby="funding-title" class="funding-section" id="how-we-are-funded">
+-<div class="wrap section">
+-<div class="section-head funding-heading">
+-<h2 id="funding-title">How we are funded</h2>
+-<p>Heart Language Media is self-funded. That lets us make Scripture films without redirecting money from other ministries.</p>
+-</div>
+-<div class="funding-grid">
+-<article class="funding-card">
+-<h3>What we can make today</h3>
+-<p class="funding-number">About 3 weeks <span>per chapter</span></p>
+-<p>Our budget limits how many chapters we can produce. We use in-house computers for video generation and run the open-source <a href="https://github.com/meituan-longcat/LongCat-Video">LongCat</a> lip-sync tool on rented NVIDIA H100 GPU time. Our current included GPU allowance covers lip-sync for about two chapter films per month.</p>
+-<p>We keep looking for ways to work faster within our budget.</p>
+-</article>
+-<article class="funding-card">
+-<h3>How we can make more</h3>
+-<p>We’re already set up to rent NVIDIA GPU time by the minute or less. Renting several GPUs lets us generate many shots at once, so production can run in parallel across chapters and potentially hundreds of languages.</p>
+-<p class="funding-number">About $172 <span>in GPU rental to generate 10 minutes of footage</span></p>
+-<p>At roughly 15 seconds of footage per GPU-hour, generating a full 10-minute chapter takes about 40 GPU-hours. At <a href="https://modal.com/pricing">Modal’s listed NVIDIA H100 SXM rate</a> of $4.29 per GPU-hour, that comes to $171.60 for video generation. Retries, audio, editing, and review can add to the cost.</p>
+-</article>
+-</div>
+-<div class="funding-vision">
+-<h3>A video Bible for every language</h3>
+-<p>Our vision is a video Bible made for each language community. We’re focusing on Mark, Acts, and the other Gospels. We plan to continue with Revelation and Genesis, then the rest of Scripture.</p>
+-</div>
+-</div>
+-</section><section aria-labelledby="contact-title" class="contact section" id="contact">
++<main id="main"><div class="wrap library-title"><h1>Partner with us</h1></div><div class="wrap info-links"><a href="#contact">Work with us</a><a href="#pray-with-us">Pray with us</a></div><section aria-labelledby="contact-title" class="contact section" id="contact">
+ <div class="wrap">
+--- a/id/index.html
++++ b/id/index.html
+@@ -251,3 +251,3 @@
+ </section>
+-<div data-anchors="how-do-we-do-that process-title wave-fill literacy lit-title sample-ref sample-count sample-art sample-text sample-prev sample-play sample-replay sample-rate sample-next sample-note score-studies score-studies-title languages languages-title hatam hatam-title hatam-case-study hatam-case-title other-title meyah meyah-field-feedback sougb nepali mission mission-title where-we-fit fit-title who-are-we team-title testimonials testimonials-title" data-info="about" hidden=""></div><div data-anchors="how-we-are-funded funding-title contact contact-title pray-with-us prayer-title" data-info="partner" hidden=""></div></main>
++<div data-anchors="how-do-we-do-that process-title wave-fill literacy lit-title sample-ref sample-count sample-art sample-text sample-prev sample-play sample-replay sample-rate sample-next sample-note score-studies score-studies-title languages languages-title hatam hatam-title hatam-case-study hatam-case-title other-title meyah meyah-field-feedback sougb nepali mission mission-title where-we-fit fit-title who-are-we team-title testimonials testimonials-title" data-info="about" hidden=""></div><div data-anchors="contact contact-title pray-with-us prayer-title" data-info="partner" hidden=""></div></main>
+ <footer class="site-footer">
+--- a/id/partner.html
++++ b/id/partner.html
+@@ -46,28 +46,3 @@
+ </header>
+-<main id="main"><div class="wrap library-title"><h1>Kerja sama</h1></div><div class="wrap info-links"><a href="#how-we-are-funded">Sumber dana kami</a><a href="#contact">Kerja sama</a><a href="#pray-with-us">Berdoa bersama kami</a></div><section aria-labelledby="funding-title" class="funding-section" id="how-we-are-funded">
+-<div class="wrap section">
+-<div class="section-head funding-heading">
+-<h2 id="funding-title">Sumber dana kami</h2>
+-<p>Heart Language Media dibiayai secara mandiri. Dengan demikian, kami dapat membuat film Alkitab tanpa mengalihkan dana dari pelayanan lain.</p>
+-</div>
+-<div class="funding-grid">
+-<article class="funding-card">
+-<h3>Kemampuan produksi saat ini</h3>
+-<p class="funding-number">Sekitar 3 minggu <span>per pasal</span></p>
+-<p>Anggaran membatasi jumlah pasal yang dapat kami buat. Kami menggunakan komputer sendiri untuk menghasilkan video dan menjalankan perangkat lunak sumber terbuka <a href="https://github.com/meituan-longcat/LongCat-Video">LongCat</a> untuk menyelaraskan gerak bibir dengan menyewa GPU NVIDIA H100. Jatah GPU kami saat ini cukup untuk menyelaraskan gerak bibir dalam sekitar dua film pasal setiap bulan.</p>
+-<p>Kami terus mencari cara untuk bekerja lebih cepat sesuai anggaran.</p>
+-</article>
+-<article class="funding-card">
+-<h3>Cara meningkatkan produksi</h3>
+-<p>Kami sudah dapat menyewa GPU NVIDIA per menit atau lebih singkat. Dengan beberapa GPU, kami bisa membuat banyak adegan sekaligus untuk berbagai pasal dan kelak mungkin untuk ratusan bahasa.</p>
+-<p class="funding-number">Sekitar US$172 <span>untuk sewa GPU guna menghasilkan 10 menit video</span></p>
+-<p>Dengan hasil sekitar 15 detik video per jam penggunaan GPU, satu pasal berdurasi 10 menit memerlukan sekitar 40 jam GPU. Menurut <a href="https://modal.com/pricing">tarif NVIDIA H100 SXM yang tercantum di Modal</a> sebesar US$4,29 per jam GPU, biaya pembuatan video mencapai US$171,60. Pengulangan, audio, penyuntingan, dan peninjauan dapat menambah biaya.</p>
+-</article>
+-</div>
+-<div class="funding-vision">
+-<h3>Alkitab video untuk setiap bahasa</h3>
+-<p>Kami ingin ada Alkitab video bagi setiap masyarakat bahasa. Kami berfokus pada Markus, Kisah Para Rasul, dan kitab-kitab Injil lainnya. Kami berencana melanjutkan dengan Wahyu dan Kejadian, kemudian bagian Alkitab lainnya.</p>
+-</div>
+-</div>
+-</section><section aria-labelledby="contact-title" class="contact section" id="contact">
++<main id="main"><div class="wrap library-title"><h1>Kerja sama</h1></div><div class="wrap info-links"><a href="#contact">Kerja sama</a><a href="#pray-with-us">Berdoa bersama kami</a></div><section aria-labelledby="contact-title" class="contact section" id="contact">
+ <div class="wrap">
+--- a/ne/index.html
++++ b/ne/index.html
+@@ -250,3 +250,3 @@
+ </section>
+-<div data-anchors="how-do-we-do-that process-title wave-fill literacy lit-title sample-ref sample-count sample-art sample-text sample-prev sample-play sample-replay sample-rate sample-next sample-note score-studies score-studies-title languages languages-title hatam hatam-title hatam-case-study hatam-case-title other-title meyah meyah-field-feedback sougb nepali mission mission-title where-we-fit fit-title who-are-we team-title testimonials testimonials-title" data-info="about" hidden=""></div><div data-anchors="how-we-are-funded funding-title contact contact-title pray-with-us prayer-title" data-info="partner" hidden=""></div></main>
++<div data-anchors="how-do-we-do-that process-title wave-fill literacy lit-title sample-ref sample-count sample-art sample-text sample-prev sample-play sample-replay sample-rate sample-next sample-note score-studies score-studies-title languages languages-title hatam hatam-title hatam-case-study hatam-case-title other-title meyah meyah-field-feedback sougb nepali mission mission-title where-we-fit fit-title who-are-we team-title testimonials testimonials-title" data-info="about" hidden=""></div><div data-anchors="contact contact-title pray-with-us prayer-title" data-info="partner" hidden=""></div></main>
+ <footer class="site-footer">
+--- a/ne/partner.html
++++ b/ne/partner.html
+@@ -46,28 +46,3 @@
+ </header>
+-<main id="main"><aside class="ne-info wrap">आफ्नो भाषाको पाठ र रेकर्डिङ उपलब्ध गराउन, चलचित्र जाँच्न वा समुदायमा देखाउन चाहनुहुन्छ? हामीलाई info@heartlanguagemedia.com मा लेख्नुहोस्।<br/><small>थप विवरण अङ्ग्रेजीमा छ।</small></aside><div class="wrap library-title"><h1>हामीसँग सहकार्य गर्नुहोस्</h1></div><div class="wrap info-links"><a href="#how-we-are-funded">आर्थिक स्रोत</a><a href="#contact">हामीसँग काम गर्नुहोस्</a><a href="#pray-with-us">हामीसँग प्रार्थना गर्नुहोस्</a></div><section aria-labelledby="funding-title" class="funding-section" id="how-we-are-funded">
+-<div class="wrap section">
+-<div class="section-head funding-heading">
+-<h2 id="funding-title">आर्थिक स्रोत</h2>
+-<p>Heart Language Media ले आफ्नै खर्चमा काम गर्छ। यसले अरू सेवाको रकम नलिई बाइबलका चलचित्र बनाउन मदत गर्छ।</p>
+-</div>
+-<div class="funding-grid">
+-<article class="funding-card">
+-<h3>आज हामी के बनाउन सक्छौँ</h3>
+-<p class="funding-number">करिब ३ हप्ता <span>प्रति अध्याय</span></p>
+-<p>Our budget limits how many chapters we can produce. We use in-house computers for video generation and run the open-source <a href="https://github.com/meituan-longcat/LongCat-Video">LongCat</a> lip-sync tool on rented NVIDIA H100 GPU time. Our current included GPU allowance covers lip-sync for about two chapter films per month.</p>
+-<p>We keep looking for ways to work faster within our budget.</p>
+-</article>
+-<article class="funding-card">
+-<h3>हामी कसरी अझ धेरै बनाउन सक्छौँ</h3>
+-<p>We’re already set up to rent NVIDIA GPU time by the minute or less. Renting several GPUs lets us generate many shots at once, so production can run in parallel across chapters and potentially hundreds of languages.</p>
+-<p class="funding-number">About $172 <span>in GPU rental to generate 10 minutes of footage</span></p>
+-<p>At roughly 15 seconds of footage per GPU-hour, generating a full 10-minute chapter takes about 40 GPU-hours. At <a href="https://modal.com/pricing">Modal’s listed NVIDIA H100 SXM rate</a> of $4.29 per GPU-hour, that comes to $171.60 for video generation. Retries, audio, editing, and review can add to the cost.</p>
+-</article>
+-</div>
+-<div class="funding-vision">
+-<h3>A video Bible for every language</h3>
+-<p>Our vision is a video Bible made for each language community. We’re focusing on Mark, Acts, and the other Gospels. We plan to continue with Revelation and Genesis, then the rest of Scripture.</p>
+-</div>
+-</div>
+-</section><section aria-labelledby="contact-title" class="contact section" id="contact">
++<main id="main"><aside class="ne-info wrap">आफ्नो भाषाको पाठ र रेकर्डिङ उपलब्ध गराउन, चलचित्र जाँच्न वा समुदायमा देखाउन चाहनुहुन्छ? हामीलाई info@heartlanguagemedia.com मा लेख्नुहोस्।<br/><small>थप विवरण अङ्ग्रेजीमा छ।</small></aside><div class="wrap library-title"><h1>हामीसँग सहकार्य गर्नुहोस्</h1></div><div class="wrap info-links"><a href="#contact">हामीसँग काम गर्नुहोस्</a><a href="#pray-with-us">हामीसँग प्रार्थना गर्नुहोस्</a></div><section aria-labelledby="contact-title" class="contact section" id="contact">
+ <div class="wrap">
