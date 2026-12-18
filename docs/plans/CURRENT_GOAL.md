@@ -1,9 +1,17 @@
 # Current Goal
 
+### December 17 · Website source moved to GitHub
+
+Use the [private website repository](https://github.com/DanJBrennan/HeartLanguageMedia)
+as the staging baseline. Its initial commit `9f9bd44` matches all 1,042
+published files. The 33 unreviewed recordings remain outside the repository.
+Pushes to `main` now publish automatically. The README-only verification
+commit `205557b` triggered Cloudflare version `08b2d03b` at 100% traffic.
+
 ### December 17 · Funding section removed
 
-Cloudflare `3f2ebb0a` serves the [updated partnership pages](heart-language-media-site.md).
-Stage future releases from `HeartWordData/revisions/hlm-no-funding-20261217/site`.
+Cloudflare `3f2ebb0a` introduced the [updated partnership pages](heart-language-media-site.md).
+The original snapshot is `HeartWordData/revisions/hlm-no-funding-20261217/site`.
 Keep the funding section off the site until Dan asks to restore it.
 
 ### December 17 · Nepali narration awaiting review

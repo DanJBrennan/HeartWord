@@ -1,8 +1,27 @@
 # Heart Language Media website
 
+## Private website repository · December 17, 2026
+
+Start with an up-to-date copy of `site/` on the main branch of
+[HeartLanguageMedia](https://github.com/DanJBrennan/HeartLanguageMedia).
+The local checkout is `C:/Users/danbr/OneDrive/Documents/HeartLanguageMedia`.
+HeartWord generates release assets in a separate staging folder. Copy
+only reviewed public output back to the website checkout. Keep private
+drafts, credentials, review files and unapproved recordings outside it.
+The 1,042 files in commit `9f9bd44` match the live import from `3f2ebb0a`.
+
+Pushes to `main` deploy automatically to the existing `heart-language-media`
+Worker. Branch previews are disabled. Review changes on a branch before
+merging. The GitHub app is restricted to this repository. The managed
+Cloudflare build token has account-wide permissions, so limit write access.
+The build runs `npx --yes wrangler@4.176.0 deploy` from the repository root.
+After the Workers Builds check succeeds, run `python verify.py` from a
+clean checkout of the deployed commit to compare every tracked site file.
+The README-only test commit `205557b` triggered version `08b2d03b` in 43 seconds.
+
 ## Funding section removed · December 17, 2026 · Published
 
-Use `HeartWordData/revisions/hlm-no-funding-20261217/site` for future staging.
+Archived at `HeartWordData/revisions/hlm-no-funding-20261217/site`.
 Cloudflare `3f2ebb0a` replaced `ed808bbe`. Only the three homepages and
 three partnership pages changed. The [release patch](hlm-no-funding-20261217.patch)
 applies with `git apply` from the root of a copy of the previous site's
