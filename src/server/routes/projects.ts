@@ -136,16 +136,32 @@ projectsRouter.post("/:id/run", async (req, res) => {
     return;
   }
 
+  const motion = req.body?.videoProvider;
+  if (motion !== undefined && motion !== "packet" && motion !== "ltx") {
+    res.status(400).json({error:"Choose local LTX or Packet for chapter motion."});
+    return;
+  }
+  const prepare = (speech?: Parameters<typeof runPipeline>[1]) => motion
+    ? runPipeline(req.params.id, speech, motion)
+    : speech ? runPipeline(req.params.id, speech) : runPipeline(req.params.id);
   const provider = req.body?.lipSyncProvider;
   const gpu = req.body?.modalGpu;
   const version = req.body?.modalVersion;
   const limit = req.body?.colabLimitCU;
+  if (provider === "packet") {
+    if (gpu !== undefined || version !== undefined || limit !== undefined) {
+      res.status(400).json({error:"Packet LongCat 1.6 cannot use Modal or Colab settings."});
+      return;
+    }
+    res.json(await prepare({provider}));
+    return;
+  }
   if (provider === "colab" || limit !== undefined) {
     if (provider !== "colab" || !validColabLimit(limit) || limit < minimumColabCU || gpu !== undefined || version !== undefined) {
       res.status(400).json({error:"Colab requires at least 2.34 CU and no Modal overrides."});
       return;
     }
-    res.json(await runPipeline(req.params.id, { provider, colabLimitCU: limit }));
+    res.json(await prepare({ provider, colabLimitCU: limit }));
     return;
   }
   if (version !== undefined && (provider !== "modal" || !["1.5","1.6"].includes(version))) {
@@ -158,8 +174,8 @@ projectsRouter.post("/:id/run", async (req, res) => {
     return;
   }
   const result = provider === "modal"
-    ? await runPipeline(req.params.id, { provider, modalGpu: gpu ?? defaultModalLongCatGpu, ...(version ? {modalVersion:version} : {}) })
-    : await runPipeline(req.params.id);
+    ? await prepare({ provider, modalGpu: gpu ?? defaultModalLongCatGpu, ...(version ? {modalVersion:version} : {}) })
+    : await prepare();
   res.json(result);
 });
 

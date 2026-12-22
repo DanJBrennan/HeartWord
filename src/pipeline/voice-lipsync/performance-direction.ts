@@ -89,7 +89,7 @@ export function checkFilmSpend(db:DatabaseSync,projectId:string,upperBoundUsd:nu
 }
 /** Historical API name retained for existing stage-5 and producer callers. */
 export const checkAvatarSpend = checkFilmSpend;
-type AvatarReservation = { reservationId: string; shotId: string; upperBoundUsd: number; modalGpu?: ModalLongCatGpu; colabLimitCU?: number };
+type AvatarReservation = { packet?: boolean; reservationId: string; shotId: string; upperBoundUsd: number; modalGpu?: ModalLongCatGpu; colabLimitCU?: number };
 
 export function findOutstandingAvatarReservation(db: DatabaseSync, projectId: string, shotId: string): AvatarReservation | undefined {
   const row = db.prepare(`SELECT r.payload FROM edit_commands r
@@ -100,12 +100,12 @@ export function findOutstandingAvatarReservation(db: DatabaseSync, projectId: st
   return row ? JSON.parse(String(row.payload)) as AvatarReservation : undefined;
 }
 
-export function reserveAvatarSpend(db:DatabaseSync,projectId:string,shotId:string,upperBoundUsd:number,modalGpu?:ModalLongCatGpu,colabLimitCU?:number) {
+export function reserveAvatarSpend(db:DatabaseSync,projectId:string,shotId:string,upperBoundUsd:number,modalGpu?:ModalLongCatGpu,colabLimitCU?:number,packetId?:string) {
   db.exec("BEGIN IMMEDIATE");
   try {
     if(findOutstandingAvatarReservation(db,projectId,shotId)) throw new Error("A speaking request for this shot is still outstanding; reconcile the original request before retrying.");
     checkAvatarSpend(db,projectId,upperBoundUsd);
-    const reservationId=randomUUID();append(db,projectId,"reserve_avatar_spend",{reservationId,shotId,upperBoundUsd,modalGpu,colabLimitCU},`avatar-reservation:${reservationId}`);
+    const reservationId=packetId??randomUUID();append(db,projectId,"reserve_avatar_spend",{reservationId,shotId,upperBoundUsd,modalGpu,colabLimitCU,packet:packetId?true:undefined},`avatar-reservation:${reservationId}`);
     db.exec("COMMIT");return reservationId;
   }catch(error){db.exec("ROLLBACK");throw error;}
 }

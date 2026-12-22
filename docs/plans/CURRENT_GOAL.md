@@ -8,6 +8,13 @@ published files. The 33 unreviewed recordings remain outside the repository.
 Pushes to `main` now publish automatically. The README-only verification
 commit `205557b` triggered Cloudflare version `08b2d03b` at 100% traffic.
 
+### Optional Packet.ai rendering
+
+[Packet.ai](../production/PACKET.md) is selectable independently for LTX
+2.5 and LongCat 1.6. Defaults and active chapter edits are unchanged.
+Isolated checks covered account access, existing Packet media, spending
+and recovery. A paid end-to-end run of the integrated worker remains unverified.
+
 ### December 17 · Funding section removed
 
 Cloudflare `3f2ebb0a` introduced the [updated partnership pages](heart-language-media-site.md).

@@ -1,6 +1,8 @@
 /** Stage 5 owns the complete cast master and speaking-picture treatment.
  * Narration is never sent to lip-sync: only an on-camera, cast speaker with
  * an approved voice, accepted keyframe, and aligned source segment is eligible. */
+import { PacketLongCatProvider } from "../../providers/packet/index.js";
+import { bounds, checkPacket } from "../../providers/packet/worker.js";
 import { runColabBatch, type ColabJob, checkColab, ColabHeld, ColabLongCatLipSyncProvider, colabDebit, minimumColabCU, validColabLimit, type ColabUsage } from "../../providers/colab/index.js";
 import { captionWarning } from "./candidate-selection.js";
 import { randomUUID } from "node:crypto";
@@ -23,7 +25,7 @@ function lipSyncCharacter(shot: ReadyShot) {
 }
 
 export interface VoiceLipSyncOptions {
-  provider?: "kling" | "modal" | "colab";
+  provider?: "packet" | "kling" | "modal" | "colab";
   colabLimitCU?: number;
   modalGpu?: ModalLongCatGpu;
   modalVersion?: "1.6" | "1.5";
@@ -58,7 +60,7 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
       .get(projectId,`modal-render:${reservation.reservationId}`)) return [];
     // Legacy Modal reservations did not store a GPU. The original request's
     // reservation-keyed receipt identifies the provider on those runs.
-    return reservation.colabLimitCU || reservation.modalGpu || existsSync(join(modalRenderDirectory(dataDir, reservation.reservationId), "modal.json"))
+    return reservation.packet || reservation.colabLimitCU || reservation.modalGpu || existsSync(join(modalRenderDirectory(dataDir, reservation.reservationId), "modal.json"))
       ? [[shot.id, reservation] as const] : [];
   }));
   const recovering = recoveries.size > 0;
@@ -78,8 +80,9 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     if (!recovering) checkAvatarSpend(db, projectId, 0);
   } catch (error) { return {ok:false,reasoning:(error as Error).message}; }
   const provider = options.provider ?? process.env.HEARTWORD_LIPSYNC_PROVIDER ?? "modal";
-  if (!recovering && provider !== "kling" && provider !== "modal" && provider !== "colab") return {ok:false,reasoning:"Choose kling, colab or modal explicitly; no provider fallback was attempted."};
+  if (!recovering && provider !== "kling" && provider !== "modal" && provider !== "colab" && provider !== "packet") return {ok:false,reasoning:"Choose packet, kling, colab or modal explicitly; no provider fallback was attempted."};
   let remainingCU = options.colabLimitCU ?? 0;
+  if (!recovering && provider === "packet" && (options.modalGpu || options.modalVersion || options.colabLimitCU !== undefined)) return {ok:false,reasoning:"Packet LongCat 1.6 cannot use Modal or Colab overrides."};
   if (!recovering && provider === "colab" && (!validColabLimit(remainingCU) || options.modalGpu || options.modalVersion)) {
     return {ok:false, reasoning:"Select Colab 1.6 with a compute-unit limit and no Modal overrides."};
   }
@@ -87,7 +90,7 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
   let modalGpu: ModalLongCatGpu = defaultModalLongCatGpu;
   let modalReservationUsd = 0;
   let modalVersion = options.modalVersion;
-  if (!recovering && (provider === "modal" || provider === "colab") && pendingShots.length) {
+  if (!recovering && (provider === "modal" || provider === "colab" || provider === "packet") && pendingShots.length) {
     if (provider === "modal") {
       const requestedGpu = options.modalGpu ?? process.env.HEARTWORD_MODAL_GPU ?? defaultModalLongCatGpu;
       if (!isModalLongCatGpu(requestedGpu)) return {ok:false,reasoning:"Choose A100-80GB or H100 for Modal LongCat."};
@@ -99,7 +102,8 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
         if (visible.count !== 1) throw new Error(`LongCat needs a single visible speaker in shot ${shot.id}.`);
         modalLongCatPrompt(lipSyncCharacter(shot), directions.get(shot.id), options.performancePrompts?.[shot.id]);
       }
-      if (provider === "colab") await checkColab(remainingCU);
+      if (provider === "packet") { checkAvatarSpend(db,projectId,bounds.longcat); await checkPacket("longcat"); }
+      else if (provider === "colab") await checkColab(remainingCU);
       else {
         const checked = await checkModalLongCat(modalGpu, options.modalVersion);
         modalReservationUsd = checked.reservationUsd;
@@ -150,7 +154,8 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     if (colabLimit !== undefined && !recovery && colabLimit < minimumColabCU) {
       return {ok:false, reasoning:`Colab stopped before ${shot.id}. Insufficient CU remaining. Retained ${made} candidate(s) for review.`};
     }
-    const upperBoundUsd = colabLimit !== undefined ? 0 : provider === "modal" ? modalReservationUsd
+    const packet = recovery ? recovery.packet === true : provider === "packet";
+    const upperBoundUsd = packet ? bounds.longcat : colabLimit !== undefined ? 0 : provider === "modal" ? modalReservationUsd
       : Math.ceil(Math.max(2000, audio.endMs - audio.startMs) / 1000) * AVATAR_RESERVATION_RATE_USD;
     let authorization: ReturnType<typeof productionAuthorization>;
     try { authorization = productionAuthorization(db, dataDir, projectId); }
@@ -158,12 +163,13 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     let reservationId: string;
     try {
       reservationId = recovery?.reservationId
-        ?? reserveAvatarSpend(db, projectId, shot.id, upperBoundUsd, provider === "modal" ? modalGpu : undefined, colabLimit);
+        ?? (packet ? randomUUID() : reserveAvatarSpend(db, projectId, shot.id, upperBoundUsd, provider === "modal" ? modalGpu : undefined, colabLimit));
     } catch (error) { return {ok:false,reasoning:(error as Error).message}; }
 
     if (preparing) {
       recoveries.set(shot.id, {reservationId,shotId:shot.id,upperBoundUsd,colabLimitCU:colabLimit});
     }
+    let packetReserved = !!recovery;
     const syncOptions = { avatarDirection: directions.get(shot.id), requestId: reservationId,
       authorizeSubmission: authorization.assertCurrent,
       productionRevision: { runId: authorization.runId, briefHash: authorization.briefHash } };
@@ -173,7 +179,13 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     let colabUsage: ColabUsage | undefined;
     try {
       authorization.assertCurrent();
-      if (colabLimit !== undefined) {
+      if (packet) {
+        const sync = new PacketLongCatProvider(dataDir,options.performancePrompts?.[shot.id]);
+        result = await sync.sync(character,audio,frame,syncOptions,!!recovery,()=>{
+          reserveAvatarSpend(db,projectId,shot.id,upperBoundUsd,undefined,undefined,reservationId);
+          packetReserved = true;
+        });
+      } else if (colabLimit !== undefined) {
         const colab = new ColabLongCatLipSyncProvider(dataDir, colabLimit, options.performancePrompts?.[shot.id]);
         if (preparing) {
           batch.push(await colab.prepare(character, audio, frame, syncOptions));
@@ -193,6 +205,7 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
         result = await sync.sync(character, audio, frame, syncOptions);
       }
     } catch (error) {
+      if (packet && !packetReserved) return {ok:false,reasoning:"Packet stopped before launch. "+(error as Error).message};
       if (preparing) return {ok:false, reasoning:"Colab preparation stopped before submission. " + (error as Error).message};
       if (error instanceof ColabHeld) {
         closeColabReservation(db, projectId, shot.id, reservationId, { heldReceipt: error.receiptPath });
@@ -210,7 +223,7 @@ const runVoiceLipSyncImpl = async (projectId:string,onlyShotIds:readonly string[
     // producer accepts this particular attempt.
     db.exec("BEGIN IMMEDIATE");
     try {
-      if (colabLimit !== undefined && db.prepare("SELECT id FROM edit_commands WHERE idempotency_key=?").get(`avatar-settled:${reservationId}`)) {
+      if ((packet || colabLimit !== undefined) && db.prepare("SELECT id FROM edit_commands WHERE idempotency_key=?").get(`avatar-settled:${reservationId}`)) {
         db.exec("COMMIT");
         return;
       }

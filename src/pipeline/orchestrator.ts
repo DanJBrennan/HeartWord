@@ -172,7 +172,7 @@ function validCompletion(projectId: string, stage: string, input: string, depend
   return row && outputIsStillUsable(projectId, stage) ? row : undefined;
 }
 
-export async function runPipeline(projectId: string, lipSync?: Pick<VoiceLipSyncOptions, "provider" | "modalGpu" | "modalVersion" | "colabLimitCU">): Promise<OrchestratorRunResult> {
+export async function runPipeline(projectId: string, lipSync?: Pick<VoiceLipSyncOptions, "provider" | "modalGpu" | "modalVersion" | "colabLimitCU">, motion?: "packet" | "ltx"): Promise<OrchestratorRunResult> {
   const db = getDb(); const results: OrchestratorRunResult["results"] = []; let dependency = hash("root");
   try { readConfirmedSpeechRuns(db, projectId); }
   catch (error) { return { projectId, results: [{ stage: "scene_breakdown", ok: false, reasoning: (error as Error).message }], stoppedAt: "scene_breakdown" }; }
@@ -211,6 +211,8 @@ export async function runPipeline(projectId: string, lipSync?: Pick<VoiceLipSync
     try {
       result = stage.name === "qc" && outputIsStillUsable(projectId, "qc")
         ? { ok: true, reasoning: "Reused the retained finishing approval of the current render; no review call was made." }
+        : motion && stage.name === "media_generation"
+        ? await runMediaGeneration(projectId, undefined, undefined, motion)
         : lipSync && stage.name === "voice_lipsync"
         ? await runVoiceLipSync(projectId, undefined, lipSync)
         : await stage.run(projectId);
