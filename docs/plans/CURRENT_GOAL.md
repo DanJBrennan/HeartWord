@@ -12,8 +12,17 @@ commit `205557b` triggered Cloudflare version `08b2d03b` at 100% traffic.
 
 [Packet.ai](../production/PACKET.md) is selectable independently for LTX
 2.5 and LongCat 1.6. Defaults and active chapter edits are unchanged.
-Isolated checks covered account access, existing Packet media, spending
-and recovery. A paid end-to-end run of the integrated worker remains unverified.
+December 22 live validation on the isolated branch used private copies of
+Hatam Mark 8 inputs. Both provider classes completed through the paid worker
+in London after an unallocated US launch returned HTTP 409. LTX 2.5 with
+GPU text encoding produced 193 frames for 2.07 in 6m15s. The lower hand
+starts opening at 7.33s. LongCat 1.6 produced the same file as the earlier
+Packet test of 4.06 in 21m54s, including both segments and the full 5.70s
+audio. Both instances were removed. The observed wallet debit was $0.13
+($0.04 and $0.09) versus about $0.36 for elapsed time at the quoted rate.
+These are validation observations, not price guarantees. The live test used
+an isolated spending check and bypassed the production UI and film ledger.
+No published media or production configuration changed.
 
 ### December 17 · Funding section removed
 
