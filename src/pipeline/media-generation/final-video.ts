@@ -1,3 +1,4 @@
+import { videoSpend } from "./video-spend.js";
 import { randomUUID } from "node:crypto";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
@@ -61,7 +62,8 @@ export async function generateNonSpeakingVideoCandidate(db:DatabaseSync, project
   if (prior) return {status:"held" as const,attemptId:prior.id,reason:`Existing final-video candidate is ${prior.status}; reconcile or review it before another request.`};
   const local = providers.primaryBackend === "ltx";
   if (durationSeconds !== 8 && (durationSeconds !== 10 || !local)) throw new Error("Ten-second non-speaking coverage requires the configured local LTX backend; other final requests remain eight seconds.");
-  if (local) {
+  const ltx = local || providers.primaryBackend === "packet";
+  if (ltx) {
     const unfinished = db.prepare("SELECT id,status FROM video_generation_jobs WHERE shot_id=? AND status IN ('active','held') ORDER BY updated_at DESC LIMIT 1").get(shotId) as {id:string;status:string}|undefined;
     if (unfinished) return {status:"held" as const,reason:`LTX job ${unfinished.id} is ${unfinished.status}; reconcile its retained output before another submission.`};
   }
@@ -93,15 +95,16 @@ NON-SPEAKING VIDEO RULE: Do not generate dialogue, narration, singing, lip-sync 
 NATURAL CROWD MOTION RULE: Crowd movement is independently timed and irregular. At most a few people reach, shift, or react at once while others hold, breathe, look, edge forward, or respond subtly at different moments. Never generate a synchronized wave of arms, a repeated group gesture, mirrored movement, or a mass simultaneous reach-and-retract.`;
   const authorization=productionAuthorization(db,getDataDir(),projectId);
   const direction=directionsFromRun(requireCurrentPlan(db,getDataDir(),projectId),shotId);
-  const acceptedPrompt=redactCharacterNames(prompt+(local?localMotionDirection(direction):direction),characters.map(c=>c.name))+
+  const acceptedPrompt=redactCharacterNames(prompt+(ltx?localMotionDirection(direction):direction),characters.map(c=>c.name))+
     "\nVISIBLE CAST SCOPE: Preserve the actual people visible in the approved start frame throughout this clip. Broader chapter or wardrobe directions mentioning other people are off-screen context, not permission to introduce another person. Do not add, duplicate or replace any face or figure.\n"+
     (characters.length>0 && ["sparse","empty"].includes(shot.crowd_density??"") ? `This sparse shot has exactly ${characters.length} established named people. Keep that same count throughout; nobody else appears from inside the boat, behind a person, or at a frame edge.\n` : "");
-  const job = local ? beginVideoJob(db,projectId,shotId,"ltx") : undefined;
+  const spend=videoSpend(db,projectId,shotId);
+  const job = ltx ? beginVideoJob(db,projectId,shotId,providers.primaryBackend!) : undefined;
   let submitted = false;
   let result;
   try {
     authorization.assertCurrent();
-    result = await generateSelectedFinalVideo(providers,{shotId,prompt:acceptedPrompt,characters:[],authorizeSubmission:authorization.assertCurrent,productionRevision:{runId:authorization.runId,briefHash:authorization.briefHash}},{resolution:"720p",startFrame:{path:keyframe.result_asset_path},durationSeconds,tier,allowKlingSceneFallback:false,allowDraftFallback:policy.allowDraftFallback,onProgress:(progress:GenerationProgress) => { if(progress.phase === "submitted") submitted = true; job?.progress(progress); }});
+    result = await generateSelectedFinalVideo(providers,{shotId,reservePacket:spend.reservePacket,prompt:acceptedPrompt,characters:[],authorizeSubmission:authorization.assertCurrent,productionRevision:{runId:authorization.runId,briefHash:authorization.briefHash}},{resolution:"720p",startFrame:{path:keyframe.result_asset_path},durationSeconds,tier,allowKlingSceneFallback:false,allowDraftFallback:policy.allowDraftFallback,onProgress:(progress:GenerationProgress) => { if(progress.phase === "submitted") submitted = true; job?.progress(progress); }});
   } catch(error) {
     job?.finish(submitted ? "held" : "error",{error:(error as Error).message,submissionMayHaveStarted:submitted});
     throw error;
@@ -151,8 +154,8 @@ NATURAL CROWD MOTION RULE: Crowd movement is independently timed and irregular. 
     result.metadata = { ...result.metadata, ambienceReview };
     job?.progress({ phase: `ambience_${ambienceReview.status}`, percentage: null, currentStep: null, totalSteps: null, diagnostic: ambienceReview.reason });
   }
+  spend.record(id,result.cost.usd,now);
   job?.finish("completed",{attemptId:id,...result.metadata});
-  db.prepare("INSERT INTO cost_ledger_entries (id,project_id,generation_attempt_id,amount_usd,created_at) VALUES (?,?,?,?,?)").run(randomUUID(),projectId,id,result.cost.usd,now);
   if (reviewCostUsd !== undefined) {
     db.prepare("INSERT INTO cost_ledger_entries (id,project_id,generation_attempt_id,amount_usd,created_at) VALUES (?,?,?,?,?)").run(randomUUID(),projectId,id,reviewCostUsd,Date.now());
   }

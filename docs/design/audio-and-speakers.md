@@ -184,6 +184,13 @@ Modal charge for the app before credits, post `appId`, `callId`, `meteredUsd`,
 The request records the verified charge and releases the reservation together.
 Repeating the same reconciliation returns the saved result.
 
+### Packet.ai LongCat 1.6
+
+The optional [Packet worker](../production/PACKET.md) shares LongCat's
+single-speaker, exact cast samples, canon, performance and caption checks.
+Continuation is internal to the take. Retain a candidate for producer
+review and reopen a completed receipt only against the same approved inputs.
+
 ## Ambience and scene-video audio
 
 Advance treatment now records planned ambience/music purposes, timing basis,

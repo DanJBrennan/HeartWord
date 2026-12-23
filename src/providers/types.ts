@@ -41,6 +41,8 @@ export interface ShotRequest {
   characters: CharacterRef[];
   /** Local transport gate, called immediately before submission; never sent to a vendor. */
   authorizeSubmission?: () => void;
+  /** Local-only spend gate for paid Packet scene generation. */
+  reservePacket?: (id:string) => void;
   productionRevision?: { runId:string; briefHash:string };
   /** Approved earlier view of the same location, used only to preserve its
    * production design and geography -- never as a character-canon source. */

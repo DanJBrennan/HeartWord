@@ -2,9 +2,14 @@ import type { ShotRequest, VideoGenerationOptions } from "../../providers/types.
 import type { VideoProviders } from "../../providers/video-selection.js";
 import { generateFinalVideoWithFallback, type FallbackResult } from "./generate-final-with-fallback.js";
 
-export type SelectedVideoResult = Omit<FallbackResult, "tier"> & { tier: FallbackResult["tier"] | "ltx_local" };
+export type SelectedVideoResult = Omit<FallbackResult, "tier"> & { tier: FallbackResult["tier"] | "packet_ltx" | "ltx_local" };
 export async function generateSelectedFinalVideo(providers: VideoProviders, request: ShotRequest, opts: VideoGenerationOptions & { allowKlingSceneFallback?: boolean; allowDraftFallback?: boolean }): Promise<SelectedVideoResult> {
   const backend = providers.primaryBackend ?? "veo";
+  if (backend === "packet") {
+    if (!providers.packet) throw new Error("Packet LTX was selected but is unavailable.");
+    const result = await providers.packet.generateFinal(request, opts);
+    return { ...result, tier: "packet_ltx", veoAttempts: 0, fallbackReason: "Packet LTX 2.5 selected explicitly. No fallback." };
+  }
   if (backend === "ltx") {
     if (!providers.ltx) throw new Error("LTX video provider was selected but is unavailable.");
     const result = await providers.ltx.generateFinal(request, opts);

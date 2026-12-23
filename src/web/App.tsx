@@ -244,6 +244,7 @@ export default function App() {
   const [castingResult, setCastingResult] = useState<CastingResult | null>(null);
   const [mediaGenError, setMediaGenError] = useState<string | null>(null);
   const [mediaGenBusy, setMediaGenBusy] = useState(false);
+  const [chapterMotion, setChapterMotion] = useState("");
   const [videoBackend, setVideoBackend] = useState("");
   const [mediaGenResult, setMediaGenResult] = useState<MediaGenerationResult | null>(null);
   const [imageGenerationCosts, setImageGenerationCosts] = useState<ImageGenerationCosts | null>(null);
@@ -257,7 +258,7 @@ export default function App() {
   const [pipelineBusy, setPipelineBusy] = useState(false);
   const [backup,setBackup] = useState(false);
   const [colabLimit, setColabLimit] = useState("");
-  const [modalGpu, setModalGpu] = useState<"" | "A100-80GB" | "H100" | "colab">("");
+  const [modalGpu, setModalGpu] = useState<"" | "A100-80GB" | "H100" | "colab" | "packet">("");
   const [pipelineResult, setPipelineResult] = useState<PipelineRunResult | null>(null);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
   const [canonReadiness, setCanonReadiness] = useState<CanonReadiness | null>(null);
@@ -331,7 +332,7 @@ export default function App() {
     // Invalidating its epoch here would strand the existing polling effect
     // (which is keyed by chapter ID) and clear the producer's loaded controls.
     if(selectedProjectRef.current===id)return;
-    setModalGpu(""); setBackup(false); setColabLimit("");
+    setChapterMotion(""); setVideoBackend(""); setModalGpu(""); setBackup(false); setColabLimit("");
     selectionEpochRef.current++; selectedProjectRef.current = id; setSelectedProjectId(id); setScenesWithShots([]); setIntroPlan(null); setEndingPlan(null); setCastMasterSegments([]); setReviewDrafts({}); setReviewError(null); setCastingResult(null); setCastingError(null); setMediaGenResult(null); setMediaGenError(null); setImageGenerationCosts(null); setVideoGenerationCosts(null); setCastMasterResult(null); setCastMasterError(null); setCastingBusy(false); setMediaGenBusy(false); setCastMasterBusy(false); setReviewBusyShotId(null); setZoomedKeyframe(null); setPipelineBusy(false); setPipelineResult(null); setPipelineError(null); setCanonReadiness(null);
   }
 
@@ -342,8 +343,12 @@ export default function App() {
     try {
       const result = await api<PipelineRunResult>(`/projects/${projectId}/run`, {
         method: "POST",
-        ...(modalGpu === "colab" ? { body: JSON.stringify({ lipSyncProvider: "colab", colabLimitCU: Number(colabLimit) }) }
-          : modalGpu || backup ? { body: JSON.stringify({ lipSyncProvider: "modal", modalGpu: modalGpu || "H100", ...(backup ? {modalVersion:"1.5"} : {}) }) } : {}),
+        ...(chapterMotion || modalGpu || backup ? { body: JSON.stringify({
+          ...(chapterMotion ? {videoProvider:chapterMotion} : {}),
+          ...(modalGpu === "packet" ? {lipSyncProvider:"packet"}
+          : modalGpu === "colab" ? { lipSyncProvider: "colab", colabLimitCU: Number(colabLimit) }
+          : modalGpu || backup ? { lipSyncProvider: "modal", modalGpu: modalGpu || "H100", ...(backup ? {modalVersion:"1.5"} : {}) } : {})
+        }) } : {}),
       });
       if (selectedProjectRef.current !== projectId || selectionEpochRef.current !== epoch) return;
       setPipelineResult(result);
@@ -571,16 +576,24 @@ export default function App() {
         {!activeProject && <p className="empty">Open a chapter workspace first.</p>}
         {activeProject && <>
           <p className="hint">Start with the verified chapter inputs. HeartWord will stop here when source alignment or another required producer review is needed; it does not skip those safeguards.</p>
+          <label>Scene motion{" "}
+            <select value={chapterMotion} onChange={event=>setChapterMotion(event.target.value)} disabled={pipelineBusy}>
+              <option value="">Studio default</option>
+              <option value="ltx">LTX local</option>
+              <option value="packet">Packet.ai · LTX 2.5 (paid, $0.75 reserved per take)</option>
+            </select>
+          </label>{" "}
           <label>
             Lip-sync provider{" "}
             <select value={modalGpu} onChange={(event) => { setModalGpu(event.target.value as typeof modalGpu); setBackup(false); }} disabled={pipelineBusy}>
               <option value="">Studio default (Modal 1.6 unless configured)</option>
               <option value="H100">Modal LongCat · H100 (default)</option>
               <option value="A100-80GB">Modal LongCat · A100 80 GB</option>
+              <option value="packet">Packet.ai · LongCat 1.6 (paid)</option>
               <option value="colab">Colab LongCat 1.6 · G4 then A100 80 GB</option>
             </select>
           </label>{" "}
-          {modalGpu === "colab" ? <>
+          {modalGpu === "packet" ? <p>Each pending speaking shot uses a paid GPU. HeartWord reserves $1.50 per take against the film budget.</p> : modalGpu === "colab" ? <>
             <label>Colab compute units for this run <input type="number" min="2.34" step="any" value={colabLimit}
               disabled={pipelineBusy} onChange={e => setColabLimit(e.target.value)} /></label>
             <p className="hint">Sends the approved speaking image, speech and prompt to Colab. Allow at least 2.34 CU for startup and cleanup. Shots and retries share the limit. Usage can post late.</p>
@@ -759,7 +772,7 @@ export default function App() {
         {activeProject && (
           <>
             <label>Video backend <select value={videoBackend} onChange={event => setVideoBackend(event.target.value)} disabled={mediaGenBusy}>
-              <option value="">Studio default</option><option value="ltx">LTX local</option><option value="veo">Veo</option><option value="kling">Kling</option>
+              <option value="">Studio default</option><option value="ltx">LTX local</option><option value="packet">Packet.ai · LTX 2.5 (paid, $0.75 reserved per take)</option><option value="veo">Veo</option><option value="kling">Kling</option>
             </select></label>
             <button type="button" onClick={generateMedia} disabled={mediaGenBusy}>
               {mediaGenBusy ? "Generating…" : "Generate media"}

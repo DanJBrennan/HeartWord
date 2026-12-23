@@ -5,8 +5,7 @@ import { checkFilmSpend } from "../voice-lipsync/performance-direction.js";
 /** Extend the existing reconciled film ceiling/reservations to crew calls.
  * A configured conservative call bound is required; this is not a price claim.
  * Unknown/lost charges keep their reservation and require reconciliation. */
-export function reserveCrewModelSpend(db: DatabaseSync, projectId: string, eventId: string): string {
-  const upperBoundUsd = Number(process.env.HEARTWORD_CREW_CALL_UPPER_BOUND_USD);
+export function reserveCrewModelSpend(db: DatabaseSync, projectId: string, eventId: string, upperBoundUsd = Number(process.env.HEARTWORD_CREW_CALL_UPPER_BOUND_USD)): string {
   if (!Number.isFinite(upperBoundUsd) || upperBoundUsd <= 0) throw new Error("Crew spending held: configure an evidenced HEARTWORD_CREW_CALL_UPPER_BOUND_USD before paid review calls.");
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -21,7 +20,7 @@ export function reserveCrewModelSpend(db: DatabaseSync, projectId: string, event
 export function settleCrewModelSpend(db: DatabaseSync, projectId: string, reservationId: string, eventId: string, costUsd: number | null) {
   if (costUsd === null) return;
   const reservation = db.prepare("SELECT payload FROM edit_commands WHERE project_id=? AND command_type='reserve_crew_spend' AND json_extract(payload,'$.reservationId')=?").get(projectId,reservationId);
-  const event = eventId.startsWith("keyframe-opinion:")
+  const event = eventId.startsWith("keyframe-opinion:") || eventId.startsWith("packet-video:")
     ? db.prepare("SELECT amount_usd AS cost_usd FROM cost_ledger_entries WHERE id=? AND project_id=?").get(eventId,projectId)
     : db.prepare("SELECT cost_usd FROM production_events WHERE id=?").get(eventId);
   if (!reservation || JSON.parse(String(reservation.payload)).eventId !== eventId || event?.cost_usd !== costUsd) throw new Error("Crew charge must be retained against its exact reservation/event before settlement.");

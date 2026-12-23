@@ -165,6 +165,13 @@ below. See the [draft film design and examples](design/shot-planning.md#pre-alig
    remains available when Modal funds run short.
 6. Assemble scenes into a single chapter video with continuous audio.
 
+### Optional Packet.ai rendering
+
+In Prepare Chapter choose scene motion and lip-sync separately. Packet.ai
+can render either or both. Generate media also offers Packet scene motion.
+Each pending take starts a paid rental. Check the [operator guide](production/PACKET.md)
+before enabling it. Review returned media through the usual candidate controls.
+
 ## Review and edit
 
 The chapter crew panel also shows bounded creative feedback: separate hard

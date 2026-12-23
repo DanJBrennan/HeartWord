@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { getDataDir, getDb } from "../../db/client.js";
 import { GeminiImageProvider } from "../../providers/gemini/index.js";
 import { GeminiDraftVideoProvider } from "../../providers/gemini/index.js";
+import { checkPacket } from "../../providers/packet/worker.js";
 import { createVideoProviders, type VideoBackend } from "../../providers/video-selection.js";
 import type { CharacterRef, LockedVisualFacts } from "../../providers/types.js";
 import type { ProjectRow } from "../ingestion/index.js";
@@ -685,6 +686,10 @@ const runMediaGenerationImpl = async (projectId: string, onlyShotIds?: string[],
   activeGeneration.add(projectId);
   try {
     const videoProviders = createVideoProviders(backend);
+    if (videoProviders.primaryBackend === "packet") {
+      try { await checkPacket("ltx"); }
+      catch (error) { return {ok:false,reasoning:(error as Error).message}; }
+    }
     // A retry verdict is an instruction for the pipeline, not a request for
     // the producer to click Generate again. Continue eligible image retries
     // until they settle or reach the retained Director retry ceiling.

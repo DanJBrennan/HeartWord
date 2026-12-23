@@ -76,6 +76,13 @@ diagnostics, settings and recovery. The October 14 ending-frame extension below
 uses this same adapter. Arbitrary timed-keyframe/audio-input/reference features
 remain future adapter work rather than another pipeline.
 
+## Packet.ai scene motion
+
+The optional [Packet worker](../production/PACKET.md) uses LTX 2.5 distilled
+for eight-second single-image 720p motion. Keep the current production
+revision, budget reservation, shot job, picture review and ambience checks.
+A failed rental cannot trigger a paid fallback.
+
 ## Inputs
 
 October 14 extension: both existing assistant keyframe handoffs share a five-slot
