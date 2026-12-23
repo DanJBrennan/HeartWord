@@ -593,5 +593,74 @@
         "group": "Witnesses after the healing"
       }
     ]
+  },
+  "hatam-mark-8": {
+    "seconds": 620,
+    "scenes": [
+      {
+        "at": 32.6,
+        "people": [
+          "jesus"
+        ]
+      },
+      {
+        "at": 49,
+        "people": [
+          "listener-in-rust",
+          "young-woman"
+        ],
+        "group": "Two listeners in the crowd"
+      },
+      {
+        "at": 57.8,
+        "people": [
+          "matthew-levi"
+        ],
+        "group": "Matthew in blue replies"
+      },
+      {
+        "at": 71.9,
+        "people": [
+          "peter"
+        ],
+        "group": "Peter in rust replies"
+      },
+      {
+        "at": 165.5,
+        "people": [
+          "principal-scribe",
+          "younger-scribe"
+        ],
+        "group": "The two men playing Pharisees address Jesus"
+      },
+      {
+        "at": 254.9,
+        "people": [
+          "john-son-of-zebedee",
+          "philip-the-apostle"
+        ],
+        "group": "John in the middle and Philip on the right"
+      },
+      {
+        "at": 299.2,
+        "people": [
+          "man-in-a-headwrap",
+          "young-companion"
+        ],
+        "group": "Two men at Bethsaida"
+      },
+      {
+        "at": 355.7,
+        "people": [
+          "blind-man-of-bethsaida"
+        ]
+      },
+      {
+        "at": 412.3,
+        "people": [
+          "andrew"
+        ]
+      }
+    ]
   }
 }

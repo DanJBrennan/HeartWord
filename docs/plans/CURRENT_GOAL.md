@@ -1,5 +1,11 @@
 # Current Goal
 
+## December 22, 2026 · Hatam Mark 8 published and verified
+
+Dan submitted the candidate approval in the corrected local review form. Commit 9a60bfe09ef80ce4ed4b025ebd0fb718234e2b15 reached main and Cloudflare deployed it. The repeat verification matched all 1,192 static files after six transient mismatches during rollout. All ten hosted downloads passed SHA-256 and attachment checks. Browser playback started on all three editions. Verified 126 sharing URLs and QR images. Public pages are https://heartlanguagemedia.com/hatam-mark-8, /hatam-mark-8-read-along and /hatam-mark-8-tb. Do not resubmit or republish.
+
+Chrome sent a null Origin under the local preview's no-referrer policy. The same-origin policy preserves the required local origin while keeping external referrals private. The server still rejects missing, null and foreign origins. Typecheck, 911 Vitest tests and 59 Python tests passed.
+
 ### December 17 · Website source moved to GitHub
 
 Use the [private website repository](https://github.com/DanJBrennan/HeartLanguageMedia)

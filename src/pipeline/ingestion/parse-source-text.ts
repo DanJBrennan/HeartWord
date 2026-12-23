@@ -117,9 +117,10 @@ export interface VerseRecord {
  * verse rather than only the paragraph it's part of.
  */
 export function parseSourceTextByVerse(docxPath: string): VerseRecord[] {
-  const xml = readDocumentXml(docxPath);
-  const lines = xmlToParagraphLines(xml);
+  return parseVerseLines(xmlToParagraphLines(readDocumentXml(docxPath)));
+}
 
+function parseVerseLines(lines: string[]): VerseRecord[] {
   const records: VerseRecord[] = [];
   let inQuotedStanza = false;
   lines.forEach((line, paragraphIndex) => {
@@ -138,6 +139,17 @@ export function parseSourceTextByVerse(docxPath: string): VerseRecord[] {
     const verses = splitParagraphIntoVerses(line);
     const firstMarker = [...line.matchAll(VERSE_MARKER)][0];
     const prefix = firstMarker ? line.slice(0, firstMarker.index).trim() : "";
+    // Hatam Mark 8 prints some answers in their own unnumbered paragraph.
+    // Require a complete attributed answer between a question and the
+    // next consecutive verse. A bare heading or quotation is insufficient.
+    if (!firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
+        /\?[”"]$/.test(previous.text) &&
+        /^(?:Lene ibuhup|Ibuhup|Petrus simbot kep)\s+[“"][^”"]+[”"]$/.test(line) &&
+        splitParagraphIntoVerses(lines[paragraphIndex + 1] ?? "")[0]?.verse === previous.verse + 1) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
     // Preserve unnumbered lines of the same quotation across Word paragraphs.
     const stanzaLine = inQuotedStanza;
     if (line.includes("’") || !/[,;]$/.test(line)) inQuotedStanza = false;
@@ -219,14 +231,17 @@ export function parseNarratedParagraphTitles(docxPath:string):NarratedParagraphT
  */
 export function parseSourceHeadings(docxPath: string): SourceHeading[] {
   const xml = readDocumentXml(docxPath);
-  const lines = xmlToParagraphLines(xml).slice(1); // drop the bare chapter title (first paragraph)
+  const lines = xmlToParagraphLines(xml);
+  const continuations = new Set(parseVerseLines(lines).flatMap(v => v.continuationParagraphIndices ?? []));
 
   const headings: SourceHeading[] = [];
   let pendingHeading: string | null = null;
   let pendingParallelRefs: string | null = null;
 
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
+    if (index === 0) continue;
     const verses = splitParagraphIntoVerses(line);
+    if (!verses.length && continuations.has(index)) continue;
     if (verses.length > 0) {
       if (pendingHeading !== null) {
         headings.push({ headingText: pendingHeading, parallelRefs: pendingParallelRefs, verseStart: verses[0]!.verse });

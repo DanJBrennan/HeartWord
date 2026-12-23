@@ -74,7 +74,7 @@ function loadScriptureText(db: ReturnType<typeof getDb>, dataDir: string, shotId
        WHERE s.id = ?`
     )
     .get(shotId) as { language: string; book: string; chapter: number } | undefined;
-  if (!project || project.language.toLowerCase() !== "hatam" || project.book.toLowerCase() !== "mark" || ![2,4,5].includes(project.chapter)) {
+  if (!project || project.language.toLowerCase() !== "hatam" || project.book.toLowerCase() !== "mark" || ![2,4,5,8].includes(project.chapter)) {
     return null;
   }
   let range: { start: number; end: number };
@@ -538,10 +538,41 @@ export async function runKeyframeCandidateReview(attemptId: string): Promise<Sho
      WHERE shc.shot_id = ?`
   ).all(candidate.id));
 
+  // A general portrait may show the wrong stage of a healing. Compare
+  // against the same verse-filtered, shot-specific state used for generation.
+  const sceneReferences=getKeyframeContext(db,dataDir,candidate.id).references;
+  for (const character of characters) {
+    const refs = sceneReferences.filter(r => r.character_id === character.character_id);
+    const portrait = refs.find(r => r.category === "headshot");
+    if (portrait) character.reference_path = portrait.path;
+    else if (refs.length && db.prepare("SELECT 1 FROM character_assets WHERE character_version_id=? AND story_state IS NOT NULL").get(refs[0]!.version_id)) {
+      character.reference_path = refs[0]!.path;
+    }
+  }
+  // A scene's blocking can describe the observer in a POV shot. Both
+  // reviewers need the actual shot cast to interpret that context.
+  const camera = db.prepare(`
+    SELECT json_extract(d.value,'$.instruction') AS instruction
+    FROM edit_commands e
+    JOIN production_runs r ON r.project_id=e.project_id AND r.id=json_extract(e.payload,'$.runId')
+      AND r.brief_hash=json_extract(e.payload,'$.briefHash')
+    JOIN json_each(r.result_json,'$.contributions.production_director.directions') d
+    WHERE e.project_id=? AND e.idempotency_key=? AND e.command_type='generation_production_revision'
+      AND r.phase='planning' AND r.status='approved' AND json_extract(d.value,'$.shotId')=?
+      AND NOT EXISTS (SELECT 1 FROM json_each(r.result_json,'$.productionRecord.producerOverrideShotIds') WHERE value=?)
+  `).get(getProjectIdForShot(db, candidate.id), `production-revision:${attemptId}`, candidate.id, candidate.id);
+  const continuityNotes = characters.length && candidate.continuity_notes
+    ? [
+        ...(camera?.instruction ? [`Approved shot direction: ${camera.instruction}`] : []),
+        `Cast assigned to this shot: ${characters.map(c => c.character_name).join(", ")}.`,
+        "Apply all continuity requirements within the framing of the shot action. In a POV view the observer is behind the camera. Do not transfer an off-camera person's props or position to visible cast. Check background people against the requested density and action.",
+        candidate.continuity_notes
+      ].join("\n")
+    : candidate.continuity_notes;
   const critic = await runCritic({
     action: candidate.action,
     verseRef: candidate.verse_ref,
-    continuityNotes: candidate.continuity_notes,
+    continuityNotes,
     crowdDensity: fidelityRow?.crowd_density ?? null,
     generatedImagePath: generatedAbsPath,
     scriptureText: loadScriptureText(db, dataDir, candidate.id, candidate.verse_ref),
@@ -551,7 +582,6 @@ export async function runKeyframeCandidateReview(attemptId: string): Promise<Sho
   });
 
   const reviewCosts: Array<number|undefined> = [critic.costUsd];
-  const sceneReferences=getKeyframeContext(db,dataDir,candidate.id).references;
   let wardrobeMismatch=false;
   let likenessAligned = true;
   const likenessNotes: string[] = [];
@@ -568,7 +598,9 @@ export async function runKeyframeCandidateReview(attemptId: string): Promise<Sho
       continue;
     }
     const wardrobe=sceneReferences.find(r=>r.character_id===character.character_id&&r.category==='body_pose');
-    const verdict = await checkCanonicalLikeness(character.character_name, referenceAbsPath, generatedAbsPath,wardrobe?assetPath(dataDir,wardrobe.path):undefined);
+    const verdict = await checkCanonicalLikeness(character.character_name, referenceAbsPath, generatedAbsPath,
+      wardrobe ? assetPath(dataDir, wardrobe.path) : undefined,
+      characters.length > 1 ? candidate.continuity_notes ?? undefined : undefined);
     reviewCosts.push(verdict.costUsd);
     if(verdict.wardrobeStatus==='mismatch')wardrobeMismatch=true;
     if (!isLikenessAligned(verdict.score, undefined, verdict.instanceCount, 1, verdict.wardrobeStatus)) {
@@ -581,7 +613,7 @@ export async function runKeyframeCandidateReview(attemptId: string): Promise<Sho
   }
 
   const fidelityVerdict = await checkSceneFidelity(generatedAbsPath, candidate.action,
-    fidelityRow?.crowd_density ?? null, fidelityRow?.continuity_notes ?? null);
+    fidelityRow?.crowd_density ?? null, continuityNotes);
   reviewCosts.push(fidelityVerdict.costUsd);
   const fidelityAligned = isSceneFidelityAligned(fidelityVerdict);
   const decision = decideGenerationStatus({

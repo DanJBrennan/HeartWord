@@ -1,5 +1,44 @@
 # Storyboard and Shot Planning
 
+Plan both sides of the cut. Specify the last and first visible action, supporting hand, distance, direction, posture and prop load. Show a step, lean or release beginning before the closer angle. Preserve the cause of continued travel. Stage arrivals in increments with room for people to move. Vary glances and weight shifts. During a retreat, time the important turn while it is still readable.
+
+## Framing for motion
+
+Specify the final field of view and actor size before generation. Keep travel companions consistent when cutting from close boarding actions to a wide boat or landing. A wide establishing view may prioritize geography, but recognizable people still need clear faces. Pair it with a closer motivated shot when needed. Reserve negative space for headings without shrinking the cast. Plan a native-speed source and test detail through motion. Flag proposed enlargement above 10% and request closer coverage first.
+
+## Planning for scene changes
+
+Use the target edition and recording for each production. Check heading
+candidates even when a heading has no parenthetical reference. The verse
+anchor proposes a place to listen. It cannot prove that the heading is
+unspoken or that a pause is safe. Preserve resolved treatments. Never break
+a continuous performance on an inferred verse boundary.
+
+Plan wordless coverage before editing. Show where people were, how they
+arrived, who is listening, and why their attention changes. In an ensemble,
+establish the larger group and vary reactions across people whose responses
+are motivated by the passage. Check weight, hands, clothing, eyelines, turns
+and the physical cause of movement. Let important actions complete. Carry
+location sound across the edit and use culturally appropriate music where
+it helps. Give the final composition time to settle. Choose durations from
+the local reading pace, performance, geography and story of this chapter.
+
+Trace the travelling party from departure through arrival. Check who boards,
+who waits, who rejoins and who continues on foot. Match capacity, seating,
+propulsion and shore geography across the wide shots. Tighter angles can
+leave people outside the frame once their positions are clear. Check the
+background for contradictions, including an empty vehicle where people
+should be waiting. Do not add companions or extra transport to fill gaps
+without source support.
+
+Compare each retry with the approved portraits and a photographic shot of
+the same location in similar light. Check hair texture, age, skin detail,
+cloth, water colour and reflections at delivery size. If successive edits
+smooth faces or exaggerate highlights, start again from the original
+references. Follow a rigid prop from grip through support to working end
+in the still and throughout motion. For an oar, check that the shaft stays
+straight, the blade clears people and the stroke explains the wake.
+
 ## Cross-language reuse
 
 The producer can start an unplanned chapter from a current approved planning
@@ -403,3 +442,14 @@ refine the shared plan later without changing this control.
 - Whether role agents are also used outside shot planning (e.g. during
   review of generated media, tying into
   `docs/design/automated-quality-control.md`) or are scoped to planning only.
+
+
+### Continuity across shots and sections
+
+Plan departure, elapsed time, landing and arrival as connected actions. Track travel companions, vessel capacity and direction. Introduce a gathering in stages. Vary principal listeners without losing established witnesses. Allow setup, contact, release and response, including brief sensitive actions in Scripture order.
+
+For water travel, check draft and waterline against the load. Keep the hull afloat as the bow reaches shore and show the transfer of weight into the shallows. Match the next angle. A boat high on the beach needs a visible cause.
+
+## Action and geography across angles
+
+When the text describes an action and its outcome, reserve moving coverage for both, including relevant materials and the final count. Show the change of posture or distance leading into contact and separation. Allow offscreen travel time without adding dialogue. Give each destination a recognizable landmark and a different angle from earlier travel. Track where individual listeners settle across reactions and wide views.

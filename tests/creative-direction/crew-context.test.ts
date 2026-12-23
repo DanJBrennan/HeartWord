@@ -11,6 +11,8 @@ import { recordCutTimingAudit, type CutTimingAudit } from "../../src/pipeline/as
 import { structuralCutFindings } from "../../src/pipeline/assembly/finishing.js";
 import { fixtureTreatment } from "../helpers/crew-treatment.js";
 import { fixtureWave } from "../helpers/pcm-wave.js";
+import { sectionTitleCandidates } from "../../src/pipeline/assembly/editorial-plan.js";
+import { parseSourceHeadings } from "../../src/pipeline/ingestion/parse-source-text.js";
 
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
 let db: InstanceType<typeof DatabaseSync>, directory: string;
@@ -91,6 +93,26 @@ describe("immutable project brief", () => {
     expect(b.source.text[0]!.text).toBe("Original words.");
     expect(b.canon).toMatchObject([{ id: "c", versionId: "v", notes: "Approved brown robe" }]);
     expect(b.audio[0]!.endMs).toBe(8000);
+  });
+  it("retains target headings without parallel passages and puts the first after the announcement", () => {
+    const name = "source/hatam/mark-2/mark-2-text.docx";
+    file(name, docxParagraphs(["MARKUS 2", "Yesus dimig Lewi", "(Mat. 9:9-13)", "1Original words.", "Betsaida", "2More words."]));
+    const headings = parseSourceHeadings(join(directory, "assets", name));
+    const base = loadCrewBrief(db, directory, "p", "planning").audio[0]!;
+    const audio = [
+      { ...base, id:"intro", verseRef:null, endMs:1000 },
+      { ...base, id:"one", verseRef:"Mark 2:1", startMs:1000, endMs:4000 },
+      { ...base, id:"two", verseRef:"Mark 2:2", startMs:4000 }
+    ];
+    expect(sectionTitleCandidates(headings, audio)).toEqual([
+      { headingText:"Yesus dimig Lewi", verseStart:1, boundary:{ afterSegmentId:"intro", sourceMs:1000 } },
+      { headingText:"Betsaida", verseStart:2, boundary:{ afterSegmentId:"one", sourceMs:4000 } }
+    ]);
+    expect(sectionTitleCandidates([], audio)).toEqual([]);
+    expect(sectionTitleCandidates(headings, [base])[1]!.boundary).toBeNull();
+    expect(sectionTitleCandidates(headings, [
+      audio[0]!, { ...audio[1]!, speechRun:{ id:"speech", verseRef:"Mark 2:1-2", startMs:1000, endMs:8000, internalVerseTiming:"unresolved" } }, audio[2]!
+    ])[1]!.boundary).toBeNull();
   });
   it("surfaces a producer-resolved title-card decision instead of the default do-not-display note", () => {
     file("source/hatam/mark-2/mark-2-text.docx", docxParagraphs([

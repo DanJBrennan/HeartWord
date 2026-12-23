@@ -286,7 +286,25 @@ describe("coordinated filmmaking", () => {
     const b = brief();
     b.render!.timeline = [{ shotId: "s1", startMs: 0, endMs: 8000 }, { shotId: "s1", startMs: 8000, endMs: 16000 }];
     expect(editorialReviewTargets(b).join(" ")).toContain("0-16000 ms");
+    expect(editorialReviewTargets(b).join(" ")).toContain("false hand contact");
     expect(editorialReviewTargets(brief())).toEqual([]);
+  });
+  it("finds a long recorded reply across camera angles and an inserted pause on the film clock", () => {
+    const b = brief();
+    b.render!.durationMs = 21000;
+    b.render!.timeline[1]!.endMs = 21000;
+    b.render!.audioMap = [
+      { segmentId: "reader", sourceStartMs: 0, sourceEndMs: 3000, startMs: 0, endMs: 3000, voice: "original" },
+      { segmentId: "reply", sourceStartMs: 3000, sourceEndMs: 16000, startMs: 8000, endMs: 21000, voice: "original", speakerId: "person" },
+    ];
+    const evidence = editorialReviewTargets(b).join(" ");
+    expect(evidence).toContain("Pause 3000-8000 ms");
+    expect(evidence).toContain("travel time, light, surface conditions");
+    expect(evidence).toContain("same arrival does not play twice");
+    expect(evidence).toContain("Long reply 8000-21000 ms");
+    expect(evidence).toContain("Original voice 8000-21000 ms");
+    Object.assign(b.render!.audioMap[1]!, { sourceStartMs: 8000, speakerId: null, provenance: "unassigned_source_interval" });
+    expect(editorialReviewTargets(b)).toEqual([]);
   });
   it("invalidates source, canon and producer changes without invalidating planning when a clip is produced", () => {
     const b = brief(), hash = crewBriefHash(b, "planning");

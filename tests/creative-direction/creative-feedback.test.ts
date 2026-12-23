@@ -50,6 +50,19 @@ async function review(options:{secondScore?:number;missingResponse?:boolean;seco
 }
 
 describe("bounded evidence-based craft feedback",()=>{
+  it("plans native coverage and asks the editor to check moving faces at delivery size",async()=>{
+    const {events}=await review();
+    const camera=events.find(e=>roleOf(e.prompt)==="cinematographer")!.prompt;
+    const editor=events.find(e=>roleOf(e.prompt)==="picture_editor")!.prompt;
+    expect(camera).toContain("native 1080p motion test");
+    expect(camera).toContain("top headings");
+    expect(editor).toContain("enlargements over 10%");
+    expect(editor).toContain("natural speed");
+    expect(editor).toContain("outside the articulation region");
+    expect(editor).toContain("gesture onset and release");
+    expect(editor).toContain("listener repetitions");
+    expect(events.find(e=>roleOf(e.prompt)==="sound_designer")!.prompt).toContain("visible footfalls");
+  });
   it("retains the earlier acceptable plan at a plateau, with all later replies and routing visible",async()=>{
     const {result,events}=await review();
     expect(result.status,result.summary).toBe("approved");expect(result.calls).toBe(30);

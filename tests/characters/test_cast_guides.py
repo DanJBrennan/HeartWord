@@ -1,4 +1,6 @@
 import sqlite3
+import hashlib
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,6 +40,20 @@ class TestCastGuides(unittest.TestCase):
         self.assertEqual(list(cast), ["Jesus"])
         self.assertTrue(cast["Jesus"]["speaking"])
         self.assertEqual(cast["Jesus"]["asset"], 1)
+
+    def test_multiple_states_require_one_named_and_verified_guide_portrait(self):
+        digest = hashlib.sha256(b"portrait").hexdigest()
+        self.db.execute("UPDATE character_assets SET content_hash=? WHERE id=1", (digest,))
+        self.db.execute("INSERT INTO character_assets VALUES(3,'headshot','later',NULL,1)")
+        with self.assertRaises(ValueError):
+            self.read()
+        with patch.dict("scripts.cast_guides.FRAMES", {
+            digest: dict(name="Jesus", guidePortrait=True, frame=[.5, .5, .7])
+        }):
+            self.assertEqual(self.read()["Jesus"]["asset"], 1)
+            (self.assets / "face").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "Hash mismatch"):
+                self.read()
 
     def test_reject_unapproved_or_changed_assets(self):
         for sql in ["UPDATE characters SET canon_status='draft'",

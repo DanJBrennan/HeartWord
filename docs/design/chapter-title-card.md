@@ -1,5 +1,26 @@
 # Chapter Title Card
 
+## Section headings within the chapter
+
+Keep the opening identification separate. After checking the recording,
+place the target text's unspoken headings over moving transitions. Use the
+source spelling and a font that shapes the language correctly. Break at
+natural reading boundaries and check contrast over the entire shot, including
+on a small display. A typical heading needs five to seven seconds of readable
+time plus fades. Adjust to the script and length. Use a verified gap after the
+announcement or at the section boundary, without changing speech speed.
+Keep the words and timing editable. Do not translate a missing heading from
+the reference edition or invent a heading for an uncaptioned scene.
+
+Reserve the upper picture for headings and keep the lower reading area clear.
+Use `scripts/read_along_timing.py` with the final audio placement map, frame
+rate and full title intervals including fades. Map source words through the
+resulting windows, splitting lines at pauses. Limit line pre-roll, word lead,
+tail and subtitle sidecars to the same half-open windows. Render transparent
+frames outside them. Check every frame of title coverage for an empty reading
+layer, including the background panel. Resolve a word crossing a pause against
+the recording before export. Never shorten a spoken word to fit a heading.
+
 ## Scope
 
 Every chapter video opens with a short title card identifying the book +

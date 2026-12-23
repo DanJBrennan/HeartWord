@@ -221,6 +221,7 @@ def stage(site, source=None):
     routes={"/" if f.stem=="index" else "/"+f.stem for f in pages}
     sitemap=site/"sitemap.xml"
     xml=sitemap.read_text("utf8")
+    translations = []
     for file in pages:
         slug=file.stem
         for locale,base in [("en",file),("id",site/"id"/file.name)]:
@@ -229,9 +230,18 @@ def stage(site, source=None):
             profiles(doc,slug,audio)
             base.write_text(str(doc),"utf8")
             if locale=="en":
+                if copy := doc.select_one('meta[name="hlm-ne"]'):
+                    translations.append(dict(slug=slug, ne=json.loads(copy["content"])))
                 result=localize(doc,slug,routes,lib,audio)
                 (ne/file.name).write_text(str(result),"utf8")
         loc=ORIGIN+"/ne/"+("" if slug=="index" else slug)
         if "<loc>"+loc+"</loc>" not in xml:
             xml=xml.replace("</urlset>",f"  <url><loc>{loc}</loc></url>\n</urlset>")
     sitemap.write_text(xml,"utf8")
+    if translations:
+        if __package__:
+            from .chapter_card import finish_nepali
+        else:
+            from chapter_card import finish_nepali
+        for recipe in translations:
+            finish_nepali(site, recipe)

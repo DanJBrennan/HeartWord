@@ -1,4 +1,24 @@
 import type { AudioPlacement, CrewBrief, CrewContribution, PicturePlacement } from "../creative-direction/crew-types.js";
+import type { SourceHeading } from "../ingestion/parse-source-text.js";
+import { parseVerseRange } from "../scene-breakdown/build-scenes.js";
+
+/** The target edition supplies the wording. A candidate boundary still needs
+ * listening evidence before a wordless interval can be inserted there. */
+export function sectionTitleCandidates(headings: SourceHeading[], audio: CrewBrief["audio"]) {
+  const ranges = audio.map(a => a.verseRef ? parseVerseRange(a.verseRef) : null);
+  return headings.map(({ headingText, verseStart }) => {
+    const i = ranges.findIndex(r => r && r.start <= verseStart && verseStart <= r.end);
+    const before = audio[i - 1];
+    const next = audio[i];
+    const insideRun = before?.speechRun && before.endMs < before.speechRun.endMs && !before.safePauseAfter;
+    const safe = next && ranges[i]?.start === verseStart && !insideRun &&
+      (!before || before.endMs === next.startMs) && next.provenance !== "unassigned_source_interval";
+    return {
+      headingText, verseStart,
+      boundary: safe ? { afterSegmentId: before?.id ?? null, sourceMs: next.startMs } : null
+    };
+  });
+}
 
 export function planEditorialCut(brief: CrewBrief, editor: CrewContribution): {
   durationMs: number; audioMap: AudioPlacement[]; timeline: Array<PicturePlacement & { sourceStartMs: number }>

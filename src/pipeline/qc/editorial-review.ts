@@ -21,12 +21,25 @@ export function editorialReviewTargets(brief: CrewBrief): string[] {
   if (!render) return [];
   const targets: string[] = [];
   const timeline = render.timeline;
+  // Use the rendered clock. A reply can span several shot IDs, and a gap in
+  // speech does not establish whether the location track actually drops out.
+  const audio = render.audioMap ?? [];
+  for (const [index, line] of audio.entries()) {
+    const previous = audio[index - 1];
+    if (previous && previous.endMs < line.startMs && previous.sourceEndMs === line.sourceStartMs)
+      targets.push(`Pause ${previous.endMs}-${line.startMs} ms: listen for continuous location sound through both edges. Check travel time, light, surface conditions and how people enter, leave or make room. Verify that the same arrival does not play twice across different angles.`);
+    if (!line.speakerId || line.provenance === "unassigned_source_interval") continue;
+    if (line.endMs - line.startMs >= 12000)
+      targets.push(`Long reply ${line.startMs}-${line.endMs} ms: keep the first phrase on the speaker, consider a motivated listener reaction and check the return against uninterrupted speech.`);
+    if (line.voice === "original" && (previous?.voice === "original" || audio[index + 1]?.voice === "original"))
+      targets.push(`Original voice ${line.startMs}-${line.endMs} ms: check speaker distinction at the join, including acoustic perspective and visible articulation.`);
+  }
   for (let i = 0; i < timeline.length;) {
     if (timeline[i]!.shotId === null) { i++; continue; }
     let j = i + 1;
     while (j < timeline.length && timeline[j]!.shotId === timeline[i]!.shotId) j++;
     const duration = timeline[j - 1]!.endMs - timeline[i]!.startMs;
-    if (j - i >= 2 && duration >= 12000) targets.push(`Repeated shot ${timeline[i]!.shotId}: ${timeline[i]!.startMs}-${timeline[j - 1]!.endMs} ms (${j - i} consecutive placements); inspect actual angles and purpose.`);
+    if (j - i >= 2 && duration >= 12000) targets.push(`Repeated shot ${timeline[i]!.shotId}: ${timeline[i]!.startMs}-${timeline[j - 1]!.endMs} ms (${j - i} consecutive placements); inspect actual angles and purpose. Follow the action through the cut for a missing step, repeated entrance or false hand contact.`);
     i = j;
   }
   const counts = new Map<string, number>();

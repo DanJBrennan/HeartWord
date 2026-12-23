@@ -86,8 +86,16 @@ def roster(db, assets, project, end=None):
             AND a.category IN ('headshot','turnaround','body_pose')
             ORDER BY CASE a.category WHEN 'headshot' THEN 0 WHEN 'turnaround' THEN 1 ELSE 2 END""",
             (cid,)).fetchall()
-        if len({r[4] for r in choices}) != 1 or sum(r[1]=="headshot" for r in choices)>1:
+        if len({r[4] for r in choices}) != 1:
             raise ValueError(f"Missing or ambiguous approval for {name}")
+        if sum(r[1] == "headshot" for r in choices) > 1:
+            # Multiple states can share one approved version. Pin the guide
+            # portrait by its reviewed digest and verify its bytes below.
+            choices = [r for r in choices if r[1] == "headshot"
+                       and (entry := FRAMES.get((r[3] or "").lower()))
+                       and entry["name"] == name and entry.get("guidePortrait") is True]
+            if len(choices) != 1:
+                raise ValueError(f"Missing or ambiguous approval for {name}")
         for aid, kind, path, expected, version in choices:
             file = (assets / path).resolve()
             if not file.is_relative_to(assets.resolve()):

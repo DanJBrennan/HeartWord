@@ -77,22 +77,40 @@ describe("external keyframe handoff", () => {
     }
     expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts").get()!.n).toBe(0);
   });
-  it.each([5, 7])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter) => {
-    const last = chapter === 7 ? 37 : 2;
+  it.each([5, 7, 8])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter) => {
+    const last = chapter === 8 ? 38 : chapter === 7 ? 37 : 2;
     db.exec(`UPDATE projects SET chapter=${chapter}; UPDATE scenes SET verse_start='Mark ${chapter}:1',verse_end='Mark ${chapter}:${last}'; UPDATE shots SET verse_ref='Mark ${chapter}:1-${last}'; UPDATE audio_segments SET verse_ref='Mark ${chapter}:1-${last}'`);
     for (const path of [`source/hatam/text/Mark/Mark ${chapter}.docx`, `source/english-esv/text/Mark/Mark ${chapter}.docx`]) {
       const target=join(dir,"assets",path); mkdirSync(join(target,".."),{recursive:true});
       const verses = Array.from({length: last}, (_, i) => i + 1);
       const reference = path.includes("english-esv");
-      writeFileSync(target, docx(verses.filter(v => !reference || v !== 16).map(v => v + "Synthetic words.").join(" ")));
+      writeFileSync(target, docx(verses.filter(v => chapter !== 7 || !reference || v !== 16).map(v => v + "Synthetic words.").join(" ")));
     }
     brief();
     const prepared=prepareKeyframe(db,dir,"shot",`16:9 synthetic Mark ${chapter} view`,"Producer-approved chapter preparation");
     expect(prepared.sources.map(s=>s.path)).toEqual([`source/hatam/text/Mark/Mark ${chapter}.docx`,`source/english-esv/text/Mark/Mark ${chapter}.docx`]);
     if (chapter === 7) expect(prepared.sources.map(s => s.verses.length)).toEqual([37, 36]);
+    if (chapter === 8) expect(prepared.sources.map(s => s.verses.length)).toEqual([38, 38]);
     expect(prepared.sources.every(s=>s.sha256===sha256(readFileSync(assetPath(dir,s.path))))).toBe(true);
     db.exec("UPDATE projects SET chapter=6");
-    expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("producer-approved Mark 4, 5 and 7");
+    expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("external keyframe handoff");
+    db.exec("UPDATE projects SET chapter=8, language='nepali'");
+    expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("regional production canon");
+  });
+  it("uses a shot-specific pose within a verse without admitting a proof or a later state", () => {
+    db.exec(`INSERT INTO character_assets(id,character_version_id,category,path,story_state,available_from_verse,available_through_verse,created_at)
+      VALUES('touch','version','approved_source','touch.png','eyes_closed','Mark 2:1','Mark 2:2',1);
+      INSERT INTO shot_character_states(shot_id,character_id,required_state,reference_asset_id,created_at)
+      VALUES('shot','person','eyes_closed','touch',1)`);
+    writeFileSync(join(dir,"assets/touch.png"),png());
+    const read = () => getKeyframeContext(db,dir,"shot").references.map(r=>r.path);
+    expect(read()).toEqual(["touch.png"]);
+    db.exec("UPDATE character_assets SET asset_role='comparison_proof' WHERE id='touch'");
+    expect(read).toThrow("out-of-range shot reference");
+    db.exec("UPDATE character_assets SET asset_role='scene_reference',story_state='healed' WHERE id='touch'");
+    expect(read).toThrow("out-of-range shot reference");
+    db.exec("UPDATE character_assets SET story_state='eyes_closed',available_from_verse='Mark 2:3' WHERE id='touch'");
+    expect(read).toThrow("out-of-range shot reference");
   });
   it("keeps candidate canon reviews distinct from chapter creative guidance until promotion",()=>{
     const before=crewBriefHash(loadCrewBrief(db,dir,"project","planning"),"planning");

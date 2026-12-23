@@ -1,5 +1,19 @@
 # Heart Language Media website
 
+## December 22, 2026 · Hatam Mark 8 published and verified
+
+Dan submitted the candidate approval in the corrected local review form. Commit 9a60bfe09ef80ce4ed4b025ebd0fb718234e2b15 reached main and Cloudflare deployed it. The repeat verification matched all 1,192 static files after six transient mismatches during rollout. All ten hosted downloads passed SHA-256 and attachment checks. Browser playback started on all three editions. Verified 126 sharing URLs and QR images. Public pages are https://heartlanguagemedia.com/hatam-mark-8, /hatam-mark-8-read-along and /hatam-mark-8-tb. Do not resubmit or republish.
+
+Chrome sent a null Origin under the local preview's no-referrer policy. The same-origin policy preserves the required local origin while keeping external referrals private. The server still rejects missing, null and foreign origins. Typecheck, 911 Vitest tests and 59 Python tests passed.
+
+## Chapter releases · December 17, 2026
+
+Use the [review and publication workflow](../design/chapter-publication.md)
+for new chapter films. It replaces manual copying for these releases. Review
+the whole local candidate, including changes to older pages. Approval pushes
+only that commit against its original main revision and starts live verification.
+Do not put drafts, private reports or pending Nepali recordings in the site.
+
 ## Private website repository · December 17, 2026
 
 Start with an up-to-date copy of `site/` on the main branch of

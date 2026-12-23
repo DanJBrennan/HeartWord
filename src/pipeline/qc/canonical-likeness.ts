@@ -59,7 +59,7 @@ const LIKENESS_RESPONSE_SCHEMA: GeminiJsonSchema = {
     score: {
       type: "number",
       description:
-        "0-100: how closely the SECOND image's depiction of this character matches the FIRST image's specific " +
+        "0-100: how closely the FINAL image's depiction of this character matches the FIRST image's specific " +
         "identity -- facial structure (nose, jaw, brow), skin tone, and regional/ethnic appearance. Ignore " +
         "differences in pose, expression, lighting, angle, or clothing -- judge identity only. 100 = clearly the " +
         "same specific person. 0 = a completely different-looking person."
@@ -67,7 +67,7 @@ const LIKENESS_RESPONSE_SCHEMA: GeminiJsonSchema = {
     instanceCount: {
       type: "number",
       description:
-        "How many separate figures in the SECOND image appear to be this same character -- count distinct " +
+        "How many separate figures in the FINAL image appear to be this same character -- count distinct " +
         "figures, not how many times you can see part of them. Judge this using BOTH face AND the character's " +
         "locked canon markers from the reference image (their specific robe/clothing color combination, layering, " +
         "and hair length/style) -- clothing is often the clearer signal at an angle, distance, or partial view " +
@@ -97,7 +97,7 @@ const LIKENESS_RESPONSE_SCHEMA: GeminiJsonSchema = {
       type: "string",
       description: "One or two sentences: what specifically matches or drifts (e.g. 'nose/jaw read softer and " +
         "more generic than the reference, skin tone slightly lighter'), or a brief confirmation of a strong match. " +
-        "If instanceCount is not 1, say so explicitly here too."
+        "Locate each counted figure in the final image. For duplicates identify the matching features on each."
     }
   },
   required: ["score", "instanceCount", "wardrobeStatus", "wardrobeNotes", "notes"]
@@ -114,7 +114,8 @@ export async function checkCanonicalLikeness(
   characterName: string,
   referenceImagePath: string,
   generatedImagePath: string,
-  wardrobeReferencePath?: string
+  wardrobeReferencePath?: string,
+  staging?: string
 ): Promise<LikenessVerdict & {costUsd?:number}> {
   const referenceImage = { mimeType: "image/png", data: readFileSync(referenceImagePath).toString("base64") };
   const generatedImage = { mimeType: "image/png", data: readFileSync(generatedImagePath).toString("base64") };
@@ -123,12 +124,12 @@ export async function checkCanonicalLikeness(
   const prompt =
     `You are a continuity reviewer for a Scripture video production cast entirely with Hatam/Papuan ` +
     `(Melanesian Arfak highland) actors -- a deliberate, culturally specific casting choice, not a generic or ` +
-    `default appearance. The FIRST image is "${characterName}"'s approved canon reference. The SECOND image is a ` +
+    `default appearance. The FIRST image is "${characterName}"'s approved canon reference. The FINAL image is a ` +
     `newly generated shot that is supposed to show the same "${characterName}", possibly at a different angle, ` +
     `pose, or lighting. A reference sheet may show several views of this ONE person. These views are not ` +
-    `extra cast; count instances only in the SECOND image. Compare all visible garment details including ` +
+    `extra cast. Count instances only in the FINAL image. Compare all visible garment details including ` +
     `head covering and corner attachment topology; never use an older portrait to override an approved sheet.\n\n` +
-    `For the SCORE: judge ONLY whether the second image's face reads as the same specific individual -- not ` +
+    `For the SCORE: judge ONLY whether the final image's face reads as the same specific individual -- not ` +
     `composition, not lighting, not clothing. A face that has drifted toward a generic or different regional/ ` +
     `ethnic appearance (e.g. more Mediterranean, more Western-default) than the reference is a real failure, even ` +
     `if it's a plausible-looking face on its own.\n\n` +
@@ -138,13 +139,16 @@ export async function checkCanonicalLikeness(
     `count and length, and visible footwear. If any visible element materially differs from the reference, return ` +
     `mismatch even when the clothing is historically plausible. Return not_visible only when the wardrobe cannot ` +
     `honestly be judged; never use it merely because the comparison is difficult.\n\n` +
-    `For INSTANCE COUNT: this is where clothing ALSO matters -- look carefully across the WHOLE second image ` +
+    `For INSTANCE COUNT: this is where clothing ALSO matters -- look carefully across the WHOLE final image ` +
     `(including figures partially cropped, in the background, or facing away) for more than one figure wearing ` +
     `this character's exact locked robe/clothing color combination and hair length. A second figure sharing that ` +
     `specific combination is this character duplicated -- a real generation bug -- even if you can't clearly see ` +
-    `that second figure's face, and even if the first figure's face check above scored well.`;
+    `that second figure's face, and even if the first figure's face check above scored well. ` +
+    `Compare the full combination on each figure. A shared fabric color or stripe alone is insufficient. ` +
+    `Distinguish neckline, band hue, drape, hair and head covering. Report visible drift separately from details hidden by framing or pose.` +
+    (staging ? `\nPlanned staging for orientation only: ${staging}\nVerify actual positions, identities and counts independently from the final image.` : "");
 
-  const scopedPrompt=wardrobeImage ? prompt.replaceAll("SECOND image","FINAL image").replaceAll("second image","final image")+
+  const scopedPrompt=wardrobeImage ? prompt+
     "\nREFERENCE AUTHORITY: Image 1 is the approved facial identity portrait. Image 2 is the current approved body/wardrobe reference used for this scene state. The FINAL image is the candidate. Judge face against Image 1, but visible clothing, mantle and head covering against Image 2; an older portrait cannot override the supplied approved body wardrobe. Multiple reference views are one person; count instances only in the FINAL candidate.\n" : prompt;
   const response = await generateJsonWithImagesMetered<LikenessVerdict>(scopedPrompt, [referenceImage,...(wardrobeImage?[wardrobeImage]:[]),generatedImage], LIKENESS_RESPONSE_SCHEMA);
   return {...parseLikenessVerdict(response.result), ...(response.usage.totalTokenCount>0 ? {costUsd:response.costUsd} : {})};

@@ -1,7 +1,39 @@
 # User Workflow
 
+For each chapter and language, review the actual cuts around entrances, replies and changes of audience. Report resets in distance, hand position or posture with film times. Listen through pauses for a break in the location sound. Keep the source clock available beside the film clock. Show the producer the cost of retries and external comparisons alongside project charges, counting each once.
+
+## Picture quality across editions
+
+Review at the largest intended delivery size before making smaller editions. Plan shots at the intended framing. Reserve the top for headings and the bottom for reading text. Keep the same standard for faces during headings, dialogue, entrances, turns and group action. The editor should flag enlargements over 10%, show the original reference beside the affected moment, and record why a take was retained or replaced. A producer should be able to inspect those choices without operating the generation tools.
+
 This describes the end-to-end flow from the user's point of view (Dan, or
 whoever runs the pipeline for a given language/chapter).
+
+## Scene transitions and reading time
+
+At the storyboard review, show where the audience needs time to understand a new
+location, a group arriving, or the effect of a line. Plan moving coverage,
+varied listening faces, ambient sound and musical entrances and releases.
+Keep the speaker visible through the start of a reply when appropriate.
+Let the last image finish its movement before credits.
+When a group travels, follow the same people through the departure and
+arrival shots. Show where companions wait or rejoin before a larger group
+appears. Check this again in the finished sequence.
+
+For every language, compare the target edition's section headings with the
+recording. After the chapter announcement and at major changes of section,
+show verified unspoken headings in their original script over moving footage.
+Allow enough time to read them. Keep explicit decisions about spoken or omitted
+titles. Leave out parallel references and use a visual transition alone where
+the edition has no heading. Record pauses separately from the source performance.
+The review should show both chapter and film times so timing corrections survive
+a longer edit.
+
+Place headings near the top, clear of faces and the lower reading area.
+For Read Along and translated subtitles, show each heading by itself through
+both fades. Clear the reading panel and word highlight during added pauses.
+Check the last word before each pause and the first word after it, including
+the transition from the spoken chapter announcement.
 
 ## Indonesian Scripture for Hatam projects
 
@@ -154,6 +186,12 @@ cut, not a final export.
 
 ## Meet the Cast at publication
 
+For a new film, follow [Chapter publication](design/chapter-publication.md).
+HeartWord prepares a private copy from GitHub, runs the generators below and
+opens a review page. Only Dan approves the exact website commit for deployment.
+Distribution of the film files requires separate approval before public upload.
+The manual steps below also support work on the cast guides alone.
+
 Every chapter release includes a small catalog thumbnail, one-page
 English and Indonesian cast guides and linked character profiles. After portrait approval and chapter
 review, add the edition and its poster to a fresh staging copy of the site
@@ -264,3 +302,14 @@ See [website releases](plans/heart-language-media-site.md) for publishing.
 Scene breakdown, character casting, blocking/action decisions, and lip-sync are
 all automated. The user's manual work is reviewing and refining the result, not
 producing it from scratch.
+
+
+### Continuity across shots and sections
+
+Check source frame ranges for reused footage even when the crop changes. Watch both sides of each cut for an action that restarts. Use a different response or continue the movement, and document any deliberate replay.
+
+Before private review, watch through each transition with sound. Check who was present, how they arrived, what changed in the light and how each person responded. Compare recurring listeners across the chapter. Record any unexplained changes and repair them before signoff. Keep the final movement visible long enough for the last words to settle.
+
+## Following an action through a cut
+
+For every chapter and language, watch what causes a change before judging its result. Allow believable time for news to travel and for people to stop, turn or move apart. Count each arrival once across camera angles. During private screening, report missing steps, unintended contact and changes in crowd movement with film timestamps.

@@ -11,6 +11,9 @@ import { canonReferenceMedia, acceptedCoverageMedia } from "./visual-reference-m
 import { acceptedFilmDirection, newProductionRecord, same, type ProductionRecord } from "./production-record.js";
 import { emotionalDirection, validateEmotionalTreatment } from "./emotional-treatment.js";
 import { reserveCrewModelSpend, settleCrewModelSpend } from "./model-spend.js";
+import { sectionTitleCandidates } from "../assembly/editorial-plan.js";
+import { parseSourceHeadings } from "../ingestion/parse-source-text.js";
+import { discoverSourcePaths } from "../ingestion/source-catalog.js";
 
 export interface StoredCrewRun { id: string; project_id: string; phase: CrewPhase; brief_hash: string;
   brief_json: string; status: string; result_json: string | null; created_at: number }
@@ -102,6 +105,10 @@ export async function runProductionCrew(projectId: string, phase: CrewPhase, opt
   try {
     const configuredBound = Number(process.env.HEARTWORD_CREW_CALL_UPPER_BOUND_USD);
     result = await runCrew({ phase, brief, maxCalls: options.maxCalls, media: options.media, productionRecord, creativeFeedback: true,
+      // Only use the local edition when this run loaded its own brief. The
+      // entire source document is already covered by the brief's hashes.
+      sectionTitles: options.brief ? [] : sectionTitleCandidates(
+        parseSourceHeadings(discoverSourcePaths(brief.project, undefined, dataDir, false).docxPath), brief.audio),
       callUpperBoundUsd: options.call ? null : Number.isFinite(configuredBound) && configuredBound > 0 ? configuredBound : null,
       coverageMedia: phase === "editing" ? acceptedCoverageMedia(dataDir,brief) : [],
       visualMedia: canonReferenceMedia(db, dataDir, brief),

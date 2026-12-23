@@ -210,8 +210,9 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
   // This bridge is deliberately scoped to the active production, not an implicit
   // approval of other books, languages or regional canons.
   const region = planningRegion(project);
-  if (project.book.toLowerCase() !== "mark" || ![2, 4, 5, 7].includes(project.chapter)) {
-    throw new Error("The external keyframe handoff currently supports Hatam Mark 2 and the producer-approved Mark 4, 5 and 7 plans, plus Nepali Mark 7.");
+  const hatamMark8 = project.language.toLowerCase() === "hatam" && project.chapter === 8;
+  if (project.book.toLowerCase() !== "mark" || (!hatamMark8 && ![2, 4, 5, 7].includes(project.chapter))) {
+    throw new Error("The external keyframe handoff supports Hatam Mark 2, 4, 5, 7 and 8, plus Nepali Mark 7.");
   }
   const cast = db.prepare(`SELECT c.id, c.name, c.region, c.canon_status FROM shot_characters sh
     JOIN characters c ON c.id = sh.character_id WHERE sh.shot_id = ? ORDER BY c.id`).all(shotId) as
@@ -224,11 +225,11 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
       WHERE character_id = ? AND status = 'approved'`).all(character.id) as Array<{ id: string; version_label: string }>;
     if (versions.length !== 1) throw new Error(`Need exactly one approved version: ${character.name}`);
     const version = versions[0]!;
-    const rawAssets = db.prepare(`SELECT category, path, content_hash, imported_from AS importedFrom,
+    const rawAssets = db.prepare(`SELECT id, category, path, content_hash, imported_from AS importedFrom,
       story_state, available_from_verse, available_through_verse, asset_role
       FROM character_assets WHERE character_version_id = ?
       AND category IN ('headshot','body_pose','turnaround','approved_source')`)
-      .all(version.id) as Array<{ category: string; path: string; content_hash: string | null; importedFrom: string | null }>;
+      .all(version.id) as Array<{ id: string; story_state: string | null; category: string; path: string; content_hash: string | null; importedFrom: string | null }>;
     // A costume-fix promotion can leave several rows in the same category
     // (e.g. a corrected motion-neutral-standing next to untouched motion-
     // walking/-teaching/-seated poses it never regenerated). Ordering by
@@ -236,11 +237,15 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
     // which could silently pick an unrelated OLD asset over the one a
     // promotion just fixed -- see asset-freshness.ts.
     const assets = sortAssetsByFreshness(sceneReferenceAssetsForVerse(rawAssets, shot.verse_ref ?? undefined), REFERENCE_CATEGORY_RANK);
+    const pin = db.prepare("SELECT required_state, reference_asset_id FROM shot_character_states WHERE shot_id=? AND character_id=?")
+      .get(shotId, character.id);
+    const pinned = pin && assets.find(a => a.id === pin.reference_asset_id && a.story_state === pin.required_state);
+    if (pin && !pinned) throw new Error(`Invalid or out-of-range shot reference for ${character.name}`);
     // A lip-sync shot can contain silent supporting cast (for example the
     // paralytic while Jesus speaks). Those characters still need their canon
     // reference, but must not block a keyframe because they have no headshot.
     const refined=wardrobeReferenceRole(db,version.id,"body_pose")==="wardrobe";
-    const chosen = (shot.needs_lip_sync||refined) && assets.some(a => a.category === "headshot")
+    const chosen = pinned ? [pinned] : (shot.needs_lip_sync||refined) && assets.some(a => a.category === "headshot")
       ? [assets.find(a => a.category === "headshot"), assets.find(a => a.category === "body_pose")].filter(a => a !== undefined)
       : [assets.find(a => a.category === "body_pose") ?? assets[0]].filter(a => a !== undefined);
     if (!chosen.length) {

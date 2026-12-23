@@ -1,5 +1,13 @@
 # Media Generation
 
+For an action spanning angles, supply the outgoing pose and direction with the next motion request. Match hand, prop, stride and distance. Give people distinct movements at different moments. Evaluate the gesture and background separately at delivery size. For a camera withdrawal, check that the speaker remains visible through the turn and that the camera keeps moving through the intended end.
+
+## Detail in motion
+
+Test a native 1080p take downsampled to the 720p master when the approved backend, budget and required duration allow. Compare with the approved still and a native delivery-size take. Record actual returned dimensions. Local LTX Fast currently exposes five seconds at 1080p. Plan real coverage for longer events. Never shorten Scripture or accelerate people to fit the provider. For longer shots use another motivated angle or an adequate native take. Maintain natural speed, especially footsteps and camera pans. Preserve the source file and use a single high-quality resize from the best original.
+
+Frame the requested angle in generation. For dialogue, retain live eyes, hair, skin and expression. Prefer editing just the articulation region when a matching moving base exists. If using reference detail, only transfer aligned fine texture where identity and pose agree. Protect moving lips, teeth and obscured areas. Compare against the original at master resolution. Reject seams, doubled features and flicker. Do not sharpen the entire film.
+
 Ordinary non-speaking final requests default to eight seconds. A caller may
 request ten seconds from the configured local LTX backend when measured source
 coverage needs it; resolution, frame rate, source performance and fallback gates
@@ -309,3 +317,12 @@ in without redesigning this workflow.
   What's still open here is the policy for how many automatic retries/
   escalations a shot gets before it must return to the producer/Scene
   Choreographer rather than continuing to loop on its own.
+
+
+### Continuity across shots and sections
+
+Match clothing down to shoulder layers and folds across recognition, travel and return. Show resistance through hands and rigid tools. Keep continuous human motion at natural speed. For a closing withdrawal, capture real camera travel with individual reactions and adequate native resolution through the widest view.
+
+## Motion through changes of position
+
+Start early enough to show the physical cause of an action and finish with time for the response. Match light, wind, water and direction between travel angles. When retreating from a stationary gathering, keep irregular clusters anchored to landmarks. Preserve seated people, independent gestures and spaces between groups as the view widens. Avoid synchronized walking unless the source calls for it.

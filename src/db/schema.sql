@@ -336,6 +336,18 @@ CREATE TABLE IF NOT EXISTS shot_characters (
   PRIMARY KEY (shot_id, character_id)
 );
 
+-- Match the existing production database. A single verse can contain
+-- more than one visual state, such as the second touch and restored sight.
+CREATE TABLE IF NOT EXISTS shot_character_states (
+  shot_id TEXT NOT NULL REFERENCES shots(id),
+  character_id TEXT NOT NULL REFERENCES characters(id),
+  required_state TEXT NOT NULL,
+  reference_asset_id TEXT NOT NULL REFERENCES character_assets(id),
+  state_proof_asset_id TEXT REFERENCES character_assets(id),
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (shot_id, character_id)
+);
+
 -- One immutable row per paid provider call — Cost Governance in
 -- PRODUCT_VISION.md. Never UPDATEd or DELETEd after insert.
 CREATE TABLE IF NOT EXISTS generation_attempts (

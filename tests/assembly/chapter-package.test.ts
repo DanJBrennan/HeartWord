@@ -20,6 +20,7 @@ beforeEach(() => {
     INSERT INTO character_assets (id,character_version_id,category,path,created_at) VALUES ('a','v','headshot','canon.png',1),('a-old','v-old','headshot','canon-old.png',0);
     INSERT INTO shots (id,scene_id,sequence,action,created_at) VALUES ('shot','s',1,'Teaching',1),('shot-other','s-other',1,'Teaching',1);
     INSERT INTO shot_characters VALUES ('shot','c'),('shot-other','c');
+    INSERT INTO shot_character_states VALUES ('shot','c','eyes_closed','a',NULL,1),('shot-other','c','healed','a',NULL,1);
     INSERT INTO generation_attempts (id,shot_id,provider,model,operation,prompt,status,result_asset_path,cost_usd,created_at) VALUES
       ('take','shot','codex_imagegen','not_reported','generate','Retained request','accepted','take.png',0,1),
       ('rejected','shot','test','test','generate','Rejected request','retry_modified','rejected.png',0.5,0),
@@ -60,6 +61,8 @@ describe("editable chapter preservation", () => {
     const logo = "docs/assets/branding/heartword-ai-logo.png";
     expect(readFileSync(join(restored, "application", logo))).toEqual(readFileSync(logo));
     const reopened = new DatabaseSync(join(restored, "db", "heartword.sqlite"));
+    expect(reopened.prepare("SELECT shot_id,required_state FROM shot_character_states").all())
+      .toEqual([{shot_id:"shot",required_state:"eyes_closed"}]);
     try {
       expect(reopened.prepare("SELECT id FROM projects").all()).toEqual([{ id: "p" }]);
       expect(reopened.prepare("SELECT id FROM generation_attempts ORDER BY id").all()).toEqual([{ id: "rejected" }, { id: "take" }]);

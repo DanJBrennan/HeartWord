@@ -1,4 +1,19 @@
 {
+  "mark:8|crowd": {
+    "refs": ["mark 8:1-9", "mark 8:34-38"],
+    "en": "A large crowd had stayed with Jesus for three days. He was concerned that people might faint on the way home. After they ate, the disciples collected seven baskets of leftovers. Later, Jesus called the crowd and his disciples together to tell them what it means to follow him.",
+    "id": "Orang banyak sudah tiga hari bersama Yesus. Ia khawatir mereka akan jatuh dalam perjalanan pulang karena lapar. Setelah mereka makan, murid-murid mengumpulkan tujuh bakul makanan yang tersisa. Kemudian Yesus memanggil orang banyak dan murid-murid-Nya untuk menjelaskan arti mengikut Dia."
+  },
+  "mark:8|scribes": {
+    "refs": ["mark 8:11-13", "mark 8:15"],
+    "en": "In this scene the two men represent the Pharisees who came to test Jesus. They asked him for a sign from heaven. Jesus sighed deeply. He left them and crossed the lake with his disciples.",
+    "id": "Dalam adegan ini kedua orang itu mewakili orang-orang Farisi yang datang untuk mencobai Yesus. Mereka meminta tanda dari surga. Yesus mengeluh dalam hati, lalu meninggalkan mereka dan menyeberangi danau bersama murid-murid-Nya."
+  },
+  "mark:8|Blind man of Bethsaida": {
+    "refs": ["mark 8:22-26"],
+    "en": "At Bethsaida, people brought a blind man to Jesus. Jesus took him by the hand and led him outside the village. At first the man saw people who looked like trees walking around. Jesus laid his hands on the man's eyes again, and the man could see clearly.",
+    "id": "Di Betsaida, orang-orang membawa seorang buta kepada Yesus. Yesus memegang tangannya dan menuntunnya ke luar kampung. Mula-mula ia melihat orang-orang yang tampak seperti pohon berjalan. Yesus kembali meletakkan tangan-Nya pada mata orang itu, lalu ia dapat melihat dengan jelas."
+  },
   "Jesus": {
     "refs": [
       "mark 1:9-15",

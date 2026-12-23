@@ -68,7 +68,7 @@ export function productionRecords(db: DatabaseSync, projectId?: string): { table
   if (projectId === undefined) return { tables: all, schema };
   if (!selected.projects?.size) throw new Error("Project not found.");
   let changed = true;
-  const owners: Record<string, string> = { shots: "scene_id", shot_characters: "shot_id", shot_utterance_bindings: "shot_id", generation_attempts: "shot_id",
+  const owners: Record<string, string> = { shots: "scene_id", shot_characters: "shot_id", shot_character_states: "shot_id", shot_utterance_bindings: "shot_id", generation_attempts: "shot_id",
     media_reuse_candidates: "target_shot_id", coverage_beats: "shot_id", coverage_keyframe_attempts: "coverage_beat_id",
     clips: "shot_id", composite_audio_source_map: "composite_segment_id", chapter_render_manifests: "render_id",
     production_events: "run_id", character_versions: "character_id", character_assets: "character_version_id",
@@ -107,7 +107,7 @@ export function productionRecords(db: DatabaseSync, projectId?: string): { table
             selected[fk.table]!.add(parent); changed = true;
           }
         }
-      } else if (owners[table] && (!["shots", "shot_characters", "shot_utterance_bindings", "generation_attempts", "clips", "coverage_beats", "coverage_keyframe_attempts", "media_reuse_candidates"].includes(table) || !ownedByOtherChapter(table, row)) && keys[table]!.some(fk => fk.from === owners[table] &&
+      } else if (owners[table] && (!["shots", "shot_characters", "shot_character_states", "shot_utterance_bindings", "generation_attempts", "clips", "coverage_beats", "coverage_keyframe_attempts", "media_reuse_candidates"].includes(table) || !ownedByOtherChapter(table, row)) && keys[table]!.some(fk => fk.from === owners[table] &&
         fk.table !== "projects" && row[fk.from] != null && [...(selected[fk.table] ?? [])].some(parent => parent[fk.to || "id"] === row[fk.from]))) {
         selected[table]!.add(row); changed = true;
       }

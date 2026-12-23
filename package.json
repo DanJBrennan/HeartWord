@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "cast:guides": "python scripts/cast_guides.py",
+    "chapter:release": "python -X utf8 -m scripts.chapter_release",
     "start": "npm run build:web && tsx src/server/index.ts",
     "dev:server": "tsx watch src/server/index.ts",
     "dev:web": "vite",

@@ -8,6 +8,31 @@ function source(paragraphs:string[]){
 }
 beforeEach(()=>vi.clearAllMocks());
 describe("source verse continuations",()=>{
+  it("keeps the four standalone Mark 8 replies with their questions and out of headings",()=>{
+    const replies = [
+      [5, "Lene ibuhup “Nindak muhwindacan.”"],
+      [19, "Ibuhup “Nuut simnaibrimigcan.”"],
+      [20, "Ibuhup “Nuut muhwindacan.”"],
+      [29, "Petrus simbot kep “Nani ne Nibou Ndig di teu tungwatu nya biyai niyaijo nijep biyok ri!”"]
+    ] as const;
+    const lines = ["MARKUS 8", "Heading", "5Question “pig i?”", replies[0][1], "6Next.",
+      "19Question “pig i?”", replies[1][1], "20“pig i?”", replies[2][1], "21Next.",
+      "29Question “tou rin i?”", replies[3][1], "30Next."];
+    source(lines);
+    const verses = parseSourceTextByVerse("fixture.docx");
+    const groups = parseSourceText("fixture.docx","mark",8);
+    for (const [number, reply] of replies) {
+      const verse = verses.find(v => v.verse === number)!;
+      expect(verse.text.endsWith(" " + reply)).toBe(true);
+      expect(verse.continuationParagraphIndices).toEqual([lines.indexOf(reply)]);
+      expect(groups.map(g => g.text).join(" ").split(reply)).toHaveLength(2);
+    }
+    expect(parseSourceHeadings("fixture.docx")).toEqual([{headingText:"Heading",parallelRefs:null,verseStart:5}]);
+  });
+  it("does not infer replies across missing verses or from a quoted heading",()=>{
+    source(["MARKUS 8","5“Question?”","Ibuhup “Answer.”","7“Next?”","“Heading”","8Words."]);
+    expect(parseSourceTextByVerse("fixture.docx").map(v=>v.text)).toEqual(["“Question?”","“Next?”","Words."]);
+  });
   it("recognizes Nepali verse starts without splitting a quantity within the verse",()=>{
     source(["मर्कूस ७","1 उहाँहरू 40 दिन","3 (फरिसी र सबै यहूदी","16 यदि कुनै मानिससित"]);
     expect(parseSourceTextByVerse("fixture.docx").map(v=>[v.verse,v.text]))

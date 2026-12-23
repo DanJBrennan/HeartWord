@@ -1,5 +1,7 @@
 # Audio & Speakers
 
+Across a change between the reader and a character using the same recorded voice, check both entrances by ear. Use location perspective and reaction coverage after the first phrase. Keep dry dialogue, attribution, timing and breaths intact. Sustain location tone independently of footsteps or music. Listen across each edge of a pause, including the quiet middle.
+
 Finishing executes its stored picture and sound filter components as separate
 FFmpeg graphs. A concatenated title/scene can change decoded color metadata;
 reinitializing a shared graph can discard buffered audio and shift the source
@@ -473,3 +475,8 @@ policy or permission to regenerate accepted assets.
 - Final call on cloud GPU rental vs. a dedicated workstation for lip-sync.
 - How closely per-character dialogue audio needs to be split out of the single
   narrator recording vs. regenerated per character.
+
+
+### Continuity across shots and sections
+
+Place varied footsteps on observed contacts with the correct surface and perspective. Listen across reader and cast joins for level, room tone and distance changes. Compare first and last syllables and breaths to the aligned original. Adjust ambience and reflections separately from the intact performance.

@@ -12,6 +12,7 @@ HERE = Path(__file__).parent
 REVIEWED = json.loads((HERE/"cast-scenes.json").read_text("utf8"))
 # These three editions overlay text without changing picture timing.
 SAME_CLOCK = {"hatam-mark-7-tb":"hatam-mark-7", "hatam-mark-7-read-along":"hatam-mark-7",
+              "hatam-mark-8-tb":"hatam-mark-8", "hatam-mark-8-read-along":"hatam-mark-8",
               "nepali-mark-7-read-along":"nepali-mark-7"}
 LABELS = {
     "en": ("Watch this character", "Group scene"),

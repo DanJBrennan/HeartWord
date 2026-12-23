@@ -1,5 +1,15 @@
 # Automated Quality Control
 
+Inspect changes of angle on both sides of the edit. Check gesture phase, distance, continued propulsion and the physical path from a sparse gathering to a larger one. Check a brief action for legibility without holding a strained expression. For speech, measure a tight lip and beard region as well as the face. Review local detail dips against nearby frames during rounded vowels. A flag calls for viewing the motion. Review targets on the film clock include long replies, adjacent recorded voices and editorial pauses. Keep the first phrase visible and verify lip timing on return from a reaction.
+
+## Picture detail and cadence
+
+Use scripts/picture_detail.py on every placement. Supply matching grayscale regions in delivery pixels to ShotReview, including the speaker and other important faces. Exclude typography and intentional fades from the regions used to judge facial detail. Compare with the approved still at the same composition. When subjects move, follow them or review the changing composition visually. Pass actual scale from native footage through the final crop and speed relative to real time. Flag enlargement above 1.10 even when an intermediate was upscaled. Record native dimensions, take, crop, timing, weakest frame, repeats and decisions. Inspect the original frame rate around each flag. Verify full coverage with finish(expected_frames).
+
+A 25% relative drop in fine edge energy is a triage signal. Texture, noise, expression and deliberate changes of focus affect this measure. A clean score does not approve footage. Inspect the entire shot against the approved frame at master size, including wide shots behind section headings. Test the image below a suspected overlay with the layer on and off. Check native cadence before retiming. Avoid frame skipping as a speed correction for human movement. Recheck speaker starts, mouths, face texture and sound across cuts in continuous playback after repairs.
+
+A clip can play at its native frame rate while an actor moves in slow motion. For a run, follow successive footfalls or alternating arm swings on the frame clock. For rowing, check the catch, drive and recovery against the movement of the hull. Record what was visible and the elapsed time. If the action reads too slowly, change the blocking or camera and regenerate. A static camera with a subject crossing and leaving the frame can make travel speed easier to judge.
+
 ## Unwanted captions on LongCat takes
 
 Scan the raw candidate before intentional titles or Read-Along subtitles.
@@ -433,3 +443,12 @@ without silently rescaling them.
   what counts as a new "criterion," how conflicting human decisions are
   reconciled, and how a producer can inspect or override what the system has
   learned to check for.
+
+
+### Continuity across shots and sections
+
+Run picture_detail on each continuous take separately. Review abruptFrames at source rate with nearby frames. The zero-based index marks the incoming frame when mean absolute luma change exceeds both eight levels and three times the local median of up to three neighboring changes per side. Lighting can also trigger this cue. Separately compare outgoing and incoming poses across cuts, lips and beard texture during speech, repeated listeners and the duration of any final camera movement after speech. A clean report cannot certify motion.
+
+## Verify action across different camera angles
+
+Review the adjoining shots together. Follow hands, props and the direction of a glance at native resolution through the fastest frames. Check for implied handshakes, lost eye detail, a result without its action and people arriving twice, even when the media hashes differ. Check approach, stopping, turning and separation against the elapsed time. Compare light and water across travel cuts. Track individuals through a final camera move for drifting positions, lost seated groups or an unintended procession. Log the times and distinguish observed issues from automated review prompts.
