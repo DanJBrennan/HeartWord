@@ -1,10 +1,432 @@
 # Current Goal
 
+## Hatam Mark 9 published · Localized website titles verified live
+
+25 Dec 2026 UTC. Hatam Mark 9 revision 9 published at 2a95a35. All ten downloads and 1,393 deployed files verified. See HeartWordData/revisions/hatam-mark-9-delivery-24c2cbd3ae63/Delivery.md. The follow-up website candidate 7592c9d in HeartWordData/revisions/publish-localized-titles-20261225 changes localized titles only. Dan approved publication. All 1,393 files matched and all 27 changed files were independently rechecked live. No further speech generation or upload needed.
+
+## Hatam Mark 9 · Ninth private cut ready for review
+
+25 Dec 2026 04:51 UTC. HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/9/Private review/24c2cbd3ae63-titles/Review.html. See revisions/9/Review.md. Child release before Jesus answers John, three softened vowels, diminishing shoulder and hand movement and smoother camera rise. Revision 8 preserved. Identical encoded audio, 25 speech cues, 131 media links, all 17,801 frames checked. Continuous 1× virtual playback completed with audio. Sequential listening and timed picture samples, no continuous simultaneous perceptual review. No paid generation. Private pending approval.
+
+## Hatam Mark 9 · Eighth private cut ready for review
+
+25 Dec 2026 04:23 UTC. HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/8/Private review/e27dba719171-titles/Review.html. See revisions/8/Review.md. Extended the child pullback by five seconds, retimed the music, excluded the drifting departure face and revised the recovery, embrace, jaw motion, crowd framing, pivot and sandals. Original 25 speech windows retained. Revision 7 preserved. Local work only. 17,801 frames compared with the conform, English panel checked and 130 edit links verified. Two normal-speed playback passes with virtual outputs, sequential listening and sampled visual review. Final run reached the last frame with zero reported drops. Continuous human-equivalent audiovisual viewing unverified. Private pending approval.
+
+## Hatam Mark 9 · Seventh private cut ready for review
+
+24 Dec 2026 21:19 UTC. Open HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/7/Private review/ad5299fd443d-titles/Review.html. See revisions/7/Review.md for the assessment and remaining priorities. Revised the healing, disciple reactions, welcome and embrace, teaching inserts and dialogue clarity. Added 16 seconds after the last words, ending on the child watching Jesus depart. Preserved the 25 speech windows, reader for the cloud, English review panel and revision 6. 17,681 frames at 24 fps, 129 edit links checked. Sampled every shot and listened in sections. Continuous synchronized 1× master playback and Hatam audience review remain unverified. USD 47.05 tracked including USD 11.25 in unresolved reservations. Packet idle. Private pending producer approval.
+
+## Hatam Mark 9 · Sixth private cut ready for review
+
+24 Dec 2026 17:52 UTC. Producer player at HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/6/Private review/2b46821acbac-titles/Review.html. See revisions/6/Review.md and Mark 9 - Transfiguration.mp4. All 15 mountain shots graded, four with new motion. Brief Musa and Nabi Elia labels, stone tablets and cooler daylight. Five Studio reviews followed by a local adjustment to reflected light at 00:46. Cut 5 retained. Encoded audio, guide, timings and 98 other placements match. All 123 links verified. English panel and headings checked at all 17,297 positions. Picture sampled, continuous 1× master playback and community comprehension unverified. USD 41.69 including older holds and USD 0.1272 outside the ledger in revisions/6/Costs.json. Private pending approval.
+
+## Hatam Mark 9 · Fifth private cut ready for review
+
+24 Dec 2026 16:01 UTC. Latest player at HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/5/Private review/174ed5f3a435-titles/Review.html. Five Transfiguration shots graded with radiance and mist, crowd mouths repaired in 1.02 and 4.13. Moses identified in the producer panel only. See revisions/5/Review.md. English panel rebuild via revisions/english5.py. All 123 edit links verified. Picture and audio sampled, continuous 1× audiovisual playback unverified. USD 41.56 including older holds. Private only.
+
+## Hatam Mark 9 · Fourth private cut ready for review
+
+Producer follow-along added below the video in revisions 4 and 3. The local ESV companion supplies verse text and six corresponding headings. Hatam verses 44 and 46 use the identical verse 48 refrain with a label. Player logic tested at all 17,297 positions per cut and both MP4 hashes verified unchanged. Reapply with production/revisions/english_review.py if the review pages are regenerated.
+
+24 Dec 2026 14:52 UTC. Implemented the four follow-up recommendations. Latest player at HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/4/Private review/d77630f312be-titles/Review.html. See revisions/4/Review.md for assessment and residual concerns. Edit f340384aa1b1, 123 links verified, source dialogue and score unchanged. All 17,297 frames compared at reduced resolution, all entrances sampled and changed passages heard. Continuous normal-speed audiovisual viewing unverified. Added USD 0.98, cumulative USD 41.56 including older holds. Rentals closed. No publication or further renders scheduled.
+
+## Hatam Mark 9 · Three private revision cycles complete
+
+24 Dec 2026 06:27 UTC. Latest private player at HeartWordData/reviews/hatam-mark9-storyboard-01/production/revisions/3/Private review/83fea810c3eb-titles/Review.html. See revisions/Report.md and 3/Review.md for decisions, timings and remaining recommendations. Edit 8c28886f469f has 122 verified links. All 17,297 frames compared at reduced resolution, all 25 entrances sampled, selected audio checked. Continuous normal-speed audiovisual review remains unverified. Approved dialogue and score unchanged. USD 40.58 including older holds. No rentals active or further renders scheduled. Await Dan's review.
+
+24 Dec 04:56 UTC. Dan approved all thirteen recommendations on e5921cb4a026-titles and three successive passes of implementation and rated review. Keep each cut, edits and measurements. Preserve dialogue, private status and USD 70 cumulative cap. Original committed USD 39.827843. First pass began with 4.15 Mac rev1 and Packet revone 4.24/02 and 9.10/01. See production/revisions for the new cuts.
+
+### First delivery
+
+24 December 2026. Use HeartWordData/reviews/hatam-mark9-storyboard-01/production/Private review/e5921cb4a026-titles/Review.html and Review notes.md. Supersedes e5921cb4a026 without headings. Edit at production/assembly/private-edit/06dce0b41c9d with 119 verified media links, 25 markers and both clocks. 103 chapter shots plus opening and credits. No rentals active. USD 39.83 including USD 6 older holds. No publication. Keep all source approvals. Complete mix heard in sections, all shots sampled, continuous 1× audiovisual viewing unavailable. Resume with Dan’s private review and chapter times. No regeneration pending.
+
+### Production history
+
+02:53 UTC Dec 24. 388f069301f8 still current. London lch fully removed and reconciled USD 0.33. US West lci 409 no launch and no debit. lcj 56790 London live for 7.09/01 9.17/02 8.03/02 9.01/01, leader 953e0942-8bfb-4f96-8eff-24b10c6c97ac. Mac mountain 3.09/01 part1 and part1b both rejected for missed speech, next Packet after lcj. USD 44.05784 with holds. Check each returned take. No continuous playback yet.
+
+Dec 24 02:37 UTC. 388f069301f8 has 98/103 shots plus titles, 16282 frames. 3.09/01 Mac speech part1 rejected, part1b session 35832. 7.09/01 8.03/02 9.01/01 9.17/02 still open. lcg reconciled USD 1.37 incl service outage. lch 17075 ended without footage, leader eb884c48-6bed-46a3-a3fa-6971c6bb77e4. All releases requested. 3 still terminating on Packet, 11 cents each, 2320 to 2287 cents. Recheck before retry. USD 43.72784 with 12 held. Production master9.py ready to test after last placement. No full playback yet.
+
+Dec 24 01:30 UTC. 9425a0c2ceb5 has 94/103 shots plus titles and 15475 linked frames. 17790 on 9.15 fixed2 after rejecting the foreground phone. 94110 London lcg 3 live since 01:19:44 UTC for 9.05/01 9.09/01 9.16/01 9.17/02. Next 3.09/01 7.09/01 8.03/02 9.01/01 plus any missing. lcf two launch timeouts, two good deliveries 4.22 7.06 checked and reconciled via lcf-manual.json, 1.29 USD total. USD 42.35784 with holds. Paired checks through assembly/first-review.md, full playback pending.
+
+Dec 24 00:22 UTC. 7d1991699f24 links 88/103 shots and titles, 14521 frames, 15 offline. 7.01 and 7.03 selected. 9.15 rejected for modern phone, fixed2 retry via 17790 after 76846 runs 9.02/08/11/13. London lce returned 9.10/12/14, USD 1.77 settled. 9.10/14 reframed to remove child speaking in unison. 98036 lcf leader a550ae33-70b6-4d68-bafa-136071c2b419 reserved 00:21, two of four workers started for 3.09/01 4.22/02 7.06/01 7.09/01 8.03/02 9.01/01. Next 9.05/01 9.09/01 9.16/01 9.17/02 plus missing. USD 44.06784 including 15 in reserves. Full review still due.
+
+23:08 UTC. 585a41e5b026 links 83/103 shots and titles (13577 frames). 13 dialogue and 7 motion remain. Dan funded Packet and authorized continued GPU use. USD 70 cap retained. A100 9.06 selected via motionc-credit.json, 9.08 missing. Dashboard confirmed 40¢ rental, 25 USD manual deposit, 20¢ refund. London lcd timed out before allocation, no wallet movement, lcd-partial.json. Three owners active for lce via session 47497, leader 1e03c40a-94cc-4d4d-bcba-2c5fea7b155e. Follow with lcd's eight unfilled slots. Mac 42223 on 9.15, then 36834 7.01/03 and 76846 9.02/08/11/13. USD 40.79784 with reserves. Continuous playback still due.
+
+22:49 UTC. 925c42bd06eb links 13212 frames, 81 shots with 22 offline. 13 dialogue shots and 9 motion remain. Lcb no launch verified from Packet transactions in billing-history9.json, USD 9 released. Lcc delivered 3.11 8.05 9.03 9.07, partial reconciled USD 1.67. 8.05 cropped for second speaking mouth. 55714 A100 9.06 and 9.08 leader 3303a62f-43e9-45a4-b54f-e0b016777d4b. 42223 on 9.04 then 9.15, 36834 follows on 7.01/03. USD 34.59784 incl 7.50 holds at 22:45. Dan asked for a manual Packet top-up link. No agent purchases, film limit still USD 70. Verify any new wallet credits separately from rental costs. No continuous signoff.
+
+21:45 UTC. 8d3cc7b860e9 internal edit links 12051 frames (502.125 s), 28 offline. 75/103 shots on timeline. See production/Production.md, assembly/first-review.md. 42223 rendering 7.05 then 7.10, 9.04, 9.15 on Mac. 36834 follows with revised doorway 7.01 and 7.03. A100 motiona/b/c all closed, 7.07/08, 7.04, 8.02/04/06 selected. 7.01 reset retry. Missing 9.02/06/08/11/13 motion. lcb London timeout no owners 20:54, six holds retained. lcc via poolB9.cjs 94767 started 21:44:34 UTC all three London GPUs confirmed, leader 5a4f5407-a758-4d2b-b687-3e9fbbfc30bc. Queue 3.11/02 8.05/02 9.03/01 9.07/01 9.05/01 9.09/01. USD 49.42784 incl 24 holds. Packet 450 cents before group. No top-ups. No continuous playback yet.
+
+20:32 UTC. Edit 8f86d17499c7 links 10713 frames, 37 offline. 4.25 cutaway fixed. See assembly/first-review.md. London speech group removed and reconciled USD 2.58 via receipts and lca-partial.json. 4.10, 4.13, 6.04 and 7.02 linked. Consider bringing 6.05 in at 10642 to cover 6.04 jaw. Retry missing 3.09/01 4.22/02 7.06/01 7.09/01 8.03/02 9.01/01 with shorter queues and region 108. Shared GPU waits high. USD 4.99 in Packet before motion. Session 48733 motionPool9.cjs ef8cd312-8e55-4461-9965-70298c81fc11 requested four A100 for 13 motion shots. One owner 7.07 at 20:31, other 3 release markers. USD 40.68784 incl 15.75 holds. 34514 on 6.03 followed by 6.05/06 and 42223. No continuous signoff.
+
+19:09 UTC. a82f0ee11962 has 9599 linked frames and 44 offline. 4.23 and 4.25 added. Check 4.25 hands and eyes at the cut to 4.26, currently rendering in 34514. 42223 follows through 9.15 with four ten-second Mac shots. 44553 London x2 both in LongCat segment 2/2, shared GPU slot delays. No transfers yet. Production/motionPool9.cjs preflight passed for 13 eight-second motion requests, poolB9.cjs for 11 more LongCat speech shots using pictureShotId for separate angles of the same binding. Neither new group dispatched. Check actual transfers, provider removal and live budget before next group. Keep historical holds separate. No continuous signoff.
+
+18:42 UTC. a0d85a221873 has 9247 linked frames, 46 offline. 1.03 and 4.03 provisional Packet A100 transfers both verified but no wallet debit. Keep both holds. London 4.18 dialogue USD 0.06 settled and removed, selected after lettering crop and caption scan. See assembly/first-review.md. Dan authorized as many GPUs as needed before billing evidence, retain USD 70 cap. Session 44553 via pool9.cjs lca persistent requested 4 GPUs for 10 LongCat shots at 18:40:17, 2 active London, two US West release markers. Check group a43ce4f7-10d1-4d58-8ed1-0d76cb304874 and each output. USD 43.35784 including 21 in holds. Mac 34514 on 4.23 through 6.06. Verify all at playback.
+
+18:07 UTC. Edit 1943271f2472, 8925 linked frames, 49 offline. 4.07, 4.09, 4.11, 4.14–17 selected. See first-review.md for the 4.08 closeup, 4.15 double image removed with ranges and new 4.16/17 cuts. 62514 closed. 94406 on revised 4.18, then 34514. Session 3112 batchA9.cjs since 18:07 UTC. Region 99 A100 returned to launch options, one active rental for 1.03-08 and 4.03-11 via isolated c304b99. Leader 86ce970e-20e5-44cd-99b4-15da96853c50. Check release, billing, both candidates. USD 28.29784 incl all holds. No full review yet.
+
+15:55 UTC. All four recommended starting frames approved and recorded. 1.03-08, 4.03-11 identical to approved 4.03-07, 7.05-10, 9.15-14 need motion. Edit b81d68fe2ae6 has 7892 picture frames, 56 offline. See assembly/first-review.md for 4.04/05 reframing. 62514 on 4.07 since 15:42:23 then 94406 and 34514. Dan authorized Packet before settlement. US West and London batch attempts failed to allocate, no images. Zero instances, 763 cents, USD 26.79784 including 4.50 holds. See Production.md and shot-log.csv. No continuous signoff.
+
+15:09 UTC. Edit 083b6e3564b4 has 7622 frames with picture (317.583 s), 58 offline. 4.01 and 4.02 selected with first 48 frames of 4.02 close on faces. Session 62514 generating 4.04-02 since 15:03:16 UTC through 4.17, then 94406 tests revised 4.18 speech and 34514 continues motion through 6.06. Four producer holds remain. Packet still 0 instances, 763 cents at 15:08. No matching bill at 14:47 dashboard check. Keep both reservations in USD 23.79784. Approx. 26–27 h first attempts locally with 54 speech windows, subject to pilot. No continuous playback signoff.
+
+14:24 UTC. Edit 2b15d7447237, 7311 frames with picture (304.625 s), 60 offline placements. Full mountain through 3.08 linked. Longer 2.04 and 2.06 around 94 frame reaction 2.05. 3.03 uses assembly/descent-97e03ef88d43.mp4 to exclude John when clipped by the original framing. 3.05, 3.10 and split 4.29 selected. See f94159983232 chapter 355.375–388.083 with closer 4.28 in assembly/first-review.md. Mac session 79712 rendering 4.01-01 since 14:20:35.186 then 62514, 94406. No additional Colab. Four producer requests remain. USD 23.79784 incl holds. No continuous viewing yet.
+
+12:45 UTC. 9d9a23f26732 has 6619 picture frames, 66 offline placements of 108. See assembly/first-review.md. 2.15 right aligned, 3.01 cut before gaze drops. 4.28 at 368.417 to match original cry requires 4.29 [0,179) split at 76, counted twice offline. 53544 closed 12:42:56, all shutdowns verified, 8.01/4.27/5.03 provisional, 7.06 unfinished checkpoint only and local preflight passes. No further Colab. Actual witness balance drop 17.96211 CU within 18.7, conservative per-shot total 19.33066 counted, film USD 23.79784 incl holds. Packet still zero instances 763 cents as of 12:39. 4.18 local A2V pilot rejected after 909.483 s for early articulation then closed lips over second phrase, DB retry_modified. Queue 94406 uses part1b revised speaking direction only after 4.17. Local scene adapter in production/motion.cjs now uses existing mark6-recovery-pilot local-only preflight for downloaded Fast after A2V unloaded scene resident. 74440 failed before any dispatch. 79712 started 2.05-09 12:38:30 then 3.05, 3.03, 3.10, 4.29, 4.01. 62514 follows. Keep producer holds. No full cut or 1× signoff.
+
+11:19 UTC. 5c3f923a40f4 is the private working edit, 5510 frames with picture, 71 offline placements. Summit 2.03-09 selected. cu-plea closed at 11:16:27, shutdown verified, 19.24554 CU. Four dialogue shots added after review. See assembly/first-review.md for q09/10/14/16. Localjoin9.py tested for exact picture joins on one and three parts. Part decision requires caption clear and videoSha256. Use frames/<take>/local-check.json with sha256, caption clear and provisional only after joined review. Mac 15444 running 2.15-01 since 11:15:14, then 3.01-05 and 4.28-05. Queues 40284 (4.18 pilot), 74440 and 62514 remain. Session 53544 cu-witness since 11:17:25 for 8.01, 4.27, 5.03, 7.06 with shared 18.7 CU. Capacity misses, inspect receipt before any further reservation. USD 23.73478 including holds. Packet still vacant with 763 cents, leave both holds. No changes to four producer requests. Full cut and continuous review outstanding.
+
+10:25 UTC. 4.24-02 returned 10:23:51.217, provisionally reviewed, all 254 frames caption clear. Keep complete plea on screen, compare expression at chapter 336.82. Do not conform until 22096 has closed cu-plea and verified shutdown. Now 4.08/03. Mac 68587 on 3.08, then check 15444 starts 2.02/05. Same queues, budget and producer decisions as below.
+
+10:18 UTC. Latest 79bad36cdb4c, 4360 frames with picture (78 offline). 2.14-03 [0,142), 2.13 reframed as pair per 35e476708013. Audio hash matches previous cut. Session 68587 on 3.08-01 since 10:14:56 then 15444, 40284, 74440 and 62514. New 62514 waits 4.01-01 and runs 4.02 through 4.17 except performances and held 4.03. 4.15 end frame checks passed. Session 22096 still on 4.24, conservative USD 22.34022 including reservations.
+
+10:00 UTC. 32f3cbee08ed, 4218 frames incl provisional, 79 offline. 2.13-04 corrected 120 frames via shade9.py. conform.plan now 2.14 starts at edit frame 2438 (chapter 95.083), needs 142 frames. Review 2.14 after session 68587 returns, cut check 2150-2580 with offscreen q03. 22096 Colab on 4.24, check live receipt before any action. See 72a24b243e11 in assembly/first-review.md. No approvals changed.
+
+09:50 UTC. Latest 39f3d49c6974 has 4098 picture frames, 80 placements offline. 1.02 repaired, 2.08 and cropped 4.06 added after ledge verified shutdown (13.38733 CU, no attempt on 4.30). See assembly/first-review.md for checked opening, Peter, 2.12 fade and question. Mac 68587 rendering 2.13-04 since 09:38:42. New Colab session 22096 cu-plea started 09:48:10.428 A100 80GB, 4.24/02 4.08/03 4.12/01 4.30/01 with shared 24 CU. USD 22.34022 incl holds. Keep queues 15444, 40284, 74440 and all four producer holds.
+
+09:21 UTC. 665ad774a8dd, 3491 frames, 84 offline. 2.10 slipped 27 frames and 2.11 starts at source frame 14. See 34c3414158d3. Mac 68587 on 2.12-03 since 09:14:52. Colab 56659 cu-ledge returned 1.02 at 09:17:01, now 2.08. 1.02 raw has simultaneous crowd speech. Use only hillside-53416374c0e3.mp4 after verified shutdown and receipt. 190 frames scanned clear, compare motion at chapter 7.29 and 10.33. All other holds remain.
+
+08:58 UTC. 2.10-01 [0,153) included. Current f6eee35ede0d with 3386 picture frames, 85 offline. Check 174d985aa4bf Peter to reader logged in assembly/first-review.md. Mac 68587 on 2.11-01 from 08:56:46 UTC. 56659 Colab ledge live, no receipt yet for 1.02. Monitor both, no duplicate requests. Same USD 21.00149 held or spent.
+
+08:45 UTC. Session 56659 cu-ledge started 08:45:32.935 with shared ceiling 24 CU for 1.02/03 2.08/02 4.06/01 4.30/01. Verify shutdown and reconcile before any further Colab use. USD 21.00149 including holds. 68587 Mac 2.10-01 started 08:32:56.866. Edit e97cba171fb8 has 3233 frames of picture including 2.09-04 [0,135), 86 offline placements. Player checks also passed with mid-sentence Peter under 2.09-04. Final playback pending.
+
+08:19 UTC. watch9.py creates a private player from the export recipe. testwatch.cjs verified navigation in Chrome with the 720p father, opening and mountain checks. Excerpts only. speech-check9.py checked the planned inputs for 39 performances in 96 parts. Unpadded samples match approved dialogue, maximum picture rounding 960 samples. See assembly/speech-input-check.json. Review actual renders separately. Packet still 0 instances, 763 cents, keep both reservations.
+
+08:17 UTC. 2.07-01 provisionally selected [0,136), check spacing at chapter 53.417. Internal edit bf32dc4eda1d has 3098 frames of picture and 87 offline placements. Test package9.py --test bf32dc4eda1d verified all 30 links after folder move and refused changed media. Without --test the script refused the incomplete edit. Final import and playback unverified. Mac 68587 dispatched 2.09-04 at 08:14:51 UTC. Keep the same queues and producer holds below.
+
+08:13 UTC. All 103 starting frames reviewed. 99 passed. Producer-review.html lists pending decisions for 1.03-08, 4.03-10 vs 07, 7.05-10 and 9.15-14 vs 13. All four requested. No further paid retries on holds. Verify Dan's exact choices and record overrides before motion. Cost including reservations USD 18.60149. No exclusive producer wait. 2962 picture frames including temporary dialogue. Mac session 68587 on 2.07-01. Follow with 15444, 40284 local speech pilot and 74440 through 4.01-01, including new 2.05-09. Colab cooldown until 08:45 earliest. Do not duplicate jobs. No final playback yet.
+
+07:43 UTC. Keyframe QC sessions 3460, 4837, 6315, 22818, 81333, 2159 sequential through 7.05-08. Pending Dan for 1.03-08. 4.02-08, 4.11-05 and 9.13-04 accepted. 2.05-02 motion rejected at 07:38 for Peter V-neck defect. Check 2.05-05 before dispatching a five-second replacement (116 frames needed). Mac 68587 on 2.06 since 07:38:28. Same 15444 and 40284 follow. Colab ascent closed 07:42:19.944, G4 and three A100 unavailable, verified shutdown and zero debit. Back off at least an hour. Cost snapshot USD 18.805 including holds.
+
+Run conform.py, then timeline9.py for versioned internal FCPXML with explicitly missing pictures. No export for Dan yet. layers9.py prepared six transparent headings, 25 checked clocks, four stereo stems which sum exactly to private-guide.wav. See assembly/first-review.md. Father reply bfd1570f7a3e edits picture only around expressions, 4.20 uses two non-overlapping ranges. Shot 6.06 trims to 238 frames by extending prior listener through pause at 444.875 s. Use conform.plan for final frame boundaries. Current 2823 frames with picture including provisional takes. Playback with sound still required.
+
+07:19 UTC. 90 accepted keyframes. 1.03 still pending producer review. QC sessions 79093, 63860, 60363 and 60152 sequential through 4.03-07. 68587 on 4.20, review 4.19 through 4.21 using q12-picture.json and the continuous mix. Session 15444 then 40284 with 4.18/02 first local A2V pilot only after 4.28-05 completes. Do not duplicate. m9-local.cjs check passed on Mac. local-windows.py checks sample and frame totals, 17 proposed internal cuts above −36 dBFS. Inspect every join. 4.18/02 fits in 94 frames. Only pad inference and retain original audio. cu-reply closed 07:09:02 with 0 CU, again no runtime, allow cooldown. Kling packs exhausted or expired. No top-ups. Status.md and shot-log.csv refreshed. USD 18.067 including reservations.
+
+Internal checks only. Run python conform.py then python preview9.py 3544-3987 9300-9817 0-311 605-778 from production. See assembly/first-review.md. 2,643 edit frames in isolated ranges including opening and credits. Do not deliver a partial cut. Missing shots cannot be filled with stills. Each individual source decision still needs continuous review and production acceptance. Do not rerun the crew.
+
+06:56 UTC. 78 accepted frame reviews. 4.32-03 [0,97) selected for assembly following 4.31 lift2. Check action cut at 384.042 and father's moving face through 388.09. Omit bark. Local session 68587 on 4.20 since 06:50:07 for q12 reaction. Session 15444 waiting. cu-trail closed 16.049453 CU at 06:49:43 with all three caption scans clear and provisional checks in shot folders. cu-entry got NO_RUNTIMES for G4/A100. Verified absent, closed with zero debit at 06:54:34. Recheck after cooldown, use new tag. No concurrent Colab allocation. Packet verified empty, 763 cents unchanged 06:55, keep both holds. QC queues 32959 and 28024. 7.05 is before the child comes forward, maintain order despite scene-level machine feedback. 1.03 pending. No complete cut or 1× review yet.
+
+06:35 UTC. Over 60 of 103 shots have accepted keyframes, including corrected 2.03-09, 3.03-06, 3.10-02 and 4.30-01. Review 4.32-03 when it arrives. Session 68587 started that shot at 06:32:02. Session 15444 follows 3.08 with 2.02-05, 2.03-09, 2.15-01, 3.01-05 and 4.28-05. Use 5.01-02 [17,215) in assembly. Check sandals, gaze and writing tablet, see decision.json. Session 30782 continues 3.07, job f29736ac-b9c4-4415-9215-4b78e034ff57. First two provisional, check 3.02 wide vowel 114.35 and shoulder continuity. No other Colab allocation before close. Packet remains held, inventory empty and wallet unchanged at 763 cents on 06:19 check. Scene view changes require fresh briefs. Preserve original briefs and check all other context, sources, plan and rationale against current before reuse, see production/renew-set.cjs. Still waiting on 1.03. No complete cut or continuous review yet.
+
+06:10 UTC. 7.01-10 and 4.28-05 accepted. Replace both local climb takes before assembly. 2.02-05 restores Peter's neckline. 2.03-06 had synchronized sitting, stripe drift and a lost mantle. 2.03-08 in review with staggered standing recovery. 5.01-02 rendering since 06:01, session 91045. Session 68587 follows on success with 4.32, 4.20 and mountain work through 3.08. Do not duplicate. James 3.06 delivered 06:07:22, sampled with audio, provisional pending batch closure and scan. 3.02 running under same cap. 1.03 still on producer hold. No full master yet.
+
+05:41 UTC. 41 keyframes confirmed through 2.15, 4.26, 8.01 and 9.01. Use Titles/cues-v2.json. Only v38 changed layout to avoid John's face. Local 2.04 selected [0,129), ordinary to white through +2.67, sampled at native. Use chapter audio. 2.02 in progress. cu-warm closed 05:36:35, 9.376181 CU with shutdown confirmed. 4.21 caption scan clear, q12-picture.json still required. 5.02 original held for captions, use ONLY the cropped version in 5.02-01/colab-check.json with a clear 155-frame scan. 3.06 was held before rendering. Session 30782 cu-trail since 05:37:59 for 3.06/01 3.02/02 3.07/03 with a shared 25 CU limit. No new allocation until verified shutdown. Keep 1.03 on producer hold. Check 4.26 camera follows Jesus up, then he looks down at the boy. 7.01 Jesus enters standing before sitting at verse 35 in 7.05.
+
+05:24 UTC. Use production/edit-v2.json for assembly, preserving edit.json as history. All 103 intervals contiguous. The only new picture boundary is 9373. The revised 4.31 lift2 take keeps the handclasp. Selected [0,73) to cut on upward motion at 384.042 seconds, followed by 97 frames of 4.32. See lift2-decision.json. No change to sound. 4.21 arrived 05:21:17. A smile in the middle of the appeal must be covered. Use q12-picture.json as a picture-only overlay, 10 seconds generated for 4.20. Review both joins against full q12. The 4.21 caption scan and receipt remain pending batch close. The first Colab pair shows identical model process ID 1728 and avoided repeating 147 seconds of package and weight preparation. See HeartWordData/colab-jobs/<job>/report.json. Session 24220 running cu-warm. No new allocation until verified shutdown.
+
+35 distinct accepted keyframes as of 05:23 including 2.01–14, 3.08/09, 4.22/23 and 6.02. 1.03 still held for Dan. 91045 now on 2.04 at 05:06:44 then 2.02 02 6, 2.03 06 6, 5.01 02 10. Session 68587 waits for 5.01 to finish before running the following sequence with the same DB, revision, hash and budget guards. Do not duplicate. 4.32 03 6, 4.20 01 10, 2.05 02 6, 2.06 01 6, 2.07 01 6, 2.09 04 6, 2.10 01 8, 2.11 01 6, 2.12 03 8, 2.13 04 6, 2.14 03 6, 3.08 01 8. Verify each receipt and review motion independently before assembly.
+
+04:59 UTC. Verified 27 distinct accepted shots in DB through 2.11, 3.02/04/06/07, 4.18–21 and 31–32, plus 1.01/02, 5.01–03 and 6.01. 1.03 held for Dan. In progress 2.12, 6.02 and 3.08. Take 2.09-04 reuses 03 after the only changed context was the reverse shot. Local 2.01 returned after 1428 s, matching Mark 8 median for 8 s. Selected frames [10,183) for assembly. Check similar strides when projected. Omit generated animal sounds. Local session 91045 now running 4.31 lift2 since 04:48:05, other four shots queued. 77240 closed after 230 s without capacity, no charge. After a break for capacity 24220 started at 04:51:30 for those three shots under the same 18 CU ceiling in cu-warm.json. Check receipts before any other dispatch. 4.18 has a direction to settle Jesus' gaze at eye level before 4.19. Check both views together when ready.
+
+04:47 UTC. 21 accepted starting images including 2.05–08, 4.20–21 and 4.32. 1.03 remains held. Private production/shot-log.py now records multi-shot compute and elapsed times. Session 16503 closed cleanly at 04:42:32. Two provisional LongCat shots with clear caption scans and verified shutdown, 11.415626 CU counted conservatively. 3.04 arrived after 1682.1 s, 4.19 took 1243.7 s on the warm runtime. Their lengths differ so the 438 s difference is not a controlled speedup. Recheck wide vowel around 301.07 s. See both colab-check.json files. Preserve the separate continuous q12 mix. Session 77240 started 04:43:38, cu-next.json, 18 CU shared for 4.21/02, 5.02/01 and 3.06/01. Do not overlap allocations. Packet still no debit and zero instances, Modal 03 UTC report empty, keep holds. 04:44 meter $14.259696 including reservations. No full assembly yet.
+
+04:27 UTC. 14 distinct shots with accepted images through 2.04 plus 3.02/04/06, 4.19/31 and all three in scene 5. 1.03-08 held for producer decision. Asked Dan to review the matched shoulder trim, do not override without a reply. Continue other scenes. 3.04 first Colab candidate provisional, see colab-check.json in the take folder. Source 129.900–138.730, convert 25 fps to 24 on clock. Session 16503 still running 4.19, verify captions, receipt and shutdown before closing. No full cut yet.
+
+Local 4.31-01 took 1086 s. Rejected due to grip break at +0.50 and a modern cap. Kept start, new controlled end in end2. 2.04 has a matching radiant endpoint in end. Both have provenance and review notes. Session 10790 began 2.01-02 at 04:24:04. Serial queue session 91045 awaits that render and runs 4.31 01 6 lift2, 2.04 01 6, 2.02 02 6, 2.03 06 6, 5.01 02 10. Check sessions and dispatch files before new work. Production script motion.cjs verifies endpoint hashes. No account setting changes. Last committed $12.237062 including holds. Refresh shot-log.py and meter.cjs. Packet 421 s is the worker duration, 428 s dispatch to receipt. 3.04 took 1682 s from batch start to file arrival.
+
+04:07 UTC. First assembly selection at 04:06:49 UTC, 59m43s after kickoff. Local 1.01 returned 193 frames in 1,426 s. Use [36,191) for 155 frames without generated audio, see frames/1.01-01/decision.json. Native spot samples and audio only. Keep DB review hold until full QC. Matched Packet was 1,005 s faster to return, still held. Local queue session 10790 started 4.31-01 at 04:05:56 and will dispatch 2.01-02 on successful return. Colab pair session 16503 still outstanding. Do not duplicate either. Meter $7.25058 plus $4.59 prepaid and reserved. Updated shot-log.py includes Colab.
+
+2.02-02 accepted with deliberate forward angle for clearer identities. 2.03-02 needs correction because John has a hood in his clothing sheet. Preserve his established bare head, show hood folded down behind his neck and face upright. 1.03-07 held. Likeness expects green stripes over the torso while the critic checks for a plain tunic. Actual 1.01 motion shows green stripes on Andrew’s right shoulder (viewer left) over plain tunic. Use the accepted shot as a direct photo reference and match the audience arrangement in a tighter reaction, keeping the cloth clearly separated. Retain all approval gates.
+
+03:58 UTC. Accepted frames also include 2.01-02, 3.04-01, 4.19-01. John uses his approved clean-shaven headshot and teal costume. 1.03-04 rejected for artificial facial texture, fresh fifth frame pending. 2.02 critique underway. Preserve the existing grip in 4.31. Local 1.01 is still running. Packet A100 completed in 421 s and verified shutdown, but the crowd acquired a purple hair accessory and the zero-debit receipt requires reconciliation. Retain both Packet holds. Colab pilot closed with zero units, Modal 1.02 resource exhaustion remains reserved pending billing verification. See cu-pair.json for the current two-performance batch. Last cost check $11.575 committed including holds and prepaid compute. No full cut or continuous review yet.
+
+03:44 UTC. All 15 planning roles passed for revision 52522385-7c90-43e2-8ee7-cbb7b8a71942. See [decisions and resume notes](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/production/Production.md). Camera frames accepted for 1.01-01, 1.02-03 and 4.31-01. The second Jesus image was retained, then reviewed against the newly accepted group anchor as 1.02-03. For other scenes prepare later briefs after accepting the location reference. Keep exact prompt and visual reference provenance.
+
+First matched motion trial on 1.01-01 uses seed 910101 and 8 seconds. Local LTX started at 03:42 UTC. Packet region 84 returned HTTP 409 before assigning an instance, with three empty instance checks and no debit from 763 cents. Keep its $0.75 reservation pending reconciliation. Region 99 A100 request 03f02138-7d5a-4170-bc56-c16a07ab181a reached ownership. Verify shutdown and receipts. Check cu-pilot.json for 1.02/03 before dispatching speech. Do not duplicate jobs. Refresh meter.cjs and shot-log.py on resume. The ledger and holds are authoritative over the earlier kickoff notes.
+
+03:27 UTC. [Private timing player](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/production/Timing.html) uses the preliminary mix, not completed film media. Verified navigation at 12 positions. All 103 shots resolve to the expected character versions. Ordinary wardrobe pins are live on 2.01, 2.03, the first frame of 2.04 and 2.15. The radiant pose is the destination of 2.04 and the reference for 2.06, 2.07, 2.09 and 2.12 only. The plan hash remained unchanged. Do not rerun costumes.cjs. Checked against the chapter workflow and canon requirements. Existing approval, scope and source checks remain in force. Typecheck, 927 Vitest and 66 Python tests passed (Python rerun after local review connection error).
+
+See benchmark.json and motion-estimates.csv. Prior local renders imply about 23.1 hours serial motion alone. Compare the same 8-second group take on local LTX Fast and Packet LTX with matched seed, plus actual action and dialogue shots. Check before any paid job. Colab preflight 88.24274973525388 CU, no rental. Account at $0.10/CU like Mark 8. Paid render scripts leave $8.83 headroom for prepaid usage within the $55 working ceiling. Do not add that headroom again as spend. No changes to account or server defaults.
+
+03:19 UTC checkpoint. Project eb4ed636-5b3f-410f-99b5-7ff24d926364 passed live source, alignment and whole-reading checks. [Production folder](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/production) contains 9 scenes, 103 shots, 24 bound cast entrances and 39 picture performance cues. Use edit.json for picture offsets and shots.json for original bindings. Keep 9.15 over the group from behind Jesus. Use source audio for the cloud. The [voice and join report](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/production/voice-timing-qc.csv) covers 21 new conversions (6,415 included credits) and three reused auditions. Prior auditions used 890 credits total. Draft dialogue-with-ambience.wav preserves 33,609,600 samples. Final playback and verification remain pending.
+
+Check planning run 88c84f2c-fbc5-4d66-a457-2227174d5ed4 before dispatch. First review cost $0.37643 and was rejected. Local correction matched the one erroneous beat ID to planned shot 16 and used verbatim Hatam triggers, covering 44 and 46. The corrected reply passed validation without a second model charge. Preserve reservations and check the live ledger. Keep all earlier pause notes below as history.
+
+Goal activated 2026-12-23T03:07:06Z. Use this as the production clock start. Dan authorized a cumulative $70 film ceiling with $15 initially reserved for finishing. Follow the [production goal](hatam-mark-9-production.md) for private delivery, timing and quality review. At kickoff the database showed held ingestion, no Mark 9 scenes, production runs, ledger entries or video jobs. Include 890 prior audition credits separately. Verify live review hashes and provider limits before dispatch. No publication.
+
+## Hatam Mark 9 · Whole reading approved
+
+Dan confirmed the complete Hatam recording against the text in chat after all 25 speaker windows were applied. [Approval record](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/alignment-review/Whole-chapter-approval.json) 47608ef6-3825-41a4-85d1-02057e68a9d7 passed a fresh database read against source 80db157e and applied alignment 372f9f0e. This clears the source review requirement below. Preserve the confirmed intervals. Production remains paused before scene breakdown. No media generation or publication.
+
+## Hatam Mark 9 · All 25 speaker windows approved and applied
+
+Dan confirmed the father at 5:00.88–5:19.86 in chat and Markus-9-item-12.csv. [Approved speakers](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/alignment-review/Approved-speakers.csv). Both raw exports, pre-application.sqlite and application.json are in alignment-review/item-12. Application 47068f4a-71da-419c-9831-67cfded03bbe supersedes the pending status below. Verified every assigned speaker and boundary, unchanged original cloud treatment and 63 contiguous intervals covering 0–700200 ms. Alignment 372f9f0e. The project is held for separate whole-chapter source confirmation, absent from both exports. No conversion or scene work.
+
+## Hatam Mark 9 · Only item 12 remains open for speaker review
+
+[Focused replay](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/alignment-review/item-12/Review.html). Dan confirmed the other 24 speakers and boundaries in chat and CSV. Preserved the exact export under item-12/Markus-9-speaker-review.csv (SHA-256 3b8697029b7a2c417e922a7df60f1dfdc66227f202abe9e9c690a624532b84da). All 24 matched the original manifest and were saved with saveListeningReview. See item-12/confirmed.json. No whole-chapter attestation in the export. Preserve these decisions when reconciling Markus-9-item-12.csv.
+
+Replayed both handoffs and the three parts against the immutable reading. The father follows “Noni buhup” and precedes “Yesus buhup.” Retain proposed 300880–319860 ms for review. The 303870 and 312800 ms breaks are listening aids only. Three PCM selections recombine exactly. Local voice comparison supports the father throughout. The guide points to 34 approximate word positions. Original manifest, source and bounds unchanged. No downstream work.
+
+## Hatam Mark 9 · Source alignment and speaker review pending
+
+Open [Speaker Review](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/alignment-review/Speaker-Review.html) or the [alignment CSV](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-storyboard-01/alignment-review/Alignment.csv). Dan authorized production through preparation for review. Project eb4ed636-5b3f-410f-99b5-7ff24d926364 is in ingestion. The original HADLAIN1DA non-drama stereo master matches the approved audition source. All 16,804,800 frames at 24 kHz are covered in 75 contiguous intervals from 0 to 700,200 ms. Local MMS_FA word timing, acoustic pauses and listening informed the 25 proposed windows. Internal verse timing is approximate. No human confirmation, source attribution, voice conversion or scene work applied.
+
+Preserve the original cloud performance in 7. James son of Zebedee represents the three in 10–11 and Matthew (Levi) the disciples in 28, subject to Dan’s review. Similar source voices in those three lines and 8:4 support comparing them. Only the three accompany Jesus on the mountain. A recorded voice alone does not identify a disciple. Check “ig” at 1:06.36 and the blended final “i?” at 3:41.46. Keep the full 9:24 plea from 335.24 to 344.86. The source speaks 44 and 46 despite the English omissions. Keep Jesus continuous at the 41/42 pause.
+
+Retain Dan’s raw Markus-9-speaker-review.csv export and reconcile with hashes.json, manifest 1bd3f711, source 80db157e and alignment 68e33569. Require speaker and boundary decisions and independent whole-reading confirmation. No paid calls. Verified all embedded contexts and selections against PCM, chapter and clip hashes, all 50 verses and the six headings. Typecheck, 925 Vitest and 66 Python tests passed.
+
+## Hatam Mark 9 · Dan approved the cast and Transfiguration reference
+
+[Approved cast and voice samples](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-canon-01/Approved.html). This supersedes the candidate status below. Project eb4ed636-5b3f-410f-99b5-7ff24d926364 holds human approvals only. Ingestion has not started. Preserve the original Hatam performance at 9:7. Source listening, dialogue boundaries and chapter casting remain separate.
+
+Papuan canon now includes global Moses and Elijah, the chapter-specific father, boy and younger child, and the new Mark crowd spokesman in slate blue. Approved ElevenLabs voices are Arul for John son of Zebedee, Angga for James son of Zebedee, Chris for the father and Vik for the slate mantle witness. The stern man's historical name, Liam voice and earlier records remain. Use is_spokesperson for the active group role. The James sample is from Mark 10:35 only.
+
+Use Jesus v5 with the approved radiant clothing at Mark 9:2–8 only. The shared scene reference selector checks book, chapter and verse and prefers matching state poses while retaining the approved headshot. Verified the live references at the boundaries and in other chapters. Use approval.json beside the approved page for asset identifiers and hashes. Pre-update backup is HeartWordData/db/before-hatam9-canon-01.sqlite. No generation or publication in this update.
+
+## December 22, 2026 · Private Hatam Mark 9 cast review
+
+[Open the review](C:/Users/danbr/HeartWordData/reviews/hatam-mark9-canon-01/Review.html). Dan chose the original Hatam recording at 9:7. Preserve the cloud voice as recorded. No replacement or added effect. Six proposed Papuan identities include global Moses and Elijah, the father, his son, the separate child at Capernaum and a new crowd spokesman for 9:26. Jesus' luminous clothing is a temporary 9:2–8 reference only. His approved v5 remains authoritative.
+
+Review before promotion. Preserve historical cast and the single active spokesperson constraint. No database edits, new chapter project, final speaker assignments or publication. John and James are the sons of Zebedee. James uses the brothers' shared 10:35 for audition only. The older 9:24 timing ends mid-plea. The full audition spans 335.24–344.86 seconds. Verify chapter boundaries independently before production.
+
+Reuse the eight private ElevenLabs auditions and their dispatch and result records. Added Arul, Angga, Ipongre and Vik to the voice library. Account usage increased from 37,619 to 38,509 included credits. See manifest.json and prompts.json beside the review for hashes and built-in imagegen prompts. Checked 12 images and 13 audio files. Vitest passed 916 tests and Python unittest passed 66.
+
 ## December 22, 2026 · Hatam Mark 8 published and verified
 
 Dan submitted the candidate approval in the corrected local review form. Commit 9a60bfe09ef80ce4ed4b025ebd0fb718234e2b15 reached main and Cloudflare deployed it. The repeat verification matched all 1,192 static files after six transient mismatches during rollout. All ten hosted downloads passed SHA-256 and attachment checks. Browser playback started on all three editions. Verified 126 sharing URLs and QR images. Public pages are https://heartlanguagemedia.com/hatam-mark-8, /hatam-mark-8-read-along and /hatam-mark-8-tb. Do not resubmit or republish.
 
 Chrome sent a null Origin under the local preview's no-referrer policy. The same-origin policy preserves the required local origin while keeping external referrals private. The server still rejects missing, null and foreign origins. Typecheck, 911 Vitest tests and 59 Python tests passed.
+
+Dan approved final cut 5cbd9f080aa2 and authorized public distribution of the film, Hatam Read Along, Indonesian TB subtitled film and shared soundtrack. This supersedes earlier private-only instructions for these exports. Keep source material, reviews, production data and earlier cuts private. Master SHA-256 7762c896fb8b43e35562c873d782264193b88242b362415e73f948665b8a5712. Approval evidence is in the workprint's film-approval.json.
+
+Delivery directory under HeartWordData/revisions is hatam-mark-8-delivery-5cbd9f080aa2. Check private/verified.json for full decodes and AAC comparisons, private/hosted.txt for publicly verified files and private/prepare.log for the staged website folder. Check remote status before resuming and never overwrite. English and Indonesian cast narration was separately authorized. All six clips reviewed, ElevenLabs usage went from 36,110 to 37,619 (+1,509 included credits). Reuse guide/*.mp3. No new video spending. Do not repeat generation. Publication complete. See Delivery.md and private/preview.log.
+
+
+### December 22 · Private Hatam Mark 8 continuity revision 5cbd9f080aa2
+
+Use [the private player](C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/flow/workprints/5cbd9f080aa2/Private-Review.html), sibling Hatam-Mark-8.mp4, Quality.md, Cost.md and Edit/Markus 8.fcpxml. Preserve screened castcut/bf3d961786e8 and earlier cuts. The final beach edit supersedes flow intermediates 085ee8c655b5 and 5230b803b59f. Never publish without approval. Master SHA-256 7762c896fb8b43e35562c873d782264193b88242b362415e73f948665b8a5712.
+
+Ten agreed revisions in thirteen placements. Final shore uses bow frames 36–93 then beach frames 8–117 before near-bank reeds create a false arrival. Verified all 14,884 frames at 24 fps against the edit, 12,958 unchanged against castcut. Final paced decode 619.78s. Stereo correlation 0.999972, peak −1.44 dBFS. All 60 source intervals, 24 voice windows including Bowo and Iwan, headings, opening, ending length and credits preserved. Four stems sum exactly. 137 links verified. No read-along timing collisions. The camera retreats for 13.33 seconds after the recording before fading.
+
+Run flow/proof.py 5cbd9f080aa2 final then flow/quality.py 5cbd9f080aa2 after the package checks. The final speaker samples and paired extracts are byte-identical to the reviewed excerpts. No new clipped endings heard. Inspect at 02:06 the quick fish pickup, 03:23.375 the change in chop, 04:53.750 wider boat faces, 05:38 staff occlusion, 08:33 Peter's wide cut and 09:45–10:06 the hillside. The last view mixes seated and standing listeners. Separate listening, native samples and timed decode cannot certify continuous viewing. Dan must screen this exact cut at 1× 720p with sound. Editor import untested.
+
+Goal Guardian review confirmed the private workflow, Scripture order and timing, producer voice decisions and prior workprints are intact. Workflow and design docs, crew direction, editorial prompts and tests now address physical action before result, time and geography, eye and hand continuity, repeated arrivals and crowd movement. Type checking, 911 Vitest tests and 57 Python tests passed. Five local LTX attempts at $0, no new paid calls, $10 extra unused. Total $39.887015 including $2 in holds, 95.017479 prepaid CU and $1.28 external trials. No provider or limit changes.
+
+### December 22 · Private Hatam Mark 8 screening
+
+Use [the approved voice revision](C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/castcut/workprints/bf3d961786e8/Private-Review.html) for the next screening. Bowo speaks at 05:55.550 and Iwan at 06:51.990. Preserve the [previously screened cut](C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/match/workprints/4a9bc89d1d87/Private-Review.html), earlier workprints and both approved boat selections. See the latest December 22 handoff below for checks and costs.
+
+Keep private. The exact new master needs uninterrupted human review at 1×, 1280 × 720 with sound before sign-off. Record timestamped observations separately from technical checks. No publication authorized.
+
+### December 21 · Mark 8 finalpass boat selections
+
+Dan selected Packet 427876853 at placement 28 and retimed 1860983841 at 36.
+[Review the edited section](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/finalpass/boats/Mark-8-boats.mp4)
+from 02:24.750 through 03:25.875. The active finalpass edit-media receipts
+carry these into the next assembly. Keep the storyboard revisions in progress.
+Verified 119 other selections unchanged, all 1,467 excerpt frames, title
+timing and unchanged sound inputs. Sampled visual review only. All 910 tests
+passed. No new spend. The full finalpass master and package remain in progress.
+
+### December 21 · Separate Packet LongCat 1.6 trial
+
+[Private comparison](file:///C:/Users/danbr/HeartWordData/reviews/packet-longcat-hatam8-01/Compare.html)
+uses copies of 6.04, 4.11 and 4.06 from Mark 8. All three returned complete
+audio, including the two-segment reply. Sampled picture and separate listening
+only. No production or provider changes. Packet wallet debit $0.38, cumulative
+Mark 8 Packet spend $1.28 outside the ledger. No instances or shared volumes
+remained. See RESULTS.md alongside the viewer.
+
+### December 21 · Retimed push-off preview
+
+[Mac left and Packet right](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-06/Compare.mp4)
+and [Packet in context](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-06/In-context.mp4)
+use the cd7c7199020e chapter mix. Motion interpolation maps seed 1860983841
+frames 0–163 to 0–182 at 24 fps (89.56% speed). Packet holds the grip and
+shows more water between shore and hull. Mac starts pushing earlier.
+Sampled frames and separate listening. No edit or spend. One LongCat test
+timed out in the full run, then all 14 in that file passed on rerun.
+
+### December 21 · Three more Packet push-offs
+
+[Private comparison](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-05/Compare.html)
+uses the saved Mac hosted encoding on an RTX PRO 6000. Prefer 1860983841
+among Packet takes. Keep the Mac for the full cut because the Packet rower
+releases his lower hand before the cut. Sampled frames and separate audio.
+No edit changes. All 910 tests passed. Instance removed. Packet charged
+$0.13, leaving $8.85. Five Mark 8 experiments now total $0.90 outside the
+chapter ledger, superseding the $0.77 subtotal.
+
+### December 21 · Packet boat seed comparison
+
+[Six private takes](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-04/Compare.html)
+reuse the Mac hosted embeddings. A100 in UK-5 because the RTX was unavailable.
+Prefer 427876853 for the landing reaction and the Mac for the single push.
+Sampled frames and separate listening only. No production edits. All 910
+tests passed. Instance removed and no shared volumes remain. Packet charged
+$0.17, leaving $8.98. Include $0.77 total for four Mark 8 experiments until
+reconciled with the chapter ledger, superseding the $0.60 subtotal.
+
+### December 21 · Hosted text for the two Packet boat shots
+
+The [boat comparison](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-03/Compare.html)
+uses fresh LTX Desktop hosted embeddings from the Mac on Packet with
+the native pipeline. Same sources as cd7c7199020e placements 28 and 36.
+The Mac still holds the group reaction and single paddle push better.
+Sampled picture and separate listening only. No production changes.
+Both instances removed, zero shared volumes. Packet charged $0.27 including
+the memory-blocked London attempt, leaving $9.15. Add $0.60 total for the
+three Mark 8 experiments to the latest chapter accounting until reconciled.
+This supersedes the earlier $0.33 comparison subtotal. All 910 tests passed.
+
+### December 21 · Native LTX comparison on Packet
+
+The [three-way viewer](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-02/Compare.html)
+compares the same Mac and first Packet videos with four fresh native
+LTX-2 v1.2.0 takes. Verified the source hashes and trims against placements
+3, 22, 28 and 36 in cd7c7199020e. All six weight hashes match Desktop.
+Text encoding used local Gemma on Packet and a hosted service on the Mac.
+The native takes took 5m48s plus setup. Rest and meal are viable alternates.
+Prefer the Mac for boat reactions and the continuous paddle push. Sampled
+picture and separate listening only. No change to production or review hold.
+
+Rerun cost $0.18. Both private Mark 8 tests together cost $0.33 outside
+the production ledger. Count $38.737322 including holds against $50 until
+reconciled. Verified zero instances and volumes, wallet $9.42. See RESULTS.md
+beside the viewer. All 910 tests passed.
+
+### December 21 · Private Hatam Mark 8 Packet comparison
+
+Dan requested four [matched Mac and Packet takes](file:///C:/Users/danbr/HeartWordData/reviews/packet-hatam8-01/Compare.html)
+for comparison only. The private cd7c7199020e edit and review hold remain
+unchanged. Packet charged $0.15 separately from the $38.407322 production
+record including holds. Count $38.557322 against $50 until reconciled.
+Verified zero instances and volumes. Only four generated stills and shot
+directions went to the GPU as chapter inputs. No chapter recordings.
+
+Keep the Mac takes for 1.03, 1.12, 2.06 and 2.07. Packet took 86s loaded
+plus setup. Mac took 83m48s across the original receipts. Different LTX
+implementations and one take each. Sampled frames and separate listening
+favor the Mac for facial detail, timing, sandals, reactions and paddle
+action. Packet adds a sustained low sound in both boat shots. No continuous
+chapter review or production switch. See RESULTS.md beside the viewer.
+
+### December 21 · Packet.ai synthetic video benchmark
+
+The [local results and clips](file:///C:/Users/danbr/HeartWordData/reviews/packet-ltx-01/RESULTS.md)
+cover one Dynamic RTX PRO 6000 at $0.76/hour. The $3 experiment cost $0.25
+including setup and shutdown. Verified zero remaining instances and volumes.
+No chapter assets left the workstation. Launch to first LTX process took
+7m46s. With weights loaded, LTX 2.5 distilled at 1280×704 and 24 fps
+took 15.55s for 121 frames and 24.25s for 193 frames through MP4 with
+GPU frame conversion. The NumPy path took 125.20s and 91.25s respectively.
+LongCat 1.6 took 373.49s including model loading for 3.49s of synthetic
+speech. Sampled review only. These single runs do not establish production
+quality or matched Mac and Modal performance. Keep current defaults.
+
+### December 17 · Review chapter releases before deploying
+
+Use [Chapter publication](../design/chapter-publication.md) for future films.
+`npm run chapter:release -- prepare` stages the site privately from GitHub.
+Dan reviews the complete candidate locally before authorizing publication.
+Public media hosting requires separate approval. Rehearsed against a local
+repository using a synthetic Mark 6 edition. No production push or upload.
+Keep the 33 pending Nepali recordings private.
+
+### December 18 · Hatam Mark 8 private production
+
+Dan authorized autonomous production only, with a cumulative $50 ceiling.
+No publication or distribution. Keep Modal default. Always check the lower
+film ceiling separately from the shared provider limits.
+
+Dan confirmed all remaining 23 speakers and boundaries in chat. Matthew
+represents the unnamed disciple in v4 for staging only. Peter speaks in
+5, 16, 19, 20, 29 and 32. The Bethsaida man speaks in 24. Andrew keeps
+348490–361930 ms in 28. His earlier verification and PCM are archived
+under production/listening-226c10a0 and retained in the project history.
+The original whole-chapter CSV and these confirmations support the source
+record. Applied manifest f468d3ad, alignment ab231a53, source f4147af0.
+67 original intervals became 60 contiguous intervals after grouping
+multi-verse quotations, preserving 0–511632 ms including announcement.
+The [application record](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/application.json)
+retains both clocks. The adjacent pre-binding.sqlite backup passed quick_check.
+
+Six published headings, seven editorial sequences and [60 timed shots](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/cut.csv)
+are saved with 24 full quotation bindings. See shots.json and cast.json
+beside the cut. The 6.5 s opening precedes the source. No added journey
+after v38. Planning passed all 15 roles on run 43ef2f87-308e-4dd1-b3f7-336189756c73. Check production_runs and reservations
+before resuming. Do not repeat binding or casting. No master reviewed yet.
+
+[Private cast and timing guide](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/Timing.html)
+uses canon references, no finished picture. The 24 exact audio windows
+used 3,554 ElevenLabs subscription credits on 22 conversions. q14 and
+q17 retain original voices. All 48 edge comparisons heard against source.
+No clipped reply heard. Crowd and water dropped beneath conversions.
+Restored ambience in the guide from speech-free source excerpts. Recheck
+all joins with picture. Guide length 12,772 frames at 24 fps, including
+156 opening frames and 336 credits frames. First credit at frame 12436,
+after the last source sample. Source MP3 rights matched the credit cards.
+29 performance cues in assets/generated/hatam/mark-8/modal-inputs match
+the dialogue stem sample for sample. Treat partial windows as editorial
+subsets of immutable full bindings. Review split 5.03a/b at 354190 ms.
+
+The Hatam keyframe bridge now accepts Mark 8. Shot state selections
+survive chapter export. Readback on all eight Bethsaida appearances
+matches the intended pose, including both eyes-closed touches. The
+library has no approved location match. Typecheck and 905 Vitest and
+48 Python tests passed. Refresh production/cost.json via cost.cjs from
+the repository with node --import tsx before any further charge.
+
+#### December 18 · Private motion work in progress
+
+See [private production handoff](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/Handoff.md).
+17 selected frames through 1.11, 2.03 and 4.03. Preserve the existing
+plan, voice, casts and bindings. Hold 4.04 for the producer. Both Modal attempts settled. Check for late billing. Workspace resource refusal
+on 1.05 after 1.02 stopped mid-inference. No approved motion or master yet.
+
+#### December 17 · Prior speaker review
+
+Dan requested one new character, the blind man of Bethsaida. Reuse approved
+Papuan cast for everyone else. Dan approved all eight current references.
+Blind man of Bethsaida (Mark 8) is Papuan chapter canon v1, character
+cf8aefa2-f045-4338-a5da-690ad5d0f5d8. All eight file hashes matched on
+readback. Three superseded drafts excluded. See the [approval record](file:///C:/Users/danbr/HeartWordData/assets/characters/mark8-candidates/bethsaida-man/canon-approval-v1.json).
+[Review the upright reaching poses and earlier references with verse 24](file:///C:/Users/danbr/HeartWordData/assets/characters/mark8-candidates/bethsaida-man/Review.html#reaching).
+Dan wants him upright, feeling the air with his left hand. Use blind-reaching-v2
+before the handclasp and partial-reaching-v2 for the gesture during his reply.
+The walk keeps the stick in his right hand. Use the closed-eye profile
+for both touches, partial-reply-v2 for 8:24 and clear eyes only after the
+second touch. The healed standing pose retains the stick. Verse filtering
+alone cannot distinguish 4.08 from 4.10. Use the profile for the former and
+healed close-up for the latter. No voice assigned. Reconcile q14 to this
+identity without losing the confirmed q17 record or changing audio.
+
+Open [Speaker Review](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/alignment-review/Speaker-Review.html)
+beside its original MP3. The [alignment CSV](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/alignment-review/Alignment.csv)
+tracks 67 contiguous intervals. Dan selected non-drama HADLAIN1DA. Full decoded
+stereo PCM ends at 8:31.632 (MP3 metadata 8:31.648). The parser preserves
+the replies in 5, 19, 20 and 29, with all 38 verses matching the storyboard.
+
+Dan's whole-chapter confirmation is preserved in
+`alignment-review/initial-review/Markus-8-speaker-review.csv`. The updated
+review retains that decision. Dan confirmed q17. The other 23 remain pending.
+The Mark 7 original has no named disciple reference. Listening and local
+WeSpeaker comparisons with Peter in 8:29 and 32 suggest Peter as spokesman
+in 5, 16, 19 and 20. Verse 4 remains unnamed. Dan selected Andrew v2
+for all three clauses in 28 (q17, shot 5.03) and confirmed 5:48.49–6:01.93.
+Check prior Pharisee
+continuity and choose helpers from the crowd library. Neither 4
+nor 36 sounds cut off. Each final written “i” blends into the preceding
+vowel and remains indistinct. No timing edits. Check direct speech in 16
+and 32. Preserve the next CSV and reconcile against manifest 226c10a0,
+source f4147af0 and alignment 87259e71
+before applying changes. No scene breakdown, paid calls or publication.
+902 Vitest and 48 Python tests passed. All initial clips match the PCM.
+
+#### Earlier private storyboard 01
+
+Open the [blocking diagrams](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/Storyboard.html)
+or [editable shot list](file:///C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/Shots.csv).
+The new workspace d7319586-0c31-4873-b2ab-85ace4fe26d4 has a review note.
+Seven proposed scenes cover all 38 verses in 60 untimed shots. No earlier
+Mark 8 project or adaptation was found at startup.
+
+Jesus v5 and Peter v4 have hash-checked Papuan references. Check
+Peter's unhashed headshot, Pharisee continuity and helpers before production.
+Dan authorized Mark 8 production spending under existing guidelines, including
+the cumulative **$50** film ceiling (Dan's active Mark 8 Goal supersedes
+the earlier $200 figure, including retries and liabilities) and stricter provider limits. Keep Modal
+default. No Packet.ai spending without separate approval.
+Keep private until Dan explicitly approves publication.
 
 ### December 17 · Website source moved to GitHub
 
@@ -3123,3 +3545,312 @@ prototype was placed in the user's OneDrive Documents at
 `C:/Users/danbr/OneDrive/Documents/HeartWord Review Samples/Luma Mark 4 Kling Avatar - 2026-10-28/Luma Mark 4 - Kling Avatar - narrator pause - review sample.mp4`.
 The copy's SHA-256 matches the original prototype file; a readme and prototype
 record sit beside it. This changes no approved production record or active goal.
+
+### December 18 · Private Hatam Mark 8 production, 05:32 UTC
+
+Dan approved 4.04-06 only as the motion starting frame. The motion must show spitting lightly on the eyes followed by touch. Dan authorized up to 100 prepaid Colab units total for speech during Modal exhaustion, no purchases, $0.10 per CU or actual if higher within $50 cumulative. Modal remains default. First shared run cu-one.json for 1.05, 1.02 and 5.05 reserves 16 CU. Check cost.json via cost.cjs and shutdown receipts before further batches. $9.833 including this reservation and a $1 unresolved charge.
+
+32/60 keyframes selected through 1.15, 2.04, 3.04, 4.04 and 5.05. Two held local motion takes, none finally reviewed. Local 4.03 running. Serial queue sessions 12473, 60915 then 54914 (PID 7860). No release.
+
+#### December 18 · 05:51 UTC, Mark 8 private progress
+
+42 selected through 1.15, 2.04, 3.08, 4.07, 5.06 and 6.02. Three held local motion takes. Shot 1.05 returned in pilot one with listeners mouthing speech (especially 0:55.16). Original held. Local reversible tracked mouth correction fix105.py uses listener patches from f34 of the same take and preserves live upper faces. Checked samples 9,43,60,81. Needs full-speed evaluation. Preserve source dialogue clock through 25 to 24 fps conversion. 1.02 running in same pilot. No second batch yet.
+
+Goal Guardian review of QC change. Both candidate checks receive shot cast alongside scene-wide notes. Unchanged thresholds and plan, editable workflow intact. 906 Vitest, 48 Python tests passed, clean typecheck log. Primary critic accepted 4.07-06 with the two intended helpers. Secondary scene check still incorrectly requests a staff for Jesus outside the POV. Do not move the staff. Require optical defocus across the entire 40-frame view before review, match to 4.09 clear walking. No final QC or publication.
+
+#### December 18 · 06:24 UTC, Mark 8 private production
+
+59 selected through 7.07-04. 7.08-01 in review with 7.01-01 as continuity reference. Four local motion clips held. Queue following 9316 is PID 40500 for 4.09, 4.10, 7.01, 7.03. Use 4.09 moving walkers through optical defocus for 4.07, separate later frames in focus for 4.09, to avoid mismatched distant extras. Check 6.03 against 6.02 for Andrew in background. 4.04-06 approved by Dan for starting frame only. Must see the spit before the hands.
+
+Colab pilot one closed with shutdown receipts at 11.324718 prepaid units. 1.05 and 1.02 listeners imitating words, derived fixes in production/lip-check (fix105.py and fix102.py), compare at speed. 5.05 Peter checked at 11 samples plus listening to clip and 371.27–375.73 cast guide. Initial opening, articulation, final closure plausible. All three held for review. Next batch cu-two.json limited to 24 units including capacity retries, check receipts before further submissions. No purchases. USD 8.359065 billed excluding CU, hold $1 unresolved plus pending review. No master QC or release.
+
+#### December 18 · 06:30 UTC, picture lock still pending
+
+All 60 distinct chapter shots have a selected keyframe in the original project. 7.08-01 rear angle intentionally hides Jesus's mouth while preserving the path and gathering. All 24 speaker decisions stand. Local 30116 follows 40500 for 7.06, 7.08, 2.02, 4.06, 4.11, 3.03, 3.04 and 6.01. Local 34580 follows 30116 for a high oblique establishing take. Production/opening contains the hillside reference from 1.01-03, prompt, Mark 7-based title template and 60 frame render. opening.cjs plan materialized two pre-source beats under delegated editorial authority. No final media selected on those beats. No journey or departure after the chapter. Credits candidate remains separate. LTX outputs sampled to date are 1280×704 at 24 fps, so scale to cover 1280×720 and crop evenly. Hold lips at real time.
+
+Batch two closed at 0 CU with confirmed shutdown on all eight receipts after G4 and A100 capacity misses. Session 97044 scheduled one retry twob after cooldown. Always check cu-*.json and open reservations. Total $8.42244158 plus $1 pending and 11.324718 CU before retry. No purchased compute. Pilot receipts and shot data remain in place. No final review claimed.
+
+#### December 18 · 06:40 UTC, alternate coverage and sound
+
+Same 60 shot IDs. Retain both accepted angles 4.01-02 then 4.01-01 and 2.01-03 then 2.01-01. Younger helper in blue trim is not Jesus, older Bethsaida man upright with right staff and left hand testing the air. Younger scribe retains approved cream headwrap. 2.01-02 held without boat, 03 restores boat. 1.03-01 motion finished. Sampled each second plus last and native frame 208. Women exchange looks and older opens hands. Clear faces, background soft. Bird calls in generated audio excluded by default. No continuous assessment yet.
+
+Production/pending-motion.json has serial job order and process IDs, including stages after opening. Verify actual dispatch.json, render.json and live process start times before resuming. Queues stop their own group on error. 1.07 now active. Session 97044 cu-twob.json running Andrew 5.03a on A100 under 24 units, then seven more. Pilot one 11.324718 CU. USD 8.548634 + 1 unresolved. Including open run $13.081106. No additional speech batches queued. speech-options.json lists full candidates by batch. listener.py derives exact prefix alternatives on pauses, never trims approved sound. listener.cjs accepts e.g. 3.04/01/3.04/listen for picture only after shutdown and meter reconciliation. No change to Andrew.
+
+#### December 18 · 06:51 UTC, first editable timing pass
+
+In the same private production folder, picture.txt is a 24 fps frame edit with exclusive ends. measure.py verifies and writes edit.csv. 96 placements, all 24 entrances checked, 12772 frames planned. Uses 10 listener options for future batches, revise conform timings if other cue lengths are used. 4.07 uses 4.09-03 first 40 frames with blur, then frames 50–123 clear after touch. Check 5881 half-second return to listening Peter before 3.08. sound-map.py verified 60 contiguous original intervals and exact 24 quote clips. voicing/audio-map.json and timeline-samples.csv document the chapter. End sample exclusive 24870336, 1664 samples before credit frame 12436. Only q14 and q17 retain original reply voice. No sound truncated.
+
+Additional selected takes 6.02-03 (check Andrew at speed, likeness auxiliary 68), 7.03-02 and 1.03-03. All pending motion listed in pending-motion.json including pwsh 8892. conform.py prepares private 720p drafts only from actual media with attempt and hash receipts. edit-media/coverage.json lists current files, avoid older cached alternates. 11 placements / 1674 frames available after revising opening. At master frame 413 go from shared glance to 1.01-03 f48 and ease right to avoid the same younger woman appearing on opposite side of frame. Sample checked f0,50,100,156,191 across iterations. Check gathering positions and middle distance figures on continuous pass. Staff stays right through master joins 6751 and 6833 at sampled boundaries. No final QC.
+USD 8.705387 recorded + $1 outstanding and 35.324718 committed CU including open twob at full 24. No new batch before verified closure.
+
+#### December 18 · 07:05 UTC, private sample checks
+
+Conform draft has 12/96 placements covering 1860/12772 frames. 1.07-01 crowd sitting: sampled each ~20 frames and native f68 and f171. Blue cap shape and possible dark glasses in middle rows at chapter ~1:07.4. Tracked local patch fix107.py from 1.01-03 crowd, original intact, derived background.mp4. Confirmed replacement at five sample points and conformed f167, check tracking at speed. Hand lowers and people sit, then Jesus and Peter leave frame left. Watch movement leading into breaking bread. 1.08-03 running.
+
+Colab twob still open. First result 5.03a heard and sampled. An unexpected face entered from right by f36. Edit effect solo reframes to Andrew alone, checked f4/68/112 in lip-check/andrew.jpg. Compare to the still-needed 5.03b. Jesus q13 in 4.05 heard against guide, 7 sample points f0–39, visible opening and lip closure, rounded vowel near f25. Candidate held. No spend beyond previous limits. No authority for external sharing.
+
+#### December 18 · 07:59 UTC, 11 speech candidates
+
+cu-twob closed with all eight attempts verified shutdown, 20.276881 CU. Total prepaid debit 31.601599. Modal meter reconfirmed $1.04660458 on stopped app and no second app. USD recorded $8.705387 with $1 outstanding. Session 2329 extended.cjs run three 27 from next-speech.json starts with Andrew 5.03b, exposure incl reservation $15.565547. Check cu-three.json and shutdown before any next batch. Use extended.cjs for recoveries of listener variants. next-speech.json replaces earlier lists. Active picture.txt and measure.py now use extended.json to add two earlier reactions to boat questions, identical uninterrupted sound. 21/96 prepared placements 2657/12772 frames. Andrew 5.03a reframed left, do not omit his second answer section. Speech checks heard against guide and sampled: q14 299.05–304.75 holds stick right, left hand feels air, still milky eyes. Checked first 20 frames, subtle teeth change on first I. Cut to blurred POV after 303.10. q15 322.53–326.07 near shoulder contact, Ma lip closure f2 then opens f4. Peter q09, q11 distinct answers looking left. Jesus q12 right. Peter q22 intense jaw opens f39 before closing. Check onsets in context. All held pending full review.
+
+1.08-03 counted seven at start, looks up then takes front left loaf and tears it. Hand samples f125,155,178,191,206,228. Use 231 frames so tear visible, watch for crumbs merging with second loaf. Shifted 1.09 entrance to f2019. Animal calls excluded. Optional quiet sound design loaf.py writes voicing/loaf.wav for f1900, pan .8 right 1, tested against guide in loaf-preview.wav. Not applied to guide.
+
+#### December 18 · 08:39 UTC, Andrew and food continuity
+
+Batch three reported zero CU after shutdown, no runtime available. capacity.ps1 invoked once session 60807 (only retries no-allocation, zero-billed, terminal capacity misses). threeb active A100 27 CU ceiling, prior closed 31.601599 CU. $15.56555 incl open reservations. No other speech running. 5.03b returned and sampled. Both Andrew outputs heard vs entire guide 348490–361930. Match both with solo framing to exclude incidental faces on right. fix503.py bridges first seven frames of b with optical flow from preceding take in silent gap at 354.19, using original motion from f7 onward. Transition strip checked in lip-check/5.03b. Preserve original audio. Use picture.txt only, not earlier option-picture. Re-run measure.py and conform.py after receipts.
+
+1.09-01 sampled incl close detail of handoffs f9–38 and f104–172. Bread transfer visible. Mute generated voices. 1.10-02 three fish visible, tray rises, eyes lift. Brown button appeared under tray f62–140. Tracked repair fix110.py copies adjacent fabric, checked at f63/97/126. Retain original. 23 of 96 placements available before current speech run closes. 9 local motions complete. 2.01-01 underway.
+
+#### December 18 · 08:59 UTC, first assembly check
+
+10 local motions complete. 2.01-01 sampled. Tether visible, hands lower as attention turns to Jesus. 2.03 underway. 1.04 synchronized speech had Andrew and crowd copying Matthew. fix104.py tracked the listeners separately and preserved Andrew’s glance. Checked repaired frames including 24 and 97. Keep under review in motion.
+
+mix.py adds reversible voicing/detail.wav to private-guide.wav, preserves sample count, writes master.wav and detail.json. Torn bread f1939 and 1999, clean shore ambience from 2.01-01 f3470–3709. Heard both windows, peak -1.47 dBFS. assemble.py checks 96 placement hashes and timing, supports a contiguous test by frame limits. Trial 1602 2369 under workprints/317a50d54bac passed exact frame PTS and decode. Heard 31.95s and inspected cuts separately. Keep private, no continuous QC implied. 24 of 96 placements conformed, 3219 frames plus in-progress threeb speech. $15.56555 exposure incl holds. No additional spend.
+
+#### December 18 · 09:26 UTC, third speech batch
+
+threeb closed 17.104171 CU, all terminals verified. 48.705770 CU cumulative. Caption scan stopped before 7.02 (verified absent, attempts empty). Still need 7.02/01/7.02/listen in its own session or separate from 7.04/05/07 common binding. Original 5.04 suspect from 200 ms, confirmed lettering on tunic. Use only closer crop in picture.txt, clear at master f8944 and samples. Preserve original hold. All six outputs heard against guide. fix106.py, fix303.py and fix506.py corrected listener echo on Andrew, background and Peter while retaining head, eye and eyebrow motion. Samples checked. Revised picture at 4916 to 3.08-01 Jesus silently taking in last words, closer at 4998. This replaces planned short return to Peter while he would still be audible. guide unchanged. 2.03 silent exchanged glances sampled, discard generated sound. 11 local motions returned, 31/96 placements prepared. 4.04-06 underway. meter.py and cost.cjs refreshed. four 23 CU session 79551 launched. $16.875964 exposure incl open four and $1 unresolved QC. No purchases.
+
+#### December 18 · 09:41 UTC, first touch
+
+12 local motions. 32/96 placements, 4073/12772 frames. Shot 4.04-06 original lean, pursed lips and later hands visible but no clear droplets. fx404.py produces reversible touch.mp4 adding a small spray on f41–45 and moisture glints at the closed lid. Checked trajectory.png f40–47, conformed master frame 7019, withdrawal and question transition. Enter 8 frames into original to let hands clear. Chapter 4:45.875–4:46.042 spray, hands rise after, cup face at about 4:48.2, staff remains upright on his right. mix.py adds a short unvoiced breath at 7017. Compare again in continuous QC. No automatic acceptance. 1.11-01 now underway. four and fourb zero after no capacity. capacity.ps1 session 49889 handles retry with cooldown.
+
+#### December 18 · 11:09 UTC, fish and boat
+
+1.11-01 handoff close details f15 to 106. Intact fish, hand withdraws, natural smile. 1.12-01 swallowed and turned to the younger woman, checked crowd f104. 1.13-03 all seven baskets visible across samples f0–135, release f44–57. Short wicker sound added f2666–2698, heard under narration. 15 local returned. 38/96 placements prepared, 4897 frames.
+
+four/capacity b/c zero. fourd closed 11.044254 CU, verified terminals. Cumulative 59.750024 CU. 5.02 2.02 3.02 heard against guide, sampled. 3.02 text on hull stopped batch before 3.04 & 7.04 (no attempts). fix302.py tracks clean wood and excludes moving sleeve. Inspected f22,89,136. Keep original suspect on hold. meter.py refreshed unchanged Modal. New next-speech.json groups, rerun.cjs replaces negative lettering phrase with natural scenery. five closed zero no capacity, next-capacity.ps1 retry session 50481 under 19 CU. $15.68039 settled incl $1 hold, $17.58039 with open five. Remaining after successful five planned six, seven, eight. Reconcile before each.
+
+#### December 18 · 11:41 UTC, local retakes
+
+17 local jobs returned including two held, leaving 15 usable provisional motions. 1.14-01 Peter and older woman lose age f73–127 when approaching camera, 1.15-05 extra oar and dark wrist accessory f44–177 and discard generated voice. No use in current edit. Queue 1.14-91 PID19444 session 95936 after 8892 then 1.15-91 PID14228 session 7734 after 19444 using same approved references, changed staging, zero dollars. See pending-motion.json. Rechecked timing after changes, 38 placements prepared. Five and fiveb zero capacity, fivec live A100 19 CU. Do not start concurrent paid jobs.
+
+#### December 18 · 13:07 UTC, synchronization and edit
+
+Second boat departure 2.04-03 shows trailing sandal lost, apparent seating outside, and added English. Excluded and requeued 2.04-91 session 42672 PID26108 after 14228. 3.01-03 single loaf present through all samples, rested oar, no wake, discard music. 19 returned, 16 provisionally usable. 43/96 placements 5672 frames.
+
+Fivec closed 12.459032 CU cumulative 72.209055 after verified shutdown. 7.02,3.04,3.08 heard vs guide. Last had captions crossing hand, only use reply close crop checked at master f5978. 6.01 no attempt moved to seven. Rechecked Modal unchanged. six active session 48220 cap14 incl $18.3263 exposure. 7.04 & 3.06 sampled and heard, no visible letters. 6.06 underway. register.cjs drafted, syntax checked only, no DB changes. From repo after full assemble.py pass run node --import tsx "$p/register.cjs" TAG test on unchanged workprint. Test copies exact media and rolls back records. Record mode needs genuine review.json, review all evidence first. Keep separate script/EDL/stems as well as chapter records. Never assume integrity equals review.
+
+#### December 18 · 15:09 UTC, all 29 speech clips returned
+
+18 Colab batch ledgers closed, verified shutdown on every receipt, 29 returned. Cumulative 95.01747898678133 of 100 prepaid CU, no purchases. No live paid work. No more speech jobs planned. Cost.cjs after meter.py reports $19.20713448 including unresolved $1 QC, no increased limits. Confirmed six, sevend, eight sampled, listened vs guide and verified rendered speech inputs byte for byte. 7.05 ends picture during Noro but heard continuous guide across v36/37 at master 484–494s. Do not cut audio. 54/96 placements 7544/12772 frames. Await continuous QC.
+
+5.01-01 group walks, 6.02-01 Peter dismayed, 6.03-01 steps onto verge and releases sleeve. Footfalls checked in mix.py for 5.01 and first 77f of 6.03 without calls. 3.05-04 use 1184 tall top-left Andrew crop only. 4.08-02 touch while eyes closed, release, new clear eyes at source f118. Extended to f136 inclusive by moving next cut from 7577 to 7607. fx408.py restores staff top from 07333 speech f70 using staff.png x0 y236 210x220. Verified edges. Keep 4.09-03 partial 40f before and clear 44f after second touch. Review in motion. 23 local jobs returned including 3 excluded originals through 6.03-01, 6.05-01 underway.
+
+#### December 18 · 15:24 UTC, turn toward the disciples
+
+6.05-01 throws an extra late outward point inconsistent with the following closeup and develops blue trouser shapes below tunic. Discard all generated audio including shout. Inspected turn and over-shoulder return. Use upper frame 'turn' crop through 176, Peter reaction 39f from 6.04-01 starting 35 as bridge before the rebuke. Later 6.04-01 reaction now from 76. Recheck when available. 97 placements after this change, measure.py verifies source and no repeated frames. Updated assemble.py and register.cjs accordingly. 55/97 prepared. 24 local returned including three excluded. 4.09-03 next.
+
+#### December 18 · 16:01 UTC, restored sight
+
+4.09-03 walking footage f0–39 partial blur, f50–93 clear, two separate time ranges. Checked before/after with f136 of 4.08-02. 4.10-01 use f48–143 to include smile. Moved score cue 72 to chapter 309600ms at opened eyes (earlier guide preserved in voicing/prior-408). Detail breath f7687+ with 84f trim and gain reduced on listening. sound-map.py passed, sample count unchanged. 17.25s test workprint 9067207e7653 covers 7333–7746. Heard and sampled separately, still needs full review. 26 local returned, 23 provisionally used, 58/97 prepared. 7.01-01 underway.
+
+#### December 18 · 17:55 UTC, final teaching
+
+7.01-01 crossing crowd duplicates robes and shifts cast. 7.08-01 makes teacher lunge and leave during final words. Discard both motion and sound. Zero-dollar local retakes with unchanged approved stills 7.01-91 PID33348 session 87567 after 26108 then 7.08-91 PID6984 session 63719. Pending-motion.json and picture.txt reflect changes. 7.03-01 & 7.06-01 sampled. Peter looks down and back, younger woman quietly breathes and listens. No additional voices used. Checked v36–38 over reaction. 60/97 placements with 8294 frames, 30 jobs returned including 5 excluded. 2.02-01 in progress. No change to $19.20713448 exposure.
+
+#### December 18 · 18:55 UTC, healing and sigh
+
+2.02 silent motion f0–101 avoids late smile, one quiet sigh f3775 clear of Hatam words, intent closer on speech cut. 4.06 motion to f100 still clouded eyes, then brief insert f7305 of indistinct figures to cover jump to raised hand at reply. 4.09-03 now three distinct source ranges 0–27 heavy haze, 30–69 blur and 78–121 sharp. Test 00b239fc10a5 from f6520–7746. 4.11-02 motion originally removed hand before identical placement at speech. Use f150 back to 1 for silent approach, placing hand on shoulder and pointing to path. Checked join to 7897. Speech and audio always forward. Check final moving join. 64/98 placements, 8675 frames. 33 local returned including 5 held. All 24 entrances preserved. No new charges.
+
+#### December 18 · 20:32 UTC, opening
+
+3.03 and 3.04 silent pre-speech turns use approach to match faces at 4862 and 5129. 6.01-01 trim in 62 to remove fleeting smile, moving into solemn gaze at 9518. Use 39f additional 5.06-04 at 9349, verify after generation. 99 placements now. Opening arrived, sampled master crowd and title. titleBlend.py supports new 60f dawn.mp4 fading title into first image. Checked f44/51/59/60. Test workprint 6a94cbd0f80c f0–921. 37 returned incl 5 excluded, 69/99 placements prepared, 9281 frames. 4.01-02 next. No publication, no additional spending.
+
+#### December 18 · 20:58 UTC, approach
+4.01-02 approach full f6344–6445 then companion reaction crop f6446–6519 as the left hand drops out of shot before the wide appeal. Checked feet at 0,14,26,35,45,52,62,72, two per person. Heard approach in mix with quiet staff and sandals. Check continuous movement and ambience transition during final review. Bethsaida test ab819a3a7d67 f6344–8221. Closing fade now follows retake suffix. 38 local returns including five excluded. 71/100 placements 9457 frames. 23 local renders pending. Exposure unchanged $19.20713448 including hold. No QC clearance.
+
+#### December 18 · 21:49 UTC, feeding exchange
+1.04/05/06 silent approaches reverse only picture into q02–04. Checked matches f1168,1422,1554. Matthew reaches, Jesus raises gaze, Peter turns from bread to Jesus. Heard mix 43–67s. Test workprint 81d8f401795d frames 1040–2787. 74/100 prepared. 20 local renders remain. Private, unchanged spend, no playback approval.
+
+#### December 18 · 22:44 UTC
+3.07 approach matches start at 5838. Removed visible head jump f5881 by allocating pause to Jesus from upcoming 3.08-01, listen effect 12→1, check vs 5893 after return. 3.10 eyes open toward next phrase, checked 6269. 5.03 lead-in trimmed before unknown foreground figure, prepare effect matches Andrew solo. Heard q17 in full, checked internal join f8657. 77/100 prepared 9996 frames. Still local, unchanged costs. 17 jobs left.
+
+#### December 18 · 23:26 UTC
+80/100 prepared, 10238f. 15 local jobs pending. Checked q19,20 f9066 and 9269. 9349 witness reaction framing for Peter and Andrew covers change of angle. air.py quiet original wind bed f6352 through 12435 in mix.py, heard at 298–314 and 372–396s, peak -1.41 dBFS. Rebuild any test excerpts for latest audio. No new spending.
+
+#### December 19 · 00:15 UTC
+83 then 84/100 (10571 frames). 6.04 silent 33→1,143→105,104→60 for Peter to raise eyes to speak then later react and drop gaze at rebuke. Checked f10207 and 10474. 2.01-03 bank footsteps now in mix, cut on rising hand f3453. 13 local jobs remaining starting with 3.02. No new spend.
+
+#### December 19 · 01:10 UTC
+3.02 and 3.09 silent entries checked f4615 and 6169 incl guide audio. Reject 5.02-03, modern bystanders, glasses and suspenders. Local 5.02-91 queued after PID6984, new tail PID19228. 86/100 prepared 10851 frames, 11 jobs pending. No new spend.
+
+#### December 19 · 01:46 UTC
+5.04 ask crop excludes intruder at left edge. 3.08 listen f5881 matches f5893. Boat through Bethsaida test 9dd153adc8df, since adjusted 4916 for expression, f95→14 silent returns gaze to Peter. Check movement. 89/100 prepared 11005 frames. 9 jobs remain including six replacement takes. Local only.
+
+#### December 19 · 02:28 UTC
+Test 34c9682442d9 then split Matthew silent turn around 1.03-03 f986. Gives space between the women looking at each other and leaning on shoulder. 6.02-03 in 40 to match Andrew glance at Peter. No added generated production sound on those shots. 92/101 11269 frames. No change in spending. Queue 7.03-02 and 6 replacements left.
+
+#### December 19 · 03:28 UTC
+7.03-02 Peter and woman reaction, divided across three listener pauses. 1.14-91 crowd wide checked f21 and 138 full, age change avoided. Paired white cuffs at f2911–2951 look like fabric, recheck in motion. Crowd murmur quietly under dispersal. 96/101 11728 frames. nle.py TAG makes local Resolve interchange FCPXML with four stems and media, tested on 0209b1e39aa3 36 cuts and exact sum prior to crowd sound. Resolve import not tested. No spending changes.
+
+#### December 19 · 04:32 UTC
+1.15-91 excluded third shaft f86+. 1.15-92 local tail PID32696 after 19228. 2.04-91 improved seating but blade appears behind stern f193. row.py 2.04-91 188 239 uses first 188 frames silent DIS interpolation. Checked boarding and two blades, watch V-shaped robe trim. 97/101 prepared. Four remaining 7.01-91,7.08-91,5.02-91,1.15-92. Exposure unchanged.
+
+#### December 19 · 05:30 UTC
+99/101, 12415f. 7.01-91 distinct foreground, new steps after opening vocal excluded, 2.04 light entry knock. 7.08-91 stays turned away. hillside crop excludes glasses-like right group and follows pullback. Checked credits and heard through last fade. 5.02-91 and 1.15-92 remaining. No new spend.
+
+### Mark 8 • 2026-12-19 06:25 UTC • Private candidate, review open
+All 101 placements assembled in production/workprints/126d20a57fa8. Hatam-Mark-8.mp4 SHA256 842e814759186ceeab2c95b977cea652e7085ce1da5a40076ebc2b8271eb1125. 5.02-91 keeps the robe and excludes modern bystanders. 1.15-92 boards and pushes off, far grip obscured with two blades visible later. Added bench contact f3024. Mix peak −1.41 dBFS before AAC. Fixed one tick of drift after f8475 using cumulative durations in assemble.py. All 12772 presentation times verified. nle.py Edit package includes four stems verified against master PCM. register.cjs test passed in rolled-back transaction, retained private copy. No acceptance recorded. Full continuous 720p playback with audio remains outstanding. $19.207135 including $1 unresolved opinion reserve. No new spend.
+
+### 2026-12-19 06:29 UTC · Mark 8 private screening checkpoint
+Goal Guardian review against vision, workflow and active plan. Editable private production preserved, no publication, no changes to Scripture or confirmed boundaries. Candidate 126d20a57fa8 under C:/Users/danbr/HeartWordData/reviews/hatam-mark8-storyboard-01/production/workprints. Open Private-Review.html or Hatam-Mark-8.mp4. See Quality.md, Cost.md, Edit/README.md, Edit/Markus 8.fcpxml and checks/audit.json. Separate private copy in assets/generated/chapter/hatam-mark8-126d20a57fa8 matches SHA. All 105 media links resolve, original HADLAIN1DA MP3 hash verified under Edit/Reference. Resolve import untested.
+All 12772 decoded frames matched cut media. Stereo AAC sample peak −1.42 dBFS, correlation 0.999983 vs mix, minimum 0.999430 over 60 intervals. Real-time decode only. Reviewed 101 720p placement samples, five mouth samples for each of 29 speech clips, export audio in successive mono sections, spit frame sequence and reaction/oar/cuff details. 24 entrances documented with both clocks. No continuous audiovisual viewing possible with available tools. Quality gate OPEN. Need Dan's uninterrupted 1× 720p stereo viewing of this exact file and findings. Recheck flagged moments, fix and repeat on any new hash. Only after genuine documented pass with all entrance checks record review.json and run node --import tsx "$p/register.cjs" 126d20a57fa8 record from repo with $p set to production. Do not publish. No paid work active. $19.207135 reserved and recorded. Reconcile open opinion before any new spend.
+
+### 2026-12-19 06:32 UTC · Mark 8 editable timeline audit
+Private candidate 126d20a57fa8 unchanged. checks/check_edit.py reconstructed directly from FCPXML references. checks/edit-audit.json verifies 101 linked clips, all 12,772 frames, 24 exact nearest-frame markers and four audio stems matching all 25,544,000 pre-encode stereo samples. No added cost. Resolve import untested. Continuous 720p 1× stereo viewing still requires human verification. No acceptance or release.
+
+### 2026-12-19 18:19 UTC · Dan approved private revision, candidate 126d20a57fa8 requires changes
+Preserve the entire previous cut. No publication. New active Goal includes Dan’s requests and original cumulative $50 cap. Verified exact headings at 1,11,14,22,27,31 incl Bethsaida without parallel. Checked source transitions, no spoken headings. Crew critic frames/6.05-01/ensemble-v2.json asks 3–4 more disciples behind Andrew. Use approved John son of Zebedee v4, Matthew v6, Philip v4. New coverage needs its own shot scope. Failed parent comparisons 1.12-82 (expects original women) and 6.05-82 (expects pivot) remain held. Seven baskets with irregular cooked fish 1.13-83 passed. Refreshed meter, unchanged Modal and prepaid charges. $19.35245548 with open $1 hold. LTX verified saved encrypted session. Serial 11272 session 12412 6.05-81,1.15-81,6.03-81 then 40240 session 64330 1.13-83,7.08-81. Check live PID, render receipts and generated/video sidecars before further requests. No simultaneous LTX calls or plan hash changes during active queue.
+
+Dec 19 13:37 EST · R2 private. Shared target-heading and transition guidance tested (907 Vitest, 48 Python, typecheck clean). Six exact DOCX boundaries in production/revision/headings.json. All 15 supplementary image drafts staged with direction, motion, provenance and local observations, pending successor plan and formal review. Use 4.12-02, others -01. Frame 4.15 above feet for continuity. First of five original-plan substitutions still processing on local LTX. No new spend, $19.35246 including hold. Preserve candidate 126d20a57fa8.
+
+Dec 19 13:45 EST · R2 private timing pass. revision/clock2.py confirmed source DOCX hash, all 60 dry and stereo intervals, 24 quote windows incl q17 source 348490–361930, film 411990–425430. 9 pauses add 83s, 14764 frames. mix2.py first 34 cues, checked all nine audio joins by ear. Add foley after inspecting new motion tracks at meal, running, walking and gathering. titles2.py creates all six text layers. edit2.py 94/115 placements incl 6.05-81 first 72 frames gently retimed to 96 then planned 6.08 reverse. Opening test workprints/0e04f7ba8537 passed title readability, FCPXML with separate alpha layer and exact stem sum. Opening only, no continuous viewing attestation. Remaining initial queue 1.15-81, 6.03-81, 1.13-83, 7.08-81 before successor planning. $19.35246 incl outstanding unchanged.
+
+Dec 19 13:58 EST · Dan requested collision protection for future Read Along editions. Use scripts/read_along_timing.py with the final cut, retain reading-windows.json in Edit and clear the entire panel, highlight and subtitle sidecar during pauses, including fades. Mark 7 used 420 ms panel lead, 105 ms highlight lead, 360 ms tail and y=548 lower layer. R2 revision/reading2.py passed announcement and 1036 aligned words, 924 heading frames, zero permitted reading-frame overlap. Last nontransparent title pixel y=267. Unclamped announcement tail could intrude. package2.py rechecks this at export. Timing preflight only, no captioned edition rendered. 1.15-81 still generating.
+
+Dec 19 15:47 EST · Backed up DB privately in HeartWordData/db/pre-hatam-mark8-20261219-r2.sqlite. Successor roster materialized, 75 shots / 13 cast. Planning run 28e92b48-ee90-4f25-9083-8a203444faf8 approved after 15 calls, $24.515772 incl hold before QC. Original four repairs visually sampled incl steering and arm, kept 1.13-83 1.15-81 6.03-81 6.05-81, checked contact and used select foley. Reject 7.08-81 extra figure and huge crowd. Extended 7.08-91 240→384 frames by bidirectional optical flow. Verified 8.33s retreat after full recording before fade via pullcheck.py. 98/115 clips. revision/queue.ps1 qc running serial, consult qc-progress.log. R2 shared tests 907 Vitest and 51 Python passed, tsc clean. Keep previous files private, no playback certification.
+
+### Mark 8 private revision — travel continuity and runner
+Dan requested more lifelike running and credible company at crossings. Replacement 4.14-03 passed still review, pending motion. Dedicated critic frames/1.15-81/travel-v1.json supports one larger craft, same five companions with Jesus, visible wait aboard during shore discussion, reunited departure, crossing, landing and walking party. Remove 4.12, 2.05, 3.11 from pending queue. Six travel stills drafted, not yet planned or reviewed. Keep current approved revision plan until its motion work clears. $26.40013 with two holds. No publication or final signoff.
+
+### Private Mark 8 — staging review
+Travel planning trial travel-plan.cjs validates 83 shots / 13 approved identities, rolled back. Eight pending additions in travel-shots.json include new 2.08 shore angle without the empty boat and 3.13 Matthew, John and Philip listening. Revision edit2.py preserves 14,764 frames in 119 placements. First approach 4.15 reviewed for upright reach/staff, using upper crop and only clean audio frames 9–61. 4.13 and 4.15 rendered. 1.16 rendering. R2 still reviews complete, 10 accepted, 6.07-06 and 6.08-06 on human hold. Asked Dan, no approval assumed. John v4 notes specifically prescribe beard and head cloth. Total $26.99296648 incl $2 outstanding and Colab. Travel guidance added to workflow, planning and crew, typecheck and full 907 JS + 51 Python tests pass. Motion must drain under current plan before materializing the travel shots. No master acceptance or publication.
+
+Dan subsequently replied “Approve both starting frames” for 6.07-06 and 6.08-06. Recorded candidate IDs and checksums in each producer.json. Accepted those two keyframes only via acceptKeyframe. Motion remains unreviewed. Inspect Matthew and Philip distinction, John's approved short full beard/cream sudarium and Andrew's dark green corner embroidery. All twelve R2 keyframes ready.
+
+### Travel production, evening Dec 19
+All 12 R2 shots rendered and sampled including both approved road takes. Current 120 placement edit leaves only eight travel assets outstanding. 4.14-03 rendered at half natural cadence so cut to 72 frames with five original pitch steps. Road opening shows all six, gathering begins with their attention turning. DB backup before-mark8-travel-20261219-201009.sqlite checked. Eight travel additions materialized, 83 shots. Crew plan 42ad4f65-6df8-4844-985b-d09b07b96bfd approved after 15 calls. Film $33.57249748 including both holds before still checks. R2 queue archived, revision/queue.json now holds travel shots and scripts use travel-roster. Travel reviews running. Master verification outstanding.
+
+### Travel continuity review, Dec 19 21:34
+Six travel frames accepted, 4.16-03 rendered. Stern anomaly as Philip rises around f135. Checked reframing in edit2.py land following Peter and Jesus to shore before that point, title stays above cast. Added blade wash to mix2.py. First departure rendering. Next QC 2.07-11 and 3.12-05. Rerun motion queue after current batch for those two. Film $35.50907348 including both outstanding holds. Reference order corrected in QC with explicit ensemble positions and wardrobe evidence. Typecheck, 909 Vitest and 51 Python passed after local loopback retry. No final master assessment yet.
+
+### Producer realism revision Dec 19 21:56
+Dan rejected 2.07-11 and 3.12-06, noted painterly styling, hair and Peter drift, oar geometry and over-saturated lake. Codex imagegen and LTX unchanged, same 1672x941 still dimensions as scribes. Reset with original 2.01-01 and 2.04-91 shore look and canon portraits, subdued water and natural texture. Docs/design/shot-planning.md adds photographic and prop comparisons. 2.06-05 superseded, motion runner guarded. 2.06-09 under review, 2.07-13 and 3.12-08 both need producer decision. Dan requested four boat heads (revision/face-review from 2.06-09) and original canon headshots, shown. John v4 standing approved short beard and sudarium, retained v3 headshot clean-shaven. Film $36.05464548 before 2.06-09 QC. Check color across all lake shots in edit, confirm oars before use. No approval inferred.
+
+### Philip foreground revision, Dec 19 22:32
+2.06-09 passed. Dan found Philip painterly and did not approve 2.07-13 or 3.12-08. Rebuilt direct from Philip canon close-up, native crops shown. Asked for producer review of 2.07-21 and 3.12-09 only. No assent presumed. Verify single push off gravel, Philip's immediate glance off lens and listeners' motion. 1.18-07 motion rejected for an invented extra oar and generated audio. Same approved keyframe queued for local motion-only retry 1.18-81. 2.08-03 rendered, sampled gesture, retain original shore bed. 3.13-04 rendering, 4.17-04 next. Rerun motion queue afterward for 1.18-81 and 2.06-09. Ledger reconciled revision/cost_change.py against first draft and wrote revision/Cost.md. Film $36.25367048 incl two holds, revision and travel plans $5.163317 and $6.579531, 82 opinions $4.303688. No new speech spend. Refresh after checks.
+
+Dan answered “Approve both new starting frames” specifically for Philip in foreground, 2.07-21 and 3.12-09. Recorded hash and ID in producer.json for each, accepted both in DB. No approval of motion or earlier versions. Queue and motion runner now check exact approved combinations. Active queue started before approval, rerun once finished to catch held items. 3.13-04 and 4.17-04 rendered and sampled. Rebalanced blue/cyan in these and 4.16-03 to match new shots. Mix 52 cues, blade wash and footsteps without barks. Heard Bethsaida transition in chunks. 116/120 placements present, no master acceptance.
+
+Dec 20 01:33. Dan approved 1.18-11 after 1.18-81 failed for shaft bending. Logged checksum and acceptance. Local motion rendered. Cut 90 frames 1.15-92 tight boarding, then 150 1.18-11 to avoid handle rising in front of Jesus. 121 placements total, 14,764 frames. 2.07-21 used f16..149 via retime.py 2.07-21 134 183 16, cutting before high lift. 2.06-09 Philip exiting replaced with 2.06-81 seated. 3.12-09 invented all men standing, 3.12-81 rendering from same approved still. Mix 56 cues, soften 2.06 lake bed in next mix. Film $36.38137648. No distribution.
+
+### Dec 20 · Hatam Mark 8 private revision 529e4cc86687 · continuous viewing pending
+
+Project d7319586-0c31-4873-b2ab-85ace4fe26d4. Open HeartWordData/reviews/hatam-mark8-storyboard-01/production/revision/workprints/529e4cc86687/Private-Review.html. Same folder holds Hatam-Mark-8.mp4, Quality.md, Cost.md and Edit/Markus 8.fcpxml with media. Retained under assets/generated/chapter/hatam-mark8-529e4cc86687. SHA-256 dc2e0d9213019c89a62c11c6138b6a2fea3b3276a44cc0e5f8e8b6754cfbecbc. Preserve 126d20a57fa8. Supersedes internal bc1d556a4ec5 by reframing 1.15-92 to avoid a false bent oar. 3.12-81 keeps passengers seated. 1.18-11, 2.07-21 and 3.12-09 producer decisions apply to starting frames only.
+
+121 placements, 10:15.167, 720p24 stereo. Nine pauses add 83 seconds. Six source headings, zero overlaps with permitted reading frames. Andrew v28 remains 348490–361930 source and 411990–425430 film. Edit/timeline-samples.csv covers all 60 intervals. All 24 starts within 20 ms of corresponding picture cut. Four stems reconstruct PCM exactly. 137 media links verified. NLE import untested. verify.py realtime and compare passed. check10.py matched all 14,764 frames to edit, 9,537 unchanged frames to first cut and stereo decode to penultimate. Reviewed changed samples and matched previous speech samples. Heard successive mono excerpts and compared all line endings to original. See Quality.md for film times and open checks.
+
+Goal Guardian review retains Dan’s private editable workflow and confirmed source decisions. General guidance and read-along timing changes remain in the repo. No publication or acceptance. Machine decoding and segmented listening cannot establish continuous viewing. Watch the exact export from start through credits at 1×, full 720p with stereo, record findings per AGENTS.md, correct issues and repeat before final acceptance. Registration structural test passed with rollback. Do not run register.cjs record without actual evidence and a fresh state check. Estimate $36.38137648 including $2 outstanding, $13.62 available, 95.017479 prepaid CU used. Reconcile both holds before spending. No new generation required for this screening.
+
+### Dec 20 13:48 · Mark 8 detail revision in progress
+
+Dan reported soft faces in 529e4cc86687 especially 04:54, 09:44, Jesus speech, all titles and jitter at 05:00–05:10. Approved the six corrections throughout, permanent shared standards, autonomous work and creation of the new goal. No approval of that cut. Preserve it and 126d20a57fa8. Same $36.38137648 with holds. No new paid calls. Detail work under production/detail. 27/121 placements scaled >110% from 704. Direct pre-encode comparison on all 6 title midpoints found identical picture beneath y267 with and without overlay. Runner dropped alternate frames. Testing local LTX 1080p/5s at 24 via production/detailmotion.cjs. Session 83986 processes 4.16-03-a then 4.14-03-a using the existing encrypted session. Check live sidecar, remote inference and dispatch receipts before any retry. No parallel LTX. Session 29407 detail/texture.py aligns matching high frequency texture outside articulation, no speech retime. detail/plate.py for 53 and 87 removes accidental letters exposed when returning to wider pictures. New time map and stems intentionally identical. Review each treatment and motion before use. Shared scripts/picture_detail.py, tests, docs and crew direction started. Full tests and new master pending.
+
+### Mark 8 private detail pass, Dec 20 14:20 EST
+Preserve 529e4cc86687 and 126d20a57fa8. New production/detail work only. 29 speech and 17 other replacements encoded before titles, plus five tracked heading shots. Wide Bethsaida landing 4.16-03-a rendered locally 1920x1088, 121 frames, six aboard. Silent interpolation to 168 for existing heading. Runner 4.14-03-a in progress, local queue follows on render receipt with 1.15-96, 2.04-95, 6.05-86 (6 seconds each). All three keyframes passed critic and were selected. 6.05-86 reverse view from Peter's position intentionally excludes him after his close-up. Earlier failures retained. Inspect dispatch/render receipts before any restarts. $36.89191448 committed including holds and prepaid units. No increase or publication. Continuous audiovisual review outstanding.
+
+### Mark 8 detail pass, Dec 20 14:34 EST
+66 revised placements rendered. 117/121 automated checks in detail/checks. Pending 26, 35, 60, 100. All six revised title treatments have zero pre-encode pixel differences below the heading when switching the layer on/off. No collision on 924 title frames. Protection of speech checked across 3,533 input frames in detail/mouth-match.json. New final crop uses pull2.mp4 with 8.33 seconds of tracked outward motion in 17 intervals after complete recording and before fade. One crop above 1.10 to exclude possible modern eyewear at right. Local runner completing before serial queue. $36.89191448 includes $0.510538 in 12 keyframe opinions since 529e4cc86687. No signoff. Use detail/new.py for the four selections, compile_cut.py, assemble.py, inspect_detail.py, pullcheck.py, verify.py, register.cjs test, nle.py, package2.py, cost_change.py, audit.py and quality.py. Keep all cuts private.
+
+### Mark 8 private revision, Dec 20 15:48 EST
+120 of 121 placements scanned. Sunset 1.15-96 frames 0–89, boarding 2.04-95 frames 78–133 after unusable leg movement, turn 6.05-86 frames 0–95. In the turn the listeners come into focus while Jesus's hair softens near 08:14.708. Reject runner 4.14-03-a for cadence, about 40 frames per step despite detailed 1080p delivery. Fixed camera 4.14-03-b dispatched at 15:47. Check detail/4.14-03-b/render.json before any retry. Native frame rate selection required. Cost unchanged. Also run detail/compare.py after quality.py for local A/B viewer.
+
+### Dec 20 · Hatam Mark 8 · private candidate 4f61a13d8968 · continuous review still required
+Goal Guardian recheck against product vision, user workflow and the approved detail revision. Production remains private and editable, using the same performance, Scripture sequence, six headings and 24 confirmed speaker windows including Andrew v28. Prior cuts 126d20a57fa8 and 529e4cc86687 retained. Do not screen the intermediate 78eb709c6737. Latest project d7319586-0c31-4873-b2ab-85ace4fe26d4 under HeartWordData/reviews/hatam-mark8-storyboard-01/production/detail/workprints/4f61a13d8968. Use Private-Review.html first, Compare.html after viewing. Hatam-Mark-8.mp4, Edit/Markus 8.fcpxml, Quality.md, Cost.md. Private retained copy assets/generated/chapter/hatam-mark8-4f61a13d8968/Hatam-Mark-8.mp4. SHA-256 3fd135155ab81201598698720a6a5443e0f6c7b78c138179a9f4dcf0cbd45396.
+70/121 placements revised. Final runner detail/runner.py c 26 0 37 uses native frames 0–25 of 4.14-03-c and 37–82 of b, avoiding duplicate runner and later wardrobe drift. No ambient speech from new takes. Some motion blur at 05:02.9, focus shift 08:14.708, wider 09:44. Keep intentional partial vision. Pullback is only enlargement >10%, documented in Quality.md. Every placement scanned, all 14,764 frames match on real-time decode, decoded stereo identical to 529e4cc86687, protected mouth checks and onset samples on 29 placements, four stems sum exactly, 137 media references and 119 comparison references resolved, 924 title frames with no permitted reading overlap. Automated checks, sampled visuals and excerpt listening only. Full suite 910 TS, 54 Python, typecheck passed. Checks include all 121 edits and final runner. Status $36.89191448 including $2 outstanding holds, $13.10808552 remaining, 95.017479 prepaid CU used. No paid jobs pending submission. Reconcile holds before any spend.
+Required human screening remains open. Tools expose frame samples and audio separately. No continuous simultaneous audiovisual viewing or full final artistic approval, no external editor import test, no publication. Test registration rolled back. Ask Dan to screen at 1× at least 1280x720 with sound, note times per Quality.md. Fix issues and repeat. No review.json or record mode until genuine review evidence exists.
+
+### Dec 20, continuity revision of 4f61a13d8968
+Dan requested a new goal. Active. Keep prior editions unchanged. Production/continuity is the private working directory. Peter push-off 2.07-21-a in local LTX, healing 4.04-06-a queued, then accepted runner 4.14-05-a and listeners 1.03-06-a. Verify dispatch and render receipts before resuming. Motion remains unreviewed. $37.04487 committed incl reservations. Shared crew directions and within-take jump triage added, full suite pending. No new master or screening yet.
+
+### Dec 20 20:53 EST — private continuity progress
+Peter 2.07-21-a renders with credible early pressure but an extra passenger after about 5s. Hold. 4.04-06-a dispatched, 4.14-05-a and 1.03-06-a waiting in order then 2.07-21-b. No duplicate submits. Dan flagged 2.06-82 high on beach. Reject. 2.06-83 corrected at bow in shallows needs producer decision. 4.16-06 and 7.01-93 need further work. No approval implied. Continuity/replace.py extended upright Peter at 98, bridge.py tests placement 77 and 79 with gesture and 100f v27 heading. clarity.py rendering 29 dialogue shots. acoustics.py preview only, keep clean speech unaffected. Need final footsteps, audio edits, QC, package, screening. Committed $37.5341 incl reservations. Vitest 910/910, typecheck and Python 10 assembly + 31 characters + 14 providers passed before additional boat draft guidance, rerun at finish.
+
+### Dec 20 21:25 EST — producer approvals and active queue
+Dan approved revised 2.06-83 bow landing (not 82), less crowded gathering 7.01-94 and revised bow angle 4.16-11 for motion only. Receipts saved. Critic accepted final 7.08-98. Cost $38.307985 incl $2 outstanding. Local chain 4.14-05-a active → 1.03-06-a → 2.07-21-b → 2.06-83-a → 7.01-94-a → 4.16-11-a → 7.08-98-a. Check dispatch/render and process status before submitting, all motion subject to review. Hold healing 4.04-06-a (hands not eyes), use previous walk plus revised tagged spray and touch via continuity/gesture.py. Shared breath.wav was accidentally rewritten during local test then restored to verified original 7f340f050b50b76bd52d830ca8ee3cf2a86b450703adf3d0a988e072ddff6d33, script no longer writes audio. Placements 27,68,77,79,98,110 and 29 speech edits prepared. 3533 source speech frames compared, minimum mouth correlation 0.9946. Set landing title timings via landings.py, final pull via retime.py. Complete sound.py/foley.py, prevent any write to prior cuts. No screening yet.
+
+### Dec 20 21:50 EST — private edit
+1.03-06-a selected at placement 6. 4.14-05-a frames 17–88 replace the spliced run at 60, previous jump gone, six contact cues in mix_final.py with master.wav ready. Speech and score preserved. Full suite passed again including boat guidance. $38.307985 committed. 2.07-21-b running followed by four queued renders. Remaining edits 36,28,107,58,119 in that order. No motion approvals inferred. Then compile, inspect, assemble, audit, package and screen.
+
+### Dec 20 23:14 EST — closing render running
+Selected 36 Peter b frames 5–187, 28 landing 68 frames plus boat and heading, 107 approaching villagers 154 frames and 58 bow insert mirrored for oar continuity then wide with heading. All six headings pass below-row difference test, zero overlap through 1,036 words and announcement. Added quiet splashes + gravel via mix_final.py. Only 119 pending 7.08-98-a local render (dispatch confirmed). Run retime, finish_picture, compile_cut, inspect_detail, pullcheck, assemble, verify, audit and package. $38.308 committed. No screening or release.
+
+### Dec 20 23:59 EST — private continuity candidate
+Use production/continuity/workprints/2d3f7d1dae70 (master SHA256 540986876c6e39cb56e1ed1ca5690b53b0adb91ce9339fe2f8225c06a783377f). Do NOT screen intermediate 982000ad2e5c. It restarted a reaction at 09:00.292. Replaced preceding placement 109 with 60 frames of Peter lowering his gaze and re-exported. 43 placements changed vs 4f61a13d8968. Native closing move 241 frames to 384 with interpolation, camera recedes through 8.333s after recording before fade. NLE verified 137 links and exact four-stem sum. All 121 direct sources checked for overlapping frames. Tests rerunning after three timeouts under load. Final audit pending paced decode, then verify compare, audit, quality and compare. No simultaneous screening, no release. Committed $38.307985. All local jobs complete except verification and tests.
+
+### Dec 21 00:04 EST — Goal Guardian and screening handoff
+Private candidate 2d3f7d1dae70 only. No distribution. Corrected edit meets the measured clock and packaging requirements. 14,764/14,764 frames matched, 9,276 unchanged vs 4f61a13d8968, stereo AAC correlation 0.999976, peak -1.44 dBFS. 60 dialogue checksums, 24 entrances incl Andrew, six headings and no read-along overlap. No enlargement >10%. Compare.html verified against 119 references. Private-Review.html, Hatam-Mark-8.mp4, Edit/Markus 8.fcpxml, Cost.md and Quality.md together under production/continuity/workprints/2d3f7d1dae70. $38.307985 incl $2 holds. Full 910 tests passed with four workers, typecheck and Python 11+31+14 passed. Workflow and reusable picture checks now cover repeats under different crops. No new publication or product scope. Required human gate remains: screen this exact cut at 1× with sound at 1280×720 without seeking. 614.8s paced decode, samples, separate listening and comparisons do not constitute viewing. Check bow screen direction, hands, beard softness, spatial joins, deliberate subjective blur, retreat interpolation and smaller background faces. Editor import untested. Record actual feedback, correct and repeat before completion. No approval inferred.
+
+### Dec 21 00:06 EST — independent editable picture verification
+2d3f7d1dae70 unchanged. continuity/xml_check.py verified 115 matching picture hashes plus six recomposited title shots (1,196 frames, 43.36 dB minimum), four audio references and 24 marker offsets. See checks/xml-check.json and Quality.md. Headless Resolve 21.1 did not accept Python or Lua local scripting connections. Closed our isolated instance without changing settings. No evidence of human screening of this cut. Still need continuous normal-speed 720p screening with sound. Do not regenerate or spend pending findings.
+
+### Dec 21 15:36 EST — Dan requested first six refinements only
+Dan reports reviewing the revised film at 720p with sound. No publication or completion approval. Use 2d3f7d1dae70 as comparison. Stop for his next private viewing after the six changes through 04:58.333. No runner, healing, later speech or closing work now. New isolated edit in production/six. Accepted father and boy 1.03-07 plus meal 1.12-03, rejected alternate 1.16-03. $38.407322 committed including two $1 holds. Local LTX 2.07-21-c running then 1.03-07-a, 4.16-11-b, 2.06-83-b and 1.12-03-a queued serially in production/continuity. Check receipts before any new submission. six/balance.py removed 283.96s location knock and blended voices with correction in space track. No dry voice or score changes. Placement 21 extends eating group into the bread transfer. Remaining edits 3,22,28,36,58 then assembly and checks.
+
+### Dec 21 16:58 EST — first six private edit progress
+Selected 2.07-21-c at 36 (grip and shoreline), 1.03-07-a at 3 (father and son), 4.16-11-b at 58 (frames 24–191 unmirrored in one shot, heading moved up), 2.06-83-b at 28 (Jesus leaves frame, five remain). six/shore.py renders 28 and updates mix with two gravel sounds. 777 heading frames, zero conflicts. Remaining 1.12-03-a rendering for placement 22. Run six/compile_cut.py, source_check.py, inspect_detail.py, assemble.py, verify.py, nle.py, package2.py, cost_change.py, xml_check.py, finish.py. Do not alter later footage or authorize publication.
+
+### Dec 21 17:29 EST — stop for requested private review
+Use production/six/workprints/cd7c7199020e/Private-Review.html. Master SHA256 3ab12d410d9b84160245ac89f19ed942755b44832913f511ac583aed3dce54ef. Six changes only. Meal cut moved to 2770 within existing meal for the father and son. 14,764 decoded frames match the edit. All 13,991 outside changed placements match the preceding export. From 04:58.333 onward picture and uncompressed sound identical, AAC correlation 0.9999997. Editable package and six layers verified structurally, native import untested. Cost $38.407322 incl $2 holds. No simultaneous continuous screening or approval claimed. See Quality.md. Dan wants this viewing BEFORE any remaining items. Do not continue edits, spend or publish until his feedback.
+
+### Dec 21 18:38 EST — remaining nine corrections authorized
+Dan released the prior hold. Keep cd7c7199020e intact. Isolated production/finalpass with revised 68, 98, 111 and Andrew mix trial. 29 speech plates retain motion including soft vowel detail treatment at 9:06. Serial local motion in continuity, check render.json before any submission. Order 7.08-98-b, 4.10-01-a, 4.14-05-b, 7.01-94-b, 7.12-09-a, 7.06-05-a. Complete trims, effects, mix, retimed closing, compile, verification and package before a new private screening. $38.607015 committed including $2 outstanding. No new paid work planned. No publication.
+
+### Dec 21 20:38 EST — extended ending in progress
+Dan requested five more seconds of withdrawal, Jesus turning to more listeners and natural crowd motion, possibly a bird. New clock 14884 frames. Credits intact from 14548. In finalpass, 60–61 use 4.14-05-b, 106–107 and 109 use the walk, 7.01-94-b and 7.12-09-a, 115 uses 7.06-05-a and 118 completes Peter’s reaction. Exclude 7.08-98-b (Jesus disappears), 4.10-01-a (wrong foreground head). Local continuation 7.08-98-c dispatched from frame 140 of a, followed by 4.10-01-b. Finish 79 and 119, remix.py, compile through finish and screen privately. Holds unchanged.
+
+### Dec 21 22:45 EST — private 775c326cc2e1 ready for uninterrupted viewing
+Use production/finalpass/workprints/775c326cc2e1/Private-Review.html. SHA256 23d190516d24a928b88ccaefdf96195248001c2b2441096b2e21c546c5f3b7e1. Includes both selected Packet boats, remaining nine revisions and five more seconds before intact credits. New restored reaction 4.10-01-b, withdrawal 7.08-98-a to e via frame 140. Follow finalpass/retreat.py and restore.py. Do not use b, c or d for the closing continuation. No clear bird. 14884 frames at 24 fps, 12687 unchanged against cd7c7199020e including shifted credits. No source timing changes. All 24 on-camera starts sampled and exits compared to source, all four stems reconstruct, six layers verified with no read-along conflict. See Quality.md for limitations. 619.75s paced decode matched, simultaneous full-resolution viewing with sound and actual NLE import unassessed. Do not claim approval or publish. Use Cost.md and checks/cost-reconciliation.json for spending. $38.607015 ledger incl reservations and prepaid value PLUS $0.90 prior Packet tests outside ledger = $39.507015, $10.492985 left before further reconciliation. No current generation jobs.
+
+### Dec 22 10:39 EST — nine continuity corrections active
+Dan authorized an extra $10 and a new active goal. No spend on this pass. The $38.607015 ledger plus $1.28 separate Packet comparisons including LongCat totals $39.887015. Keep 775c326cc2e1 intact. Work under production/match. New 37,61,63,68,85,111 and sound.py mix selected. Remaining local jobs in continuity ordered 7.08-98-f, 6.03-81-lean, 6.03-81-away. Check receipts before submitting. Complete 97/98,105/106,119, quality and handoff. Updated crew, review targets, picture_detail, specs and tests for all languages. 911 vitest, 43 standard + 14 Colab offline Python tests and type checks pass. Headings 754 frames, no overlap. Keep private.
+
+### Dec 22 12:37 EST — edit selected, private export in progress
+production/match uses edits.py, incline.py, space.py, sound.py, texture.py and retreat.py 7.08-98-h. The two earlier continuations f and g are excluded. Complete assembly, verify both paced and source, NLE, package2, cost_change, xml_check, entrances, joins, verify compare, finish and report before handoff. $39.887015 including two open holds, Colab and $1.28 external Packet charges. Five zero-cost local attempts this pass. Preserve previous versions. No publication.
+
+### Dec 22 12:53 EST — match final verification in progress
+Use production/match/workprints/4a9bc89d1d87, SHA-256 270c3deef2127c8158fb56005c018817e4eeb027305fc1f6e2463c8dfee8f0f6. The intermediate 23040ec6a3b5 lacks the tracked tunic stripes on Peter at 08:30. After space.py run bands.py and wardrobe.py before compile_cut.py to restore them. No charges incurred. Check paced decode, compare, finish and report for 4a9bc89d1d87. Keep private, no screening approval.
+
+### Dec 22 13:03 EST — private screening required for 4a9bc89d1d87
+Project d7319586-0c31-4873-b2ab-85ace4fe26d4. Use production/match/workprints/4a9bc89d1d87/Private-Review.html and its sibling Hatam-Mark-8.mp4, Quality.md, Cost.md, Edit/README.md and Edit/Markus 8.fcpxml. No publication or distribution. No approval recorded. No generation jobs in flight.
+
+All nine approved changes are present in 13 revised picture placements and three mix regions. Prior versions and both Packet selections preserved. The complete source map, dry dialogue, score, six Hatam headings and 24 approved windows match 775c326cc2e1. Andrew remains 348490–361930 ms source and 411990–425430 ms film. Four stems sum exactly. All 137 media paths checked. The 754 heading frames avoid all permitted reading windows. No separate editor import or rendered read-along tested.
+
+Verified 14,884 frames at 1280 × 720, 24 fps, 10:20.167 with stereo. All match the edit. 12,862 frames match 775c326cc2e1 outside revised placements. The final wardrobe change affects only frames 12242–12286 compared with 23040ec6a3b5. Decoded audio and all speaker samples match that intermediate export. Checks include technical paced decode, native frame samples, separate listening, all 24 entrances and exit comparisons. The uninterrupted 1× 720p screening with simultaneous sound remains outstanding and must be assessed by a human. Record timestamps against this exact file. Check Andrew’s similarity to the reader at 06:52, Peter’s brief motion softness at 08:09.6 and neckline at 08:30, mouth texture at 09:06–12, and the turn, beard and crowd motion at 09:53–10:06. Retreat continues 13.33 seconds beyond the recording. No distinct bird crossing.
+
+Goal Guardian review preserves the Scripture order, approved performances and editable private workflow. Cross-language guidance and checks are in the workflow, design docs, creative direction, editorial review, picture detail and regression tests. 911 Vitest and 57 Python tests passed, including 14 Colab contracts. Types passed. This pass used five local motion generations, no paid calls and $0 of the extra $10. Estimate $39.887015 including $38.607015 ledger with two $1 holds and prepaid Colab plus $1.28 external trials. Reconcile again before any new spend. Keep Modal default and provider limits unchanged.
+
+### Dec 22 13:57 EST — Papuan Andrew voice selected
+Dan reported reviewing 4a9bc89d1d87 at 720p with sound and delegated Andrew's voice choice. No film approval inferred. Saved ElevenLabs Iwan (1kNciG1jHVSuFBPoxdRZ) on Andrew v2, 8c1be0de-b4dc-4fac-ae75-a872843776bd, after comparing the private speech-to-speech take against the original. See production/voicing/andrew-iwan/Andrew-Mark8-28.mp3 and result.json. 224 included credits, 3,778 cumulative including this audition, $0 incremental. No purchases. Do not resubmit. Existing film and cast files unchanged. The reviewed q17 still uses the reader. For future integration retain source 348490–361930 ms, check ending and timing (13.421 s vs 13.440 s), update binding, mix and sync checks. Do not rerun historical batch scripts. Only q14, the blind man in verse 24, still lacks a canon voice among the five speakers. Keep private.
+
+### Dec 22 13:58 EST — Bethsaida voice selected
+Saved ElevenLabs Bowo (LxiqOV1uxBCgYTeitAHf) on approved Papuan Blind man of Bethsaida (Mark 8) version 05475221-4480-4de3-a67f-8e8567a11ffc. Compared three previews and listened to the original and revoiced Hatam q14. His low textured tone stays gentle during the reply. Retain production/voicing/bethsaida-bowo/Bethsaida-Mark8-24.mp3, dispatch.json and result.json. Source 299050–304750 ms, output 5.712 s. No resubmission. 95 included credits, cumulative 3,873 with Andrew and original conversions. No new dollar cost. All five speaking characters now have canon mappings. Existing private master still uses original reader for q14 and q17. No performance approval or film edits implied.
+
+### December 22 · Producer approved both Papuan voices
+Dan approved Iwan for Andrew (Mark 8:28, q17) and Bowo for the blind man of Bethsaida (Mark 8:24, q14). Verified the two audition files against their saved hashes and recorded human voice approvals on both approved character versions. Reuse the existing auditions. Workprint 4a9bc89d1d87 still contains the original reader in these windows. Voice approval is separate from film or publication approval.
+
+### Dec 22 14:11 EST · Mark 8 approved voice cut in production
+Use production/castcut. Parent match/workprints/4a9bc89d1d87 is intact. voices.py verifies approval hashes against human review notes and applies Bowo and Iwan to q14/q17 only. No paid calls, 3,873 included credits cumulative, $39.887015 including holds, Colab and external Packet. The original plan became stale after the two canon changes. The 7.08-98-i check stopped before dispatch. Do not stamp the previous plan or rerun any production batch. Local editorial work uses existing motion. Initial d7d96425a1de is superseded by revise_cut.py side listeners to remove a competing gesture during Jesus's speech. Use the latest assembly only. Screening and reports pending. Keep private.
+
+### Dec 22 14:19 EST · Verification in progress on bf3d961786e8
+Use production/castcut/workprints/bf3d961786e8 exclusively for this pass. SHA-256 d98e4003f3c867df268017c07e268068c19df9fe9982ddcf350e0dbe4082a35d. Supersedes d7d96425a1de and 62ef9f79bbc0. The old check for 62ef9f79bbc0 stopped on a mismatched placement 68 because coverage had changed. In bf3d961786e8, ten frames are redistributed across resting contact, leaving only the intended cut detected. Bowo and Iwan keep original speech rates with quiet tail correction only. For fresh proof use verify.py bf3d961786e8 compare, proof.py bf3d961786e8 final and report.py bf3d961786e8 after both decodes and package. Do not treat technical decoding as human screening.
+
+### Dec 22 14:28 EST · Private castcut bf3d961786e8 ready for screening
+Project d7319586-0c31-4873-b2ab-85ace4fe26d4. Use production/castcut/workprints/bf3d961786e8/Private-Review.html and sibling Hatam-Mark-8.mp4, Edit/Markus 8.fcpxml, Edit/README.md, Cost.md and Quality.md. Preserve match/workprints/4a9bc89d1d87 and all previous review versions. No publication or distribution. Dan has approved both voices, not the revised film. The Codex goal status was blocked at resumption and only the user can reactivate that status. The authorized production work continued.
+
+Verified native-rate conversions for Bowo q14 at 05:55.550 and Iwan q17 at 06:51.990. Only trailing silence changed by −582 and +905 samples respectively. All 24 cue bounds retained. Original dry mono track with new cast on source clock, approved takes, provenance and four editable stereo stems are in Edit. Use this package for editing. The historical application composites and picture performance inputs remain unchanged. The generation plan requires new review for future generation due to changes in canon. The existing cuts and script inputs are retained, no new generation or spending. Do not redispatch voice requests.
+
+Production order in castcut uses voices.py, cost_report.py, texture.py, retime.py 7.08-98-h 241 504 0, revise_cut.py boat heal peter gathering side listeners end, compile_cut.py and assemble.py. Current receipts supersede both intermediate cuts. Assembly checks, paced decode, comparison, proof.py bf3d961786e8 final and report.py bf3d961786e8 passed. All 14,884 frames matched, 13,284 unchanged from match. Audio outside the two windows identical before AAC. Correlation 0.999972, peak −1.44 dBFS. 137 media links and 24 markers checked. The title overlay and reading-window checks pass. Pullback continues for 13.33 seconds after recording. 911 Vitest, 43 Python, 14 offline Colab tests and type checks passed. Goal Guardian review preserved Scripture timing, private review and editable deliverables. No paid calls. Total $39.887015 including $2 holds, 95.017479 prepaid CU and $1.28 external. 3,873 included ElevenLabs credits cumulatively.
+
+The real-time decode and sampled native frames, 24 entrances, original/mix comparisons and separate listening are not a continuous audiovisual review. Human screening at 1× 720p with sound required for this exact master. Editor import untested. Check 03:25 oar transition, 05:44 hands, 08:09.875 eye lift, 08:39 wrist highlight, 08:59 overlapping hands, and the crowd shape near the end. The closer ending reuses existing action with a slower retreat. No new bird or independently generated crowd animation.
+
+### December 22 · Private continuity revision under way
+
+Use production/flow, parent castcut/workprints/bf3d961786e8. Further inspection supersedes the prior stale-plan diagnosis. The visual planning brief including canon, shot, source and audio inputs was identical. Exactly two additions to producerNotes match Dan’s Bowo and Iwan approvals. flow/reconcile.cjs checked both notes against approved-voices.json in a transaction, used the built-in producer revision path and required a current approved plan. Revision a9b6595b-2c51-40f5-8ac8-a07a0064a63c preserves the old run and made zero paid calls. Do not rerun the migration.
+
+Local LTX continuation 7.08-98-i and sequential flow/queue.ps1 for 4.03-02-turn, 1.13-83-gather and 6.03-81-space. Check dispatch and render receipts before any retries. No automatic editorial acceptance. Seven placements edited via flow.py water shore wait eyes seated. Master audio, six titles and source clock unchanged. At start $39.887015 including outstanding holds, Colab and Packet. Additional $10 for speed unused. No publication.
+
+### December 22 · Private 5230b803b59f export, verification in progress
+
+Use flow/workprints/5230b803b59f only. Supersedes 085ee8c655b5, where the first verification detected a four-frame skip in the lean at 342.75. The corrected flow/action.py uses brief-touch frames 5–52 through the previous shot's handle into frame 53. The first workprint's later verification halted on mismatched receipts after the correction. Disregard that intermediate and its checks. All five local renders and their receipts are retained, including 1.13-83-drop which continues gather frame 101. No new charges. Assembly order in production/flow is flow.py water shore wait eyes seated, retreat.py 7.08-98-i, action.py, away.py, food.py, cost_report.py, compile_cut.py, source_check.py, inspect_detail.py, title_check.py, mouthcheck.py, pullcheck.py, reading2.py, assemble.py. NLE, XML, master verification, listening and report in progress. Hold for human screening.

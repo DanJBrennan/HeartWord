@@ -26,6 +26,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 FRAMES = json.loads(Path(__file__).with_name("cast-frames.json").read_text("utf8"))
 LABELS = {
+    "slate mantle, spokesperson": "Crowd spokesperson",
     "elder, grey beard": "Elder companion", "man, headwrap": "Man in a headwrap",
     "older woman, cream headscarf": "Listener in cream",
     "older woman, rust headscarf": "Listener in rust", "stern man, spokesperson": "Spokesperson",

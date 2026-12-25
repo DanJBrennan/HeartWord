@@ -1,6 +1,6 @@
 import {beforeEach,describe,expect,it,vi} from "vitest";
 import {readZipEntry} from "../../src/pipeline/ingestion/simple-zip.js";
-import {parseSourceHeadings,parseSourceText,parseSourceTextByVerse} from "../../src/pipeline/ingestion/parse-source-text.js";
+import {parseSourceHeadings,parseSourceText,parseSourceTextByVerse,sourceOnlyVerse} from "../../src/pipeline/ingestion/parse-source-text.js";
 
 vi.mock("../../src/pipeline/ingestion/simple-zip.js",()=>({readZipEntry:vi.fn()}));
 function source(paragraphs:string[]){
@@ -8,6 +8,16 @@ function source(paragraphs:string[]){
 }
 beforeEach(()=>vi.clearAllMocks());
 describe("source verse continuations",()=>{
+  it("distinguishes Mark 9 verse parts, bracketed readings and the English quotation in 48",()=>{
+    source(["MARKUS 9","Healing","(Luk. 9:37-43a)","14Tirigi","Teaching","(Luk. 9:43b-45)","30Yesus","43Gino. [44Ei.] 45Gino.","[46Ei.] 47And 48‘where’"]);
+    expect(parseSourceHeadings("fixture.docx").map(h=>h.verseStart)).toEqual([14,30]);
+    expect(parseSourceTextByVerse("fixture.docx").map(v=>[v.verse,v.text])).toEqual([
+      [14,"Tirigi"],[30,"Yesus"],[43,"Gino."],[44,"[Ei.]"],[45,"Gino."],[46,"[Ei.]"],[47,"And"],[48,"‘where’"]
+    ]);
+    const project={language:"hatam",book:"mark",chapter:9};
+    expect([43,44,45,46,47,48].filter(v=>sourceOnlyVerse(project,v))).toEqual([44,46]);
+    expect(sourceOnlyVerse({...project,language:"nepali"},44)).toBe(false);
+  });
   it("keeps the four standalone Mark 8 replies with their questions and out of headings",()=>{
     const replies = [
       [5, "Lene ibuhup “Nindak muhwindacan.”"],

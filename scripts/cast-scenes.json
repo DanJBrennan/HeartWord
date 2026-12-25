@@ -1,4 +1,20 @@
 {
+  "hatam-mark-9": {
+    "seconds": 742,
+    "scenes": [
+      {"at": 14, "people": ["jesus"]},
+      {"at": 60, "people": ["moses", "elijah"], "group": "The prophets with Jesus"},
+      {"at": 67.5, "people": ["peter"]},
+      {"at": 137.1, "people": ["james-son-of-zebedee"]},
+      {"at": 201, "people": ["principal-scribe", "younger-scribe", "man-in-a-headwrap", "listener-in-rust", "young-woman"], "group": "The crowd around the disciples and scribes"},
+      {"at": 235, "people": ["father-of-the-afflicted-boy"]},
+      {"at": 245, "people": ["afflicted-boy", "andrew"], "group": "The boy among the listeners"},
+      {"at": 385.8, "people": ["crowd-spokesperson"]},
+      {"at": 403.6, "people": ["matthew-levi"]},
+      {"at": 505, "people": ["child-jesus-embraces"], "group": "Jesus welcomes a child"},
+      {"at": 534.4, "people": ["john-son-of-zebedee"]}
+    ]
+  },
   "hatam-mark-2": {
     "seconds": 290,
     "scenes": [

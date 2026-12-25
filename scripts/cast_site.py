@@ -188,3 +188,4 @@ def stage(site, private, data=None):
             import cast_scenes, cast_discovery
         cast_scenes.stage(site, private, manifest, mapping, data)
         cast_discovery.stage(site, mapping)
+        film_library.localize_titles(site)

@@ -17,6 +17,76 @@ def parse(source):
     return BeautifulSoup(source, "html.parser")
 
 
+def localize_titles(site):
+    """Use the localized film headings after all three catalogs have been built."""
+    for locale in ("", "id", "ne"):
+        root = site / locale
+        if not (root / "index.html").exists():
+            continue
+        titles = {}
+        for path in root.glob("*-*-*.html"):
+            page = parse(path.read_text("utf8"))
+            if not page.h1 or not page.video:
+                continue
+            title = page.h1.get_text(" ", strip=True)
+            titles[path.stem] = title
+            if path.stem.endswith("-test-1"):
+                titles[path.stem[:-7]] = title.split(" · ")[0]
+            before = str(page)
+            canonical = page.select_one('link[rel="canonical"]')
+            description = page.select_one('meta[name="description"]')
+            for tag in page.select('meta[property^="og:"], meta[name^="twitter:"]'):
+                field = (tag.get("property") or tag["name"]).split(":", 1)[1]
+                if field == "title" and title not in tag["content"]:
+                    tag["content"] = page.title.get_text(strip=True)
+                elif field == "url" and canonical:
+                    tag["content"] = canonical["href"]
+                elif field == "description" and description and locale == "ne":
+                    tag["content"] = description["content"]
+                elif field == "image:alt" and locale == "ne" and "Still from" in tag["content"]:
+                    tag["content"] = title
+            if str(page) != before:
+                path.write_text(str(page), "utf8")
+
+        languages = {slug.split("-")[0] for slug in titles}
+        for name in languages | {"index"}:
+            path = root / (name + ".html")
+            if not path.exists():
+                continue
+            page = parse(path.read_text("utf8"))
+            before = str(page)
+            for card in page.select("details.chapter[id]"):
+                title = titles.get(card["id"])
+                label = card.select_one(".chapter-label > strong")
+                if not title or not label:
+                    continue
+                if name != "index":
+                    title = re.sub(r"^.*? भाषामा | (?:in|dalam bahasa) [^·]+?(?= · |$)", "", title)
+                badge = label.select_one(".new-film")
+                if badge:
+                    badge.extract()
+                label.string = title
+                if badge:
+                    label.append(" ")
+                    label.append(badge)
+                note = card.select_one(".chapter-label > span")
+                if note:
+                    parts = note.get_text(" ", strip=True).split(" · ")
+                    if parts[0] in {"Hatam", "Meyah", "Nepali", "Bahasa Nepal", "हाताम", "मेयाह", "नेपाली"}:
+                        parts.pop(0)
+                        if len(parts) > 1 and re.fullmatch(r"(?:Markus|Mark|मर्कूस) \d+", parts[0]):
+                            parts.pop(0)
+                        note.string = " · ".join(parts)
+            for link in page.select(".highlights a[href], .reading-links a[href]"):
+                title = titles.get(link["href"].rsplit("/", 1)[-1])
+                if title:
+                    target = link.strong or link
+                    new = re.search(r" (New|Baru|नयाँ)(?: →)?$", target.get_text(strip=True))
+                    target.string = title + (" " + new[1] if new else "") + (" →" if target is link else "")
+            if str(page) != before:
+                path.write_text(str(page), "utf8")
+
+
 def qr_png(address, path):
     code = QRCode(None, QRErrorCorrectLevel.M)
     code.addData(address)

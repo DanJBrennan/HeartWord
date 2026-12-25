@@ -5,10 +5,36 @@ from urllib.parse import parse_qs, urlparse
 
 from PIL import Image
 
-from scripts.film_library import Library, formats, parse, ORIGIN
+from scripts.film_library import Library, formats, localize_titles, parse, ORIGIN
 
 
 class LibraryTests(unittest.TestCase):
+    def test_localized_catalog_and_sharing_titles(self):
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder)
+            for locale, full, short in [("", "Mark 3 in Hatam", "Mark 3"),
+                                        ("id", "Markus 3 dalam bahasa Hatam", "Markus 3"),
+                                        ("ne", "हाताम भाषामा मर्कूस ३", "मर्कूस ३")]:
+                root = site / locale
+                root.mkdir(exist_ok=True)
+                film = root / "hatam-mark-3.html"
+                film.write_text(f'<title>{full}</title><meta property="og:title" content="old">'
+                                f'<h1>{full}</h1><video></video>', "utf8")
+                for name in ("index", "hatam"):
+                    (root / f"{name}.html").write_text(
+                        '<details class="chapter" id="hatam-mark-3"><span class="chapter-label">'
+                        '<strong><i>Markus 3</i> <b class="new-film">New</b></strong>'
+                        '<span>Hatam · Mark 3 · 8 min</span></span></details>', "utf8")
+                localize_titles(site)
+                self.assertEqual(parse(film.read_text("utf8")).meta["content"], full)
+                for name, title in [("index", full), ("hatam", short)]:
+                    page = parse((root / f"{name}.html").read_text("utf8"))
+                    self.assertEqual(page.strong.get_text(), title + " New")
+                    self.assertEqual(page.select_one(".chapter-label > span").string, "8 min")
+            snapshot = {f: f.read_bytes() for f in site.rglob("*.html")}
+            localize_titles(site)
+            self.assertTrue(all(f.read_bytes() == data for f, data in snapshot.items()))
+
     def test_sharing_preserves_language_and_profile_fragment(self):
         with tempfile.TemporaryDirectory() as folder:
             site = Path(folder)

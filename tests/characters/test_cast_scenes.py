@@ -6,6 +6,18 @@ from scripts.cast_scenes import choose, attach, clock
 
 
 class SceneLinks(unittest.TestCase):
+    def test_hatam_mark_9_editions_share_the_approved_clock(self):
+        from scripts.cast_scenes import REVIEWED, SAME_CLOCK
+        for suffix in ("-read-along", "-tb"):
+            film = SAME_CLOCK["hatam-mark-9" + suffix]
+            self.assertEqual(film, "hatam-mark-9")
+            clock_data = REVIEWED[film]
+            self.assertEqual(clock_data["seconds"], 742)
+            people = [p for scene in clock_data["scenes"] for p in scene["people"]]
+            self.assertEqual(len(people), 17)
+            self.assertEqual(len(set(people)), 17)
+            self.assertTrue(all(0 <= scene["at"] < 706.71 for scene in clock_data["scenes"]))
+
     def setUp(self):
         self.db=sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)

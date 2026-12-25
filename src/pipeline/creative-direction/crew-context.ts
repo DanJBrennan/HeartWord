@@ -62,7 +62,7 @@ export function loadChapterSource(db: DatabaseSync, dataDir: string, projectId: 
   // Keep the two texts distinct when the English reference skips verse 16.
   const sourceOnly16 = sourceOnlyVerse(project, 16) && !referenceVerses.includes(16);
   if ((mark7 && (sourceVerses.length !== 37 || sourceVerses.some((v, i) => v !== i + 1))) ||
-      sourceVerses.filter(v => !sourceOnly16 || v !== 16).join(",") !== referenceVerses.join(",")) {
+      sourceVerses.filter(v => referenceVerses.includes(v) || !sourceOnlyVerse(project, v)).join(",") !== referenceVerses.join(",")) {
     throw new Error("Source and reference verse coverage differ; review source material first.");
   }
   const alignedAudio = db.prepare(`SELECT id, start_ms AS startMs, end_ms AS endMs, verse_ref AS verseRef,

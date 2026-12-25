@@ -1,10 +1,25 @@
 # Heart Language Media website
 
+## December 25, 2026 · Localized film titles published and verified
+
+Candidate 7592c9d6a137ac627e98962274d52dfeeb8c3430 in HeartWordData/revisions/publish-localized-titles-20261225 was approved by Dan and published. All 1,393 public files matched. A second live check verified all 27 changed files and the three localized catalogs. Use localized film headings on the homepage and sharing previews. Omit the language on each language page. Checked the English, Indonesian and Nepali previews, repeat generation and 6,295 unchanged link, media and element attributes. The review uses the existing Mark 9 release records and unchanged downloads.
+
+## December 25, 2026 · Hatam Mark 9 published
+
+Dan approved revision 9, 24c2cbd3ae63, and public distribution. Hatam, Read Along and Indonesian TB are hosted in three sizes with one shared soundtrack. The ten attachment downloads matched the release SHA-256 values. Private records and prepared files are under HeartWordData/revisions/hatam-mark-9-delivery-24c2cbd3ae63. Do not repeat generation or overwrite downloads. Dan authorized 3,019 included ElevenLabs credits for the cast. All 16 clips were generated and heard through their ends.
+
+Published commit 2a95a3511fb70fd861f242f0898acb0cac42c971 in HeartWordData/revisions/publish-hatam-mark-9-bbyipk7s. All 1,393 public files verified. Keep earlier cuts and production material private.
+
 ## December 22, 2026 · Hatam Mark 8 published and verified
 
 Dan submitted the candidate approval in the corrected local review form. Commit 9a60bfe09ef80ce4ed4b025ebd0fb718234e2b15 reached main and Cloudflare deployed it. The repeat verification matched all 1,192 static files after six transient mismatches during rollout. All ten hosted downloads passed SHA-256 and attachment checks. Browser playback started on all three editions. Verified 126 sharing URLs and QR images. Public pages are https://heartlanguagemedia.com/hatam-mark-8, /hatam-mark-8-read-along and /hatam-mark-8-tb. Do not resubmit or republish.
 
 Chrome sent a null Origin under the local preview's no-referrer policy. The same-origin policy preserves the required local origin while keeping external referrals private. The server still rejects missing, null and foreign origins. Typecheck, 911 Vitest tests and 59 Python tests passed.
+
+Dan approved final cut 5cbd9f080aa2 and authorized public distribution of the film, Hatam Read Along, Indonesian TB subtitled film and shared soundtrack. This supersedes earlier private-only instructions for these exports. Keep source material, reviews, production data and earlier cuts private. Master SHA-256 7762c896fb8b43e35562c873d782264193b88242b362415e73f948665b8a5712. Approval evidence is in the workprint's film-approval.json.
+
+Delivery directory under HeartWordData/revisions is hatam-mark-8-delivery-5cbd9f080aa2. Check private/verified.json for full decodes and AAC comparisons, private/hosted.txt for publicly verified files and private/prepare.log for the staged website folder. Check remote status before resuming and never overwrite. English and Indonesian cast narration was separately authorized. All six clips reviewed, ElevenLabs usage went from 36,110 to 37,619 (+1,509 included credits). Reuse guide/*.mp3. No new video spending. Do not repeat generation. Publication complete. See Delivery.md and private/preview.log.
+
 
 ## Chapter releases · December 17, 2026
 

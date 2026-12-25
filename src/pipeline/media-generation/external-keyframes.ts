@@ -210,9 +210,10 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
   // This bridge is deliberately scoped to the active production, not an implicit
   // approval of other books, languages or regional canons.
   const region = planningRegion(project);
-  const hatamMark8 = project.language.toLowerCase() === "hatam" && project.chapter === 8;
-  if (project.book.toLowerCase() !== "mark" || (!hatamMark8 && ![2, 4, 5, 7].includes(project.chapter))) {
-    throw new Error("The external keyframe handoff supports Hatam Mark 2, 4, 5, 7 and 8, plus Nepali Mark 7.");
+  const hatamChapter = project.language.toLowerCase() === "hatam" && [2, 4, 5, 7, 8, 9].includes(project.chapter);
+  const nepaliChapter = project.language.toLowerCase() === "nepali" && project.chapter === 7;
+  if (project.book.toLowerCase() !== "mark" || !(hatamChapter || nepaliChapter)) {
+    throw new Error("The external keyframe handoff supports Hatam Mark 2, 4, 5, 7, 8 and 9, plus Nepali Mark 7.");
   }
   const cast = db.prepare(`SELECT c.id, c.name, c.region, c.canon_status FROM shot_characters sh
     JOIN characters c ON c.id = sh.character_id WHERE sh.shot_id = ? ORDER BY c.id`).all(shotId) as
@@ -236,10 +237,14 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
     // category alone left the choice between same-category rows to path,
     // which could silently pick an unrelated OLD asset over the one a
     // promotion just fixed -- see asset-freshness.ts.
-    const assets = sortAssetsByFreshness(sceneReferenceAssetsForVerse(rawAssets, shot.verse_ref ?? undefined), REFERENCE_CATEGORY_RANK);
     const pin = db.prepare("SELECT required_state, reference_asset_id FROM shot_character_states WHERE shot_id=? AND character_id=?")
       .get(shotId, character.id);
-    const pinned = pin && assets.find(a => a.id === pin.reference_asset_id && a.story_state === pin.required_state);
+    // A verse can include both sides of a costume change. An explicit base
+    // pose still has to pass the proof, verse, version and hash checks.
+    const base = pin?.required_state === "base_pose";
+    const candidates = base ? rawAssets.filter(a => a.story_state === null && a.category === "body_pose") : rawAssets;
+    const assets = sortAssetsByFreshness(sceneReferenceAssetsForVerse(candidates, shot.verse_ref ?? undefined), REFERENCE_CATEGORY_RANK);
+    const pinned = pin && assets.find(a => a.id === pin.reference_asset_id && (base || a.story_state === pin.required_state));
     if (pin && !pinned) throw new Error(`Invalid or out-of-range shot reference for ${character.name}`);
     // A lip-sync shot can contain silent supporting cast (for example the
     // paralytic while Jesus speaks). Those characters still need their canon

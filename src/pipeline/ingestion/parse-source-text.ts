@@ -63,7 +63,7 @@ export function parseChapterTitle(docxPath: string, chapter: number): string | n
 // number, without also treating ordinary prose such as "40 days" as a verse.
 // The Nepali ULB extract starts each paragraph with an ASCII verse number.
 // Only recognize Devanagari after a number at the beginning of a paragraph.
-const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“'])|(?=[a-zà-ÿ]|\([A-Z])|(?<=^\d{1,3})\s?(?=\(?[अ-ह]))/g;
+const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“‘'])|(?=[a-zà-ÿ]|\([A-Z])|(?<=^\d{1,3})\s?(?=\(?[अ-ह]))/g;
 
 /**
  * Splits one paragraph's text into its verse(s). A paragraph normally
@@ -71,6 +71,8 @@ const VERSE_MARKER = /(\d{1,3})(?:\s?(?=[A-ZÀ-Ÿ"“'])|(?=[a-zà-ÿ]|\([A-Z])|
  * them (this source docx does not put each verse on its own line).
  */
 function splitParagraphIntoVerses(line: string): Array<{ verse: number; text: string }> {
+  // Parallel references can end in a verse part such as Luk. 9:37-43a.
+  if (/^\(.*\d+:\d+.*\)$/.test(line)) return [];
   const markers: Array<{ verse: number; index: number; markerLength: number }> = [];
   for (const match of line.matchAll(VERSE_MARKER)) {
     markers.push({ verse: Number(match[1]), index: match.index ?? 0, markerLength: match[0].length });
@@ -82,13 +84,18 @@ function splitParagraphIntoVerses(line: string): Array<{ verse: number; text: st
     const marker = markers[i]!; // i < markers.length by the loop bound
     const start = marker.index + marker.markerLength;
     const end = i + 1 < markers.length ? markers[i + 1]!.index : line.length;
-    verses.push({ verse: marker.verse, text: line.slice(start, end).trim() });
+    // In Hatam the opening bracket precedes the number of a bracketed verse.
+    const opening = line[marker.index - 1] === "[" ? "[" : "";
+    const stop = markers[i + 1] && line[end - 1] === "[" ? end - 1 : end;
+    verses.push({ verse: marker.verse, text: opening + line.slice(start, stop).trim() });
   }
   return verses;
 }
 
 /** The ESV omits this verse. Planning and voicing still require the source verse. */
 export function sourceOnlyVerse(project: {language:string; book:string; chapter:number}, verse: number): boolean {
+  if (project.language.toLowerCase() === "hatam" && project.book.toLowerCase() === "mark" &&
+      project.chapter === 9 && (verse === 44 || verse === 46)) return true;
   return ["hatam", "nepali"].includes(project.language.toLowerCase()) && project.book.toLowerCase() === "mark" &&
     project.chapter === 7 && verse === 16;
 }
@@ -137,8 +144,8 @@ function parseVerseLines(lines: string[]): VerseRecord[] {
       line = poetry[1] + line.slice(poetry[0].length);
     }
     const verses = splitParagraphIntoVerses(line);
-    const firstMarker = [...line.matchAll(VERSE_MARKER)][0];
-    const prefix = firstMarker ? line.slice(0, firstMarker.index).trim() : "";
+    const firstMarker = verses.length ? [...line.matchAll(VERSE_MARKER)][0] : undefined;
+    const prefix = firstMarker ? line.slice(0, firstMarker.index).replace(/\[$/, "").trim() : "";
     // Hatam Mark 8 prints some answers in their own unnumbered paragraph.
     // Require a complete attributed answer between a question and the
     // next consecutive verse. A bare heading or quotation is insufficient.
