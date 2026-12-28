@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { crewBriefHash, loadCrewBrief, productionAssetPath } from "../../src/pipeline/creative-direction/crew-context.js";
+import { crewBriefHash, gospelParallels, loadCrewBrief, productionAssetPath } from "../../src/pipeline/creative-direction/crew-context.js";
 import { requireCurrentPlan, validateHandoffPlan } from "../../src/pipeline/creative-direction/crew-store.js";
 import { importCutManifest } from "../../src/pipeline/assembly/import-cut-manifest.js";
 import { assertEditorialRebuildable } from "../../src/pipeline/assembly/render-editorial-cut.js";
@@ -25,6 +25,28 @@ function docxBody(xmlBody: string): Buffer {
   return Buffer.concat([local, name, bytes, central, name, end]);
 }
 function docx(text: string): Buffer { return docxBody(`<w:document><w:p><w:r><w:t>${text}</w:t></w:r></w:p></w:document>`); }
+
+it("keeps parallel visual evidence separate and reports gaps for every Gospel", () => {
+  const root = mkdtempSync(join(tmpdir(), "parallels-"));
+  try {
+    for (const book of ["Matthew", "Mark", "Luke", "John"]) {
+      mkdirSync(join(root, book));
+      writeFileSync(join(root, book, book + " 1.docx"), docx("1 First 2 Second 3 Third"));
+    }
+    const headings = [{ verseStart: 17, headingText: "Scene",
+      parallelRefs: "Mat. 1:1-2; Mrk. 1:2; Luk. 1:1, 3; Yoh. 1:3; Luk. 2:1; Kis. 1:1" }];
+    for (const book of ["Matthew", "Mark", "Luke", "John", "Acts"]) {
+      const items = gospelParallels(book, headings, join(root, book, book + " 1.docx"));
+      if (book === "Acts") { expect(items).toEqual([]); continue; }
+      expect(items.every(i => i.verseStart === 17 && !i.reference.startsWith(book))).toBe(true);
+      expect(new Set(items.map(i => i.reference.split(" ")[0])).size).toBe(3);
+      if (book !== "Luke") {
+        expect(items.find(i => i.reference === "Luke 1:3")?.text).toContain("Third");
+        expect(items.find(i => i.reference === "Luke 2:1")?.text).toBeNull();
+      }
+    }
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
 function docxParagraphs(lines: string[]): Buffer {
   return docxBody(`<w:document>${lines.map(line => `<w:p><w:r><w:t>${line}</w:t></w:r></w:p>`).join("")}</w:document>`);
 }

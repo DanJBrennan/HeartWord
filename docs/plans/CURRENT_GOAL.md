@@ -1,5 +1,233 @@
 # Current Goal
 
+## Hatam Mark 10 · Revision 12 accepted, website candidate ready
+
+28 Dec 2026 03:13 UTC. Dan accepted Revision 12 for distribution. All ten Hatam Mark 10 downloads verified on the host. Private records in HeartWordData/revisions/hatam-mark-10-delivery-0c7cc27863e9/Delivery.md. All 52 verses, 1,475 aligned Hatam words, 157 Indonesian TB cues, 26 profiles and 14 new Alice clips. Nine preview pages checked. Candidate 87e43b2 in HeartWordData/revisions/publish-hatam-mark-10-2kgojjh1 requires Dan's exact website decision. Check published.txt before resuming.
+
+The approved archive move freed 285.86 GB on C: after restoring and SHA-256 checking 42,265 files and rerunning project and media checks with the C: sources offline. E:/HeartWord/Archive/2026-12-27/Readme.md records paths, dependencies, originals and recovery IDs. D: snapshot f723b1d8 covers Revision 12 and its linked assets. All 2,081 file hashes matched on restoration. The E: archive and Mark 10 package are frozen backups, not newly scheduled sources. See [Mark language mapping recommendations](mark-language-mapping.md) for production guidance. No new language jobs authorized by this entry.
+
+27 Dec 2026 20:47 UTC. Revision 12 supersedes 11 for Dan's final continuous private review. [Player](E:/HeartWord/Mark10/Private%20review/Revision-12/Review.html), [19 changes](E:/HeartWord/Mark10/Private%20review/Revision-12/QC-12/Moments.html), [Mark 9 review](E:/HeartWord/Mark10/Private%20review/Revision-12/QC-12/Report.md) and [directions](E:/HeartWord/Mark10/Private%20review/Revision-12/QC-12/All-directions.csv). Restored Jesus' identity and corrected the scribe, ruler, James, John, Jesus and Bartimaeus performances. Verified explicit performance levels on 16 new LongCat takes covering 17 speaking placements plus two silent reactions. Kept 40 accepted custom LongCat placements. Runtime 12:37.79. Audio unchanged. Reviewed all 38 sections and 63 entrances. Normal-speed virtual playback reached the end with zero reported drops. Verified E:/HeartWord/Mark10/Editorial/0c7cc27863e931 XML and 137 linked assets on C: and E:. Editor import untested. Packet.ai released, $9.46 added, $35.41 remaining including allowances. [Storage proposal](E:/HeartWord/Mark10/Revision-12-work/Storage-plan.md) identifies about 286 GB potentially reclaimable. No migration performed. D: snapshot predates handoff, OneDrive mirror failed for C: space and scheduled backup excludes E:.
+
+27 Dec 2026 04:59 UTC. Revision 11 supersedes 10 for Dan's continuous private review. HeartWordData/reviews/hatam-mark10-storyboard-01/production/Private review/Revision-11/Review.html, QC-11/Moments.html, Report.md and Levels.csv. Editable timeline in Editorial/b776417887d8dd. Added five seconds to the reaction, walk and credits. Retimed the existing closing score. Runtime 12:37.79. Mark 9 method completed. No additional spend. The 52 LongCat requests behind 56 placements used custom direction without explicit levels. Findings only on canon and performance, especially the ruler at 04:05 and Jesus at 08:13, 08:30 and 08:38. No additional performance changes.
+
+27 Dec 2026 04:38 UTC. Revision 10 supersedes 09 for Dan's final continuous review. Private player at HeartWordData/reviews/hatam-mark10-storyboard-01/production/Private review/Revision-10/Review.html, QC-10/Report.md and Editorial/f03384e46b1530. Restored Jesus from canon at 05:39 and 08:22 and rebuilt both Mark 10:45 lip-sync passages at normal speed. Original audio and timing preserved. Mark 9 review passed on corrected export with zero reported standalone drops. Packet removed, $0.76 added, $44.87 available under the $100 authorization including allowances.
+
+26 Dec 2026 23:57 UTC. Revision 09 is ready for Dan's continuous private review at HeartWordData/reviews/hatam-mark10-storyboard-01/production/Private review/Revision-09/Review.html. See QC-09/Report.md and Editorial/77660ec6be8b93. The ruler now runs directly to Jesus and kneels at 03:14. Mark 9 review completed. Audio and timing unchanged. No additional spend. Open findings for Dan: Jesus canon at 05:39 and 08:22, lip sync at 10:02 and 10:13 (frames 14465 and 14713).
+
+26 Dec 2026 23:00 UTC. Revision 08 supersedes 06 and the intermediate 07 for Dan's continuous review. See HeartWordData/reviews/hatam-mark10-storyboard-01/production/Private review/Revision-08/Review.html and QC-08/Report.md, with editable timeline in Editorial/1af77a4e662df7. Corrected James in 2.04 and softened Jesus' articulation on frames 4163-4165 in 3.06. No other shots, audio or timing changed. Mark 9 review completed on 08. Standalone playback reached 18066 with zero reported drops. No additional spend. Keep private.
+
+26 Dec 2026 22:29 UTC. Revision 06 supersedes Revision 05 for Dan’s private continuous viewing. See HeartWordData/reviews/hatam-mark10-storyboard-01/production/Private review/Revision-06/Review.html, QC-06/Report.md and production/Editorial/d01061da49a61e. Replaced frames 228–383 with a later closed-mouth segment of the same take. All other frames and all audio packets match. The three minor observations remain unchanged at Dan’s request. Mark 9 review complete, highest remaining score 4/10. No new charges. Keep private.
+
+26 Dec 2026 22:10 UTC. Dan approved the Mark 9 Revision 9 method for autonomous review and will perform final continuous viewing. Revision 05 met the stopping rule. Highest residual score 4/10. No further export required. See HeartWordData/reviews/hatam-mark10-storyboard-01/production/Private review/Revision-05/Review.html and QC-05/Report.md. Master, player, timeline and all 136 media hashes verified. USD 38.921563 recorded, USD 54.371563 including allowances. Keep private. No publication or distribution. Any film change requires renewed review. See the [completed plan](completed/hatam-mark-10-production.md).
+
+### Production history
+
+25 Dec 2026, 06:57:59 UTC. Dan authorized the [full production and revision loop](completed/hatam-mark-10-production.md) with a cumulative USD 100 cap and USD 25 held initially for finishing and revisions. No publication. Resume d506dd40-d558-4f5a-80ff-21480a194619 from HeartWordData/reviews/hatam-mark10-storyboard-01/production/Status.md. Preserve the backup and all attempts.
+
+Source applied once. Application ac343e2a, whole-reading review 9de47095, alignment ed73019f. Verified all 31 speakers in 73 continuous segments through 704784 ms. Do not reapply. Confirmed the Mac Fast worker and approved canon. See Status.md for Gospel comparisons. Eight scenes, 109 source-timed shots and 31 speech bindings saved. Source begins at film +16000 ms. Proposed ending 18 seconds. Planning and cast conversion launched. Check live runs, ledger and pending requests before resuming. Full draft and synchronized reviews remain outstanding.
+
+07:09 UTC. All 31 voice conversions linked and sample checks passed outside the windows. The 62 handoffs still need listening review. Included credits 6961 plus 636 auditions. Planning run 898899d5 and local opening valley render in progress. See production/Status.md and budget.cjs. Type checks, 929 Vitest and 68 Python tests passed.
+
+07:37 UTC. Mark 10 crew planning approved. Listened to 62 paired handoffs and prepared crowd and diction repairs. The 16-second opening is assembled. Three approved disciple reactions are rendering. Check production/Status.md, live workers and budget snapshots before resuming. Full picture, final sound and continuous review are pending. Mark 10 external keyframe support passed 930 Vitest, typecheck and 68 Python tests.
+
+07:49 UTC. Guide2 has the revised dialogue and score. All three disciple reaction clips returned and were cut to 311 frames in Ten-01. The Mac started 8.03 and Packet started 1.05 lip sync. See production/Status.md for receipts and queue. Continuous synchronized review remains outstanding.
+
+08:15 UTC. Corrected John v4 opening queued on Mac. Scribe-01 removes generated lettering by reframing. Four dialogue clips dispatched on one Packet worker after verified shutdown of a failed batch. See production/Status.md for live queues, pending billing holds and continuity checks. No full draft or synchronized review yet.
+
+08:31 UTC. The 13 hillside keyframes passed. Mac returned the roadside take and started the corrected opening. Follow production/Status.md for mac-next2 and the active four-shot lip-sync batch. The private player now has 52 English verses and six section headings. Excerpt controls passed simulated checks. Browser playback, full cut and complete review pending.
+
+08:34 UTC. Exchange-01 is the first private dialogue excerpt. The batch returned one of four shots and all charges were reconciled for that run. Check singles.log and mac-next2.log for ongoing individual renders. Room shot 2.01 needs a new composition to distinguish faces. No chapter cut delivered.
+
+08:48 UTC. Travel-02 replaces the opening to preserve John's approved appearance. 24 keyframes passed visual review. Mac and Packet queues active, see production/Status.md, mac-next2.log and singles.log before dispatch. Keep the original reading locked. Full edit and continuous synchronized reviews remain pending.
+
+09:12 UTC. 33 keyframes passed. Arrival-01 joins the opening to 1.01. Exchange-02 covers 1.05 through 1.07. Packet 1.09 also returned and settled. Mac 1.02 and Packet 1.10 in progress. See Status.md for reservations and continuity checks. No full draft or continuous review yet.
+
+09:41 UTC. 46 stills accepted, scenes 1 through 4 covered. Arrival-02 and Response-01 rough cuts prepared. Check the simultaneous crowd turns near 28s and dialogue crops. See production/Status.md for queued Mac and Packet work, reservations and review details. Check singles.log, pairs.log and live resources before dispatching. Full draft and continuous review pending.
+
+10:13 UTC. 52 keyframes accepted. Arrival-03 rough cut through frame 939 exclusive, verify new timing and standing-to-seated transition in motion. Packet 1.12 failed transfer reconciled and removed, 28 cents. Current pair queue pairs2.log, mac-next2.log and production/Status.md supersede earlier scheduling. Keep interrupted review cost holds. Full private cut and synchronized review pending.
+
+10:40 UTC. First-02 in opening is an interim edit through 1.10, 2099 frames with private English player. Fixed two premature jaw openings in listening handles. Sample checks only. 58 of 109 shot stills passed initial QC, four held back for John continuity. Approved Mark 10 approach.png and close-up v3 show him clean-shaven and bareheaded. Supersedes earlier v4 standing direction. Replace 1.01-03, 2.01-05, 2.04-01 and 7.01-04 before final use. Preserve prior attempts. Check opening travel too. Keep 6.01 on wardrobe hold. Mac returned 1.08 and started 1.11. Packet 1.12 and 1.13 still running under pairs2.py. No full draft or continuous review yet.
+
+10:55 UTC. John corrected in accepted 1.01-05, 2.04-03, 5.06-03, 7.01-05 and 7.04-03. 8.07-02 accepted. 61/109 distinct stills have passed initial QC, including the superseded 2.01. Keep 2.01 on hold along with 6.01. Use Travel-01 for the original bareheaded John. Packet 1.12 and 1.13 returned and settled at USD 0.72 combined, both removed. 2.03 and 2.05 in flight. Recorded USD 14.21 rounded including travel, additional holds tracked by budget.cjs. Mac sequence mac-next2 then mac-next3, third.py awaits 1.01-05 for revised first scene. Production active and private.
+
+11:31 UTC. 76/109 distinct shots passed initial still checks, including superseded 2.01 and 8.04 whose first motion failed. Keep both out of the cut pending corrections. Revised 1.11 timing in third.py. Mac processing 1.01-05 then queue in mac-next3.log. New 8.04 motion follows 8.06. Packet 2.03 and 2.05 processing, see pairs2.log. USD 15.07 recorded including travel, USD 24.52 including open holds before the USD 25 finishing reserve. See production/Status.md. Full cut and continuous synchronized review outstanding.
+
+12:08 UTC. 86/109 initial still passes, including corrected 2.01-10 and 8.19-02. Keep superseded 8.04 motion out. First-03 (2638 frames) and Inside-02 (465 frames) are private interim edits with English players. Scene 2 dialogue returned, verified and settled USD 1.46. Mac 2.04 returned and 7.01 started. Packet 3.04 and 3.06 live. USD 17.25 recorded including travel, USD 26.70 with holds before USD 25 finishing reserve. See production/Status.md for queues, ending assets and QC. Continue remaining keyframes, especially 8.18 gaze and 6.01/03/04 ensemble. Full cut, continuous synchronized review and revisions remain outstanding.
+
+12:23 UTC. 90/109 starting frames passed, including Bartimaeus at first focus, the brothers listening and Jesus teaching. Review 6.01-11 and 7.15-02 when results return. Keep 6.03-06 on hold. Mac 7.01 and Packet dialogue 3.04/3.06 in progress. No full draft or continuous signoff.
+
+12:45 UTC. 101/109 initial image passes, scenes 1–5 and 8 covered. Use replacement 7.01-07 when rendered. The first approach has wrong Matthew. Children dialogue verified for USD 0.80, 4.03 and 4.04 dispatched. See production/Status.md for Mac queue, children edit, review holds and timing. Full film and continuous audiovisual review pending.
+
+13:14 UTC. 105 of 109 shots have passed still review including all dialogue. Four group images in revision. Mac returned 5.06 and 8.06, now correcting 8.04. A gaze correction for 5.06 is queued. Packet rendering 4.03 and 4.04, with remaining dialogue scheduled conditionally. USD 20.188182 recorded including travel, 30.638182 including reservations, 25 held separately. See production/Status.md. Draft and full synchronized reviews outstanding.
+
+13:20 UTC. 106/109 stills passed. John wears the cream headcloth during the climb (6.03-09) and has it lowered by the brothers’ approach. 6.01 and 6.04 reviews sequenced, 7.15 remains held. Fourteen further Mac shots queued. 4.03 transferred, 4.04 rendering. USD 20.423462 recorded, 30.873462 with holds. Private production continues.
+
+13:44 UTC. Use sound/guide3 for new edits. Repaired the ruler’s two word openings within approved windows, saved RulerReply-01 and 02 plus Road-01. 4.03/04 settled. 4.05 worker disappeared early, 4.07 still rendering. Reconcile this group before further Packet work as described in Status.md. Mac running 2.01. Three group stills in review. USD 22.13236 recorded, 33.58236 with reservations and 25 separate finishing reserve. No full draft or synchronized review yet.
+
+14:01 UTC. 106/109 stills cleared. Private Wardrobe-01.html ready for the three human decisions. Rejected 2.01 motion for repeated shawl lifts and drifting gaze. Replacement queued. Tested English verse navigation, clocks and credits. USD 22.915333 recorded including travel, USD 33.365333 including holds. No chapter export yet.
+
+14:07 UTC. Both Packet workers removed. Reconciled USD 0.38 including the failed 4.05. Retrying 4.05 alone. USD 23.433251 recorded and 31.383251 with holds. 4.07 background lettering repair tested. Master assembly preflight and Hatam overlay timing checks passed for available materials. Awaiting motion and three wardrobe decisions.
+
+14:10 UTC. House-01 assembled for comparison. 2.02 enters at f2826 in the revised edit to avoid Andrew looking at camera. Verify the longer wide when it returns. Children sequence rendering from 3.01.
+
+14:18 UTC. Inside-03 fixes the final glance in 2.04. New Timing.md and receipt tables under production. Screened 14 dialogue takes for generated text. 6.04-09 still held, keep 07 for producer review. Recorded USD 23.559568 including travel, USD 31.509568 with reservations.
+
+14:34 UTC. Rejected 3.01 for walking past Peter before his intervention. Replacement queued after the house correction. Verse 13 heading now clears at f3506 with reduced shading. 7.15-11 still held. USD 23.699074 recorded including travel and 31.649074 with reservations.
+
+14:43 UTC. Recovered 4.05, settled USD 0.27 and verified removal. RulerReply-03 now includes 4.03–05. Both 4.08/10 running, USD 3 reserved. Recorded USD 23.969074, 33.419074 with holds. Mac 3.02 in progress.
+
+15:04 UTC. Editorial/a59dfec3975001 internal FCPXML has 34 of 115 picture placements linked, six transparent headings, four WAVs and 63 timed markers. Other placements are offline. Verified opening comparison and separate audio sum. USD 24.104523 recorded, USD 33.554523 with holds. No full draft yet.
+
+15:23 UTC. Editable workprint Editorial/7460b55f891b48 now links 37 picture placements, 250.75 s. 4.08/10 settled and both removed. First four-worker group launched with USD 6 reserved. USD 24.734523 recorded including travel, USD 37.184523 with holds.
+
+15:39 UTC. Revised family reaction in Welcome-04 and conformed 38/115 picture placements in Editorial/21d8a2a1ae63eb. Mac 3.07 and Packet group lce1 in progress. Three decisions await Dan in Wardrobe-01. No full draft or synchronized review yet.
+
+15:42 UTC. Verified 5.04 transfer and worker removal, three others still active in lce1. Extended the upcoming silent 4.09 render to allow a reaction cut in 4.08.
+
+15:46 UTC. 5.02 received and worker removed. Tightened performance direction for Jesus on remaining dialogue shots and verified the next group in dry run. Two active workers still in group one.
+
+16:01 UTC. Group lce1 closed at USD 0.48 with 4.12 missing, all four removed. Session 66267 resume412.py runs just that retry then lce2 through lce10. Mac 3.08 underway. Editorial/b88c61b8e36c98 links 42 of 115 picture placements. USD 25.214523 recorded, 33.164523 including holds before finishing reserve.
+
+16:05 UTC. Dan approved all three Wardrobe-01 frames. Hash and producer records verified, 109/109 keyframes accepted. Mac queue session 86511 adds the last three after 3.01 replacement. 4.12 retry and 3.08 active. 279.67s linked of 752.79s. See Status.md for forecast and concurrency.
+
+16:08 UTC. Workprint Editorial/63e4e4ca76759d separates the family close-up at f4047. Same 139 decoded frames, same 63 marker times. Prepared ruler reaction f5755:5878 pending actual 4.09. Mac 3.08 and Packet 4.12 retry are active.
+
+16:40 UTC. Blessing-01 linked with the matched close-up, 4.12 retry settled USD 0.37. Workprint Editorial/b94885c19b9ef4 links 298.92 seconds with 70 gaps. Mac 8.19 active, four Packet workers lce2. USD 25.584523 spent, USD 38.034523 including holds. Full draft and playback review still pending.
+
+17:08 UTC. 5.09 and 8.19 linked. Workprint Editorial/664f61bf6567f3 has 314.25 seconds and 68 gaps. Mac session 9606 rendering joy then road. Packet session 2378 resume508.py retries in pairs. USD 26.004523 recorded, 35.454523 with holds. No complete draft or continuous synchronized review yet.
+
+17:37 UTC. 5.08 and 5.10 retries both linked after removing generated text. Departure-03 holds the smile through the music and moves the road cut to f17498. Editorial/135b2e31c33d93 has 333.29 seconds linked. Check lch02 worker status and final road. USD 26.704523 recorded or 36.154523 with holds.
+
+17:58 UTC. Following-01 assembled through credits. Peter-01 removes generated buttons. Editorial/b9c3843f6990af links 350.42 seconds, 63 gaps. Mac 7.01 active. Packet session 76132 resume512.py handles remaining pairs after lch02 partial settlement. USD 26.754523 recorded, 36.204523 with holds.
+
+18:01 UTC. Working cut 350.417/752.792 seconds linked. Forecast and Packet comparison in production/Status.md. Mac 7.01-07 and Packet 5.12/5.13 running. Private production continues.
+
+18:22 UTC. James and John approach linked. Editorial/6ad613a2d2b998 has 358.208 seconds, 62 gaps. Planned silent listening cut after the v35 heading queued on Mac. See Status.md for remaining checks.
+
+18:42 UTC. 27/54 dialogue returns. Working edit e5304c54262971 has 372.625 seconds, 60 gaps. USD 27.334523 recorded. Check Packet lch04 and Mac 4.02. New run-to-kneel take queued after listening cut. See Status.md.
+
+19:07 UTC. Working edit fdc1ec34a300e5 now 389.333 seconds linked with 57 gaps. 28/54 dialogue clips returned. USD 27.774523 recorded. Check resume515.py lch05 and Mac 4.09. Full review pending.
+
+20:52 UTC. Working edit cd2e261866ebfb 444.458 seconds linked, 49 gaps. 32/54 dialogue clips. USD 29.554523 recorded. Packet lch07 and Mac 5.01 running. See Status.md for 4.09 retry, departure edit, player and review notes.
+
+21:42 UTC. Working edit 846f3c9bad9be8 links 466 seconds. 46 gaps. 34/54 speech. USD 30.254523 recorded. Mac 5.07, Packet lch09 7.02/7.03 active after lch08 timed out at startup. Check production/Status.md for holds and replacement notes.
+
+22:09 UTC. Working edit dd7047aa4a8984 has 482.208 seconds, 43 gaps. 36/54 dialogue clips returned. USD 30.674523 recorded. Mac 5.14 and Packet lch10 7.04/05 active.
+
+22:23 UTC. Working edit 76e16f3664be44 has 489.667 of 752.792 seconds and 42 gaps. Promise-02 covers 5.13–15. Mac 5.16 and Packet 7.04/05 rendering.
+
+22:48 UTC. Editable cut 593396828b2a31 has 496.708 seconds and 41 gaps. Promise-03 covers 5.15–17. Mac 5.18, Packet lch10 7.04/05 active.
+
+23:14 UTC. Editable cut cbcc2b3915277d links 515.042 s with 38 gaps, 38/54 dialogue receipts. Mac 6.02 and Packet lch12 7.06/09 active. USD 32.094523 recorded, 47.544523 including reservations. Need Listening-704 and review for direct gaze.
+
+23:37 UTC. Editable cut dd991fbb592a98 with 522.833 s, 37 gaps. Climb-01 f10349:10536. Mac 6.03 and Packet 7.06/09 running.
+
+23:59 UTC. Editable cut 74a60174438c35 with 530.833 s, 36 gaps. 6.03 returned. Mac 6.06 and Packet 7.06/09 active.
+
+26 Dec 00:29 UTC. Editable cut 4d3c949c80e0c7 554.292 s with 33 gaps. 40/54 dialogue clips received. Prediction-04 corrected the verse 33 smile. USD 33.614523 recorded. Mac 7.07 and Packet 7.10/11 active.
+
+26 Dec 01:00 UTC. Working edit 8646dcb3bd8028 has 571.167 seconds, 30 gaps. 42/54 dialogue returns. 7.07 replacement queued, 7.08–14 checked in previews. USD 34.214523 recorded. Mac 7.17 and Packet 7.16/18 active.
+
+26 Dec 01:35 UTC. Editable cut c4ad9e5164336a has 586.667 seconds and 28 gaps. 44/54 dialogue clips. 7.17 replacement queued. Mac 7.19 and Packet 7.20/21 active. USD 35.234523 recorded.
+
+26 Dec 01:47 UTC. Editable cut d38856cdccef08 at 594 s, 27 gaps. Service-02 f14151:14522 checked. Mac now in Jericho 8.01 and Packet on 7.20/21.
+
+26 Dec 02:12 UTC. Working edit e28da90146182f at 615.333 seconds, 24 gaps. 46/54 dialogue clips. USD 35.764523 recorded. 7.20–8.01 preview with v46 heading, Mac 8.02 and Packet 8.05/07 active.
+
+26 Dec 02:28 UTC. Working edit 3cd549bae96e07 now 622.458 seconds, 22 gaps. 48/54 dialogue receipts. USD 36.044523 recorded. Mac 8.02 and Packet 8.08/10 active.
+
+26 Dec 02:37 UTC. Working edit 09534c5f53b12b at 630.042 seconds, 21 gaps. 8.01–07 preview assembled and checked. Mac 8.09 and Packet 8.08/10 active.
+
+26 Dec 02:40 UTC. Mac 8.09 connection loss reconciled against live idle result, previous output, lease ID and logs. Retry verified running in session 8416. Use mac-resume809.log and resume- media for 8.09.
+
+26 Dec 03:07 UTC. Working edit 07d8cb1aa31cce at 644.583 seconds, 18 gaps, 50/54 dialogue. USD 36.524523 recorded. Mac session 80501 resumed 8.11 with fresh connections. Packet lch18 8.12/15.
+
+03:18 UTC. Bartimaeus bowl placement edited into Cuts-b0eceecf73214110, 647.875s linked. Mac 8.13 underway, Packet pair 18 running. Synchronized review pending.
+
+03:20 UTC. Split the bowl close-up at film frame 16222 in both editor and player. Workprint 13f48c4066c148. See Status.md for updated navigation counts.
+
+03:39 UTC. Cuts-101565e8b1a68bca has 661.292s linked. Rise-01 and Ask-01 checked separately. Packet lch20 running after startup timeout. USD 55.574523 incl reservations before USD 25 held for finishing. Continuous review outstanding.
+
+03:55 UTC. Walk-01 checked, 665.458s linked. Mac 8.18 live, alternate walk 8.14 queued to show the cloak slipping to the ground. Require Slip-814.json before master. Packet lch20 processing.
+
+04:21 UTC. All 54 dialogue clips returned, last two workers verified removed and settled. Cuts-edce1a3f0c0d8d39 has 686.167s linked and ten picture gaps. Mac 2.01 replacement running. USD 37.684523 recorded incl travel, 53.134523 incl holds. Synchronized review pending.
+
+04:41 UTC. House-02 assembled with new 2.01. Cuts-7c9e90ef0c1bee9d 694s, 9 gaps. Verified all 32 non-cast spans sample-for-sample in dialogue stem. Mac 3.01 gaze running. Full synchronized review still pending.
+
+05:10 UTC. Children-02 assembled, new 3.01 family cut. Verified all six title intervals in XML 0241fd05631c9e. 700.292s linked, 8 picture gaps. Mac 6.01 underway. Full review pending.
+
+05:29 UTC. First ascent view and trailing disciples cut at 10260. Verified heading and separate edit points. Cuts-934779118dbc720f 707.917s, 7 gaps. Mac 6.04 live.
+
+06:00 UTC. Ascent-01 assembled and verified against source clock, Cuts-3acbd6bc49dfe23b 716.708s linked, six gaps. Mac 7.15 active. Full synchronized review pending.
+
+06:15 UTC. All three producer-cleared takes linked. Summon-01 checked. Cuts-4bf44a759e772219 722.667s, 5 gaps. Mac 7.03 silent coverage rendering, required before Brothers-01. Full review pending.
+
+06:41 UTC Dec 26. All 54 dialogue shots returned. Jesus listens before James speaks in the preview. A second John take and the ruler’s kneel are rendering. See production/Status.md for reservations and pending selections.
+
+06:47 UTC. John alternate settled and selected, all Packet workers removed. Cuts-8999f6339293121e covers 722.667 of 752.792 seconds. Five gaps, six Mac takes active or queued. USD 37.864523 recorded and 53.314523 with outstanding costs.
+
+06:58 UTC Dec 26. Ruler’s approach and kneel joined. Heading clear of faces in Layers-02. Cuts-502c5a65593fb60d covers 727.458 of 752.792 seconds, four picture gaps. Mac rendering 4.09 and four more jobs queued.
+
+07:35 UTC Dec 26. Ruler-01 assembled and checked. Workprint 8c3b507aa3f64b has 732.875 of 752.792 seconds linked and three picture gaps. The Mac is rendering the disciples’ reaction in 5.03. Continuous synchronized review pending.
+
+07:55 UTC Dec 26. Wealth-01 assembled with 556 audio checks clear. 740.792 of 752.792 seconds linked. Two picture gaps and one cloak alternative remain. See Status.md for the Mac queue.
+
+08:10 UTC Dec 26. Response-02 cuts around the double exposure. 745.542 seconds linked in Cuts-9a2884fd46e9547f. Only 7.17 remains offline. Mac rendering 7.17 with 8.14 alternate queued.
+
+08:38 UTC. First fully linked timeline b088646c9a7a85 includes the original 8.14 pending comparison. Brothers-01 assembled. Numbered 17006 plus opening and ending 1061 equals 18067 frames. Mac cloak retry running.
+
+09:02 UTC Dec 26. First private draft exported, 18067 frames, 752.792 seconds. Private review/Draft-01, SHA 9a4f7f0e41da, XML 90734e6b69c395. Audio checks and navigation clear. No continuous synchronized review yet. Goal active.
+
+09:15 UTC Dec 26. Draft-01/QC-01 has preliminary report, speaker and technical evidence. Two expression alternatives rendering under USD 3 combined reservation. Full 1× audiovisual review pending. Do not count these checks as a completed review.
+
+10:00 UTC Dec 26. Both alternative dialogue takes settled at USD 0.32 combined. Ruler-02 candidate uses the listening cut. D1-02 Mac short phrase 06f7a101 in progress. Preserve Draft-01 until full synchronized review.
+
+10:53 UTC Dec 26. Draft-01 remains unchanged. D1-02 local speech tests rejected. New approved 7.09-02 rendering on Packet fe9837c3. Dan asked for private synchronized review, still outstanding. See production/Status.md.
+
+11:55 UTC Dec 26. Provisional Comparison-02 exported with both expression changes. Draft-01 preserved. See Private review/Comparison-02/QC-02/Report.md. No continuous synchronized viewing yet. Await Draft-01 playback evidence and then check the complete revised export. USD 38.585843 recorded with travel, 54.035843 including allowances. Packet removed.
+
+12:00 UTC Dec 26. Fixed overlapping picture and speaker controls in both private players. Offline Chrome passed all 440 navigation and text checks plus layout and playback samples. Film hashes unchanged. Full synchronized reviews still needed.
+
+12:00 UTC Dec 26. Blocked at the full synchronized review gate. All 63 entrances in each export remain unverified at 1x. Retain both exports and resume with continuous viewing evidence. No final clearance or publication.
+
+14:43 UTC Dec 26. Following Dan's Mark 9 question, resumed autonomous supplementary review using revision 9 screen.py approach. Draft 01 technical pass complete. Comparison playback active, Revision-03 export active. Full simultaneous perception remains unverified.
+
+15:05 UTC Dec 26. Mark 9 method completed on Draft-01 and Revision-03, with intermediate Comparison-02 checked. Latest private player Private review/Revision-03/Review.html. See QC-03/Report.md. All three original recommendations implemented. No new issue above 5 in section review. Continuous simultaneous perceptual review is still unverified.
+
+15:34 UTC Dec 26. Revision 03 producer follow-up supersedes the earlier assessment. See QC-03/Producer-follow-up.md for recurring cast, ruler rise, canon drift, magnified soft faces, uneven motion and crowd articulation. Consultation only. No media or approvals changed.
+
+26 Dec 15:59 UTC. Revision 04 in progress. Keep Revision 03 and all approvals. See production/Revision-04-work and Status.md for the three picture repairs, cast proposals and pending motion retakes. No new charge.
+
+26 Dec 16:19 UTC. Dan approved the new pair of Pharisees and three local witnesses for Mark 10 only, preserving all voices and the shared library. House and ruler assembled privately. Portrait, hand and listener repairs are revision candidates. See Status.md for active workers, receipts and rechecks.
+
+26 Dec 17:20 UTC. Revision 04 scenes 2, 4, 5, 6, 7 and 8 rebuilt. Opening speech generation in progress on Mac. Prior exports retained. Tests 931 + 72 passed.
+
+26 Dec 18:30 UTC. Private Revision 04 exported and checked. Dan approved the two Pharisees and three witnesses for Mark 10 only. Voices, shared library, accepted garments and earlier exports preserved. See production/Private review/Revision-04/QC-04/Report.md and Editorial/bf7d371d3b5132. All 18,067 frames, 63 speech markers, 132 linked assets and player checks passed technical checks. Reviewed audio in 38 sections with timed pictures and inspected individual repairs. Virtual playback reached the end. Continuous simultaneous perceptual review remains blocked. Keep the plan open and private. Recorded USD 38.921563, USD 54.371563 with allowances. No active rentals.
+
+26 Dec 19:57 UTC. Dan approved all twelve emotional and editorial recommendations and sound refinements for Revision 05. Preserve Revision 04 and all approved work. See production/Revision-05-work and Status.md. No new spend.
+
+26 Dec 22:07 UTC. Private Revision 05 exported with all 12 approved refinements and three music adjustments. See production/Private review/Revision-05/QC-05/Report.md and Editorial/29c999c24dc167. All 136 links verified. No new charges. All 319 luma flags confined to legible credits, retained with documented color difference. Section review and full-speed virtual playback completed. Continuous simultaneous perceptual review at 720p and NLE import remain unverified. Keep private.
+
+## Hatam Mark 10 · Approved source review and production goal ready
+
+Dan requested 16 additional seconds of context and scenery at the beginning and approved up to 24 seconds of additional ending footage for an emotionally satisfying conclusion, as in Mark 9.
+
+Dan approved all 31 windows and the entire reading. The saved Markus-10-speaker-review.csv matches all proposed names and boundaries. The approval evidence is in the alignment-review folder. Application to the database is the first step at launch. See [the autonomous production goal](completed/hatam-mark-10-production.md). Dan reports the Mac token refreshed. Verify connectivity at kickoff. The $100 production and review loop has not started.
+
+## Hatam Mark 10 · Source alignment and speakers awaiting Dan
+
+25 Dec 2026. Production started in ingestion on d506dd40-d558-4f5a-80ff-21480a194619. [Private speaker review](C:/Users/danbr/HeartWordData/reviews/hatam-mark10-storyboard-01/alignment-review/Speaker-Review.html) and [alignment CSV](C:/Users/danbr/HeartWordData/reviews/hatam-mark10-storyboard-01/alignment-review/Alignment.csv). Use the original HADLAIN1DA recording. Alignment 9e12fd90, manifest e25b7319. Local MMS_FA and listening checks for all 31 proposed selections. Verified the embedded audio and 88 continuous intervals spanning all 16,914,816 stereo frames at 24 kHz. Internal verse positions approximate. No confirmations, speaker assignments applied, voice generation or scene work yet. Respect the separate whole-reading decision in the review export.
+
+The Hatam source includes separate paragraphs within 49, 51 and 52. Preserve all three. At 39 the reader reports the brothers’ answer. Review the proposed Pharisee representative in 2 and 4, Andrew in 26, James and John in 35 and 37, and the stern then encouraging witnesses in 48 and 49. Verse 52 ends with narration after Jesus. The importer regression and full suite passed with 929 Vitest and 68 Python tests plus type checks.
+
+## Hatam Mark 10 · Canon approved and verified
+
+25 Dec 2026. Dan approved all five identities, fourteen references, Will for the rich young ruler and Bill for Bartimaeus. Verified the live Papuan canon against db/before-hatam10-canon-01.sqlite. Project d506dd40-d558-4f5a-80ff-21480a194619 has approval records only. Ingestion has not started. See HeartWordData/reviews/hatam-mark10-canon-01/Approved.html and approval.json for the 23 character assets and 14 reusable library items. The six auditions used 636 included credits. No further generation for approval.
+
+Reuse the young ruler across parallel accounts. Bartimaeus, the mother and two children are chapter specific. Bartimaeus wears the cloak in 10:46–49, casts it off in 10:50, remains blind through 10:51 and gains sight in 10:52. Use the pre-healing face until the healing within that verse. Use follow.png with the cloak on the ground. Preserve Jesus v5 and the Twelve. Use approach.png for standing positions and brothers.png only for expressions. Shot assignment, source alignment and production remain separate.
+
+For every Gospel chapter follow the parallel comparison rule in USER_WORKFLOW.md during canon prep, staging and review. Crew prompts include available local supporting passages separately from the selected chapter. All eleven listed Mark 10 parallels resolved. Parallel-check.tsv in the review folder lists 697 entries across 89 Hatam chapters, including 39 requiring manual checks. Check unlisted parallels too. The comparison does not alter spoken text, title selection or timing. Type checks, 928 Vitest and 68 Python tests passed.
+
 ## Hatam Mark 9 published · Localized website titles verified live
 
 25 Dec 2026 UTC. Hatam Mark 9 revision 9 published at 2a95a35. All ten downloads and 1,393 deployed files verified. See HeartWordData/revisions/hatam-mark-9-delivery-24c2cbd3ae63/Delivery.md. The follow-up website candidate 7592c9d in HeartWordData/revisions/publish-localized-titles-20261225 changes localized titles only. Dan approved publication. All 1,393 files matched and all 27 changed files were independently rechecked live. No further speech generation or upload needed.

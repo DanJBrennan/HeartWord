@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
+import { featuredCast } from "../qc/featured-cast.js";
 import { beginObservedWork } from "../observed-work.js";
 import type { DatabaseSync } from "node:sqlite";
 import { getDataDir, getDb } from "../../db/client.js";
 import { generateJsonWithImagesMetered, GEMINI_TEXT_MODEL } from "../../providers/gemini-text.js";
-import { crewBriefHash, loadCrewBrief } from "./crew-context.js";
+import { crewBriefHash, gospelParallels, loadCrewBrief } from "./crew-context.js";
 import { runCrew, type CrewRunnerOptions } from "./crew.js";
 import type { CrewBrief, CrewPhase, CrewResult, CrewContribution } from "./crew-types.js";
 import { saveDeliberationExport } from "./deliberation-export.js";
@@ -104,11 +105,14 @@ export async function runProductionCrew(projectId: string, phase: CrewPhase, opt
   let callReservation: {id:string;eventId:string} | null = null;
   try {
     const configuredBound = Number(process.env.HEARTWORD_CREW_CALL_UPPER_BOUND_USD);
+    const paths = options.brief ? null : discoverSourcePaths(brief.project, undefined, dataDir, false);
+    const headings = paths ? parseSourceHeadings(paths.docxPath) : [];
     result = await runCrew({ phase, brief, maxCalls: options.maxCalls, media: options.media, productionRecord, creativeFeedback: true,
       // Only use the local edition when this run loaded its own brief. The
       // entire source document is already covered by the brief's hashes.
-      sectionTitles: options.brief ? [] : sectionTitleCandidates(
-        parseSourceHeadings(discoverSourcePaths(brief.project, undefined, dataDir, false).docxPath), brief.audio),
+      castHistory: phase === "planning" ? featuredCast(db, projectId) : [],
+      sectionTitles: paths ? sectionTitleCandidates(headings, brief.audio) : [],
+      parallels: paths ? gospelParallels(brief.project.book, headings, paths.referencePath) : [],
       callUpperBoundUsd: options.call ? null : Number.isFinite(configuredBound) && configuredBound > 0 ? configuredBound : null,
       coverageMedia: phase === "editing" ? acceptedCoverageMedia(dataDir,brief) : [],
       visualMedia: canonReferenceMedia(db, dataDir, brief),

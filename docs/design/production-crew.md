@@ -1,5 +1,11 @@
 # Coordinated filmmaking roles
 
+For Gospel chapters the director and Scripture reviewers compare parallel
+accounts under the rule in `../USER_WORKFLOW.md`. The crew receives local
+parallel passages as supporting evidence in the logged prompts. They remain
+separate from chapter verses, title candidates, timing and speaker attribution.
+Use the existing directions and findings to relay choices and unresolved gaps.
+
 Producer authorization: September 11, 2026. This extends stages 3, 4, 6 and
 7 of the existing pipeline. It implements the role collaboration described
 in shot-planning.md; it does not create a second production pipeline.

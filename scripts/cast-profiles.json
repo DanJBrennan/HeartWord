@@ -1,4 +1,83 @@
 {
+  "mark:10|Bartimaeus": {
+    "refs": [
+      "mark 10:46-52"
+    ],
+    "en": "Bartimaeus, the son of Timaeus, was a blind beggar sitting beside the road. When people told him to be quiet, he called even louder. Jesus restored his sight, and Bartimaeus followed him.",
+    "id": "Bartimeus, anak Timeus, adalah seorang pengemis buta yang duduk di tepi jalan. Ketika orang menyuruhnya diam, ia berseru semakin keras. Yesus memulihkan penglihatannya, lalu Bartimeus mengikuti Dia."
+  },
+  "mark:10|crowd": {
+    "refs": [
+      "mark 10:1"
+    ],
+    "en": "Crowds gathered around Jesus again, and he taught them as he usually did. Mark does not give the names of these listeners.",
+    "id": "Orang banyak kembali berkumpul di sekitar Yesus. Seperti biasa, Ia mengajar mereka. Markus tidak menyebut nama para pendengar ini."
+  },
+  "mark:10|Listener in green": {
+    "refs": [
+      "mark 10:1"
+    ],
+    "en": "Crowds gathered around Jesus again, and he taught them as he usually did. Mark does not give the names of these listeners.",
+    "id": "Orang banyak kembali berkumpul di sekitar Yesus. Seperti biasa, Ia mengajar mereka. Markus tidak menyebut nama para pendengar ini."
+  },
+  "mark:10|Spokesperson": {
+    "refs": [
+      "mark 10:47-48"
+    ],
+    "en": "When Bartimaeus called out to Jesus, many people told him to be quiet. This man in the film represents those voices in the crowd.",
+    "id": "Ketika Bartimeus berseru kepada Yesus, banyak orang menyuruhnya diam. Dalam film ini, pria ini mewakili mereka."
+  },
+  "mark:10|Crowd spokesperson": {
+    "refs": [
+      "mark 10:49-50"
+    ],
+    "en": "Jesus stopped and asked the people to call Bartimaeus. They encouraged him to get up because Jesus was calling him.",
+    "id": "Yesus berhenti dan menyuruh mereka memanggil Bartimeus. Mereka menyemangati Bartimeus dan menyuruhnya bangun karena Yesus memanggilnya."
+  },
+  "mark:10|Girl in green": {
+    "refs": [
+      "mark 10:13-16"
+    ],
+    "en": "People brought children to Jesus. The disciples tried to stop them, but Jesus welcomed the children, took them in his arms and blessed them.",
+    "id": "Orang-orang membawa anak-anak kepada Yesus. Para murid mencoba menghalangi mereka, tetapi Yesus menyambut anak-anak itu, memeluk dan memberkati mereka."
+  },
+  "mark:10|Toddler in apricot": {
+    "refs": [
+      "mark 10:13-16"
+    ],
+    "en": "People brought children to Jesus. The disciples tried to stop them, but Jesus welcomed the children, took them in his arms and blessed them.",
+    "id": "Orang-orang membawa anak-anak kepada Yesus. Para murid mencoba menghalangi mereka, tetapi Yesus menyambut anak-anak itu, memeluk dan memberkati mereka."
+  },
+  "mark:10|Mother bringing children": {
+    "refs": [
+      "mark 10:13-16"
+    ],
+    "en": "People brought children to Jesus. The disciples tried to stop them, but Jesus welcomed the children, took them in his arms and blessed them.",
+    "id": "Orang-orang membawa anak-anak kepada Yesus. Para murid mencoba menghalangi mereka, tetapi Yesus menyambut anak-anak itu, memeluk dan memberkati mereka."
+  },
+  "mark:10|Pharisee in black": {
+    "refs": [
+      "mark 10:2-9"
+    ],
+    "en": "Some Pharisees tested Jesus with a question about divorce. Jesus asked them what Moses had commanded and spoke about marriage from the beginning of creation.",
+    "id": "Beberapa orang Farisi mencobai Yesus dengan pertanyaan tentang perceraian. Yesus bertanya apa yang diperintahkan Musa dan berbicara tentang pernikahan sejak awal penciptaan."
+  },
+  "mark:10|Pharisee in a turban": {
+    "refs": [
+      "mark 10:2-9"
+    ],
+    "en": "Some Pharisees tested Jesus with a question about divorce. Jesus asked them what Moses had commanded and spoke about marriage from the beginning of creation.",
+    "id": "Beberapa orang Farisi mencobai Yesus dengan pertanyaan tentang perceraian. Yesus bertanya apa yang diperintahkan Musa dan berbicara tentang pernikahan sejak awal penciptaan."
+  },
+  "mark:10|Rich young ruler": {
+    "refs": [
+      "mark 10:17-22",
+      "matthew 19:20-22",
+      "luke 18:18"
+    ],
+    "en": "A man ran to Jesus and knelt before him to ask about eternal life. Jesus looked at him with love and invited him to give to the poor and follow him. The man went away sad because he owned so much.",
+    "id": "Seorang pria berlari dan berlutut di depan Yesus untuk bertanya tentang hidup kekal. Yesus memandangnya dengan kasih dan mengajaknya memberi kepada orang miskin dan mengikuti Dia. Ia pergi dengan sedih karena hartanya banyak."
+  },
   "mark:9|Afflicted boy": {
     "refs": ["mark 9:17-22", "mark 9:25-27"],
     "en": "A spirit had tormented this boy since childhood. When the spirit came out, the boy lay so still that many thought he had died. Jesus took his hand and helped him stand.",

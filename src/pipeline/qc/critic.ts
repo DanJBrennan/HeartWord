@@ -360,6 +360,7 @@ export async function runCritic(inputs: CriticInputs): Promise<CriticReport> {
     `not visible. Only call something missing when the relevant area IS visible and genuinely shows nothing there. The same rule ` +
     `applies to matching faces in item 8: a blurred or tiny background face is inconclusive, not a confirmed duplicate.\n\n` +
     `Review the attached image against ALL of the following:\n\n` +
+    `For each featured face compare available approved and neighboring views under similar lighting and pose. Check facial proportions, curl pattern and hair ends relative to the shoulder through a lean. Separate exposure or wind from a changed likeness. Identify any missing reference and the specific region needing review.\n` +
     `1. HISTORICAL/SCRIPTURAL ACCURACY: wrong architecture for the period/region, an anachronistic object or ` +
     `practice, a detail that contradicts what the verified scripture text above (or, absent that, the shot action) says or ` +
     `implies, a widely-documented archaeological fact this frame seems to ignore.\n\n` +

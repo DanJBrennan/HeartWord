@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { isAbsolute, relative, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
+import type { SourceHeading } from "../ingestion/parse-source-text.js";
 import type { DatabaseSync } from "node:sqlite";
 import { parseNarratedParagraphTitles, parseSourceTextByVerse, sourceOnlyVerse } from "../ingestion/parse-source-text.js";
 import { discoverSourcePaths } from "../ingestion/source-catalog.js";
@@ -13,6 +14,47 @@ import { decodeToPcm16Mono } from "../ingestion/pitch.js";
 import { readAcceptedEditorialOpening, readAcceptedEditorialClosing } from "../assembly/editorial-beats.js";
 
 export const digest = (value: string | Buffer): string => createHash("sha256").update(value).digest("hex");
+
+// Supporting evidence for logged creative decisions. Never append to source verses.
+export function gospelParallels(book: string, headings: SourceHeading[], referencePath: string) {
+  const aliases: Record<string, string> = {
+    mat: "Matthew", matt: "Matthew", matthew: "Matthew", mrk: "Mark", mark: "Mark",
+    luk: "Luke", luke: "Luke", yoh: "John", john: "John", jn: "John",
+  };
+  const current = aliases[book.toLowerCase()];
+  if (!current) return [];
+  const chapters = new Map<string, ReturnType<typeof parseSourceTextByVerse>>();
+  const evidence: { verseStart: number; reference: string; text: string | null }[] = [];
+  for (const { verseStart, parallelRefs } of headings) {
+    if (!parallelRefs) continue;
+    for (const group of parallelRefs.split(";")) {
+      const match = group.trim().match(/^([a-z]+)\.?\s*(.+)$/i);
+      const other = match && aliases[match[1]!.toLowerCase()];
+      if (!match || !other || other === current) continue;
+      let chapter = 0;
+      for (const range of match[2]!.split(",")) {
+        const parts = range.trim().match(/^(?:(\d+):)?(\d+)(?:\s*[-–]\s*(\d+))?$/);
+        if (parts?.[1]) chapter = Number(parts[1]);
+        if (!parts || !chapter) {
+          evidence.push({ verseStart, reference: group.trim(), text: null });
+          continue;
+        }
+        const start = Number(parts[2]), end = Number(parts[3] ?? start);
+        const reference = other + " " + chapter + ":" + start + (end === start ? "" : "–" + end);
+        const path = resolve(dirname(referencePath), "..", other, other + " " + chapter + ".docx");
+        if (!chapters.has(path)) {
+          try { chapters.set(path, existsSync(path) ? parseSourceTextByVerse(path) : []); }
+          catch { chapters.set(path, []); } // A damaged parallel is a review gap.
+        }
+        const verses = chapters.get(path)!.filter(v => v.verse >= start && v.verse <= end);
+        const complete = verses.length && verses.length === end - start + 1 &&
+          verses.every((v, i) => v.verse === start + i && v.text.trim());
+        evidence.push({ verseStart, reference, text: complete ? verses.map(v => v.verse + " " + v.text).join(" ") : null });
+      }
+    }
+  }
+  return evidence;
+}
 export function productionAssetPath(dataDir: string, path: string): string {
   const root = resolve(dataDir, "assets");
   const absolute = resolve(root, path);

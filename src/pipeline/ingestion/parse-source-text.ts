@@ -146,6 +146,17 @@ function parseVerseLines(lines: string[]): VerseRecord[] {
     const verses = splitParagraphIntoVerses(line);
     const firstMarker = verses.length ? [...line.matchAll(VERSE_MARKER)][0] : undefined;
     const prefix = firstMarker ? line.slice(0, firstMarker.index).replace(/\[$/, "").trim() : "";
+    // The Hatam Mark 10 edition puts the crowd, Bartimaeus and the final
+    // narration in unnumbered paragraphs. Keep their original verse anchors.
+    if (!firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
+        /^MARKUS\s+10$/i.test(lines[0]?.trim() ?? "") &&
+        ((previous.verse === 49 && /^Leu api ipai bak no di niyai tu “.+”$/.test(line)) ||
+         (previous.verse === 51 && /^No di niyai tu buhup “.+”$/.test(line)) ||
+         (previous.verse === 52 && /^Tirigi pai bak nok rino niyai da hanyen .+\.$/.test(line)))) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
     // Hatam Mark 8 prints some answers in their own unnumbered paragraph.
     // Require a complete attributed answer between a question and the
     // next consecutive verse. A bare heading or quotation is insufficient.

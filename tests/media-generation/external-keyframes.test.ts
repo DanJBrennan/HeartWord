@@ -77,8 +77,7 @@ describe("external keyframe handoff", () => {
     }
     expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts").get()!.n).toBe(0);
   });
-  it.each([5, 7, 8, 9])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter) => {
-    const last = chapter === 9 ? 50 : chapter === 8 ? 38 : chapter === 7 ? 37 : 2;
+  it.each([[5, 2], [7, 37], [8, 38], [9, 50], [10, 52]])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter, last) => {
     db.exec(`UPDATE projects SET chapter=${chapter}; UPDATE scenes SET verse_start='Mark ${chapter}:1',verse_end='Mark ${chapter}:${last}'; UPDATE shots SET verse_ref='Mark ${chapter}:1-${last}'; UPDATE audio_segments SET verse_ref='Mark ${chapter}:1-${last}'`);
     for (const path of [`source/hatam/text/Mark/Mark ${chapter}.docx`, `source/english-esv/text/Mark/Mark ${chapter}.docx`]) {
       const target=join(dir,"assets",path); mkdirSync(join(target,".."),{recursive:true});
@@ -93,6 +92,7 @@ describe("external keyframe handoff", () => {
     if (chapter === 7) expect(prepared.sources.map(s => s.verses.length)).toEqual([37, 36]);
     if (chapter === 8) expect(prepared.sources.map(s => s.verses.length)).toEqual([38, 38]);
     if (chapter === 9) expect(prepared.sources.map(s => s.verses.length)).toEqual([50, 48]);
+    if (chapter === 10) expect(prepared.sources.map(s => s.verses.length)).toEqual([52, 52]);
     expect(prepared.sources.every(s=>s.sha256===sha256(readFileSync(assetPath(dir,s.path))))).toBe(true);
     db.exec("UPDATE projects SET chapter=6");
     expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("external keyframe handoff");

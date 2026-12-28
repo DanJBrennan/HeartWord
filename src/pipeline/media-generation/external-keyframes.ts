@@ -210,10 +210,10 @@ export function getKeyframeContext(db: DatabaseSync, dataDir: string, shotId: st
   // This bridge is deliberately scoped to the active production, not an implicit
   // approval of other books, languages or regional canons.
   const region = planningRegion(project);
-  const hatamChapter = project.language.toLowerCase() === "hatam" && [2, 4, 5, 7, 8, 9].includes(project.chapter);
+  const hatamChapter = project.language.toLowerCase() === "hatam" && [2, 4, 5, 7, 8, 9, 10].includes(project.chapter);
   const nepaliChapter = project.language.toLowerCase() === "nepali" && project.chapter === 7;
   if (project.book.toLowerCase() !== "mark" || !(hatamChapter || nepaliChapter)) {
-    throw new Error("The external keyframe handoff supports Hatam Mark 2, 4, 5, 7, 8 and 9, plus Nepali Mark 7.");
+    throw new Error("The external keyframe handoff supports Hatam Mark 2, 4, 5, 7, 8, 9 and 10, plus Nepali Mark 7.");
   }
   const cast = db.prepare(`SELECT c.id, c.name, c.region, c.canon_status FROM shot_characters sh
     JOIN characters c ON c.id = sh.character_id WHERE sh.shot_id = ? ORDER BY c.id`).all(shotId) as

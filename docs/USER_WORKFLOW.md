@@ -1,5 +1,24 @@
 # User Workflow
 
+## Parallel Gospel accounts
+
+For each chapter of Matthew, Mark, Luke or John in every language, check
+each event against the other three Gospels before proposing cast, wardrobe,
+locations or action. Start with the edition's cross-references and check for
+unlisted parallels. Read the passages in context. A similar saying alone
+does not establish the same encounter. Record references and decisions in
+the producer's review, including differences, unavailable evidence and events
+with no identified parallel. Check them again at Scripture and visual review.
+
+Use compatible details to make the scene more complete. For example, Mark
+10:17–22 describes wealth, Matthew 19:20–22 supplies youth and Luke 18:18
+identifies a ruler. Show a young adult of standing. His exact age and clothing
+are artistic choices. Preserve the selected account's participants, speaker
+assignments, geography, event order, text, titles and recorded performance.
+Keep parallel references off screen. When accounts differ, follow the selected
+account and document the difference. Never manufacture dialogue or a new
+event to reconcile them.
+
 For each chapter and language, review the actual cuts around entrances, replies and changes of audience. Report resets in distance, hand position or posture with film times. Listen through pauses for a break in the location sound. Keep the source clock available beside the film clock. Show the producer the cost of retries and external comparisons alongside project charges, counting each once.
 
 ## Picture quality across editions

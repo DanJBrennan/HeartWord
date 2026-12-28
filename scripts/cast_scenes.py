@@ -14,6 +14,7 @@ REVIEWED = json.loads((HERE/"cast-scenes.json").read_text("utf8"))
 SAME_CLOCK = {"hatam-mark-7-tb":"hatam-mark-7", "hatam-mark-7-read-along":"hatam-mark-7",
               "hatam-mark-8-tb":"hatam-mark-8", "hatam-mark-8-read-along":"hatam-mark-8",
               "hatam-mark-9-tb":"hatam-mark-9", "hatam-mark-9-read-along":"hatam-mark-9",
+              "hatam-mark-10-tb":"hatam-mark-10", "hatam-mark-10-read-along":"hatam-mark-10",
               "nepali-mark-7-read-along":"nepali-mark-7"}
 LABELS = {
     "en": ("Watch this character", "Group scene"),

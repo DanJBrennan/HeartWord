@@ -452,3 +452,58 @@ Run picture_detail on each continuous take separately. Review abruptFrames at so
 ## Verify action across different camera angles
 
 Review the adjoining shots together. Follow hands, props and the direction of a glance at native resolution through the fastest frames. Check for implied handshakes, lost eye detail, a result without its action and people arriving twice, even when the media hashes differ. Check approach, stopping, turning and separation against the elapsed time. Compare light and water across travel cuts. Track individuals through a final camera move for drifting positions, lost seated groups or an unintended procession. Log the times and distinguish observed issues from automated review prompts.
+
+### Returning faces and motion within a shot
+
+Planning includes recent same-language, same-book assignments, current
+approved references, shot keys and counts of close and speaking shots.
+These are comparison leads. Check the version in the earlier shot brief and
+the earlier export before deciding a face recurs. Give the shot and reason
+for keeping a traveler or recasting a local witness. Preserve the speaking
+turn and check the reverse views as a group.
+
+For one uninterrupted take or one final placement, use Python with NumPy
+and OpenCV. Start a fresh track at cuts, occlusions and changes of speaker.
+
+```sh
+python -m scripts.face_review take.mp4 tracks.json > before.json
+python -m scripts.face_review take.mp4 tracks.json --repair candidate.mkv
+python -m scripts.face_review candidate.mkv tracks.json > after.json
+```
+
+```json
+{
+  "frames": 216,
+  "speaker": "lead",
+  "boxes": {"lead":[820,455,270,175], "listener":[366,445,78,76]},
+  "donors": {"listener":0}
+}
+```
+
+Use the decoded frame count. Each first-frame box gives the mouth center
+x and y, padded width and height in pixels. The template extends one height
+above the center. Set scale to the largest output-to-source enlargement.
+For a translating camera, add a box named camera over stable scenery.
+Set group to true for intentional group speech. Donors are zero-based
+frames manually verified to show the same listener at rest in matching pose.
+
+Inspect uncertain matches, the weakest eye region, motion spikes and
+correlated lower-face movement against normal-speed sound and silent
+intervals. Correlation uses stabilized frame differences. A shared blink,
+pan or expression may mislead it. Weak or short signals can miss speech.
+Check hair ends against the shoulder and face shape against the approved
+pose under comparable exposure. Compare the starting image, raw motion,
+speech render and final crop to locate the first affected stage.
+
+Correct an initial likeness before motion. Widen a soft crop or replace
+uneven motion. For confirmed unwanted speech, the optional repair writes
+a separate lossless picture-only candidate. Check masks and all nearby
+people throughout. Recheck motion after the edit, restore the original
+mix and verify every affected join and speaker entrance on the export.
+Keep the original, settings, costs and both reports. Scores are advisory.
+
+For a head turn, reset the template manually with a frame and a new mouth
+center, e.g. `"resets": {"listener":{"25":[473,264]}}`. Review each reset
+and uncertain region visually. The motion comparison skips the reset step.
+A listener with template resets cannot use a single donor across the turn.
+Split by pose before any repair.

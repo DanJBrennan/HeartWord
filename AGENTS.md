@@ -53,6 +53,10 @@ for the full pitch and `docs/ARCHITECTURE.md` for how the pipeline is structured
   If continuous playback could not be assessed, state that in the handoff.
 - Do not invent theological or narrative content beyond what the source
   translation and narration say — see `docs/NON_GOALS.md`.
+- For every chapter of Matthew, Mark, Luke or John, compare each encounter
+  with the other Gospels before canon preparation, staging and review. Follow
+  the parallel account guidance in `docs/USER_WORKFLOW.md`. Record sources,
+  visual choices, differences and gaps for the producer.
 - When you finish a unit of work, update `docs/plans/CURRENT_GOAL.md` and, if a
   plan document is fully done, move it into `docs/plans/completed/`.
 - Never infer a major product requirement from the existing code. The

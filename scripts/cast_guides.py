@@ -55,6 +55,62 @@ def label(name, book_title):
     return LABELS.get(name, name)
 
 
+# Dan approved these five roles only for the Hatam Mark 10 cut.
+# Keep the shared character and voice records unchanged.
+MARK10_PORTRAITS = {
+    "Principal scribe": [
+        "Pharisee in black",
+        "generated/hatam/mark-10/cast-revision04/1.05.png",
+        [
+            0.54,
+            0.42,
+            0.44
+        ],
+        "61df4ee144224d4bfb90fa166d8a2d4613cd5b621c40bbe1fe744c48585c2790"
+    ],
+    "Younger scribe": [
+        "Pharisee in a turban",
+        "generated/hatam/mark-10/cast-revision04/1.08.png",
+        [
+            0.61,
+            0.41,
+            0.46
+        ],
+        "33b18a9a66497e4a8ab55d6c18945d2b1286ccfd3fe58869be6e810048e48873"
+    ],
+    "Young woman": [
+        "Listener in green",
+        "generated/hatam/mark-10/cast-revision04/1.11.png",
+        [
+            0.32,
+            0.43,
+            0.38
+        ],
+        "41334e7404d08bc5efd44d93ab084c3f97042c711e24ce9ea22bc2ea1e5ab9d4"
+    ],
+    "Listener in rust": [
+        "Listener in rust",
+        "generated/hatam/mark-10/cast-revision04/1.11.png",
+        [
+            0.77,
+            0.43,
+            0.38
+        ],
+        "41334e7404d08bc5efd44d93ab084c3f97042c711e24ce9ea22bc2ea1e5ab9d4"
+    ],
+    "Crowd spokesperson": [
+        "Crowd spokesperson",
+        "generated/hatam/mark-10/cast-revision04/8.12.png",
+        [
+            0.62,
+            0.39,
+            0.44
+        ],
+        "8624693a06a2004776dbca028577049d87382b8f7fc1f27ea2c811c5df7b7308"
+    ]
+}
+
+
 def roster(db, assets, project, end=None):
     language, book, chapter = project
     projects = db.execute("SELECT id FROM projects WHERE language=? AND book=? AND chapter=?",
@@ -72,12 +128,22 @@ def roster(db, assets, project, end=None):
             if not match or int(match[2] or match[1]) > end:
                 continue
         key = label(name, project.english)
+        override = MARK10_PORTRAITS.get(key) if project == ("hatam", "mark", 10) else None
+        if override:
+            key, path, frame, expected = override
         if key in cast:
             if cast[key]["character"] != cid:
                 raise ValueError(f"Ambiguous label {key}")
             cast[key]["speaking"] |= bool(speaking)
             if ref and ref not in cast[key]["verses"]:
                 cast[key]["verses"].append(ref)
+            continue
+        if override:
+            if hashlib.sha256((assets / path).read_bytes()).hexdigest() != expected:
+                raise ValueError(f"Changed Mark 10 portrait for {name}")
+            cast[key] = dict(character=cid, original=name, verses=[ref] if ref else [],
+                             version="hatam-mark-10-r04", asset=path, sha256=expected,
+                             path=path, frame=frame, speaking=bool(speaking))
             continue
         choices = db.execute("""
             SELECT a.id,a.category,a.path,a.content_hash,v.id

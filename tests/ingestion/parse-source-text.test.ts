@@ -8,6 +8,16 @@ function source(paragraphs:string[]){
 }
 beforeEach(()=>vi.clearAllMocks());
 describe("source verse continuations",()=>{
+  it("preserves the Hatam Jericho replies and closing narration without creating headings",()=>{
+    const crowd = "Leu api ipai bak no di niyai tu “Dwai, akiju kwei lewo Yesus hig na tu.”";
+    const reply = "No di niyai tu buhup “Andigpoi e, akinding diyai ba, da hanyen!”";
+    const closing = "Tirigi pai bak nok rino niyai da hanyen leu api noni bit Yesus kak puig dima.";
+    source(["MARKUS 10","Yerikho","49Yesus “Jihig noni kwei.”",crowd,"50Haninyai","51Yesus “Ajoi sut dinggon ndei na i?”",reply,"52Yesus",closing]);
+    expect(parseSourceHeadings("fixture.docx").map(h=>h.verseStart)).toEqual([49]);
+    const verses=parseSourceTextByVerse("fixture.docx");
+    expect(verses.map(v=>v.continuationParagraphIndices)).toEqual([[3],undefined,[6],[8]]);
+    expect(verses.filter(v=>v.verse!==50).map((v,i)=>v.text.endsWith([crowd,reply,closing][i]!))).toEqual([true,true,true]);
+  });
   it("distinguishes Mark 9 verse parts, bracketed readings and the English quotation in 48",()=>{
     source(["MARKUS 9","Healing","(Luk. 9:37-43a)","14Tirigi","Teaching","(Luk. 9:43b-45)","30Yesus","43Gino. [44Ei.] 45Gino.","[46Ei.] 47And 48‘where’"]);
     expect(parseSourceHeadings("fixture.docx").map(h=>h.verseStart)).toEqual([14,30]);
