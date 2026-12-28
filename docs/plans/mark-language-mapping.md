@@ -1,10 +1,35 @@
 # Mark in many languages
 
-Producer recommendation after Hatam Mark 10, Revision 12. These are proposed practices for the next chapter and a two-language pilot. The accepted film remains unchanged. The existing release and spending controls still apply.
+The [Hatam Mark 11 plan](hatam-mark-11-production.md) identifies the practices adopted for the next chapter. The accepted Mark 10 film remains unchanged. Dan deferred the decision on replacing voices in other languages. Keep the recorded performances and clean dialogue sources available for either choice.
+
+## Bartimaeus pilot results
+
+On 28 December 2026, two private edits of Mark 10:46–52 used the original recordings at natural speed and the approved Hatam cast images. Both passed the Mark 9 autonomous review procedure. Dan's continuous review and native language checks remain open.
+
+| Measure | Meyah | Sougb |
+|---|---:|---:|
+| Recording | 130.97 s | 168.43 s |
+| Direct speech excluding handles | 36.10 s | 34.84 s |
+| Speaking cues / LongCat segments | 7 / 15 | 8 / 15 |
+| Picture from the original sources | 42.94% | 36.21% |
+| Added silent shots | 26.15% | 40.24% |
+| New articulation including handles | 30.92% | 23.55% |
+
+Sougb runs 37.46 seconds longer despite having 1.26 seconds less direct speech. Its crowd rebuke is direct speech. Meyah reports the rebuke through the reader. Plan by speaker and event in each translation. Size the library of silent shots from the narration gaps. Both edits together shared 2,025 identical decoded frames (84.38 seconds). Count original reuse separately from material that can be reused in future. Neither met the proposed 75% original reuse target.
+
+The review caught a shared hand reset, lost headroom during the rise and faces leaving the shot during the walk. Preserve a complete standing pose and the first step in action masters. Match performance direction to the recording. In Sougb, check the apparent name variation at 00:17 and 00:30 with a native listener before release. Strong alignment scores did not resolve it.
+
+The five matched tests used the same references, prompts, seeds, audio and rendering scripts. Packet's two successful sessions totaled 38m18s and Vast's 41m51s. Packet was cheaper. Repeated request identifiers confounded some earlier availability results. In the longer pilot Packet returned five lines, two slow workers were released and another returned only one take. Vast completed the remaining ten lines and 12 silent shots. All recovered speech jobs used one host. These results do not establish general provider reliability.
+
+Observed wallet changes totaled $7.70, approximately $1.96 for the comparison and $5.74 for the pilots including failed work. This is about $1.15 per pilot minute in GPU account changes. It excludes creating the original film, local costs and human review. There was no independent rebuild control. The proposed one-third cost target remains untested.
+
+The LongCat 1.6 worker used 93 frames for the first segment and 80 per continuation at 25 fps. A 3.75-second Sougb input needed 94 frames for 3.12 seconds of speech plus handles. Test reducing verified trailing silence in the model input by 40–80 ms and restoring the visual handle in the edit. Preserve the master audio and check the last consonant. Estimate savings from the resulting segment count before changing a shot.
+
+Private evidence lives under `E:/HeartWord/Bartimaeus-20261228` in `Comparison.md`, `Pilot.md` and `Review9/Review.md`. Use `Review9/Compare.html` for timed comparisons.
 
 ## Start with one encounter
 
-Use Mark 10:46–52. Bartimaeus gives us two calls with different intensity, several speaker changes, movement, a healing, a quiet answer and a closing reaction. Start with two available recordings from communities that accept the same visual cast. Meyah and Sougb are candidates subject to their recordings, permissions and community preferences. Check the actual target reading against its own text, including verse boundaries. Do not derive a performance from an English paraphrase.
+For the next test, use the same Mark 10:46–52 encounter and existing silent footage pool with another authorized recording where the community accepts the visual cast. Measure the additional work before commissioning new footage. Check the actual target reading against its own text, including verse boundaries. Do not derive a performance from an English paraphrase.
 
 1. Preserve the clean picture before lip sync, original motion at native cadence, reference stills, approved character versions including chapter-only overrides, seeds and crop coordinates. Keep a handle of at least one second on either side where possible. Retain original durations and editorial speed separately.
 2. Keep dry speech by speaker, narration, room tone, effects and music separate. Retain title-free and caption-free masters, editable titles and references to the authorized texts. Store words, phrase boundaries, reference, speaker, addressee, delivery, and the action that must coincide with the words. Source and film clocks must remain distinct. Hatam Mark 10 begins 16 seconds into the film.

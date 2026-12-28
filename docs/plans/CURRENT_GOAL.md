@@ -1,5 +1,17 @@
 # Current Goal
 
+## Hatam Mark 11 · Production plan ready
+
+Dan approved the [Mark 11 production plan](hatam-mark-11-production.md) for the next chapter. Preserve the established Hatam voices and the $100 cumulative film ceiling. Prepare reusable silent footage, direct natural movement, review each encounter before assembly, route GPU work by measured performance and check continuity across every cut. Voice conversion for other languages remains undecided.
+
+This checkpoint records the plan and [pilot results](mark-language-mapping.md#bartimaeus-pilot-results). Production has not started. Begin with the exact Hatam sources, project state and Gospel comparison. Verify the chapter-specific worker handoff before relying on automatic failover. The private pilot findings below do not block Mark 11.
+
+## GPU comparison and private Bartimaeus pilot · Mark 9 review complete
+
+On 28 December, Packet and Vast completed the same five cases. Packet finished the successful sessions in 38m18s versus 41m51s on Vast. Earlier Packet retries reused a rental identifier and confounded the availability comparison. Packet was cheaper on the matched set. During mapping, Packet delivered five speech takes and Vast delivered the remaining ten plus 12 silent shots. All rentals were released. Wallet changes totaled $7.70 against Dan’s $35 ceiling including failed work. No controller top-ups. See E:/HeartWord/Bartimaeus-20261228/Comparison.md and Pilot.md.
+
+The private Mark 10:46–52 edits are under meyah/mapped and sougb/mapped. Meyah uses 130.97 seconds and seven direct lines. Sougb uses 168.43 seconds and eight. All 15 speech extracts matched their chapter PCM samples. Mark 9 review covered all 7,187 frames against the edited parts, virtual 1× playback, sequential listening with timed pictures, each speaker entrance and selected close rechecks. See E:/HeartWord/Bartimaeus-20261228/Review9/Review.md and Compare.html. Original picture reuse was 42.94% and 36.21% respectively. Each language required 15 LongCat segments. Check the Sougb name at 00:17 and 00:30 with a native listener. Prioritize the shared hand reset and rise framing. Dan’s continuous review and native checks remain. Neither pilot is approved for publication.
+
 ## Hatam Mark 10 · Published and verified
 
 Hatam Mark 10 Revision 12 published at 87e43b29e35aff4f732bc20337411c2033dc8035. All 1,677 deployed files matched. The nine localized pages and three streaming endpoints passed live checks. All ten downloads matched, and all 243 Mark 10 QR codes resolved to the intended paths in the candidate. Seven needed a second scan with rotation and added border. HeartWord typecheck and 931 Vitest and 74 Python tests passed, including the separate Colab environment. See HeartWordData/revisions/hatam-mark-10-delivery-0c7cc27863e9/Delivery.md. [Film](https://heartlanguagemedia.com/hatam-mark-10) · [Read Along](https://heartlanguagemedia.com/hatam-mark-10-read-along) · [Indonesian subtitles](https://heartlanguagemedia.com/id/hatam-mark-10-tb).
@@ -374,7 +386,7 @@ See benchmark.json and motion-estimates.csv. Prior local renders imply about 23.
 
 Check planning run 88c84f2c-fbc5-4d66-a457-2227174d5ed4 before dispatch. First review cost $0.37643 and was rejected. Local correction matched the one erroneous beat ID to planned shot 16 and used verbatim Hatam triggers, covering 44 and 46. The corrected reply passed validation without a second model charge. Preserve reservations and check the live ledger. Keep all earlier pause notes below as history.
 
-Goal activated 2026-12-23T03:07:06Z. Use this as the production clock start. Dan authorized a cumulative $70 film ceiling with $15 initially reserved for finishing. Follow the [production goal](hatam-mark-9-production.md) for private delivery, timing and quality review. At kickoff the database showed held ingestion, no Mark 9 scenes, production runs, ledger entries or video jobs. Include 890 prior audition credits separately. Verify live review hashes and provider limits before dispatch. No publication.
+Goal activated 2026-12-23T03:07:06Z. Use this as the production clock start. Dan authorized a cumulative $70 film ceiling with $15 initially reserved for finishing. Follow the [production goal](completed/hatam-mark-9-production.md) for private delivery, timing and quality review. At kickoff the database showed held ingestion, no Mark 9 scenes, production runs, ledger entries or video jobs. Include 890 prior audition credits separately. Verify live review hashes and provider limits before dispatch. No publication.
 
 ## Hatam Mark 9 · Whole reading approved
 
