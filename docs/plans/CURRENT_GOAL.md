@@ -1,8 +1,14 @@
 # Current Goal
 
-## Hatam Mark 10 · Revision 12 accepted, website candidate ready
+## Hatam Mark 10 · Published and verified
 
-28 Dec 2026 03:13 UTC. Dan accepted Revision 12 for distribution. All ten Hatam Mark 10 downloads verified on the host. Private records in HeartWordData/revisions/hatam-mark-10-delivery-0c7cc27863e9/Delivery.md. All 52 verses, 1,475 aligned Hatam words, 157 Indonesian TB cues, 26 profiles and 14 new Alice clips. Nine preview pages checked. Candidate 87e43b2 in HeartWordData/revisions/publish-hatam-mark-10-2kgojjh1 requires Dan's exact website decision. Check published.txt before resuming.
+Hatam Mark 10 Revision 12 published at 87e43b29e35aff4f732bc20337411c2033dc8035. All 1,677 deployed files matched. The nine localized pages and three streaming endpoints passed live checks. All ten downloads matched, and all 243 Mark 10 QR codes resolved to the intended paths in the candidate. Seven needed a second scan with rotation and added border. HeartWord typecheck and 931 Vitest and 74 Python tests passed, including the separate Colab environment. See HeartWordData/revisions/hatam-mark-10-delivery-0c7cc27863e9/Delivery.md. [Film](https://heartlanguagemedia.com/hatam-mark-10) · [Read Along](https://heartlanguagemedia.com/hatam-mark-10-read-along) · [Indonesian subtitles](https://heartlanguagemedia.com/id/hatam-mark-10-tb).
+
+28 Dec 2026, Eastern time. Backup 20261227-213017-830d622a passed repository, database and external verification at 00:26. Robocopy continued after its scheduler parent exited. The independent check matched all 3,731 new files (65,463,851,081 bytes) by SHA-256 and all catalog entries. At 03:39 Windows reported all 10,332 repository files and all three catalog files in sync. C: had 273.37 GB free. See D:/HeartWordBackups/runs/20261227-213017-830d622a/completed.json and E:/HeartWord/Archive/2026-12-27/delivery.jsonl. No remote-only restore was attempted. The scheduler state file retained the prior space failure during the next scheduled run. Do not infer this run's outcome from that older record.
+
+### Preparation history
+
+28 Dec 2026 03:13 UTC. Dan accepted Revision 12 for distribution. All ten Hatam Mark 10 downloads verified on the host. Private records in HeartWordData/revisions/hatam-mark-10-delivery-0c7cc27863e9/Delivery.md. All 52 verses, 1,475 aligned Hatam words, 157 Indonesian TB cues, 26 profiles and 14 new Alice clips. Nine preview pages checked. Candidate 87e43b2 in HeartWordData/revisions/publish-hatam-mark-10-2kgojjh1 was subsequently approved and deployed.
 
 The approved archive move freed 285.86 GB on C: after restoring and SHA-256 checking 42,265 files and rerunning project and media checks with the C: sources offline. E:/HeartWord/Archive/2026-12-27/Readme.md records paths, dependencies, originals and recovery IDs. D: snapshot f723b1d8 covers Revision 12 and its linked assets. All 2,081 file hashes matched on restoration. The E: archive and Mark 10 package are frozen backups, not newly scheduled sources. See [Mark language mapping recommendations](mark-language-mapping.md) for production guidance. No new language jobs authorized by this entry.
 
