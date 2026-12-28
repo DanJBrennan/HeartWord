@@ -89,7 +89,7 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def api(token):
+def api(token, base=API):
     opener = build_opener(NoRedirect)
 
     def call(path, method="GET", body=None, key=None):
@@ -101,7 +101,7 @@ def api(token):
         if key:
             headers["Idempotency-Key"] = key
         req = Request(
-            API + path,
+            base + path,
             method=method,
             headers=headers,
             data=json.dumps(body).encode() if body else None,
@@ -248,7 +248,7 @@ def conditioning(prompt, directory):
     return data
 
 
-def payload(engine, directory):
+def payload(engine, directory, links=None):
     req = read(directory / "request.json")
     job = {"prompt": req["prompt"]}
     image = (directory / "reference.png").read_bytes()
@@ -279,7 +279,7 @@ def payload(engine, directory):
         require(encoder in ("mac", "gpu"), "Unknown Packet text encoder.")
         if encoder == "mac":
             files["ctx.safetensors"] = conditioning(job["prompt"], directory)
-        files["links"] = signed_models()
+        files["links"] = signed_models() if links is None else links
     files["job.json"] = json.dumps(job).encode()
     files["inputs.txt"] = "".join(
         sha(data) + "  " + name + "\n" for name, data in files.items()
@@ -332,6 +332,10 @@ def watch(call, directory, state):
         time.sleep(8)
 
 
+class StartupTimeout(Hold):
+    pass
+
+
 def rent(call, state, directory):
     post = {
         "region_id": state["region"],
@@ -363,10 +367,10 @@ def rent(call, state, directory):
                     if error.code not in (502, 503):
                         raise
         time.sleep(5)
-    raise Hold("Packet startup timed out.")
+    raise StartupTimeout("Packet startup timed out.")
 
 
-def render(connection, state, directory, files):
+def render(connection, state, directory, files, monitor=None):
     import paramiko
 
     emit("PHASE uploading")
@@ -379,7 +383,8 @@ def render(connection, state, directory, files):
                     connection["ip"],
                     port=int(connection["port"]),
                     username=connection["username"],
-                    password=connection["password"],
+                    password=connection.get("password"),
+                    pkey=connection.get("pkey"),
                     look_for_keys=False,
                     allow_agent=False,
                     timeout=20,
@@ -387,8 +392,9 @@ def render(connection, state, directory, files):
                     banner_timeout=20,
                 )
                 break
-            except (TimeoutError, paramiko.ssh_exception.NoValidConnectionsError):
-                if attempt == 5:
+            except (TimeoutError, paramiko.ssh_exception.NoValidConnectionsError,
+                    paramiko.AuthenticationException):
+                if attempt == 5 or time.time() >= state["deadline"]:
                     raise
                 time.sleep(5)
         client.get_transport().set_keepalive(30)
@@ -402,15 +408,23 @@ def render(connection, state, directory, files):
             ftp.chdir(work)
             for name, data in files.items():
                 ftp.putfo(io.BytesIO(data), name)
+            bootstrap = ""
+            if state.get("provider") == "vast":
+                bootstrap = ("export DEBIAN_FRONTEND=noninteractive && apt-get update -qq "
+                             "&& apt-get install -y -qq python3 python3-pip python3-venv "
+                             "curl ffmpeg libgl1 git && ")
             command = (
                 "cd "
                 + shlex.quote(work)
-                + " && bash run.sh "
+                + " && (" + bootstrap + "bash run.sh "
                 + state["engine"]
-                + " >worker.log 2>&1"
+                + ") >worker.log 2>&1"
             )
             _, stdout, _err = client.exec_command(command)
             emit("PHASE installing")
+            if monitor is not None:
+                monitor(ftp, stdout.channel)
+                return
             rendering = False
             while not stdout.channel.exit_status_ready():
                 require(
@@ -453,6 +467,30 @@ def wait_removed(directory):
     )
 
 
+def arm(directory, command=None):
+    command = command or [str(Path(__file__).resolve())]
+    flags = (
+        {
+            "creationflags": subprocess.CREATE_NO_WINDOW
+            | subprocess.CREATE_NEW_PROCESS_GROUP
+        }
+        if os.name == "nt"
+        else {"start_new_session": True}
+    )
+    subprocess.Popen(
+        [sys.executable, *command, "watch", str(directory)],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        **flags,
+    )
+    for _ in range(100):
+        if (directory / "armed").exists():
+            break
+        time.sleep(0.1)
+    require((directory / "armed").exists(), "Packet shutdown guard failed to arm.")
+
+
 def run(call, state, directory, job_id):
     require(
         re.fullmatch("[0-9a-f-]{36}", job_id) and directory.name == "packet-" + job_id,
@@ -483,26 +521,7 @@ def run(call, state, directory, job_id):
         state["started"] + int(3600 * state["limitCents"] / state["hourlyCents"]) - 600
     )
     save(directory / "lease.json", state)
-    flags = (
-        {
-            "creationflags": subprocess.CREATE_NO_WINDOW
-            | subprocess.CREATE_NEW_PROCESS_GROUP
-        }
-        if os.name == "nt"
-        else {"start_new_session": True}
-    )
-    subprocess.Popen(
-        [sys.executable, str(Path(__file__).resolve()), "watch", str(directory)],
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        **flags,
-    )
-    for _ in range(100):
-        if (directory / "armed").exists():
-            break
-        time.sleep(0.1)
-    require((directory / "armed").exists(), "Packet shutdown guard failed to arm.")
+    arm(directory)
     try:
         emit("AUTHORIZE")
         if sys.stdin.readline().strip() != "GO" or time.time() >= state["deadline"]:

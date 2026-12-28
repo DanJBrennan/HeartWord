@@ -2,6 +2,8 @@
 
 ## Hatam Mark 11 · Production plan ready
 
+The [Mark 11 operator queue](../production/PACKET.md#hatam-mark-11-operator-queue) now supports one automatic Packet-to-Vast recovery per batch. Offline tests cover both renderers, retained partial results, ambiguous rentals, transfer integrity and the shared $75 production spending gate. The first live handoff remains unverified. No production rentals started during implementation.
+
 Dan approved the [Mark 11 production plan](hatam-mark-11-production.md) for the next chapter. Preserve the established Hatam voices and the $100 cumulative film ceiling. Prepare reusable silent footage, direct natural movement, review each encounter before assembly, route GPU work by measured performance and check continuity across every cut. Voice conversion for other languages remains undecided.
 
 This checkpoint records the plan and [pilot results](mark-language-mapping.md#bartimaeus-pilot-results). Production has not started. Begin with the exact Hatam sources, project state and Gospel comparison. Verify the chapter-specific worker handoff before relying on automatic failover. The private pilot findings below do not block Mark 11.

@@ -80,3 +80,70 @@ An interrupted speaking import with a complete receipt can reopen locally
 through the same stage with matching inputs. For missing receipts, uncertain
 charges or held video jobs, preserve the directory and reconcile the original
 job and reservation against the dashboard before another attempt.
+
+## Hatam Mark 11 operator queue
+
+This opt-in command runs a private production batch outside the studio UI.
+It uses the existing Packet setup, the GPU text encoder and the restricted
+Vast key in `~/.config/vastai/vast_api_key`. Use the same local controller
+and exclusive provider accounts throughout. Keep automatic top-ups off.
+Run from the checkout with the project Node dependencies installed.
+
+Reconcile the Hatam Mark 11 budget in the live HeartWord database first,
+including external costs and commitments. Each provider needs a separate
+reservation. The queue rejects commitments above $75, preserving $25 of
+the $100 film ceiling. Vast estimates include 150 GB allocated disk in the
+hourly quote, ten minutes for teardown, 200 GB inbound and 10 GB outbound.
+These are accounting bounds. They cannot enforce a provider-side hard cap.
+
+Use one private directory per batch with one model and already approved
+inputs. Put each existing Packet request, reference.png and, for LongCat,
+speech.wav in `packet-<take UUID>/`. Keep the UUID stable across retries.
+Start with a representative short take. Create `queue.json` as below.
+Replace example values with the live project, request file SHA-256 and
+measured seconds per warm take and denoising step for the same model, GPU,
+resolution and length. Set allowVast only for transfers approved for both hosts.
+
+```json
+{
+  "database": "C:/path/to/HeartWordData/db/heartword.sqlite",
+  "project": "<Hatam Mark 11 project UUID>",
+  "engine": "longcat",
+  "allowVast": true,
+  "takes": [
+    {
+      "id": "<take UUID>",
+      "requestSha256": "<64 lowercase hex digits>",
+      "warmSeconds": 240,
+      "stepSeconds": 12
+    }
+  ]
+}
+```
+
+For LTX use `"engine": "ltx"`. The following command **can spend money**.
+
+```powershell
+$env:HEARTWORD_MARK11_FALLBACK = '1'
+& $env:HEARTWORD_PACKET_PYTHON -m scripts.packet.mark11 run $batchDirectory
+```
+
+Packet goes first. A launch conflict with verified absence and zero debit,
+a known startup timeout after release, sustained slow progress that projects
+a timeout, or the last minute of the rental window can trigger one Vast
+attempt. LongCat uses the pinned model and seed 71. LTX retains each request
+seed. The controller verifies each closed MP4 against its remote SHA-256.
+Only missing media and the common runtime go to the second host.
+Review the candidates in `results.json` before import. Rental costs are
+already on the film ledger. Do not charge them again on import.
+
+On any hold inspect the provider dashboards and the separate
+`<provider>-run-*/` folders. Match lease.json, owner.json, progress.json
+when present, receipt.json and the film reservation by rental ID. A release
+file alone proves nothing. Confirm shutdown and actual charges, especially
+delayed transfer billing. An ambiguous launch, a failed checksum, an unknown
+debit or a missing release confirmation stops automation. The full unresolved
+reservation remains committed. Do not rename a take to bypass a hold.
+Preserve verified files and reconcile before preparing any new work.
+Observe the first live handoff. Tests use simulated providers and a temporary
+database, with no credentials or rentals.

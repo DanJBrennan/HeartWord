@@ -26,4 +26,4 @@ else
   echo rendering > phase
   python3 -u shots.py
 fi
-sha256sum candidate.mp4 > candidate.sha
+if [[ ! -f batch.json ]]; then sha256sum candidate.mp4 > candidate.sha; fi

@@ -81,7 +81,10 @@ remain future adapter work rather than another pipeline.
 The optional [Packet worker](../production/PACKET.md) uses LTX 2.5 distilled
 for eight-second single-image 720p motion. Keep the current production
 revision, budget reservation, shot job, picture review and ambience checks.
-A failed rental cannot trigger a paid fallback.
+The studio worker stops on failure. Only the explicitly enabled
+[Hatam Mark 11 production queue](../production/PACKET.md#hatam-mark-11-operator-queue)
+may recover unfinished takes on Vast after verified Packet absence or release,
+charge reconciliation and a new reservation against the shared film ledger.
 
 ## Inputs
 

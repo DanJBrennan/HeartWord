@@ -39,7 +39,7 @@ from safetensors import safe_open
 
 def hosted(prompts, **kwargs):
     assert len(prompts) == 1 and not kwargs.get("enhance_first_prompt")
-    with safe_open("ctx.safetensors", framework="pt", device="cuda:0") as f:
+    with safe_open(prefix + "ctx.safetensors", framework="pt", device="cuda:0") as f:
         assert (
             f.metadata()["prompt_sha256"]
             == hashlib.sha256(prompts[0].encode()).hexdigest()
@@ -56,39 +56,50 @@ def hosted(prompts, **kwargs):
         ]
 
 
-if Path("ctx.safetensors").is_file():
+if Path("ctx.safetensors").is_file() or Path("0-ctx.safetensors").is_file():
     pipe.prompt_encoder = hosted
 
-with torch.inference_mode():
-    job = json.load(open("job.json"))
-    n = 193
-    im = Image.open("reference.png").convert("RGB")
-    w, h = 1280, 704
-    a, b = im.size
-    nw, nh = (int(a * (h / b)), h) if a / b > w / h else (w, int(b * (w / a)))
-    x, y = (nw - w) // 2, (nh - h) // 2
-    im.resize((nw, nh), Image.Resampling.LANCZOS).crop((x, y, x + w, y + h)).save(
-        "input.png"
-    )
-    video, audio, num, tiling = pipe(
-        prompt=job["prompt"],
-        seed=job["seed"],
-        height=h,
-        width=w,
-        num_frames=n,
-        frame_rate=24.0,
-        images=[ImageConditioningInput("input.png", 0, 1.0)],
-        tiling_config=AUTO_TILING,
-    )
-    assert num == n
-    print("TILING", tiling)
-    encode_video(
-        video=video,
-        audio=audio,
-        fps=24,
-        output_path="candidate.mp4",
-        video_chunks_number=get_video_chunks_number(num, tiling),
-    )
-    torch.cuda.synchronize()
-    print("TOTAL", time.monotonic() - t, torch.cuda.max_memory_allocated() / 2**30)
-    del video, audio
+if Path("batch.json").exists():
+    from complete import take_prefixes
+
+    prefixes = take_prefixes()
+else:
+    prefixes = [""]
+for prefix in prefixes:
+    with torch.inference_mode():
+        job = json.load(open(prefix + "job.json"))
+        n = 193
+        im = Image.open(prefix + "reference.png").convert("RGB")
+        w, h = 1280, 704
+        a, b = im.size
+        nw, nh = (int(a * (h / b)), h) if a / b > w / h else (w, int(b * (w / a)))
+        x, y = (nw - w) // 2, (nh - h) // 2
+        im.resize((nw, nh), Image.Resampling.LANCZOS).crop((x, y, x + w, y + h)).save(
+            "input.png"
+        )
+        video, audio, num, tiling = pipe(
+            prompt=job["prompt"],
+            seed=job["seed"],
+            height=h,
+            width=w,
+            num_frames=n,
+            frame_rate=24.0,
+            images=[ImageConditioningInput("input.png", 0, 1.0)],
+            tiling_config=AUTO_TILING,
+        )
+        assert num == n
+        print("TILING", tiling)
+        encode_video(
+            video=video,
+            audio=audio,
+            fps=24,
+            output_path=prefix + "candidate.mp4",
+            video_chunks_number=get_video_chunks_number(num, tiling),
+        )
+        torch.cuda.synchronize()
+        print("TOTAL", time.monotonic() - t, torch.cuda.max_memory_allocated() / 2**30)
+        del video, audio
+    if prefix:
+        from complete import publish
+
+        publish(prefix)
