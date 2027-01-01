@@ -2,10 +2,23 @@ import unittest
 
 import numpy as np
 
-from scripts.picture_detail import ShotReview, framing_flags, reused_frames
+from scripts.picture_detail import ShotReview, framing_flags, reused_frames, finale_flags
 
 
 class PictureTests(unittest.TestCase):
+    def test_finale_requires_motion_and_actual_music_in_the_export(self):
+        cue = np.tile([.01, -.01, .02, -.02], 300)
+        silent = cue * 0
+        motion = [3] * 23
+        for duration, changes, bus, mix in [
+            (2, [3], cue, cue), (12, [0]*23, cue, cue),
+            (12, motion, silent, cue), (12, motion, cue, silent),
+            (12, motion, cue, np.roll(cue, 1)), (12, motion, [], cue),
+            (12, motion, cue, np.r_[silent[:400], cue[400:]])
+        ]:
+            self.assertTrue(finale_flags(duration, changes, bus, mix, 100))
+        self.assertEqual(finale_flags(12, motion, cue, cue * .6, 100), [])
+
     def test_soft_reference_does_not_mask_local_articulation_loss(self):
         texture = np.indices((32, 32)).sum(axis=0).astype(np.uint8) % 2 * 12
         for levels, expected in [([0, 1, 1, 0, 1, 1, 1], [3]), ([1]*7, [])]:

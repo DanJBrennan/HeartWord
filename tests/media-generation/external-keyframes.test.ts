@@ -77,22 +77,27 @@ describe("external keyframe handoff", () => {
     }
     expect(db.prepare("SELECT COUNT(*) n FROM generation_attempts").get()!.n).toBe(0);
   });
-  it.each([[5, 2], [7, 37], [8, 38], [9, 50], [10, 52]])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter, last) => {
+  it.each([[5, 2], [7, 37], [8, 38], [9, 50], [10, 52], [11, 33], [12, 44], [13, 37], [14, 72], [15, 47]])("prepares approved Hatam Mark %i with catalog source hashes while keeping other chapters scoped out", (chapter, last) => {
     db.exec(`UPDATE projects SET chapter=${chapter}; UPDATE scenes SET verse_start='Mark ${chapter}:1',verse_end='Mark ${chapter}:${last}'; UPDATE shots SET verse_ref='Mark ${chapter}:1-${last}'; UPDATE audio_segments SET verse_ref='Mark ${chapter}:1-${last}'`);
     for (const path of [`source/hatam/text/Mark/Mark ${chapter}.docx`, `source/english-esv/text/Mark/Mark ${chapter}.docx`]) {
       const target=join(dir,"assets",path); mkdirSync(join(target,".."),{recursive:true});
       const verses = Array.from({length: last}, (_, i) => i + 1);
       const reference = path.includes("english-esv");
-      const omitted = chapter === 9 ? [44, 46] : chapter === 7 ? [16] : [];
+      const omitted = chapter === 15 ? [28] : chapter === 11 ? [26] : chapter === 9 ? [44, 46] : chapter === 7 ? [16] : [];
       writeFileSync(target, docx(verses.filter(v => !reference || !omitted.includes(v)).map(v => v + "Synthetic words.").join(" ")));
     }
     brief();
     const prepared=prepareKeyframe(db,dir,"shot",`16:9 synthetic Mark ${chapter} view`,"Producer-approved chapter preparation");
     expect(prepared.sources.map(s=>s.path)).toEqual([`source/hatam/text/Mark/Mark ${chapter}.docx`,`source/english-esv/text/Mark/Mark ${chapter}.docx`]);
     if (chapter === 7) expect(prepared.sources.map(s => s.verses.length)).toEqual([37, 36]);
+    if (chapter === 12) expect(prepared.sources.map(s => s.verses.length)).toEqual([44, 44]);
+    if (chapter === 13) expect(prepared.sources.map(s => s.verses.length)).toEqual([37, 37]);
+    if (chapter === 14) expect(prepared.sources.map(s => s.verses.length)).toEqual([72, 72]);
+    if (chapter === 15) expect(prepared.sources.map(s => s.verses.length)).toEqual([47, 46]);
     if (chapter === 8) expect(prepared.sources.map(s => s.verses.length)).toEqual([38, 38]);
     if (chapter === 9) expect(prepared.sources.map(s => s.verses.length)).toEqual([50, 48]);
     if (chapter === 10) expect(prepared.sources.map(s => s.verses.length)).toEqual([52, 52]);
+    if (chapter === 11) expect(prepared.sources.map(s => s.verses.length)).toEqual([33, 32]);
     expect(prepared.sources.every(s=>s.sha256===sha256(readFileSync(assetPath(dir,s.path))))).toBe(true);
     db.exec("UPDATE projects SET chapter=6");
     expect(()=>getKeyframeContext(db,dir,"shot")).toThrow("external keyframe handoff");

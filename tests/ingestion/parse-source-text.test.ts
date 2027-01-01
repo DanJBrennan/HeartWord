@@ -8,6 +8,73 @@ function source(paragraphs:string[]){
 }
 beforeEach(()=>vi.clearAllMocks());
 describe("source verse continuations",()=>{
+  it("keeps Hatam Mark 15 replies and narration once, outside the heading list",()=>{
+    const answer="Yesus buhup “Bit leu nok apaisi dima.”";
+    const crowd="Lene iba ighyet di kui yam bimbrua ser noni bipai “Apek Noni ei biei salibti hak ug!”";
+    const men="Yo cin di isibut di ipek yok ei biei salibti simiak Yesus cem iba ighyet bicig Noni bu.";
+    source(["MARKUS 15","2Pilatus",answer,"3Yesus","14Pilatus",crowd,"15Pilatus",
+      "32Yesus",men,"Yesus nimaisi","(Mat. 27:45-56)","33Ug"]);
+    expect(parseSourceTextByVerse("fixture.docx").map(v=>v.text)).toEqual([
+      "Pilatus "+answer,"Yesus","Pilatus "+crowd,"Pilatus","Yesus "+men,"Ug"
+    ]);
+    expect(parseSourceHeadings("fixture.docx").map(h=>[h.verseStart,h.headingText])).toEqual([[33,"Yesus nimaisi"]]);
+  });
+  it("keeps Hatam Mark 12 audience responses across different heading layouts",()=>{
+    const silence="Hon kep njap dima kui lene hi brim ningkek kep Yesus bihig ser Noni bu bi.";
+    const crowd="Mpe dima lene tungwatu ningot ndig di idem yam ei Tuhan De Ig ijoi sut Yesus ningginausi nya.";
+    source(["MARKUS 12","34Tirigi",silence,"Ihig yam","(Mat. 22:41-46)","35Tirigi 36Lewo 37Gino",
+      "Yesus nisok","(Mat. 23:1-36; Luk. 20:45-47)",crowd+" 38Yesus pai"]);
+    expect(parseSourceTextByVerse("fixture.docx").map(v=>v.text)).toEqual([
+      "Tirigi "+silence,"Tirigi","Lewo","Gino "+crowd,"Yesus pai"
+    ]);
+    expect(parseSourceHeadings("fixture.docx").map(h=>h.verseStart)).toEqual([35,38]);
+  });
+  it("preserves all three unnumbered Hatam Mark 14 responses while keeping headings separate",()=>{
+    const answers=[
+      "Lene yo di igya kui Yesus nindigsi nya yahagom ipai bram Petrus nipaisi dima.",
+      "Yahagom ikos tut bipia Yesus ningon mui ba, dem mem gima ikes hukum nimai ei Noni dip.",
+      "Jei bi lene tungwatu di igya-ya nyen ei biyati ipai kep noni bu “Jo nibreisi.”"
+    ];
+    source(["MARKUS 14","31Petrus",answers[0],"Yesus ngat nadi ei Getsemani","32Yahagom",
+      "64Nihyet",answers[1],"65Lene","70Noro",answers[2],"71Lene"]);
+    expect(parseSourceTextByVerse("fixture.docx").filter(v=>v.continuationParagraphIndices).map(v=>v.text))
+      .toEqual(["Petrus "+answers[0],"Nihyet "+answers[1],"Noro "+answers[2]]);
+    expect(parseSourceHeadings("fixture.docx").map(x=>x.verseStart)).toEqual([32]);
+  });
+  it("keeps English Mark 12:10–11 poetry across a colon and an internal apostrophe",()=>{
+    source(["Mark 12","10 Read this:", "“‘The stone", "became the cornerstone;", "11 this was the Lord’s doing,", "and it is marvelous’?”", "12They left."]);
+    expect(parseSourceTextByVerse("fixture.docx").map(x=>x.text)).toEqual([
+      "Read this: “‘The stone became the cornerstone;", "this was the Lord’s doing, and it is marvelous’?”", "They left."
+    ]);
+    expect(parseSourceHeadings("fixture.docx")).toEqual([]);
+  });
+  it("separates the lowercase Hatam Mark 13:25 marker without splitting ordinary numbers",()=>{
+    source(["MARKUS 13","24 “Tirigi mun bi cem, 25 ham nya micut leu mpia-bbed him. 26Gima 25 days"]);
+    expect(parseSourceTextByVerse("fixture.docx").map(x=>x.text)).toEqual([
+      "“Tirigi mun bi cem,", "ham nya micut leu mpia-bbed him.", "Gima 25 days"
+    ]);
+  });
+  it("keeps David's unnumbered quotation in Hatam Mark 12:36 and out of headings",()=>{
+    const quote="‘Allah pai bak ditde Tuhan bipia ma agwam kui dinda com bibou doom Ade siceu nya ei amig him ug e.’";
+    source(["MARKUS 12","36Lewo Daud pai tug hon Ninnei Gi Kwes di bie tut noni,",quote,"37Gino Daud"]);
+    expect(parseSourceTextByVerse("fixture.docx")[0]?.text).toMatch(quote);
+    expect(parseSourceHeadings("fixture.docx").some(x=>x.headingText===quote)).toBe(false);
+  });
+  it("keeps the separate Mark 11 narration and closing answer with their Hatam verses",()=>{
+    const heard="Yo di igya kui Noni imiap nimbriomti dima.";
+    const reply="Lene Yesus pai biyok “Gi nok lene Dani cem midipai igbit bije tut Ditde nisindemti nikwei leusi bi.”";
+    source(["MARKUS 11","14Gima",heard,"Yesus coi ug ei Tuhan De Ig","15Mpe","33Gima rino ibuhup “Nikan tut bi.”",reply]);
+    const verses=parseSourceTextByVerse("fixture.docx");
+    expect(verses.map(v=>v.continuationParagraphIndices)).toEqual([[2],undefined,[6]]);
+    expect(verses[0]?.text).toBe("Gima "+heard);
+    expect(verses[2]?.text).toBe("Gima rino ibuhup “Nikan tut bi.” "+reply);
+    expect(parseSourceHeadings("fixture.docx").map(h=>h.verseStart)).toEqual([15]);
+    const project={language:"hatam",book:"mark",chapter:11};
+    expect([25,26,27].filter(v=>sourceOnlyVerse(project,v))).toEqual([26]);
+    expect(sourceOnlyVerse({...project,language:"meyah"},26)).toBe(false);
+    expect(sourceOnlyVerse({...project,chapter:10},26)).toBe(false);
+    expect(sourceOnlyVerse({...project,book:"luke"},26)).toBe(false);
+  });
   it("preserves the Hatam Jericho replies and closing narration without creating headings",()=>{
     const crowd = "Leu api ipai bak no di niyai tu “Dwai, akiju kwei lewo Yesus hig na tu.”";
     const reply = "No di niyai tu buhup “Andigpoi e, akinding diyai ba, da hanyen!”";

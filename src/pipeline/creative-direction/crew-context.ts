@@ -211,7 +211,12 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
       .get(id, approvedRegion, project.book, project.chapter) as Omit<CrewBrief["canon"][number], "versionId"> | undefined;
     const versions = db.prepare("SELECT id FROM character_versions WHERE character_id = ? AND status = 'approved'").all(id) as Array<{ id: string }>;
     if (!character || versions.length !== 1) throw new Error(`Character ${id} needs one approved, project-appropriate ${approvedRegion} canon version.`);
-    const assets = db.prepare("SELECT path, content_hash FROM character_assets WHERE character_version_id = ? ORDER BY path").all(versions[0]!.id) as Array<{ path: string; content_hash: string | null }>;
+    // Passage-specific portraits of a recurring actor should only revise the
+    // relevant chapter. Keep existing pose and identity evidence unchanged.
+    const assets = db.prepare(`SELECT path, content_hash FROM character_assets WHERE character_version_id = ?
+      AND (category <> 'headshot' OR story_state IS NULL OR available_from_verse IS NULL
+        OR lower(available_from_verse) LIKE lower(?) || ':%')
+      ORDER BY path`).all(versions[0]!.id, project.book + " " + project.chapter) as Array<{ path: string; content_hash: string | null }>;
     if (!assets.length) throw new Error(`Missing approved reference assets for ${character.name}.`);
     for (const asset of assets) {
       const hash = digest(readFileSync(productionAssetPath(dataDir, asset.path)));
@@ -232,6 +237,10 @@ export function loadCrewBrief(db: DatabaseSync, dataDir: string, projectId: stri
     ORDER BY r.created_at, r.id`).all(projectId) as CrewBrief["producerNotes"];
     if (sourceOnly16) producerNotes.push({ id: `${language}-mark-7-16`, subjectId: projectId,
       note: `Use the approved ${language === "nepali" ? "Nepali ULB" : "Hatam"} text and recording for Mark 7:16. The English reference skips it. Cite source text for verse 16 and any range containing it. Preserve the full performance.` });
+    if (sourceOnlyVerse(project, 26) && sourceVerses.includes(26) && !source.reference.some(v => v.verse === 26)) {
+      producerNotes.push({ id: "hatam-mark-11-26", subjectId: projectId,
+        note: 'Hatam Mark 11:26 is printed and spoken. The English reference skips it. For every sourceTrigger range including 26 (such as Mark 11:20-26), use textKind "source" and quote an exact Hatam substring. Preserve the full performance.' });
+    }
     if (phase === "planning") {
       const opening = db.prepare("SELECT plan_json FROM chapter_intro_plans WHERE project_id=?").get(projectId) as { plan_json: string } | undefined;
       if (opening) producerNotes.push({ id: "chapter-intro-plan", subjectId: projectId,

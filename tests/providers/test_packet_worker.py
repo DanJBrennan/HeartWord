@@ -30,6 +30,32 @@ class PacketTests(unittest.TestCase):
         self.other = dict(self.vm, name="another-job", id="other")
         w.save(self.folder / "lease.json", self.state)
 
+    @unittest.skipUnless(w.os.name == "nt", "Windows guard startup")
+    def test_guard_can_arm_after_ten_seconds_on_windows(self):
+        def late_arm(_):
+            if wait.call_count == 125:
+                (self.folder / "armed").touch()
+        with patch.object(w.subprocess, "Popen"), patch.object(w.time, "sleep", side_effect=late_arm) as wait:
+            w.arm(self.folder)
+        self.assertEqual(wait.call_count, 125)
+
+    def test_guard_must_confirm_before_provisioning(self):
+        with patch.object(w.subprocess, "Popen"), patch.object(w.time, "sleep"):
+            with self.assertRaisesRegex(w.Hold, "failed to arm"):
+                w.arm(self.folder)
+
+    def test_parallel_ltx_uses_available_packet_gpu(self):
+        rtx = dict(id=w.PRODUCTS["rtx6000"], available=False, billingType="hourly",
+                   gpuCount=1, diskGb=150, vramGb=96, pricePerHourCents=76, minimumCents=1)
+        a100 = dict(rtx, id=w.PRODUCTS["a100"], available=True, pricePerHourCents=79)
+        data = {"instances/launch-options":dict(regions=[dict(id=84), dict(id=99)],
+                                                products=[rtx,a100]),
+                "wallet":dict(balance_cents=500)}
+        with patch.dict(w.os.environ, {}, clear=True):
+            selected = w.options(data.get, "ltx", 75, parallel=True)
+            self.assertEqual((selected["gpu"],selected["region"]), ("a100",99))
+            self.assertEqual(w.options(data.get, "longcat", 150, parallel=True)["gpu"], "rtx6000")
+
     def test_rate_and_busy_account(self):
         item = dict(
             id=w.PRODUCTS["rtx6000"],

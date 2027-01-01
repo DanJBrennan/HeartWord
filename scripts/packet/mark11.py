@@ -1,4 +1,4 @@
-"""Opt-in Hatam Mark 11 operator queue. Run as python -m scripts.packet.mark11."""
+"""Opt-in Hatam Mark 11–15 operator queue. Run as python -m scripts.packet.mark11."""
 
 import json
 import math
@@ -8,18 +8,25 @@ import subprocess
 import sys
 import time
 import uuid
+from contextlib import contextmanager, ExitStack
 from pathlib import Path
 from urllib.error import HTTPError
 
 from . import vast, worker as w
 
 
+def chapter_number(queue):
+    chapter = queue.get("chapter", 11)
+    w.require(type(chapter) is int and chapter in (11, 12, 13, 14, 15), "Unsupported Mark chapter.")
+    return chapter
+
+
 def ledger(queue, action, state):
     result = subprocess.run(
         ["node", "--import", "tsx", str(w.HERE / "ledger.ts"), queue["database"],
-         queue["project"], action], input=json.dumps(state).encode(),
+         queue["project"], action, str(chapter_number(queue))], input=json.dumps(state).encode(),
         capture_output=True, timeout=30)
-    w.require(result.returncode == 0, "Check Mark 11 budget, duplicate claims and ledger.")
+    w.require(result.returncode == 0, "Check chapter budget, duplicate claims and ledger.")
 
 
 def prepare(root, queue):
@@ -104,6 +111,25 @@ def slow_steps(log, baseline, remaining):
             and pace * (total - step) + 60 > remaining)
 
 
+def record_exit(ftp, channel, state):
+    """Keep diagnostic codes only. The remote log can contain signed URLs."""
+    state["rendererExit"] = channel.recv_exit_status()
+    try:
+        size = ftp.stat("worker.log").st_size
+        with ftp.open("worker.log") as log:
+            log.seek(max(0, size - 16384))
+            tail = log.read(16384)
+        state["rendererFlags"] = [s for s in (
+            "Killed", "out of memory", "OutOfMemoryError", "CUDA error",
+            "No space left", "Traceback", "RuntimeError", "AssertionError",
+            "Segmentation fault", "Broken pipe", "Terminated", "NCCL"
+        ) if s.lower().encode() in tail.lower()]
+        state["rendererProgress"] = [s.decode() for s in re.findall(
+            rb"Generating segment \d+/\d+|\d+/\d+ \[\d+:\d+", tail)[-4:]]
+    except (OSError, EOFError):
+        state["rendererLogUnavailable"] = True
+
+
 def monitor(ftp, channel, directory, state):
     started = {}
     last_probe = 0
@@ -112,6 +138,8 @@ def monitor(ftp, channel, directory, state):
         download(ftp, directory, state)
         count = len(state["outputs"])
         if done or count == len(state["members"]):
+            if count != len(state["members"]):
+                record_exit(ftp, channel, state)
             w.require(count == len(state["members"]), "Incomplete batch. Inspect renderer.")
             return
         now = time.time()
@@ -153,20 +181,72 @@ def balance(call, provider):
     return vast.credit(call) * 100
 
 
+@contextmanager
+def fleet(queue, provider):
+    # Share only the admission and release critical sections across chapter processes.
+    path = Path(queue["database"]).parent / ("active-" + provider + ".json")
+    with ExitStack() as stack:
+        for retry in range(121):
+            try:
+                stack.enter_context(w.exclusive_controller(path.with_suffix(".lock")))
+                break
+            except w.Hold:
+                if retry == 120:
+                    raise
+                time.sleep(.5)
+        active = w.read(path) if path.exists() else {}
+        yield active
+        w.save(path, active)
+
+
+def register(active, call, state):
+    packet = state["provider"] == "packet"
+    if not packet:
+        claimed = {r["offerId"] for r in active.values() if r.get("offerId")}
+        if state["offer"]["id"] in claimed:
+            state.update(vast.quote(call, state["engine"], claimed))
+            state["deadline"] = state["started"] + state["seconds"]
+            w.require(state["offer"]["id"] not in claimed, "Vast offer already claimed.")
+    rows = call("instances" if packet else "instances/")["instances"]
+    names = [row.get("name" if packet else "label") for row in rows]
+    w.require(len(set(names)) == len(names) and all(name in active for name in names),
+              "Unregistered provider rental. Check ownership.")
+    before = balance(call, state["provider"])
+    w.require(before >= state["limitCents"] + sum(r["limitCents"] for r in active.values()),
+              "Insufficient credit for concurrent reservations.")
+    state["beforeCents"] = before
+    for row in active.values():
+        row["overlap"] = True
+    active[state["name"]] = dict(limitCents=state["limitCents"], overlap=bool(active),
+                                 id=state["id"], deadline=state["deadline"],
+                                 offerId=state.get("offer", {}).get("id"))
+
+
+def absent(call, state):
+    if state["provider"] == "vast":
+        return vast.owned(call, state) is None
+    return not any(row.get("name") == state["name"] or
+                   ("instance" in state and row["id"] == state["instance"])
+                   for row in call("instances")["instances"])
+
+
 def attempt(queue, root, jobs, provider, call):
     engine = queue["engine"]
+    parallel = chapter_number(queue) >= 12
     packet = provider == "packet"
     files = pack(jobs, engine)
     if packet:
         limit = 150 if engine == "longcat" else 75
-        state = w.options(call, engine, limit)
+        state = w.options(call, engine, limit, parallel=parallel)
         state["seconds"] = int(3600 * limit / state["hourlyCents"]) - 600
     else:
         state = vast.quote(call, engine)
-    w.require(not call("instances" if packet else "instances/")["instances"],
-              "Provider account busy.")
-    before = balance(call, provider)
-    w.require(before >= state["limitCents"], "Insufficient existing credit.")
+    before = None
+    if not parallel:
+        w.require(not call("instances" if packet else "instances/")["instances"],
+                  "Provider account busy.")
+        before = balance(call, provider)
+        w.require(before >= state["limitCents"], "Insufficient existing credit.")
     identity = uuid.uuid4()
     directory = root / (provider + "-run-" + identity.hex)
     directory.mkdir()
@@ -178,11 +258,22 @@ def attempt(queue, root, jobs, provider, call):
                  inputs={k: w.sha(v) for k, v in files.items() if k not in ("links", "inputs.txt")},
                  beforeCents=before, started=time.time())
     state["deadline"] = state["started"] + state["seconds"]
-    w.save(directory / "lease.json", state)
-    w.arm(directory, ["-m", "scripts.packet.mark11"])
+    def arm():
+        w.save(directory / "lease.json", state)
+        w.arm(directory, ["-m", "scripts.packet.mark11"])
+
     try:
-        ledger(queue, "reserve", state)
-        w.require(time.time() < state["deadline"] - 60, "Expired quote.")
+        if parallel:
+            with fleet(queue, provider) as active:
+                register(active, call, state)
+                before = state["beforeCents"]
+                arm()
+                w.require(time.time() < state["deadline"] - 60, "Expired quote.")
+                ledger(queue, "reserve", state)
+        else:
+            arm()
+            ledger(queue, "reserve", state)
+            w.require(time.time() < state["deadline"] - 60, "Expired quote.")
     except BaseException:
         (directory / "cancelled").touch()
         raise
@@ -191,7 +282,8 @@ def attempt(queue, root, jobs, provider, call):
             connection = (w.rent if packet else vast.rent)(call, state, directory)
         except HTTPError as error:
             if (not packet or error.code != 409 or "instance" in state
-                    or call("instances")["instances"] or (directory / "owner.json").exists()):
+                    or (not absent(call, state) if parallel else call("instances")["instances"])
+                    or (directory / "owner.json").exists()):
                 raise
             error.close()
             (directory / "cancelled").touch()
@@ -214,14 +306,36 @@ def attempt(queue, root, jobs, provider, call):
             owner = w.read(directory / "owner.json")
             w.require(owner["name"] == state["name"] and owner["instance"] == state["instance"],
                       "Release identity mismatch.")
-            w.require(not call("instances" if packet else "instances/")["instances"],
+            w.require(absent(call, state) if parallel else
+                      not call("instances" if packet else "instances/")["instances"],
                       "Provider release uncertain.")
+            state["releaseVerified"] = True
         state["finished"] = time.time()
         state.setdefault("reason", "held for reconciliation")
         w.save(directory / "receipt.json", state)
 
-    after = balance(call, provider)
-    cost = math.ceil(round(before - after, 8))
+        if parallel and (state.get("releaseVerified") or state["reason"] == "capacity"):
+            with fleet(queue, provider) as active:
+                entry = active.pop(state["name"])
+                w.require(entry["id"] == state["id"], "Wrong fleet entry.")
+                state["overlap"] = entry["overlap"]
+                try:
+                    state["afterCents"] = balance(call, provider)
+                except Exception:
+                    state["afterCents"] = None
+                w.save(directory / "receipt.json", state)
+    after = state.get("afterCents") if parallel else balance(call, provider)
+    if parallel and state["reason"] == "capacity":
+        cost = 0
+    elif parallel and (state["overlap"] or after is None or not 0 < before - after <= state["limitCents"]):
+        # Preserve the full chapter hold. Never book a sibling's wallet debit.
+        rate = state["hourlyCents"] if packet else state["offer"]["dph_total"] * 100
+        state.update(settlementPending=True, estimatedComputeCents=math.ceil(
+            (state["finished"] - state["started"]) * rate / 3600))
+        w.save(directory / "receipt.json", state)
+        return directory, state
+    else:
+        cost = math.ceil(round(before - after, 8))
     state.update(afterCents=after, costCents=cost)
     w.save(directory / "receipt.json", state)
     w.require(cost == 0 if state["reason"] == "capacity" else 0 < cost <= state["limitCents"],
@@ -230,10 +344,23 @@ def attempt(queue, root, jobs, provider, call):
     return directory, state
 
 
-def run(root, queue, packet):
+def run(root, queue, packet, *, migrating=False):
     jobs = prepare(root, queue)
     results = {}
     for provider in ("packet", "vast"):
+        if provider == "vast" and migrating:
+            # During migration, older controllers check for an empty Vast account
+            # at shutdown. Wait before quoting, never while holding a paid GPU.
+            for retry in range(361):
+                try:
+                    with w.exclusive_controller():
+                        break
+                except w.Hold:
+                    if retry == 360:
+                        raise
+                    if not retry:
+                        w.emit("Waiting for legacy controller release before Vast.")
+                    time.sleep(15)
         call = packet if provider == "packet" else vast.api()
         directory, state = attempt(queue, root, jobs, provider, call)
         for key, digest in state["outputs"].items():
@@ -257,12 +384,16 @@ def main():
         if state["provider"] == "vast":
             return vast.watch(vast.api(), root, state)
         return w.watch(w.api(w.secret("packet")), root, state)
-    w.require(action == "run" and os.getenv("HEARTWORD_MARK11_FALLBACK") == "1",
-              "Mark 11 fallback disabled.")
+    queue = w.read(root / "queue.json")
+    chapter = chapter_number(queue)
+    w.require(action == "run" and os.getenv(f"HEARTWORD_MARK{chapter}_FALLBACK") == "1",
+              f"Mark {chapter} fallback disabled.")
     import paramiko
 
+    if chapter >= 12:
+        return run(root, queue, w.api(w.secret("packet")), migrating=True)
     with w.exclusive_controller():
-        run(root, w.read(root / "queue.json"), w.api(w.secret("packet")))
+        run(root, queue, w.api(w.secret("packet")))
 
 
 if __name__ == "__main__":

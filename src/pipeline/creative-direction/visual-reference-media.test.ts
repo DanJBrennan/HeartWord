@@ -38,6 +38,16 @@ it("prefers a headshot over a turnaround, and captions it with the character's n
   expect(media[0]!.data).toBe(Buffer.from("fake-png-bytes").toString("base64"));
 });
 
+it("keeps later injury portraits out of general identity references", () => {
+  const db = setup();
+  db.exec(`ALTER TABLE character_assets ADD COLUMN story_state TEXT;
+    INSERT INTO character_assets VALUES
+      ('v1','headshot','characters/jesus/turnaround.png','injured'),
+      ('v1','headshot','characters/jesus/headshot.png',NULL)`);
+  const media = canonReferenceMedia(db, dataDir, brief([{ id: "c1", name: "Jesus", region: "Papuan", versionId: "v1", notes: null, joinedAt: null }]));
+  expect(media[0]!.data).toBe(Buffer.from("fake-png-bytes").toString("base64"));
+});
+
 it("falls back to a turnaround when no headshot exists", () => {
   const db = setup();
   db.exec(`INSERT INTO character_assets VALUES ('v1','turnaround','characters/jesus/turnaround.png')`);

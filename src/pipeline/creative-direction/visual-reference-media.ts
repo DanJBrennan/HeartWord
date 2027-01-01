@@ -41,11 +41,12 @@ export function acceptedCoverageMedia(dataDir: string, brief: CrewBrief): Review
  */
 export function canonReferenceMedia(db: DatabaseSync, dataDir: string, brief: CrewBrief): ReviewMedia[] {
   const media: ReviewMedia[] = [];
+  const scoped = db.prepare("PRAGMA table_info(character_assets)").all().some(c => c.name === "story_state");
   for (const character of brief.canon) {
     let asset: { path: string } | undefined;
     try {
       asset = db.prepare(
-        `SELECT path FROM character_assets WHERE character_version_id=?
+        `SELECT path FROM character_assets WHERE character_version_id=? ${scoped ? "AND story_state IS NULL" : ""}
          ORDER BY CASE category WHEN 'headshot' THEN 0 WHEN 'turnaround' THEN 1 ELSE 2 END LIMIT 1`
       ).get(character.versionId) as { path: string } | undefined;
     } catch { continue; } // pre-migration or minimal test database

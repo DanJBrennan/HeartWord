@@ -92,10 +92,12 @@ function splitParagraphIntoVerses(line: string): Array<{ verse: number; text: st
   return verses;
 }
 
-/** The ESV omits this verse. Planning and voicing still require the source verse. */
+/** The ESV omits these verses. Planning and voicing still require the source verse. */
 export function sourceOnlyVerse(project: {language:string; book:string; chapter:number}, verse: number): boolean {
   if (project.language.toLowerCase() === "hatam" && project.book.toLowerCase() === "mark" &&
-      project.chapter === 9 && (verse === 44 || verse === 46)) return true;
+      ((project.chapter === 9 && (verse === 44 || verse === 46)) ||
+       (project.chapter === 11 && verse === 26) ||
+       (project.chapter === 15 && verse === 28))) return true;
   return ["hatam", "nepali"].includes(project.language.toLowerCase()) && project.book.toLowerCase() === "mark" &&
     project.chapter === 7 && verse === 16;
 }
@@ -132,11 +134,16 @@ function parseVerseLines(lines: string[]): VerseRecord[] {
   let inQuotedStanza = false;
   lines.forEach((line, paragraphIndex) => {
     const previous = records.at(-1);
+    // Hatam Mark 13:25 starts with a lowercase word after a spaced number.
+    // Limit the exception to this verse between its two numbered neighbours.
+    if (/^MARKUS\s+13$/i.test(lines[0]?.trim() ?? "") && /^24\s*“/.test(line)) {
+      line = line.replace(/, 25 (?=ham nya micut .*26)/, ", 25");
+    }
     const previousParagraph = previous?.continuationParagraphIndices?.at(-1) ?? previous?.paragraphIndex;
     // In the English Mark 7 quotation a verse begins on a new line as
     // "7 in vain ...". Require consecutive numbering inside the quotation
     // so ordinary quantities such as "40 days" remain prose.
-    if (line.startsWith("“‘") && previous?.text.endsWith(",") && previousParagraph === paragraphIndex - 1) {
+    if (line.startsWith("“‘") && previous && /[,:]$/.test(previous.text) && previousParagraph === paragraphIndex - 1) {
       inQuotedStanza = true;
     }
     const poetry = inQuotedStanza && line.match(/^(\d{1,3})\s+(?=[a-z])/);
@@ -146,6 +153,63 @@ function parseVerseLines(lines: string[]): VerseRecord[] {
     const verses = splitParagraphIntoVerses(line);
     const firstMarker = verses.length ? [...line.matchAll(VERSE_MARKER)][0] : undefined;
     const prefix = firstMarker ? line.slice(0, firstMarker.index).replace(/\[$/, "").trim() : "";
+    // Mark 12 uses two different layouts for the audience's response.
+    // Verse 34 ends in a separate paragraph. Verse 37 ends after the
+    // heading and parallel references, immediately before marker 38.
+    if (/^MARKUS\s+12$/i.test(lines[0]?.trim() ?? "")) {
+      if (!firstMarker && previous?.verse === 34 && previousParagraph === paragraphIndex - 1 &&
+          line === "Hon kep njap dima kui lene hi brim ningkek kep Yesus bihig ser Noni bu bi.") {
+        previous.text += " " + line;
+        (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+        return;
+      }
+      if (previous?.verse === 37 && verses[0]?.verse === 38 && previousParagraph === paragraphIndex - 3 &&
+          prefix === "Mpe dima lene tungwatu ningot ndig di idem yam ei Tuhan De Ig ijoi sut Yesus ningginausi nya.") {
+        previous.text += " " + prefix;
+        (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      }
+    }
+    // The Hatam quotation of David is a separate paragraph inside Jesus' speech.
+    if (!firstMarker && previous?.verse === 36 && previousParagraph === paragraphIndex - 1 &&
+        /^MARKUS\s+12$/i.test(lines[0]?.trim() ?? "") && previous.text.endsWith(",") &&
+        /^‘Allah pai bak ditde Tuhan .+’$/.test(line) &&
+        splitParagraphIntoVerses(lines[paragraphIndex + 1] ?? "")[0]?.verse === 37) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
+    // Hatam Mark 15 prints two replies and the final sentence before
+    // the heading at 33 as separate, unnumbered paragraphs.
+    if (!firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
+        /^MARKUS\s+15$/i.test(lines[0]?.trim() ?? "") &&
+        ((previous.verse === 2 && line === "Yesus buhup “Bit leu nok apaisi dima.”") ||
+         (previous.verse === 14 && line === "Lene iba ighyet di kui yam bimbrua ser noni bipai “Apek Noni ei biei salibti hak ug!”") ||
+         (previous.verse === 32 && line === "Yo cin di isibut di ipek yok ei biei salibti simiak Yesus cem iba ighyet bicig Noni bu."))) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
+    // The Hatam Mark 14 typesetting separates the disciples' answer,
+    // council verdict and courtyard accusation from their verse numbers.
+    if (!firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
+        /^MARKUS\s+14$/i.test(lines[0]?.trim() ?? "") &&
+        ((previous.verse === 31 && line === "Lene yo di igya kui Yesus nindigsi nya yahagom ipai bram Petrus nipaisi dima.") ||
+         (previous.verse === 64 && line === "Yahagom ikos tut bipia Yesus ningon mui ba, dem mem gima ikes hukum nimai ei Noni dip.") ||
+         (previous.verse === 70 && /^Jei bi lene tungwatu di igya-ya nyen ei biyati ipai kep noni bu “.+”$/.test(line)))) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
+    // Hatam Mark 11 prints the disciples hearing Jesus and his final reply
+    // in separate paragraphs without repeating the verse numbers.
+    if (!firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
+        /^MARKUS\s+11$/i.test(lines[0]?.trim() ?? "") &&
+        ((previous.verse === 14 && line === "Yo di igya kui Noni imiap nimbriomti dima.") ||
+         (previous.verse === 33 && /^Lene Yesus pai biyok “.+”$/.test(line)))) {
+      previous.text += " " + line;
+      (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
+      return;
+    }
     // The Hatam Mark 10 edition puts the crowd, Bartimaeus and the final
     // narration in unnumbered paragraphs. Keep their original verse anchors.
     if (!firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
@@ -170,9 +234,10 @@ function parseVerseLines(lines: string[]): VerseRecord[] {
     }
     // Preserve unnumbered lines of the same quotation across Word paragraphs.
     const stanzaLine = inQuotedStanza;
-    if (line.includes("’") || !/[,;]$/.test(line)) inQuotedStanza = false;
+    const runsOn = line.startsWith("“‘") && /[a-z]$/.test(line) && /^[a-z].*[,;]$/.test(lines[paragraphIndex + 1] ?? "");
+    if (!runsOn && !/[,;]$/.test(line)) inQuotedStanza = false;
     if (stanzaLine && !firstMarker && previous && previousParagraph === paragraphIndex - 1 &&
-        /^[“‘a-z]/.test(line) && /[,;.’”]$/.test(line)) {
+        /^[“‘a-z]/.test(line) && (runsOn || /[,;.’”]$/.test(line))) {
       previous.text += " " + line;
       (previous.continuationParagraphIndices ??= []).push(paragraphIndex);
       return;
@@ -250,7 +315,9 @@ export function parseNarratedParagraphTitles(docxPath:string):NarratedParagraphT
 export function parseSourceHeadings(docxPath: string): SourceHeading[] {
   const xml = readDocumentXml(docxPath);
   const lines = xmlToParagraphLines(xml);
-  const continuations = new Set(parseVerseLines(lines).flatMap(v => v.continuationParagraphIndices ?? []));
+  const parsed = parseVerseLines(lines);
+  const continuations = new Set(parsed.flatMap(v => v.continuationParagraphIndices ?? []));
+  const verseParagraphs = new Set(parsed.map(v => v.paragraphIndex));
 
   const headings: SourceHeading[] = [];
   let pendingHeading: string | null = null;
@@ -259,7 +326,7 @@ export function parseSourceHeadings(docxPath: string): SourceHeading[] {
   for (const [index, line] of lines.entries()) {
     if (index === 0) continue;
     const verses = splitParagraphIntoVerses(line);
-    if (!verses.length && continuations.has(index)) continue;
+    if (!verses.length && (continuations.has(index) || verseParagraphs.has(index))) continue;
     if (verses.length > 0) {
       if (pendingHeading !== null) {
         headings.push({ headingText: pendingHeading, parallelRefs: pendingParallelRefs, verseStart: verses[0]!.verse });

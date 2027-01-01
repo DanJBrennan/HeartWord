@@ -41,6 +41,14 @@ before spending credits. Pass `--recordings "C:/path/to/reviewed-clips"` to prep
 with the requested filenames. Only missing English and Indonesian clips are imported.
 Keep pending Nepali material separate.
 
+## Captioned editions
+
+Keep section headings editable from the first cut. Where the heading would overlap captions, use the matching clean picture interval and place one compact heading above the caption area. Retain the approved timing, including credits, and the original audio. Check every distinct heading and caption combination for clipping, contrast and separation at phone size. Inspect highlighting against the spoken words and check Indonesian line breaks independently. Compare the frame count, duration and audio of each edition with the approved master. Use the same cast scene clock only after confirming the clocks match.
+
+Review locally before distribution. Before asking Dan to submit the publication form, obtain separate media approval, upload the exact approved downloads and verify every public URL, attachment header and hash. An early submission can fail on a missing download. Check main and the publication receipt first. If nothing was pushed, resolve the missing files and reopen review for Dan. If pushed, use verify only.
+
+After deployment, compare the tracked files and test each public language index and edition. Check playback, seeking, downloads, soundtrack, both guides, profile recordings, scene jumps, activities, printable cards and QR destinations. Retry ambiguous QR scans with a second reader. Report sampled playback accurately.
+
 ## Decide and verify
 
 Run the printed `npm run chapter:release -- review "C:/path/to/publish-folder"`

@@ -29,6 +29,14 @@ for the full pitch and `docs/ARCHITECTURE.md` for how the pipeline is structured
 - Any stage that makes a judgment call about content (scene action, character
   casting, framing) should log its reasoning so a human can review and correct it
   from the assembled output, not just the final video.
+- Before generating coverage, record musical entrances and releases, the
+  intended audience of each key line, group counts and the action that
+  finishes the chapter. Carry these requirements into the export review.
+  For chapter films reserve 10–15 seconds of moving picture with music
+  after the last spoken word and before credits unless Dan directs otherwise.
+  Run scripts.picture_detail.check_finale on the master and aligned music
+  stem before handoff. Missing evidence or a failed check requires repair.
+  See docs/design/automated-quality-control.md for the cut-level checks.
 - Before handing Dan a chapter cut, review the exported film continuously at
   normal speed with its intended audio, at the master resolution (720p for
   Mark 6). During that pass, check face sharpness in motion, pose and object
@@ -56,7 +64,16 @@ for the full pitch and `docs/ARCHITECTURE.md` for how the pipeline is structured
 - For every chapter of Matthew, Mark, Luke or John, compare each encounter
   with the other Gospels before canon preparation, staging and review. Follow
   the parallel account guidance in `docs/USER_WORKFLOW.md`. Record sources,
-  visual choices, differences and gaps for the producer.
+  visual choices, differences and gaps for the producer. At picture review,
+  match each action and its scale in the selected account to what is visible
+  in the cut. Explain significant parallel details included or omitted.
+  Give the video model scene-specific acting and physical directions as
+  described in `docs/USER_WORKFLOW.md`. Check the resulting expression
+  against the recording and follow both hands through object contact.
+- Default to natural real-time movement in every film. Slow motion is a rare,
+  deliberate editorial choice. Record its purpose and film times. Check
+  generated movement at normal playback speed, even when the editor says
+  1×. Preserve the recorded language and synchronized speech.
 - When you finish a unit of work, update `docs/plans/CURRENT_GOAL.md` and, if a
   plan document is fully done, move it into `docs/plans/completed/`.
 - Never infer a major product requirement from the existing code. The

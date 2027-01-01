@@ -6,6 +6,23 @@ from scripts.cast_scenes import choose, attach, clock
 
 
 class SceneLinks(unittest.TestCase):
+    def test_mark_12_caption_editions_keep_all_cast_links(self):
+        from scripts.cast_scenes import REVIEWED, SAME_CLOCK
+        from scripts.cast_guides import label
+        film = "hatam-mark-12"
+        for suffix in ("-read-along", "-tb"):
+            self.assertEqual(SAME_CLOCK[film + suffix], film)
+        self.assertEqual(REVIEWED[film]["seconds"], 743)
+        scenes = REVIEWED[film]["scenes"]
+        people = [person for scene in scenes for person in scene["people"]]
+        self.assertEqual(len(people), 26)
+        self.assertEqual(len(set(people)), 26)
+        self.assertTrue(all(16 <= scene["at"] < 711.28 for scene in scenes))
+        for role in ("Vineyard owner", "Beloved son", "Lead tenant",
+                     "First servant", "Second servant", "Third servant"):
+            self.assertEqual(label(role + " (Mark 12 vineyard parable)", "Mark"), role)
+            self.assertIn(role.lower().replace(" ", "-"), people)
+
     def test_hatam_mark_9_editions_share_the_approved_clock(self):
         from scripts.cast_scenes import REVIEWED, SAME_CLOCK
         for suffix in ("-read-along", "-tb"):

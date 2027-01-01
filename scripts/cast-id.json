@@ -1,4 +1,13 @@
 {
+  "hatam:mark:12|Beloved son": "Anak yang dikasihi",
+  "hatam:mark:12|First servant": "Hamba pertama",
+  "hatam:mark:12|Lead tenant": "Penggarap kebun anggur",
+  "hatam:mark:12|Second servant": "Hamba kedua",
+  "hatam:mark:12|Third servant": "Hamba ketiga",
+  "hatam:mark:12|Vineyard owner": "Pemilik kebun anggur",
+  "hatam:mark:12|Herodian": "Pendukung Herodes",
+  "hatam:mark:12|Sadducee spokesperson": "Wakil orang Saduki",
+  "hatam:mark:12|Thoughtful scribe": "Ahli Taurat yang bijaksana",
   "hatam:mark:10|Bartimaeus": "Bartimeus",
   "hatam:mark:10|Rich young ruler": "Pemuda kaya",
   "hatam:mark:10|Girl in green": "Anak berbaju hijau",
@@ -58,5 +67,6 @@
   "Woman with child": "Perempuan bersama anak",
   "Young companion": "Pendamping muda",
   "Young woman": "Perempuan muda",
-  "Younger scribe": "Ahli Taurat muda"
+  "Younger scribe": "Ahli Taurat muda",
+  "hatam:mark:11|Crowd spokesperson": "Juru bicara orang banyak"
 }

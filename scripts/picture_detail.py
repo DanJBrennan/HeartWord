@@ -9,6 +9,53 @@ from math import isfinite
 import numpy as np
 
 
+def finale_flags(duration, motion, music, master, rate):
+    """Compare aligned mono samples from the music bus and the delivered mix."""
+    flags = []
+    if not 10 <= duration <= 15:
+        flags.append("finale-outside-10-15s")
+    # One sample every half second. A short reaction followed by a freeze fails.
+    if len(motion) < int(duration * 2) - 1 or sum(x > 1 for x in motion) < duration:
+        flags.append("insufficient-moving-finale")
+    size = int(duration * rate)
+    if min(len(music), len(master)) < size or size <= 0:
+        return flags + ["missing-finale-audio"]
+    audible = []
+    for i in range(0, size - rate + 1, rate):
+        cue = np.asarray(music[i:i+rate], dtype=float)
+        mix = np.asarray(master[i:i+rate], dtype=float)
+        energy = np.linalg.norm(cue)
+        level = np.linalg.norm(mix)
+        if min(energy, level) > .001 * np.sqrt(rate) and cue @ mix > .2 * energy * level:
+            audible.append(i / rate)
+    if not audible or audible[0] > 2 or len(audible) < duration / 2:
+        flags.append("missing-late-or-inaudible-music")
+    return flags
+
+
+def check_finale(master, music_bus, speech_end, credits):
+    """Seconds on the film clock. Use an aligned, full-length music stem."""
+    import subprocess
+
+    if not 0 <= speech_end < credits or not isfinite(credits):
+        raise ValueError("Check final speech and first credit times")
+    duration = credits - speech_end
+    def decode(path, *stream):
+        return subprocess.check_output([
+            "ffmpeg", "-v", "error", "-xerror", "-ss", str(speech_end),
+            "-i", str(path), "-t", str(duration), *stream, "-"])
+    frames = decode(master, "-an", "-vf", "fps=2,scale=160:90,format=gray", "-f", "rawvideo")
+    pictures = np.frombuffer(frames, np.uint8).reshape(-1, 14400).astype(float)
+    motion = np.abs(np.diff(pictures, axis=0)).mean(axis=1).tolist()
+    def audio(path):
+        data = decode(path, "-vn", "-ac", "1", "-ar", "8000", "-f", "f32le")
+        return np.frombuffer(data, "<f4")
+    flags = finale_flags(duration, motion, audio(music_bus), audio(master), 8000)
+    if flags:
+        raise ValueError("Repair before handoff: " + ", ".join(flags))
+    return dict(speechEnd=speech_end, credits=credits, duration=duration, motion=motion)
+
+
 def reused_frames(spans):
     """Report overlapping source frames across cuts, independent of crop.
 

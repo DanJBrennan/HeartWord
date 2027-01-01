@@ -1,5 +1,8 @@
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { videoSpend } from "../../src/pipeline/media-generation/video-spend.js";
 import {
@@ -10,6 +13,29 @@ import {
   settleAvatarSpend,
 } from "../../src/pipeline/voice-lipsync/performance-direction.js";
 const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
+
+it("reserves the increased ceiling only for Dan's Mark 12 project and retains $25", () => {
+  const dir = mkdtempSync(join(tmpdir(), "hw-ceiling-"));
+  const file = join(dir, "fixture.sqlite");
+  const project = "4535eb59-5336-48ca-b9d6-930a3d720e36";
+  try {
+    const db = new DatabaseSync(file);
+    try {
+      db.exec(readFileSync("src/db/schema.sql", "utf8"));
+      for (const id of [project, "other"]) {
+        db.prepare("INSERT INTO projects(id,language,book,chapter,created_at,updated_at) VALUES(?,'hatam','mark',?,1,1)").run(id,id===project?12:13);
+        reconcileAvatarBudget(db, { projectId:id, actor:"test", evidence:"Synthetic ledger",
+          unreportedUpperBoundUsd:0, outstandingUpperBoundUsd:0, idempotencyKey:"budget-"+id });
+      }
+    } finally { db.close(); }
+    const reserve = (id:string, limitCents:number) => spawnSync(process.execPath,
+      ["--import","tsx","scripts/packet/ledger.ts",file,id,"reserve",id===project?"12":"13"],
+      {input:JSON.stringify({id:String(limitCents),limitCents,provider:"packet",members:[String(limitCents)]}),encoding:"utf8"});
+    expect(reserve("other",7501).stderr).toContain("Preserve $25");
+    expect(reserve(project,17500).status).toBe(0);
+    expect(reserve(project,1).stderr).toContain("Preserve $25");
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+}, 60000);
 
 it("counts unresolved Packet rentals in the shared film budget and settles actual costs once", () => {
   const db = new DatabaseSync(":memory:");

@@ -1,4 +1,93 @@
 {
+  "7b7c63b084680000f521394e6a7a73fdda930f1ff8d3289cbc362241d3339923": {
+    "name": "Beloved son (Mark 12 vineyard parable)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "b21c41990e47bf995b635419732b2fd37c67194b7e376f3246e15a89fa2a1a06": {
+    "name": "First servant (Mark 12 vineyard parable)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "c580032797b8d276689251ca01a9953c4c5271c9711f441b5e279d5736fef09a": {
+    "name": "Herodian (Mark 12)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "31216e726e8682658ebaaaf0efebc570844db1b3cf8c0dcc226620434c664dc5": {
+    "name": "Lead tenant (Mark 12 vineyard parable)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "af86b1c6d979897d7a58e78f33a5f2d41ef2d0d8fb6f3eab469b19f9995ae85f": {
+    "name": "Pharisee (Mark 12)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "e9422ad59cee2b6f011f684eb59f7d85f4c71f466b94eaaefc683388fe5f74bb": {
+    "name": "Poor widow (Mark 12)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "3f096d6333c244287f6e68156d40c646c0be5f7a4ac2fc089e22773f9b39b907": {
+    "name": "Sadducee spokesperson (Mark 12)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "33857883b8df2632c729cbd45817a3b1475674c227449f24f49ce29aea930f26": {
+    "name": "Second servant (Mark 12 vineyard parable)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "2645293da133883079ac9f7116473ca79e8c1abb9c367de3f13495efce2c27e9": {
+    "name": "Third servant (Mark 12 vineyard parable)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "178422f5807add2ecdfacc5e70647822a7ffc7376b13c4a9499112a0dbdf4b6d": {
+    "name": "Thoughtful scribe (Mark 12)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "db400871f673b03bcbf79c45bbb1515c6a0fab5985b2fcfd6a460b4c297ff135": {
+    "name": "Vineyard owner (Mark 12 vineyard parable)",
+    "frame": [
+      0.5,
+      0.3,
+      1.0
+    ]
+  },
+  "2def5561b44a38162a969d66cb802e65a234566e6127cd7de7cdb286d98a54fb": {"name": "Jesus", "guidePortrait": true, "frame": null},
   "33c4a36020accf8baaf8152c3714bd7dbd44de637388cf8db59af9c5ae154d3c": {"name": "Bartimaeus (Mark 10)", "guidePortrait": true, "frame": [0.5, 0.38, 1]},
   "f4c4ef65033c5d13d3bc149283d2482006934f659e1e25a8761a836efd7b8fb2": {
     "name": "Moses",

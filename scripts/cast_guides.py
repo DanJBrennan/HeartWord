@@ -26,6 +26,12 @@ from reportlab.pdfgen.canvas import Canvas
 
 FRAMES = json.loads(Path(__file__).with_name("cast-frames.json").read_text("utf8"))
 LABELS = {
+    "Beloved son (Mark 12 vineyard parable)": "Beloved son",
+    "First servant (Mark 12 vineyard parable)": "First servant",
+    "Lead tenant (Mark 12 vineyard parable)": "Lead tenant",
+    "Second servant (Mark 12 vineyard parable)": "Second servant",
+    "Third servant (Mark 12 vineyard parable)": "Third servant",
+    "Vineyard owner (Mark 12 vineyard parable)": "Vineyard owner",
     "slate mantle, spokesperson": "Crowd spokesperson",
     "elder, grey beard": "Elder companion", "man, headwrap": "Man in a headwrap",
     "older woman, cream headscarf": "Listener in cream",

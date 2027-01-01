@@ -71,6 +71,16 @@ afterEach(() => {
   if (relative(tmpdir(), directory).startsWith("heartword-crew-test-")) rmSync(directory, { recursive: true, force: true });
 });
 describe("immutable project brief", () => {
+  it("isolates a later chapter's continuity portraits while tracking local changes", () => {
+    const hash = () => crewBriefHash(loadCrewBrief(db, directory, "p", "planning"), "planning");
+    const before = hash();
+    file("special.png", "temporary makeup");
+    db.exec(`INSERT INTO character_assets(id,character_version_id,category,path,story_state,available_from_verse,created_at)
+      VALUES ('special','v','headshot','special.png','injured','Mark 20:1',1)`);
+    expect(hash()).toBe(before);
+    db.exec("UPDATE character_assets SET available_from_verse='Mark 2:1' WHERE id='special'");
+    expect(hash()).not.toBe(before);
+  });
   const existingCut = () => {
     file("existing.mp4", "unchanged film fixture");
     db.exec("INSERT INTO chapter_renders (id,project_id,result_asset_path,total_duration_ms,shot_count,created_at) VALUES ('cut','p','existing.mp4',10000,1,1)");
@@ -178,6 +188,18 @@ describe("immutable project brief", () => {
     const b = loadCrewBrief(db, directory, "p", "planning");
     expect(b.source.reference.map(v => v.verse)).toEqual([1, 2]);
     expect(b.source.reference[1]!.text).toBe("how it continues for 40 days.");
+  });
+  it("directs the crew to quote Hatam for ranges containing Mark 11:26", () => {
+    db.exec(`UPDATE projects SET chapter=11;
+      UPDATE scenes SET verse_start='Mark 11:20',verse_end='Mark 11:26';
+      UPDATE shots SET verse_ref='Mark 11:22-26';
+      UPDATE audio_segments SET verse_ref='Mark 11:22-26';`);
+    const chapter = Array.from({length:33}, (_,i) => i+1);
+    file("source/hatam/mark-11/mark-11-text.docx", docx(chapter.map(v => v+"Original.").join(" ")));
+    file("reference/english/mark-11/mark-11-text.docx", docx(chapter.filter(v => v!==26).map(v => v+"Reference.").join(" ")));
+    const brief = loadCrewBrief(db, directory, "p", "planning");
+    expect(brief.producerNotes.find(n=>n.id==="hatam-mark-11-26")?.note).toContain('textKind "source"');
+    expect(brief.source.reference.some(v=>v.verse===26)).toBe(false);
   });
   it("plans Hatam Mark 7:16 from the source and rejects any other gap", () => {
     db.exec(`UPDATE projects SET chapter=7;

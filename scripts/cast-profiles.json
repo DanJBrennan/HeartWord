@@ -1,4 +1,88 @@
 {
+  "mark:12|Vineyard owner": {
+    "refs": [
+      "mark 12:1-9"
+    ],
+    "en": "In Jesus’s parable, a man plants a vineyard and leases it to tenants. At harvest he sends servants to collect his share of the fruit. Finally he sends his beloved son.",
+    "id": "Dalam perumpamaan Yesus, seorang menanami kebun anggur dan menyewakannya kepada para penggarap. Pada musim panen ia mengutus hamba-hambanya untuk menerima bagiannya. Akhirnya ia mengutus anaknya yang dikasihinya."
+  },
+  "mark:12|First servant": {
+    "refs": [
+      "mark 12:2-3"
+    ],
+    "en": "The owner sends this servant to collect his share of the grapes. The tenants beat him and send him away empty-handed.",
+    "id": "Pemilik kebun mengutus hamba ini untuk menerima bagiannya dari hasil kebun anggur. Para penggarap memukulinya dan menyuruhnya pulang dengan tangan hampa."
+  },
+  "mark:12|Second servant": {
+    "refs": [
+      "mark 12:4"
+    ],
+    "en": "The vineyard owner sends another servant. The tenants strike him on the head and insult him.",
+    "id": "Pemilik kebun anggur mengutus seorang hamba lagi. Para penggarap memukul kepalanya dan menghinanya."
+  },
+  "mark:12|Third servant": {
+    "refs": [
+      "mark 12:5"
+    ],
+    "en": "The tenants kill the third servant in Jesus’s story. More servants follow. Some are beaten and others are killed.",
+    "id": "Para penggarap membunuh hamba ketiga dalam cerita Yesus. Masih banyak hamba lain yang diutus. Ada yang dipukuli dan ada yang dibunuh."
+  },
+  "mark:12|Beloved son": {
+    "refs": [
+      "mark 12:6-8"
+    ],
+    "en": "The owner believes the tenants will respect his son. They recognize the heir, kill him and throw his body out of the vineyard.",
+    "id": "Pemilik kebun mengira para penggarap akan menghormati anaknya. Mereka mengenali ahli waris itu, membunuhnya dan melemparkan mayatnya ke luar kebun anggur."
+  },
+  "mark:12|Lead tenant": {
+    "refs": [
+      "mark 12:1-9"
+    ],
+    "en": "This man represents the tenants in Jesus’s parable. They want the inheritance for themselves and plot to kill the vineyard owner’s son.",
+    "id": "Orang ini mewakili para penggarap dalam perumpamaan Yesus. Mereka ingin menguasai warisan itu dan berencana membunuh anak pemilik kebun anggur."
+  },
+  "mark:12|Pharisee": {
+    "refs": [
+      "mark 12:13-17"
+    ],
+    "en": "Some Pharisees and Herodians try to trap Jesus with a question about paying taxes to Caesar. In the film this Pharisee asks the question.",
+    "id": "Beberapa orang Farisi dan pendukung Herodes berusaha menjebak Yesus dengan pertanyaan tentang membayar pajak kepada Kaisar. Dalam film ini orang Farisi ini menyampaikan pertanyaan mereka."
+  },
+  "mark:12|Herodian": {
+    "refs": [
+      "mark 12:13-17"
+    ],
+    "en": "This supporter of Herod is among those who question Jesus about taxes. Jesus asks them whose image and inscription appear on the coin.",
+    "id": "Pendukung Herodes ini termasuk dalam kelompok yang bertanya kepada Yesus tentang pajak. Yesus menanyakan gambar dan tulisan siapa yang tertera pada uang itu."
+  },
+  "mark:12|Sadducee spokesperson": {
+    "refs": [
+      "mark 12:18-27"
+    ],
+    "en": "The Sadducees deny the resurrection. Their spokesman tells Jesus about seven brothers who married the same woman in succession and asks whose wife she will be at the resurrection.",
+    "id": "Orang Saduki tidak percaya pada kebangkitan. Wakil mereka bercerita kepada Yesus tentang tujuh bersaudara yang berturut-turut menikahi perempuan yang sama. Ia bertanya perempuan itu akan menjadi istri siapa pada hari kebangkitan."
+  },
+  "mark:12|Thoughtful scribe": {
+    "refs": [
+      "mark 12:28-34"
+    ],
+    "en": "A scribe asks Jesus which commandment comes first. He agrees that loving God and one’s neighbor matters more than all the burnt offerings and sacrifices.",
+    "id": "Seorang ahli Taurat bertanya kepada Yesus hukum mana yang paling utama. Ia setuju bahwa mengasihi Allah dan sesama lebih penting daripada semua kurban bakaran dan persembahan."
+  },
+  "mark:12|Poor widow": {
+    "refs": [
+      "mark 12:41-44"
+    ],
+    "en": "Jesus sees a poor widow put two small coins into the temple treasury. He tells his disciples that she has given everything she had to live on.",
+    "id": "Yesus melihat seorang janda miskin memasukkan dua peser ke dalam peti persembahan di Bait Allah. Ia memberi tahu murid-murid-Nya bahwa janda itu memberikan seluruh nafkahnya."
+  },
+  "mark:12|scribes": {
+    "refs": [
+      "mark 12:38-40"
+    ],
+    "en": "Jesus warns the crowd about scribes who seek public honors and take advantage of widows. The film illustrates his warning with these figures. Mark does not name them.",
+    "id": "Yesus memperingatkan orang banyak tentang ahli-ahli Taurat yang mencari penghormatan dan merugikan para janda. Tokoh-tokoh ini menggambarkan peringatan Yesus. Markus tidak menyebut nama mereka."
+  },
   "mark:10|Bartimaeus": {
     "refs": [
       "mark 10:46-52"
@@ -467,6 +551,26 @@
     ],
     "en": "When Moses was a baby, his mother placed him in a basket among the reeds by the river. Pharaoh’s daughter found him. Many years later, God called to Moses from a burning bush and sent him to lead the Israelites out of Egypt.",
     "id": "Saat Musa masih bayi, ibunya menaruhnya dalam keranjang di tengah gelagah di tepi sungai. Putri Firaun menemukannya. Bertahun-tahun kemudian, Allah memanggil Musa dari semak yang menyala dan mengutusnya untuk membawa bangsa Israel keluar dari Mesir."
+  },
+  "mark:11|Spokesperson": {
+    "refs": ["mark 11:4-6"],
+    "en": "As the two disciples untie a colt near a doorway, some people standing there ask what they are doing. The disciples give the answer Jesus taught them, and the people let them go.",
+    "id": "Ketika dua murid melepaskan seekor keledai muda di dekat pintu, beberapa orang yang berdiri di situ bertanya apa yang sedang mereka lakukan. Kedua murid itu menjawab seperti yang dipesankan Yesus, lalu orang-orang itu membiarkan mereka pergi."
+  },
+  "mark:11|Crowd spokesperson": {
+    "refs": ["mark 11:9-10"],
+    "en": "People walking ahead of Jesus and those following him call out blessings. In the film this man leads their cry of Hosanna. Listen for what they say about the kingdom of David.",
+    "id": "Orang-orang yang berjalan di depan dan di belakang Yesus menyerukan berkat. Dalam film ini, orang ini memimpin seruan Hosana. Dengarkan apa yang mereka katakan tentang Kerajaan Daud."
+  },
+  "mark:11|crowd": {
+    "refs": ["mark 11:8-10", "mark 11:17-18"],
+    "en": "On the road to Jerusalem, many people spread their cloaks on the road. Others spread leafy branches. Later, in the temple, the crowd is amazed at what Jesus teaches.",
+    "id": "Dalam perjalanan menuju Yerusalem, banyak orang menghamparkan pakaian mereka di jalan. Yang lain menghamparkan ranting-ranting berdaun. Kemudian, di Bait Allah, orang banyak takjub mendengar pengajaran Yesus."
+  },
+  "mark:11|scribes": {
+    "refs": ["mark 11:17-18", "mark 11:27-33"],
+    "en": "The scribes hear Jesus teach in the temple. Later they come with the chief priests and elders to question his authority. Jesus asks them a question about John. Why do they hesitate to answer?",
+    "id": "Para ahli Taurat mendengar Yesus mengajar di Bait Allah. Kemudian mereka datang bersama imam-imam kepala dan tua-tua untuk menanyakan kuasa Yesus. Yesus bertanya kepada mereka tentang Yohanes. Mengapa mereka ragu untuk menjawab?"
   },
   "Elijah": {
     "refs": [

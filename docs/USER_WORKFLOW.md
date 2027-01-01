@@ -19,6 +19,42 @@ Keep parallel references off screen. When accounts differ, follow the selected
 account and document the difference. Never manufacture dialogue or a new
 event to reconcile them.
 
+At picture review, compare the finished action with the account again.
+Record which details made it into the shot, which were left out and why.
+Check numbers, groups, repeated actions, reactions and consequences. For
+Mark 11:15–16, show more than one money table overturning, buyers and
+sellers clearing the area, the pigeon sellers’ seating and the blocked
+passage. John 2:13–22 describes a whip of cords in a different narrative
+setting. Flag that uncertainty before importing the prop into Mark.
+
+## Carry forward the Mark 12 review
+
+At the next edit of an existing chapter, and before locking any new cut, apply these checks to the actual timeline. Record the chapter time, film time, result and any correction in the review log. Recheck affected cuts after a repair.
+
+- Compare the printed chapter, approved recording and parsed verses through the last word of each paragraph. Mark 12:34 and 37 lost audience responses across paragraph or heading breaks. Compare words as well as verse counts. Keep unspoken headings separate. When timing changes, refresh the speaker map, stems, shot ranges, lip sync, English guide and caption cues from the same approved alignment.
+- Check each narrative introduction against the first quoted words by ear. In Mark 12:9 the reader retained the five introductory words. Decide each new boundary from its own evidence. Compare the joined mix with the recording for partial words, gaps and repeats. Watch every listener through the opening and closing phrase for echoed articulation, even in the background. Keep reactions alive without mirroring the speaker.
+- Check the actual reference image for the story moment, including costume and injury state. Keep later portraits out of earlier shots and cast guides. Recheck at peak movement. Confirm who is present from the passage and the parallel review before counting the group.
+- Retain a clean picture and editable headings on the master clock. Follow the [edition and publication checks](design/chapter-publication.md#captioned-editions) when preparing derivatives. Record playback coverage, package relinking and native editor import separately. A prior chapter's approval never transfers.
+
+## Natural movement in every film
+
+Before generating a shot, describe what the character notices, the change
+in expression, where they look and how their body responds. Distinguish
+an acting choice inferred from the situation from an emotion the text
+names. Match the recording. Check the final prompt and starting image
+for conflicting cues such as relaxed brows during a frustrated response.
+For physical action, specify each hand's grip, wrist position, weight
+transfer and release. Follow the contact through the entire action at
+review, including the less visible hand and the object's landing.
+
+Use real time by default. Reserve slow motion for rare, intentional moments
+and log the reason, film time and speed. A clip at 1× can still depict slow
+motion. Check steps and weight transfer, hand contact, falling objects,
+camera travel and the timing of individual background reactions in the
+actual cut. If movement drags, choose a more natural take or adjust silent
+coverage and review it again. Use another angle when narration needs more
+time. Keep speech, lip sync and the recording at their approved timings.
+
 For each chapter and language, review the actual cuts around entrances, replies and changes of audience. Report resets in distance, hand position or posture with film times. Listen through pauses for a break in the location sound. Keep the source clock available beside the film clock. Show the producer the cost of retries and external comparisons alongside project charges, counting each once.
 
 ## Picture quality across editions
@@ -34,7 +70,11 @@ At the storyboard review, show where the audience needs time to understand a new
 location, a group arriving, or the effect of a line. Plan moving coverage,
 varied listening faces, ambient sound and musical entrances and releases.
 Keep the speaker visible through the start of a reply when appropriate.
-Let the last image finish its movement before credits.
+Plan a 10–15 second musical finale between the last spoken word and the
+first credit unless the producer specifies a different ending. Let the last
+image finish its movement before credits. Check the exported sound against
+the music stem and the planned entrance and release. Preserve the approved
+speech clock, including its final pause.
 When a group travels, follow the same people through the departure and
 arrival shots. Show where companions wait or rejoin before a larger group
 appears. Check this again in the finished sequence.

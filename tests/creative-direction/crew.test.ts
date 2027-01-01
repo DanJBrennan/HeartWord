@@ -41,6 +41,17 @@ function response(role: CrewRole): CrewContribution {
 const roleFromPrompt = (prompt: string): CrewRole => prompt.match(/You are HeartWord's ([^.]+)\./)![1]!.replaceAll(" ", "_") as CrewRole;
 
 describe("coordinated filmmaking", () => {
+  it("steers planning toward the original when the reference skips a verse", async () => {
+    const b=brief();
+    b.source.text.push({...b.source.text[0]!,verse:28,text:"Bracketed source words"});
+    let first="";
+    await runCrew({phase:"planning",brief:b,maxCalls:1,log:()=>{},call:async prompt=>{
+      first=prompt;
+      throw new Error("Stop after capturing the director prompt");
+    }});
+    expect(first).toContain("reference omits verse numbers 28.");
+    expect(first).toContain("use textKind source");
+  });
   it("rejects invalid cue envelopes while preserving legacy cues without fades", () => {
     const b=brief(), out=response("composer");
     out.audioCues=[{assetId:"music",startMs:0,endMs:4000,sourceStartMs:0,gainDb:-24,reason:"Restrained music"}];

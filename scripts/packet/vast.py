@@ -1,10 +1,45 @@
 """Vast adapter for the private Mark 11 queue, using the pilot's host filters."""
 
 import math
+import os
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 
 from . import worker as w
+
+
+def inventory(request, cache):
+    # Controllers and watchdogs on this workstation share one short-lived
+    # inventory. Never cache credentials or consume stale data on failure.
+    for _ in range(240):
+        try:
+            with w.exclusive_controller(cache.with_suffix(".lock")):
+                now = time.time()
+                previous = w.read(cache) if cache.exists() else {}
+                if 0 <= now - previous.get("at", 0) < 6:
+                    return {"instances": previous["instances"]}
+                if now < previous.get("retry", 0):
+                    pass
+                else:
+                    try:
+                        data = request("v1/instances/", "GET", None)
+                    except HTTPError as error:
+                        if error.code != 429:
+                            raise
+                        error.close()
+                        w.save(cache, {"retry":time.time()+20})
+                    else:
+                        fields = ("id", "label", "actual_status", "host_id", "gpu_name",
+                                  "public_ipaddr", "ports", "gpu_util")
+                        rows = [{k:r[k] for k in fields if k in r} for r in data["instances"]]
+                        w.save(cache, {"at":now, "instances":rows})
+                        return {"instances":rows}
+        except w.Hold as error:
+            if str(error) != "Another Packet job is already in progress.":
+                raise
+        time.sleep(.5)
+    raise w.Hold("Vast inventory unavailable after backoff.")
 
 
 def api():
@@ -13,6 +48,8 @@ def api():
     request = w.api(key, "https://console.vast.ai/api/")
 
     def call(path, method="GET", body=None):
+        if path == "instances/" and method == "GET":
+            return inventory(request, Path.home() / ".config/vastai/heartword-inventory.json")
         version = "v1/" if path == "instances/" else "v0/"
         return request(version + path, method, body)
 
@@ -23,14 +60,18 @@ def credit(call):
     return float(call("users/current/")["credit"])
 
 
-def quote(call, engine):
+def quote(call, engine, claimed=()):
+    excluded = os.getenv("HEARTWORD_MARK11_EXCLUDE_VAST_HOST", "").strip()
+    w.require(not excluded or (excluded.isascii() and excluded.isdecimal()),
+              "Expected one numeric Vast host ID.")
     query = dict(verified={"eq": True}, rentable={"eq": True}, rented={"eq": False},
                  num_gpus={"eq": 1}, gpu_ram={"gte": 90000}, disk_space={"gte": 155},
                  reliability={"gte": .98}, inet_down={"gte": 1800}, type="on-demand",
                  order=[["dph_total", "asc"]], allocated_storage=150, limit=100)
     offers = [
         r for r in call("bundles/", "POST", query)["offers"]
-        if r["gpu_name"] in ("RTX PRO 6000 S", "RTX PRO 6000 WS")
+        if r["id"] not in claimed and (not excluded or r["host_id"] != int(excluded))
+        and r["gpu_name"] in ("RTX PRO 6000 S", "RTX PRO 6000 WS")
         and r["num_gpus"] == 1 and r["gpu_ram"] >= 90000 and r["disk_space"] >= 155
         and r["verification"] == "verified" and r["cpu_arch"] == "amd64"
         and r["direct_port_count"] >= 1 and r["cpu_ram"] >= 94000

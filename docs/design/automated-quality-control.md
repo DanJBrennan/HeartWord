@@ -1,5 +1,25 @@
 # Automated Quality Control
 
+## Chapter handoff
+
+Carry the producer's direction into review independently of the render plan.
+Record the last spoken boundary from the aligned reading, first credit from
+the edit and the music cue from its own track. Before packaging run
+`scripts.picture_detail.check_finale(master, music_bus, speech_end, credits)`
+with seconds on the film clock and a music-only WAV aligned from zero.
+Missing evidence, silent or absent music, insufficient movement or a duration
+outside 10–15 seconds requires review and repair. Record explicit producer
+exceptions. Listen for a natural entrance after the final syllable and a
+complete release. Motion and audio correlation are screening evidence only.
+
+For each requested action log first contact, weight transfer, release,
+impact and what the actor does next. Count distinct objects across cuts.
+Compare the face at peak exertion with canon. Check both sides of important
+lines for addressee, eyeline and visible emotional response. Count the party
+where it gathers as well as where it travels. Use uneven, natural spacing
+for informal groups. If any item lacks timestamped evidence, reopen that
+interval before treating a clean technical render as ready.
+
 Inspect changes of angle on both sides of the edit. Check gesture phase, distance, continued propulsion and the physical path from a sparse gathering to a larger one. Check a brief action for legibility without holding a strained expression. For speech, measure a tight lip and beard region as well as the face. Review local detail dips against nearby frames during rounded vowels. A flag calls for viewing the motion. Review targets on the film clock include long replies, adjacent recorded voices and editorial pauses. Keep the first phrase visible and verify lip timing on return from a reaction.
 
 ## Picture detail and cadence

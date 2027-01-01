@@ -46,7 +46,16 @@ def sha(data):
 def save(path, value):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(value, indent=2), encoding="utf8")
-    tmp.replace(path)
+    # A Windows reader (including the watchdog) can briefly block replacement.
+    # Retry only the atomic local rename, never a provider request.
+    for retry in range(21):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if retry == 20:
+                raise
+            time.sleep(.1)
 
 
 def read(path):
@@ -113,7 +122,7 @@ def api(token, base=API):
     return call
 
 
-def options(call, engine, limit):
+def options(call, engine, limit, *, parallel=False):
     gpu = os.getenv("HEARTWORD_PACKET_GPU", "rtx6000")
     require(
         gpu in PRODUCTS and (engine == "ltx" or gpu == "rtx6000"),
@@ -121,6 +130,12 @@ def options(call, engine, limit):
     )
     region = int(os.getenv("HEARTWORD_PACKET_REGION_ID", "84"))
     data = call("instances/launch-options")
+    if parallel and engine == "ltx" and not os.getenv("HEARTWORD_PACKET_GPU"):
+        available = {p["id"]: p.get("available") for p in data["products"]}
+        if (available.get(PRODUCTS["rtx6000"]) is False
+                and available.get(PRODUCTS["a100"]) is True):
+            gpu = "a100"
+            region = int(os.getenv("HEARTWORD_PACKET_REGION_ID", "99"))
     require(any(r["id"] == region for r in data["regions"]), "Unknown Packet region.")
     item = next((p for p in data["products"] if p["id"] == PRODUCTS[gpu]), None)
     require(
@@ -137,7 +152,7 @@ def options(call, engine, limit):
         "Packet rate exceeds the configured allowance.",
     )
     require(
-        not call("instances")["instances"],
+        parallel or not call("instances")["instances"],
         "Packet account busy. Finish the existing rental before starting another.",
     )
     balance = call("wallet")["balance_cents"]
@@ -484,7 +499,9 @@ def arm(directory, command=None):
         stderr=subprocess.DEVNULL,
         **flags,
     )
-    for _ in range(100):
+    # A cold Windows watchdog may still be starting its credential helper
+    # after ten seconds. Never provision until the guard confirms readiness.
+    for _ in range(450 if os.name == "nt" else 100):
         if (directory / "armed").exists():
             break
         time.sleep(0.1)
@@ -553,9 +570,9 @@ def run(call, state, directory, job_id):
 
 
 @contextmanager
-def exclusive_controller():
+def exclusive_controller(path=None):
     # Hold an OS lock across both balance samples, released even on a crash.
-    with open(Path(tempfile.gettempdir()) / "heartword-packet.lock", "a+b") as lock:
+    with open(path or Path(tempfile.gettempdir()) / "heartword-packet.lock", "a+b") as lock:
         lock.seek(0)
         try:
             if os.name == "nt":
